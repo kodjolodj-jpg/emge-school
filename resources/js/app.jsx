@@ -1,0 +1,125 @@
+import "../css/app.css";
+
+import { createRoot } from "react-dom/client";
+
+import {
+    createInertiaApp,
+} from "@inertiajs/react";
+
+import {
+    resolvePageComponent,
+} from "laravel-vite-plugin/inertia-helpers";
+
+import MainLayout from "./Layouts/MainLayout";
+
+import AdminLayout from "./Layouts/AdminLayout";
+
+
+const appName =
+    import.meta.env.VITE_APP_NAME ||
+    "Laravel";
+
+
+createInertiaApp({
+
+    title: (title) =>
+        `${title} - ${appName}`,
+
+
+    resolve: (name) =>
+
+        resolvePageComponent(
+
+            `./Pages/${name}.jsx`,
+
+            import.meta.glob(
+                "./Pages/**/*.jsx"
+            )
+
+        ).then((module) => {
+            if (
+                module.default.layout
+            ) {
+                return module;
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | PAGE DE CONNEXION ADMIN
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                name ===
+                "Admin/Login"
+            ) {
+
+                module.default.layout =
+                    (page) => page;
+
+                return module;
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | PAGES ADMIN
+            |--------------------------------------------------------------------------
+            */
+
+            if (
+                name.startsWith(
+                    "Admin/"
+                )
+            ) {
+
+                module.default.layout =
+                    (page) => (
+                        <AdminLayout>
+                            {page}
+                        </AdminLayout>
+                    );
+
+                return module;
+            }
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | SITE PUBLIC
+            |--------------------------------------------------------------------------
+            */
+
+            module.default.layout =
+                (page) => (
+                    <MainLayout>
+                        {page}
+                    </MainLayout>
+                );
+
+
+            return module;
+        }),
+
+
+    setup({
+        el,
+        App,
+        props,
+    }) {
+
+        const root =
+            createRoot(el);
+
+
+        root.render(
+            <App {...props} />
+        );
+    },
+
+
+    progress: {
+        color: "#3b82f6",
+    },
+});

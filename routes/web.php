@@ -1,0 +1,1291 @@
+<?php
+
+use App\Http\Controllers\ActualiteController;
+use App\Http\Controllers\Admin\ActualiteController as AdminActualiteController;
+use App\Http\Controllers\Admin\EvenementController;
+use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\PreinscriptionController as AdminPreinscriptionController;
+use App\Http\Controllers\VisiteController;
+use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\ContactMessageController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
+use App\Http\Controllers\PreinscriptionController;
+
+use App\Models\Actualite;
+use App\Models\Evenement;
+use App\Models\EvenementImage;
+use App\Models\Media;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+
+use Inertia\Inertia;
+
+
+/*
+|--------------------------------------------------------------------------
+| PAGE D'ACCUEIL
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | Actualités mises en avant
+    |--------------------------------------------------------------------------
+    */
+
+    $actualites = Actualite::query()
+        ->where('is_published', true)
+        ->where('is_featured', true)
+        ->where(function ($query) {
+            $query->whereNull('published_at')
+                ->orWhere('published_at', '<=', now());
+        })
+        ->orderByDesc('published_at')
+        ->limit(5)
+        ->get([
+            'id',
+            'title',
+            'slug',
+            'category',
+            'excerpt',
+            'image',
+            'published_at',
+        ]);
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | Fallback : dernières actualités
+    |--------------------------------------------------------------------------
+    */
+
+    if ($actualites->isEmpty()) {
+
+        $actualites = Actualite::query()
+            ->where('is_published', true)
+            ->where(function ($query) {
+                $query->whereNull('published_at')
+                    ->orWhere('published_at', '<=', now());
+            })
+            ->orderByDesc('published_at')
+            ->limit(5)
+            ->get([
+                'id',
+                'title',
+                'slug',
+                'category',
+                'excerpt',
+                'image',
+                'published_at',
+            ]);
+    }
+
+
+    return Inertia::render('Home', [
+        'actualites' => $actualites,
+    ]);
+
+})->name('home');
+
+
+/*
+|--------------------------------------------------------------------------
+| CYCLES
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/cycles', function () {
+
+    return Inertia::render('Cycles');
+
+})->name('cycles');
+
+
+/*
+|--------------------------------------------------------------------------
+| ADMISSIONS
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/admissions/maternelle',
+    function () {
+
+        return Inertia::render(
+            'AdmissionMaternelle'
+        );
+    }
+)->name('admissions.maternelle');
+
+
+Route::get(
+    '/admissions/primaire',
+    function () {
+
+        return Inertia::render(
+            'AdmissionPrimaire'
+        );
+    }
+)->name('admissions.primaire');
+
+
+Route::get(
+    '/admissions/college',
+    function () {
+
+        return Inertia::render(
+            'AdmissionCollege'
+        );
+    }
+)->name('admissions.college');
+
+
+/*
+|--------------------------------------------------------------------------
+| MÉDIAS
+|--------------------------------------------------------------------------
+|
+| La galerie publique regroupe :
+| - les photos de la galerie générale publiées ;
+| - les photos des événements publiés.
+|
+*/
+
+Route::get('/medias', function () {
+
+    /*
+    |--------------------------------------------------------------------------
+    | GALERIE GÉNÉRALE
+    |--------------------------------------------------------------------------
+    */
+
+    $mediasGeneraux = Media::query()
+        ->where(
+            'is_published',
+            true
+        )
+        ->orderBy(
+            'sort_order'
+        )
+        ->orderByDesc(
+            'created_at'
+        )
+        ->get()
+        ->map(
+            function ($media) {
+
+                return [
+                    'id' =>
+                        'media-' .
+                        $media->id,
+
+                    'image' =>
+                        $media->image,
+
+                    'title' =>
+                        $media->title,
+
+                    'caption' =>
+                        $media->caption,
+
+                    'category' =>
+                        $media->category,
+
+                    'sort_order' =>
+                        $media->sort_order,
+
+                    'source' =>
+                        'general',
+
+                    'created_at' =>
+                        $media
+                            ->created_at
+                                ?->toISOString(),
+
+                    'evenement' =>
+                        null,
+                ];
+            }
+        );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | PHOTOS DES ÉVÉNEMENTS
+    |--------------------------------------------------------------------------
+    */
+
+    $photosEvenements =
+        EvenementImage::query()
+
+            ->whereHas(
+                'evenement',
+                function ($query) {
+
+                    $query->where(
+                        'is_published',
+                        true
+                    );
+                }
+            )
+
+            ->with([
+                'evenement:id,title,slug,category,event_date,is_published',
+            ])
+
+            ->get()
+
+            ->map(
+                function ($photo) {
+
+                    return [
+                        'id' =>
+                            'event-' .
+                            $photo->id,
+
+                        'image' =>
+                            $photo->image,
+
+                        'title' =>
+                            null,
+
+                        'caption' =>
+                            $photo->caption,
+
+                        'category' =>
+                            $photo
+                                ->evenement
+                                ->category,
+
+                        'sort_order' =>
+                            $photo->sort_order,
+
+                        'source' =>
+                            'event',
+
+                        'created_at' =>
+                            $photo
+                                ->created_at
+                                    ?->toISOString(),
+
+                        'evenement' => [
+
+                            'id' =>
+                                $photo
+                                    ->evenement
+                                    ->id,
+
+                            'title' =>
+                                $photo
+                                    ->evenement
+                                    ->title,
+
+                            'slug' =>
+                                $photo
+                                    ->evenement
+                                    ->slug,
+
+                            'category' =>
+                                $photo
+                                    ->evenement
+                                    ->category,
+
+                            'event_date' =>
+                                $photo
+                                    ->evenement
+                                    ->event_date
+                                        ?->format(
+                                        'Y-m-d'
+                                    ),
+                        ],
+                    ];
+                }
+            );
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | FUSION DES DEUX GALERIES
+    |--------------------------------------------------------------------------
+    */
+
+    $photos =
+        $mediasGeneraux
+            ->concat(
+                $photosEvenements
+            )
+
+            ->sortByDesc(
+                'created_at'
+            )
+
+            ->values();
+
+
+    return Inertia::render(
+        'Medias',
+        [
+            'photos' =>
+                $photos,
+        ]
+    );
+
+})->name('medias');
+
+
+/*
+|--------------------------------------------------------------------------
+| VISITE
+|--------------------------------------------------------------------------
+|
+| Nous connecterons cette page à la base de données
+| dans le prochain module.
+|
+*/
+
+Route::get(
+    '/visite',
+    [
+        VisiteController::class,
+        'create',
+    ]
+)->name('visite');
+
+
+Route::post(
+    '/visite',
+    [
+        VisiteController::class,
+        'store',
+    ]
+)->name('visite.store');
+
+/*
+|--------------------------------------------------------------------------
+| PRÉINSCRIPTION PUBLIQUE
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/preinscription',
+    [
+        PreinscriptionController::class,
+        'create',
+    ]
+)->name(
+        'preinscription'
+    );
+
+
+Route::post(
+    '/preinscription',
+    [
+        PreinscriptionController::class,
+        'store',
+    ]
+)->name(
+        'preinscription.store'
+    );
+
+/*
+|--------------------------------------------------------------------------
+| ACTUALITÉS PUBLIQUES
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/actualites',
+    [ActualiteController::class, 'index']
+)->name('actualites.index');
+
+Route::get(
+    '/actualites/{slug}',
+    [ActualiteController::class, 'show']
+)->name('actualites.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| ÉVÉNEMENTS - LISTE PUBLIQUE
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/evenements',
+    function () {
+
+        /*
+        |--------------------------------------------------------------------------
+        | Événements à venir
+        |--------------------------------------------------------------------------
+        */
+
+        $evenementsAVenir =
+            Evenement::query()
+
+                ->where(
+                    'is_published',
+                    true
+                )
+
+                ->whereDate(
+                    'event_date',
+                    '>=',
+                    today()
+                )
+
+                ->orderBy(
+                    'event_date'
+                )
+
+                ->get()
+
+                ->map(
+                    function ($evenement) {
+
+                        return [
+                            'id' =>
+                                $evenement->id,
+
+                            'title' =>
+                                $evenement->title,
+
+                            'slug' =>
+                                $evenement->slug,
+
+                            'category' =>
+                                $evenement
+                                    ->category,
+
+                            'excerpt' =>
+                                $evenement
+                                    ->excerpt,
+
+                            'event_date' =>
+                                $evenement
+                                    ->event_date
+                                        ?->format(
+                                        'Y-m-d'
+                                    ),
+
+                            'start_time' =>
+                                $evenement
+                                    ->start_time,
+
+                            'end_time' =>
+                                $evenement
+                                    ->end_time,
+
+                            'location' =>
+                                $evenement
+                                    ->location,
+
+                            'image' =>
+                                $evenement
+                                    ->image,
+
+                            'is_featured' =>
+                                $evenement
+                                    ->is_featured,
+                        ];
+                    }
+                );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Événements passés
+        |--------------------------------------------------------------------------
+        */
+
+        $evenementsPasses =
+            Evenement::query()
+
+                ->where(
+                    'is_published',
+                    true
+                )
+
+                ->whereDate(
+                    'event_date',
+                    '<',
+                    today()
+                )
+
+                ->orderByDesc(
+                    'event_date'
+                )
+
+                ->get()
+
+                ->map(
+                    function ($evenement) {
+
+                        return [
+                            'id' =>
+                                $evenement->id,
+
+                            'title' =>
+                                $evenement->title,
+
+                            'slug' =>
+                                $evenement->slug,
+
+                            'category' =>
+                                $evenement
+                                    ->category,
+
+                            'excerpt' =>
+                                $evenement
+                                    ->excerpt,
+
+                            'event_date' =>
+                                $evenement
+                                    ->event_date
+                                        ?->format(
+                                        'Y-m-d'
+                                    ),
+
+                            'start_time' =>
+                                $evenement
+                                    ->start_time,
+
+                            'end_time' =>
+                                $evenement
+                                    ->end_time,
+
+                            'location' =>
+                                $evenement
+                                    ->location,
+
+                            'image' =>
+                                $evenement
+                                    ->image,
+                        ];
+                    }
+                );
+
+
+        return Inertia::render(
+            'Evenements',
+            [
+                'evenementsAVenir' =>
+                    $evenementsAVenir,
+
+                'evenementsPasses' =>
+                    $evenementsPasses,
+            ]
+        );
+    }
+)->name(
+        'evenements.index'
+    );
+
+
+/*
+|--------------------------------------------------------------------------
+| ÉVÉNEMENT - PAGE DÉTAILLÉE
+|--------------------------------------------------------------------------
+*/
+
+Route::get(
+    '/evenements/{evenement:slug}',
+    function (Evenement $evenement) {
+
+        /*
+        |--------------------------------------------------------------------------
+        | Seuls les événements publiés sont accessibles
+        |--------------------------------------------------------------------------
+        */
+
+        abort_unless(
+            $evenement->is_published,
+            404
+        );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | Galerie
+        |--------------------------------------------------------------------------
+        */
+
+        $evenement->load(
+            'images'
+        );
+
+
+        return Inertia::render(
+            'EvenementShow',
+            [
+                'evenement' => [
+
+                    'id' =>
+                        $evenement->id,
+
+                    'title' =>
+                        $evenement->title,
+
+                    'slug' =>
+                        $evenement->slug,
+
+                    'category' =>
+                        $evenement
+                            ->category,
+
+                    'excerpt' =>
+                        $evenement
+                            ->excerpt,
+
+                    'description' =>
+                        $evenement
+                            ->description,
+
+                    'event_date' =>
+                        $evenement
+                            ->event_date
+                                ?->format(
+                                'Y-m-d'
+                            ),
+
+                    'start_time' =>
+                        $evenement
+                            ->start_time,
+
+                    'end_time' =>
+                        $evenement
+                            ->end_time,
+
+                    'location' =>
+                        $evenement
+                            ->location,
+
+                    'image' =>
+                        $evenement
+                            ->image,
+
+                    'images' =>
+                        $evenement
+                            ->images
+                            ->map(
+                                function ($image) {
+
+                                    return [
+                                        'id' =>
+                                            $image->id,
+
+                                        'image' =>
+                                            $image
+                                                ->image,
+
+                                        'caption' =>
+                                            $image
+                                                ->caption,
+
+                                        'sort_order' =>
+                                            $image
+                                                ->sort_order,
+                                    ];
+                                }
+                            )
+                            ->values(),
+                ],
+            ]
+        );
+    }
+)->name(
+        'evenements.show'
+    );
+
+Route::post(
+    '/contact',
+    [ContactMessageController::class, 'store']
+)->name('contact.store');
+
+
+/*
+|--------------------------------------------------------------------------
+| CONNEXION ADMIN
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(
+    'guest'
+)->group(function () {
+
+    Route::get(
+        '/admin/login',
+        function () {
+
+            return Inertia::render(
+                'Admin/Login'
+            );
+        }
+    )->name(
+            'admin.login'
+        );
+
+
+    Route::post(
+        '/admin/login',
+        function (Request $request) {
+
+            $credentials =
+                $request->validate([
+                    'email' => [
+                        'required',
+                        'email',
+                    ],
+
+                    'password' => [
+                        'required',
+                        'string',
+                    ],
+                ]);
+
+
+            if (
+                Auth::attempt(
+                    [
+                        'email' =>
+                            $credentials['email'],
+
+                        'password' =>
+                            $credentials['password'],
+
+                        'is_active' =>
+                            true,
+                    ],
+                    $request->boolean('remember')
+                )
+            ) {
+
+                /*
+                |--------------------------------------------------------------------------
+                | Protection contre la fixation de session
+                |--------------------------------------------------------------------------
+                */
+
+                $request
+                    ->session()
+                    ->regenerate();
+
+
+                return redirect()
+                    ->intended(
+                        '/admin'
+                    );
+            }
+
+
+            return back()
+
+                ->withErrors([
+                    'email' =>
+                        'Adresse e-mail ou mot de passe incorrect.',
+                ])
+
+                ->onlyInput(
+                    'email'
+                );
+        }
+    )->name(
+            'admin.login.submit'
+        );
+});
+
+
+/*
+|--------------------------------------------------------------------------
+| DÉCONNEXION
+|--------------------------------------------------------------------------
+*/
+
+Route::post(
+    '/admin/logout',
+    function (Request $request) {
+
+        Auth::logout();
+
+
+        $request
+            ->session()
+            ->invalidate();
+
+
+        $request
+            ->session()
+            ->regenerateToken();
+
+
+        return redirect(
+            '/admin/login'
+        );
+    }
+)
+    ->middleware('auth')
+    ->name(
+        'admin.logout'
+    );
+
+
+Route::middleware(['auth', 'active'])
+    ->prefix(
+        'admin'
+    )
+    ->name(
+        'admin.'
+    )
+    ->group(function () {
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | DASHBOARD
+        |--------------------------------------------------------------------------
+        */
+
+        Route::get(
+            '/',
+            [
+                DashboardController::class,
+                'index',
+            ]
+        )->name(
+                'dashboard'
+            );
+
+        /*
+|--------------------------------------------------------------------------
+| NOTIFICATIONS ADMIN
+|--------------------------------------------------------------------------
+*/
+
+        /*
+|--------------------------------------------------------------------------
+| NOTIFICATIONS ADMIN
+|--------------------------------------------------------------------------
+*/
+
+        /*
+        |--------------------------------------------------------------------------
+        | TOUT MARQUER COMME LU
+        |--------------------------------------------------------------------------
+        |
+        | IMPORTANT :
+        | Cette route doit rester AVANT la route dynamique
+        | notifications/{notification}/read
+        |
+        */
+
+        Route::patch(
+            'notifications/read-all',
+            function (Request $request) {
+
+                $request
+                    ->user()
+                    ->unreadNotifications()
+                    ->update([
+                        'read_at' => now(),
+                    ]);
+
+                return back();
+            }
+        )->name(
+                'notifications.read-all'
+            );
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | MARQUER UNE NOTIFICATION COMME LUE
+        |--------------------------------------------------------------------------
+        */
+
+        Route::patch(
+            'notifications/{notification}/read',
+            function (Request $request, string $notification) {
+
+                $item = $request
+                    ->user()
+                    ->notifications()
+                    ->where(
+                        'id',
+                        $notification
+                    )
+                    ->firstOrFail();
+
+                $item->markAsRead();
+
+                return back();
+            }
+        )->name(
+                'notifications.read'
+            );
+
+
+        Route::delete(
+            'notifications/{notification}',
+            function (Request $request, string $notification) {
+                $item = $request
+                    ->user()
+                    ->notifications()
+                    ->where(
+                        'id',
+                        $notification
+                    )
+                    ->firstOrFail();
+
+                $item->delete();
+
+                return back()->with(
+                    'success',
+                    'Notification supprimée.'
+                );
+            }
+        )->name(
+                'admin.notifications.destroy'
+            );
+
+        /*
+        |--------------------------------------------------------------------------
+        | SECRÉTAIRE + SUPER ADMIN
+        |--------------------------------------------------------------------------
+        */
+
+        Route::middleware(
+            'role:super_admin,secretary'
+        )->group(function () {
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | ACTUALITÉS
+            |--------------------------------------------------------------------------
+            */
+
+            Route::resource(
+                'actualites',
+                AdminActualiteController::class
+            )->except([
+                        'show',
+                    ]);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | GALERIE DES ÉVÉNEMENTS
+            |--------------------------------------------------------------------------
+            */
+
+            Route::post(
+                'evenements/{evenement}/images',
+                [
+                    EvenementController::class,
+                    'storeImages',
+                ]
+            )->name(
+                    'evenements.images.store'
+                );
+
+
+            Route::patch(
+                'evenements/{evenement}/images/reorder',
+                [
+                    EvenementController::class,
+                    'reorderImages',
+                ]
+            )->name(
+                    'evenements.images.reorder'
+                );
+
+
+            Route::patch(
+                'evenements/{evenement}/images/{image}/caption',
+                [
+                    EvenementController::class,
+                    'updateImageCaption',
+                ]
+            )->name(
+                    'evenements.images.caption'
+                );
+
+
+            Route::delete(
+                'evenements/{evenement}/images/{image}',
+                [
+                    EvenementController::class,
+                    'destroyImage',
+                ]
+            )->name(
+                    'evenements.images.destroy'
+                );
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | ÉVÉNEMENTS
+            |--------------------------------------------------------------------------
+            */
+
+            Route::resource(
+                'evenements',
+                EvenementController::class
+            )->except([
+                        'show',
+                    ]);
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | GALERIE GÉNÉRALE
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get(
+                'galerie',
+                [
+                    MediaController::class,
+                    'index',
+                ]
+            )->name(
+                    'galerie.index'
+                );
+
+
+            Route::post(
+                'galerie',
+                [
+                    MediaController::class,
+                    'store',
+                ]
+            )->name(
+                    'galerie.store'
+                );
+
+            Route::patch(
+                'galerie/reorder',
+                [
+                    MediaController::class,
+                    'reorder',
+                ]
+            )->name(
+                    'galerie.reorder'
+                );
+
+
+            Route::patch(
+                'galerie/{media}',
+                [
+                    MediaController::class,
+                    'update',
+                ]
+            )->name(
+                    'galerie.update'
+                );
+
+
+            Route::delete(
+                'galerie/{media}',
+                [
+                    MediaController::class,
+                    'destroy',
+                ]
+            )->name(
+                    'galerie.destroy'
+                );
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | VISITES
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get(
+                'visites',
+                [
+                    AdminVisiteController::class,
+                    'index',
+                ]
+            )->name('visites.index');
+
+
+            Route::patch(
+                'visites/{visite}',
+                [
+                    AdminVisiteController::class,
+                    'update',
+                ]
+            )->name('visites.update');
+
+
+            Route::delete(
+                'visites/{visite}',
+                [
+                    AdminVisiteController::class,
+                    'destroy',
+                ]
+            )->name('visites.destroy');
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | PRÉINSCRIPTIONS
+            |--------------------------------------------------------------------------
+            |
+            | Ici nous utilisons maintenant le vrai contrôleur.
+            |
+            */
+
+            Route::get(
+                'preinscriptions',
+                [
+                    AdminPreinscriptionController::class,
+                    'index',
+                ]
+            )->name(
+                    'preinscriptions.index'
+                );
+
+            Route::patch(
+                'preinscriptions/{preinscription}/status',
+                [
+                    AdminPreinscriptionController::class,
+                    'updateStatus',
+                ]
+            )->name(
+                    'preinscriptions.status'
+                );
+
+
+            Route::delete(
+                'preinscriptions/{preinscription}',
+                [
+                    AdminPreinscriptionController::class,
+                    'destroy',
+                ]
+            )->name(
+                    'preinscriptions.destroy'
+                );
+
+            Route::get(
+                'messages',
+                [AdminContactMessageController::class, 'index']
+            )->name('messages.index');
+
+            Route::patch(
+                'messages/{contactMessage}/read',
+                [AdminContactMessageController::class, 'markAsRead']
+            )->name('messages.read');
+
+            Route::post(
+                'messages/{contactMessage}/reply',
+                [AdminContactMessageController::class, 'reply']
+            )->name('messages.reply');
+
+            Route::delete(
+                'messages/{contactMessage}',
+                [AdminContactMessageController::class, 'destroy']
+            )->name('messages.destroy');
+
+            /*
+            |--------------------------------------------------------------------------
+            | PARAMÈTRES
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get(
+                'parametres',
+                [
+                    SettingController::class,
+                    'edit',
+                ]
+            )->name(
+                    'parametres.index'
+                );
+
+
+            Route::post(
+                'parametres',
+                [
+                    SettingController::class,
+                    'update',
+                ]
+            )->name(
+                    'parametres.update'
+                );
+
+
+        });
+
+
+        /*
+        |--------------------------------------------------------------------------
+        | SUPER ADMIN UNIQUEMENT
+        |--------------------------------------------------------------------------
+        */
+
+        Route::middleware(
+            'role:super_admin'
+        )->group(function () {
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | UTILISATEURS
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get(
+                'utilisateurs',
+                [
+                    UserController::class,
+                    'index',
+                ]
+            )->name(
+                    'utilisateurs.index'
+                );
+
+
+            Route::post(
+                'utilisateurs',
+                [
+                    UserController::class,
+                    'store',
+                ]
+            )->name(
+                    'utilisateurs.store'
+                );
+
+
+            Route::patch(
+                'utilisateurs/{user}',
+                [
+                    UserController::class,
+                    'update',
+                ]
+            )->name(
+                    'utilisateurs.update'
+                );
+
+
+            Route::delete(
+                'utilisateurs/{user}',
+                [
+                    UserController::class,
+                    'destroy',
+                ]
+            )->name(
+                    'utilisateurs.destroy'
+                );
+        });
+
+    });
