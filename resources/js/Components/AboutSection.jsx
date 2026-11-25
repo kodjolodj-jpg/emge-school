@@ -33,7 +33,7 @@ export default function AboutSection() {
     const submitMessage = (e) => {
         e.preventDefault();
 
-        post("/contact-message", {
+        post("/contact", {
             preserveScroll: true,
 
             onSuccess: () => {
@@ -104,30 +104,26 @@ export default function AboutSection() {
                         </h3>
 
                         <p className="mb-4 text-gray-700">
-                            Créé à Lomé en 2017, le Complexe Scolaire Bilingue (CSB) E.M.G.E. sis au quartier Vakpossito,
-                            émane de l’idée originale d’une Traductrice professionnelle agréée, passionnée et experte en langues,
-                            qui a reconnu le stress de trouver un bon établissement d’éducation pour les enfants et les infrastructures
-                            de garderie pour les parents professionnels.
+                            Fondé à Lomé en 2017, le <b>Complexe Scolaire Bilingue (CSB) E.M.G.E.</b> sis au quartier Vakpossito,
+                            émane de la vision d'une Traductrice professionnelle assermentée, passionée par les langues et l'éducation.
+                            Forte de son expérience et consciente des défis auxquels sont confrontés les parents dans leur quête d'un 
+                            établissement scolaire de qualité, elle a créé cette école qui allie excellence académique et épanouissement
+                            personnel en offrant un cadre d'apprentissage stimulant, sécurisé et adapté aux besoins de chaque enfant.
                         </p>
 
                         <p className="mb-4 text-gray-700">
-                            CSB E.M.G.E. est une institution indépendante, privée,
-                            à but non lucratif axée sur l’éducation maternelle,
-                            primaire et secondaire. Doté d’une bibliothèque moderne bien équipée,
-                            CSB E.M.G.E. a pour objectif de préparer nos enfants aux défis
-                            de demain en faisant d’eux des bilingues parfaits et en les familiarisant
-                            aux outils de technologie de l’information et de la communication
-                            tout en leur offrant un enseignement de qualité.
+                            <b>CSB E.M.G.E.</b> est une institution privée, indépendante,
+                            à but non lucratif dédiée à l’éducation préscolaire,
+                            primaire et secondaire. Doté d’une bibliothèque moderne richement équipée, 
+                            <b>CSB E.M.G.E.</b> met également un accent particulier sur la maîtrise du français et de l'anglais,
+                            afin de former de véritables citoyens bilingues, capables d'évoluer avec aisance dans un monde de plus 
+                            en plus ouvert et interconnecté.
                         </p>
 
                         <p className="mb-4 text-gray-700">
-                            Basé à Lomé au Togo, CSB E.M.G.E. offre un cadre
-                            et un environnement sereins pour éduquer votre enfant
-                            en utilisant l’approche active car nous reconnaissons
-                            l’importance de l’apprentissage à travers les jeux au cours
-                            des premières années. Il combine les activités extracurriculaires,
-                            les vidéos et les jeux avec les leçons en classe pour susciter
-                            le développement personnel chez l’enfant.
+                            Grâce à l'approche pédagogique active, l'enfant devient le principal acteur de son apprentissage.
+                            Les leçons en classe sont enrichies par des activités extracurriculaires, des supports vidéo et des 
+                            jeux éducatifs suscitant le développement personnel holistique chez l'enfant.
                         </p>
 
                         <p className=" mb-4 text-gray-700">

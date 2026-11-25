@@ -465,6 +465,7 @@ export default function AdminLayout({ children }) {
                 <>
 
                     <div
+                        aria-hidden="true"
                         className="fixed inset-0 z-40 bg-black/40 lg:hidden"
                         onClick={() =>
                             setSidebarOpen(

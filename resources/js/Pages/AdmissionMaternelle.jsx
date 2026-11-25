@@ -142,7 +142,7 @@ export default function AdmissionsMaternelle() {
                             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
                                 <Baby size={20} />
                                 <span className="font-semibold">
-                                    Admissions — Cycle Maternelle
+                                    Admissions — Préscolaire
                                 </span>
                             </div>
 
@@ -180,15 +180,15 @@ export default function AdmissionsMaternelle() {
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
-                                <p className="mb-2 text-2xl font-bold">M1 : Au moins 3 ans</p>
-                                <p className="mb-2 text-2xl font-bold">M2 : Au moins 4 ans</p>
+                                <p className="mb-2 text-2xl font-bold">S1 : Au moins 3 ans</p>
+                                <p className="mb-2 text-2xl font-bold">S2 : 4 ans</p>
                                 <p className="text-blue-100">Âge d'accueil</p>
                             </div>
 
                             <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
                                 <p className="mb-2 text-4xl font-bold">2</p>
                                 <p className="text-blue-100">
-                                    Niveaux de maternelle
+                                    Sections de la maternelle
                                 </p>
                             </div>
 

@@ -269,16 +269,16 @@ export default function Home({
                             <span className="font-semibold text-gray-800">
                                 Pour les garçons :
                             </span>{" "}
-                            Une chemise à carreaux  violets sur une culotte/un pantalon violet (de lundi à
-                            mercredi) et le Lacoste de l’école (de jeudi à vendredi) sur une culotte/un pantalon violet.
+                            Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
+                            un Lacoste beige imprimé (du jeudi au  vendredi) sur une culotte/un pantalon violet ample. 
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-gray-800">
                                 Pour les filles :
                             </span>{" "}
-                            Une chemise à carreaux violets sur une jupe violette (de lundi à mercredi) et le
-                            Lacoste de l’école (du jeudi au vendredi) sur une jupe violette.
+                            Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
+                            un Lacoste beige imprimé (du jeudi au  vendredi) sur une jupe violet ample trois-quarts (jusqu'au-delà du genou).
                         </p>
                     </div>
 
@@ -292,15 +292,15 @@ export default function Home({
                             <span className="font-semibold text-gray-800">
                                 Pour les garçons :
                             </span>{" "}
-                            Une chemise bleu ciel sur une culotte/un pantalon bleu (de lundi à mercredi) et le Lacoste de l’école (de jeudi à vendredi)  sur une culotte/un pantalon bleu.
-                        </p>
+                            Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
+                            un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une culotte/un pantalon bleu nuit ample.                        </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-gray-800">
                                 Pour les filles :
                             </span>{" "}
-                            Une chemise bleu ciel sur une jupe bleue (de lundi à mercredi) et le Lacoste de
-                            l’école (de jeudi à vendredi) sur une jupe bleue.
+                            Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
+                            un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une jupe bleu nuit ample trois-quarts (jusqu'au-delà du genou).
                         </p>
                     </div>
 
@@ -314,18 +314,18 @@ export default function Home({
                             <span className="font-semibold text-gray-800">
                                 Pour les garçons :
                             </span>{" "}
-                            Une chemise blanche manches courtes avec une cravate vert olive foncé
-                            sur un pantalon vert olive foncé (de lundi à mercredi). Le Lacoste de l’école sur le pantalon
-                            vert olive foncé (de jeudi à vendredi).
+                            Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe
+                            sur un pantalon vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur le pantalon
+                            vert olive foncé (du jeudi au vendredi et/ou samedi).
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-gray-800">
                                 Pour les filles :
                             </span>{" "}
-                            Une chemise blanche manches courtes avec une cravate vert olive foncé sur
-                            une jupe vert olive foncé (de lundi à mercredi). Le Lacoste de l’école sur la jupe vert olive
-                            foncé (de jeudi à vendredi).
+                            Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur
+                            une jupe vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur la jupe vert olive
+                            foncé ample trois-quarts jusqu'au genou (du jeudi au vendredi et/ou samedi).
                         </p>
                     </div>
 
@@ -362,7 +362,7 @@ export default function Home({
                             Lundi à jeudi : 7h30 à 14h
                         </p>
                         <p className="leading-relaxed">
-                            Vendredi : 7h30 à 13h
+                            Vendredi : 7h30 à 13h00
                         </p>
                     </div>
 

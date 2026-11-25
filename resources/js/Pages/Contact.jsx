@@ -1,12 +1,9 @@
 import {
     Clock,
-    Facebook,
-    Instagram,
     Mail,
     MapPin,
     Phone,
     Send,
-    Youtube,
 } from "lucide-react";
 
 import {
