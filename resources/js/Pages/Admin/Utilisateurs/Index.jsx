@@ -165,11 +165,11 @@ export default function Index({
                                                 {auth?.user?.id ===
                                                     user.id && (
 
-                                                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                                                        Vous
-                                                    </span>
+                                                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                                                            Vous
+                                                        </span>
 
-                                                )}
+                                                    )}
 
                                             </div>
 
@@ -190,11 +190,10 @@ export default function Index({
 
 
                                     <span
-                                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                                            user.is_active
+                                        className={`h-2.5 w-2.5 shrink-0 rounded-full ${user.is_active
                                                 ? "bg-green-500"
                                                 : "bg-slate-300"
-                                        }`}
+                                            }`}
                                         title={
                                             user.is_active
                                                 ? "Compte actif"
@@ -221,11 +220,10 @@ export default function Index({
 
 
                                         <span
-                                            className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                                                user.is_active
+                                            className={`rounded-full px-3 py-1 text-xs font-semibold ${user.is_active
                                                     ? "bg-green-50 text-green-700"
                                                     : "bg-slate-100 text-slate-500"
-                                            }`}
+                                                }`}
                                         >
                                             {user.is_active
                                                 ? "Actif"
@@ -256,22 +254,22 @@ export default function Index({
                                     {auth?.user?.id !==
                                         user.id && (
 
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                deleteUser(
-                                                    user
-                                                )
-                                            }
-                                            className="inline-flex items-center justify-center rounded-xl border border-red-200 px-3 text-red-600 hover:bg-red-50"
-                                            title="Supprimer"
-                                        >
-                                            <Trash2
-                                                size={17}
-                                            />
-                                        </button>
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    deleteUser(
+                                                        user
+                                                    )
+                                                }
+                                                className="inline-flex items-center justify-center rounded-xl border border-red-200 px-3 text-red-600 hover:bg-red-50"
+                                                title="Supprimer"
+                                            >
+                                                <Trash2
+                                                    size={17}
+                                                />
+                                            </button>
 
-                                    )}
+                                        )}
 
                                 </div>
 
@@ -637,39 +635,34 @@ function EditModal({
                 </Field>
 
 
-                <label className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4">
-
+                <label
+                    htmlFor="is-active-checkbox"
+                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-200 p-4"
+                >
                     <div>
-                        <p className="font-semibold text-slate-800">
+                        <span className="block font-semibold text-slate-800">
                             Compte actif
-                        </p>
+                        </span>
 
-                        <p className="mt-1 text-xs text-slate-500">
+                        <span className="mt-1 block text-xs text-slate-500">
                             Un compte désactivé ne
                             devrait plus pouvoir accéder
                             à l'administration.
-                        </p>
+                        </span>
                     </div>
 
-
                     <input
+                        id="is-active-checkbox"
                         type="checkbox"
-                        checked={
-                            data.is_active
-                        }
-                        disabled={
-                            isCurrentUser
-                        }
+                        checked={data.is_active}
+                        disabled={isCurrentUser}
                         onChange={(e) =>
-                            setData(
-                                "is_active",
-                                e.target.checked
-                            )
+                            setData("is_active", e.target.checked)
                         }
                         className="h-5 w-5 rounded border-slate-300"
                     />
-
                 </label>
+
 
 
                 <div className="rounded-xl bg-slate-50 p-4">
