@@ -191,8 +191,8 @@ export default function Index({
 
                                     <span
                                         className={`h-2.5 w-2.5 shrink-0 rounded-full ${user.is_active
-                                                ? "bg-green-500"
-                                                : "bg-slate-300"
+                                            ? "bg-green-500"
+                                            : "bg-slate-300"
                                             }`}
                                         title={
                                             user.is_active
@@ -221,8 +221,8 @@ export default function Index({
 
                                         <span
                                             className={`rounded-full px-3 py-1 text-xs font-semibold ${user.is_active
-                                                    ? "bg-green-50 text-green-700"
-                                                    : "bg-slate-100 text-slate-500"
+                                                ? "bg-green-50 text-green-700"
+                                                : "bg-slate-100 text-slate-500"
                                                 }`}
                                         >
                                             {user.is_active
@@ -635,11 +635,11 @@ function EditModal({
                 </Field>
 
 
-                <label
-                    htmlFor="is-active-checkbox"
-                    className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-slate-200 p-4"
-                >
-                    <div>
+                <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 p-4">
+                    <label
+                        htmlFor="is-active-checkbox"
+                        className="flex-1 cursor-pointer"
+                    >
                         <span className="block font-semibold text-slate-800">
                             Compte actif
                         </span>
@@ -649,7 +649,7 @@ function EditModal({
                             devrait plus pouvoir accéder
                             à l'administration.
                         </span>
-                    </div>
+                    </label>
 
                     <input
                         id="is-active-checkbox"
@@ -659,11 +659,9 @@ function EditModal({
                         onChange={(e) =>
                             setData("is_active", e.target.checked)
                         }
-                        className="h-5 w-5 rounded border-slate-300"
+                        className="h-5 w-5 cursor-pointer rounded border-slate-300"
                     />
-                </label>
-
-
+                </div>
 
                 <div className="rounded-xl bg-slate-50 p-4">
 
