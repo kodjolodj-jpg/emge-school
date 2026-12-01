@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\VisiteConfirmeeMail;
 use App\Models\Visite;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use App\Support\SafeMailer;
 use Inertia\Inertia;
 
 class VisiteController extends Controller
@@ -538,14 +538,17 @@ class VisiteController extends Controller
             $visite->email
         ) {
 
-            Mail::to(
-                $visite->email
-            )
-                ->send(
-                    new VisiteConfirmeeMail(
-                        $visite
-                    )
+            $mailSent = SafeMailer::sendNow(
+                $visite->email,
+                new VisiteConfirmeeMail($visite)
+            );
+
+            if (! $mailSent) {
+                return back()->with(
+                    'error',
+                    'Le rendez-vous a été enregistré, mais l\'e-mail au parent n\'a pas pu être envoyé. Prévenez-le par téléphone.'
                 );
+            }
         }
 
 

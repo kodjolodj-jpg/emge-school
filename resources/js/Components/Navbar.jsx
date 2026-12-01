@@ -295,7 +295,7 @@ export default function Navbar() {
                     </div>
 
 
-                    {/* ÉVÉNEMENTS */}
+                    {/* ACTUALITÉS */}
 
                     <NavLink
                         href="/actualites"
@@ -307,6 +307,20 @@ export default function Navbar() {
                     >
 
                         Actualités
+
+                    </NavLink>
+
+
+                    <NavLink
+                        href="/evenements"
+                        active={
+                            isActive(
+                                "/evenements"
+                            )
+                        }
+                    >
+
+                        Événements
 
                     </NavLink>
 
@@ -586,7 +600,7 @@ export default function Navbar() {
                         </div>
 
 
-                        {/* ÉVÉNEMENTS */}
+                        {/* ACTUALITÉS */}
 
                         <MobileLink
                             href="/actualites"
@@ -601,6 +615,23 @@ export default function Navbar() {
                         >
 
                             Actualités
+
+                        </MobileLink>
+
+
+                        <MobileLink
+                            href="/evenements"
+                            active={
+                                isActive(
+                                    "/evenements"
+                                )
+                            }
+                            onClick={
+                                closeMenus
+                            }
+                        >
+
+                            Événements
 
                         </MobileLink>
 

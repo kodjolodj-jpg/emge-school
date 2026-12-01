@@ -19,6 +19,7 @@ import {
 } from "@inertiajs/react";
 
 
+import FormGuard from "../Components/FormGuard";
 export default function Visite() {
 
     const {
@@ -30,6 +31,7 @@ export default function Visite() {
         reset,
         recentlySuccessful,
     } = useForm({
+        website: "",
         name: "",
         email: "",
         phone: "",
@@ -137,6 +139,12 @@ export default function Visite() {
                         onSubmit={submit}
                         className="space-y-6 lg:col-span-2"
                     >
+                        <FormGuard
+                            data={data}
+                            setData={setData}
+                            errors={errors}
+                        />
+
 
                         {/* MESSAGE DE SUCCÈS */}
 

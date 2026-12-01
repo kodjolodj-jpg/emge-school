@@ -365,7 +365,8 @@ Route::post(
         VisiteController::class,
         'store',
     ]
-)->name('visite.store');
+)->middleware(['throttle:public-forms', 'honeypot'])
+    ->name('visite.store');
 
 /*
 |--------------------------------------------------------------------------
@@ -390,7 +391,8 @@ Route::post(
         PreinscriptionController::class,
         'store',
     ]
-)->name(
+)->middleware(['throttle:public-forms', 'honeypot'])
+    ->name(
         'preinscription.store'
     );
 
@@ -707,7 +709,8 @@ Route::get(
 Route::post(
     '/contact',
     [ContactMessageController::class, 'store']
-)->name('contact.store');
+)->middleware(['throttle:public-forms', 'honeypot'])
+    ->name('contact.store');
 
 
 /*
@@ -796,7 +799,8 @@ Route::middleware(
                     'email'
                 );
         }
-    )->name(
+    )->middleware('throttle:login')
+        ->name(
             'admin.login.submit'
         );
 });

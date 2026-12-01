@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\ContactMessageReplyMail;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use App\Support\SafeMailer;
 use Inertia\Inertia;
 
 class ContactMessageController extends Controller
@@ -178,14 +178,22 @@ class ContactMessageController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        Mail::to(
-            $contactMessage->email
-        )->send(
+        $mailSent = SafeMailer::sendNow(
+            $contactMessage->email,
             new ContactMessageReplyMail(
                 $contactMessage,
                 $validated['reply']
             )
         );
+
+        if (! $mailSent) {
+            return back()
+                ->withInput()
+                ->with(
+                    'error',
+                    'L\'e-mail n\'a pas pu être envoyé. Vérifiez la configuration e-mail du site puis réessayez.'
+                );
+        }
 
         /*
         |--------------------------------------------------------------------------

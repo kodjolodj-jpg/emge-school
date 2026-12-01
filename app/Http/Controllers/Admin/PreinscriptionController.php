@@ -7,7 +7,7 @@ use App\Models\Preinscription;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use App\Mail\PreinscriptionDecisionMail;
-use Illuminate\Support\Facades\Mail;
+use App\Support\SafeMailer;
 
 class PreinscriptionController extends Controller
 {
@@ -260,23 +260,32 @@ class PreinscriptionController extends Controller
             'rejected',
         ];
 
-        if (
-            $oldStatus !==
-            $preinscription->status
-            &&
-            in_array(
+        $isDecision =
+            $oldStatus !== $preinscription->status
+            && in_array(
                 $preinscription->status,
                 $decisionStatuses,
                 true
+            );
+
+        if ($isDecision && blank($preinscription->email)) {
+            return back()->with(
+                'success',
+                'Préinscription mise à jour. Aucun e-mail renseigné : pensez à informer la famille par téléphone.'
+            );
+        }
+
+        if (
+            $isDecision
+            && ! SafeMailer::sendNow(
+                $preinscription->email,
+                new PreinscriptionDecisionMail($preinscription)
             )
         ) {
-            Mail::to(
-                $preinscription->email
-            )->send(
-                    new PreinscriptionDecisionMail(
-                        $preinscription
-                    )
-                );
+            return back()->with(
+                'error',
+                'Préinscription mise à jour, mais l\'e-mail de décision n\'a pas pu être envoyé. Informez la famille par téléphone.'
+            );
         }
 
 

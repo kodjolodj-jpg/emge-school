@@ -7,7 +7,7 @@ use App\Models\Preinscription;
 use App\Models\User;
 use App\Notifications\NewPreinscriptionNotification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use App\Support\SafeMailer;
 use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
 
@@ -158,9 +158,8 @@ class PreinscriptionController extends Controller
         if (
             $preinscription->email
         ) {
-            Mail::to(
-                $preinscription->email
-            )->send(
+            SafeMailer::sendAfterResponse(
+                $preinscription->email,
                 new PreinscriptionConfirmationMail(
                     $preinscription
                 )

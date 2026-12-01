@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Mail\VisiteConfirmationMail;
 use App\Models\Visite;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
+use App\Support\SafeMailer;
 use Inertia\Inertia;
 use App\Models\User;
 use App\Notifications\NewVisiteNotification;
@@ -124,10 +124,10 @@ class VisiteController extends Controller
         */
 
         if ($visite->email) {
-            Mail::to($visite->email)
-                ->send(
-                    new VisiteConfirmationMail($visite)
-                );
+            SafeMailer::sendAfterResponse(
+                $visite->email,
+                new VisiteConfirmationMail($visite)
+            );
         }
 
 
