@@ -24,6 +24,8 @@ import {
     usePage,
 } from "@inertiajs/react";
 
+import FlashMessages from "../Components/FlashMessages";
+
 
 export default function AdminLayout({ children }) {
 
@@ -978,6 +980,9 @@ export default function AdminLayout({ children }) {
                 {/* PAGE */}
 
                 <main className="p-4 sm:p-6 lg:p-8">
+
+                    <FlashMessages />
+
 
                     {children}
 

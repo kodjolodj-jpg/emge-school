@@ -12,6 +12,7 @@ import {
     usePage,
 } from "@inertiajs/react";
 
+import FormGuard from "../Components/FormGuard";
 export default function Contact() {
     const {
         settings = {},
@@ -31,6 +32,7 @@ export default function Contact() {
         errors,
         reset,
     } = useForm({
+        website: "",
         name: "",
         email: "",
         phone: "",
@@ -316,6 +318,12 @@ export default function Contact() {
                                 onSubmit={submit}
                                 className="mt-8 space-y-5"
                             >
+                                <FormGuard
+                                    data={data}
+                                    setData={setData}
+                                    errors={errors}
+                                />
+
 
                                 {/* NOM */}
 

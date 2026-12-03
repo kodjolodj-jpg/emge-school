@@ -17,6 +17,7 @@ import {
     useForm,
 } from "@inertiajs/react";
 
+import FormGuard from "../Components/FormGuard";
 export default function Preinscription() {
 
     const {
@@ -28,6 +29,7 @@ export default function Preinscription() {
         reset,
         recentlySuccessful,
     } = useForm({
+        website: "",
         student_first_name: "",
         student_last_name: "",
         birth_date: "",
@@ -127,6 +129,12 @@ export default function Preinscription() {
                         onSubmit={submit}
                         className="space-y-6 lg:col-span-2"
                     >
+                        <FormGuard
+                            data={data}
+                            setData={setData}
+                            errors={errors}
+                        />
+
 
                         {/* MESSAGE SUCCÈS */}
 

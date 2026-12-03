@@ -11,6 +11,7 @@ import {
 
 import { useForm, usePage } from "@inertiajs/react";
 
+import FormGuard from "./FormGuard";
 export default function AboutSection() {
     const { settings } = usePage().props;
 
@@ -23,6 +24,7 @@ export default function AboutSection() {
         reset,
         recentlySuccessful,
     } = useForm({
+        website: "",
         name: "",
         email: "",
         phone: "",
@@ -335,6 +337,12 @@ export default function AboutSection() {
                                 onSubmit={submitMessage}
                                 className="space-y-4"
                             >
+                                <FormGuard
+                                    data={data}
+                                    setData={setData}
+                                    errors={errors}
+                                />
+
                                 {/* Message de succès */}
 
                                 {recentlySuccessful && (

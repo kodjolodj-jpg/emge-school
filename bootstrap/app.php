@@ -22,9 +22,13 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'role' => RoleMiddleware::class,
             'active' => \App\Http\Middleware\EnsureUserIsActive::class,
+            'honeypot' => \App\Http\Middleware\Honeypot::class,
         ]);
 
         $middleware->redirectGuestsTo('/admin/login');
+
+        // Un admin déjà connecté qui ouvre /admin/login va au tableau de bord.
+        $middleware->redirectUsersTo('/admin');
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
