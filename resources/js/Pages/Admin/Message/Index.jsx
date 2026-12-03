@@ -19,6 +19,7 @@ import {
     useState,
 } from "react";
 
+import Pagination from "../../../Components/Pagination";
 export default function Index({
     messages,
     selectedMessage = null,
@@ -459,6 +460,10 @@ export default function Index({
 
                     </table>
 
+                </div>
+
+                <div className="border-t p-4">
+                    <Pagination links={messages.links} />
                 </div>
 
             </div>

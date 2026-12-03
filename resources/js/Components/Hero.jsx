@@ -70,8 +70,14 @@ export default function Hero({
     |--------------------------------------------------------------------------
     */
 
+    const [paused, setPaused] = useState(false);
+
     useEffect(() => {
-        if (events.length <= 1) {
+        const reduce =
+            typeof window !== "undefined" &&
+            window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+        if (events.length <= 1 || paused || reduce) {
             return;
         }
 
@@ -86,7 +92,7 @@ export default function Hero({
         return () => {
             clearInterval(interval);
         };
-    }, [events.length]);
+    }, [events.length, paused]);
 
 
     /*
@@ -122,7 +128,13 @@ export default function Hero({
 
 
     return (
-        <section className="relative overflow-hidden bg-blue-950">
+        <section
+            className="relative overflow-hidden bg-blue-950"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+        >
 
             <div className="relative h-130 sm:h-145 lg:h-162.5">
 
@@ -135,6 +147,8 @@ export default function Hero({
                         (event, index) => (
                             <div
                                 key={event.id}
+                                inert={index !== currentEvent}
+                                aria-hidden={index !== currentEvent}
                                 className={`absolute inset-0 transition-all duration-1000 ${
                                     index === currentEvent
                                         ? "opacity-100"

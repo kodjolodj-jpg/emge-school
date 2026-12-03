@@ -638,7 +638,9 @@ export default function Medias({
                 activePhoto && (
 
                     <div
-                        aria-hidden="true"
+                        role="dialog"
+            aria-modal="true"
+            aria-label="Visionneuse de photos"
                         className="fixed inset-0 z-100 flex items-center justify-center bg-black/95 px-4 py-6"
                         onClick={
                             closeLightbox
@@ -710,7 +712,6 @@ export default function Medias({
                         {/* PHOTO */}
 
                         <div
-                            aria-hidden="true"
                             className="flex max-h-full max-w-6xl flex-col items-center"
                             onClick={(
                                 event

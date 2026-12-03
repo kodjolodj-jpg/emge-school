@@ -26,4 +26,9 @@ class ExampleTest extends TestCase
     {
         $this->get('/evenements')->assertOk();
     }
+
+    public function test_public_contact_page_is_available(): void
+    {
+        $this->get('/contact')->assertOk();
+    }
 }
