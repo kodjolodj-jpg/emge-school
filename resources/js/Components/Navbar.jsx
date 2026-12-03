@@ -13,6 +13,7 @@ import {
 } from "@inertiajs/react";
 
 import {
+    useEffect,
     useState,
 } from "react";
 
@@ -44,6 +45,21 @@ export default function Navbar() {
     /* =========================================================
        FERMETURE DES MENUS
        ========================================================= */
+
+    useEffect(() => {
+        const onKeyDown = (e) => {
+            if (e.key === "Escape") {
+                setIsMenuOpen(false);
+                setIsAdmissionsOpen(false);
+            }
+        };
+
+        document.addEventListener("keydown", onKeyDown);
+
+        return () =>
+            document.removeEventListener("keydown", onKeyDown);
+    }, []);
+
 
     const closeMenus = () => {
 
@@ -232,6 +248,8 @@ export default function Navbar() {
 
                         <button
                             type="button"
+                            aria-expanded={isAdmissionsOpen}
+                            aria-haspopup="true"
                             onClick={() =>
                                 setIsAdmissionsOpen(
                                     !isAdmissionsOpen
@@ -340,6 +358,20 @@ export default function Navbar() {
 
                     </NavLink>
 
+
+                    <NavLink
+                        href="/contact"
+                        active={
+                            isActive(
+                                "/contact"
+                            )
+                        }
+                    >
+
+                        Contact
+
+                    </NavLink>
+
                 </nav>
 
 
@@ -444,6 +476,7 @@ export default function Navbar() {
                         )
                     }
                     className="rounded-xl bg-blue-50 p-2.5 text-blue-700 transition-all duration-200 hover:bg-blue-100 hover:text-blue-800 lg:hidden"
+                    aria-expanded={isMenuOpen}
                     aria-label={
                         isMenuOpen
                             ? "Fermer le menu"
@@ -651,6 +684,23 @@ export default function Navbar() {
                         >
 
                             Médias
+
+                        </MobileLink>
+
+
+                        <MobileLink
+                            href="/contact"
+                            active={
+                                isActive(
+                                    "/contact"
+                                )
+                            }
+                            onClick={
+                                closeMenus
+                            }
+                        >
+
+                            Contact
 
                         </MobileLink>
 

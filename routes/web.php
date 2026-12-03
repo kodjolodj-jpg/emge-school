@@ -706,6 +706,9 @@ Route::get(
         'evenements.show'
     );
 
+Route::get('/contact', fn () => Inertia::render('Contact'))
+    ->name('contact');
+
 Route::post(
     '/contact',
     [ContactMessageController::class, 'store']

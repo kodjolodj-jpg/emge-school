@@ -428,15 +428,10 @@ class EvenementController extends Controller
             'title' =>
                 $validated['title'],
 
+            // L'adresse (slug) ne change plus au renommage :
+            // les liens déjà partagés restent valides.
             'slug' =>
-                $evenement->title !==
-                $validated['title']
-                ? $this
-                    ->generateUniqueSlug(
-                        $validated['title'],
-                        $evenement->id
-                    )
-                : $evenement->slug,
+                $evenement->slug,
 
             'category' =>
                 $validated['category'],
@@ -741,7 +736,7 @@ class EvenementController extends Controller
         ?int $ignoreId = null
     ): string {
         $baseSlug =
-            Str::slug($title);
+            Str::slug($title) ?: 'evenement';
 
         $slug = $baseSlug;
 
