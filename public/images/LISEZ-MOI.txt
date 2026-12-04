@@ -1,0 +1,5 @@
+PHOTO D'ACCUEIL
+Pour afficher une photo de l'école à droite du bandeau de la page d'accueil,
+déposez ici une image nommée exactement : accueil-hero.jpg
+Conseils : format paysage (4/3), environ 1600 x 1200 pixels, moins de 400 Ko
+(compressez-la avec squoosh.app). Sans ce fichier, le logo de l'école est affiché.
