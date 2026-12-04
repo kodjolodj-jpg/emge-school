@@ -159,8 +159,8 @@ export default function Navbar() {
 
                         <p
                             className="
+                                line-clamp-2
                                 max-w-220px
-                                truncate
                                 text-sm
                                 font-extrabold
                                 leading-tight
@@ -255,7 +255,7 @@ export default function Navbar() {
                                     !isAdmissionsOpen
                                 )
                             }
-                            className={`flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${url.startsWith(
+                            className={`flex items-center gap-1 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${url.startsWith(
                                 "/admissions"
                             )
                                 ? "bg-blue-600 text-white shadow-sm"
@@ -360,6 +360,20 @@ export default function Navbar() {
 
 
                     <NavLink
+                        href="/visite"
+                        active={
+                            isActive(
+                                "/visite"
+                            )
+                        }
+                    >
+
+                        Visite
+
+                    </NavLink>
+
+
+                    <NavLink
                         href="/contact"
                         active={
                             isActive(
@@ -380,46 +394,6 @@ export default function Navbar() {
                     ===================================================== */}
 
                 <div className="hidden items-center gap-2 lg:flex">
-
-
-                    {/* PRENDRE RDV — VERT */}
-
-                    <Link
-                        href="/visite"
-                        onClick={
-                            closeMenus
-                        }
-                        className="
-                            inline-flex
-                            items-center
-                            gap-2
-                            rounded-xl
-                            bg-linear-to-r
-                            from-emerald-500
-                            to-green-600
-                            px-4
-                            py-2.5
-                            text-sm
-                            font-bold
-                            text-white
-                            shadow-md
-                            transition-all
-                            duration-200
-                            hover:-translate-y-0.5
-                            hover:from-emerald-600
-                            hover:to-green-700
-                            hover:shadow-lg
-                            active:translate-y-0
-                        "
-                    >
-
-                        <Calendar
-                            size={17}
-                        />
-
-                        Prendre RDV
-
-                    </Link>
 
 
                     {/* PRÉINSCRIPTION — BLEU */}
@@ -814,7 +788,7 @@ function NavLink({
 
         <Link
             href={href}
-            className={`rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${active
+            className={`whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${active
                 ? "bg-blue-600 text-white shadow-sm"
                 : "text-slate-700 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700"
                 }`}
