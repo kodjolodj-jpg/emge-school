@@ -1,11 +1,11 @@
 import {
     CalendarDays,
     ArrowRight,
-    Sparkles,
     Newspaper,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import PageHero from "../Components/PageHero";
 
 import EventCard from "../Components/EventCard";
 
@@ -15,35 +15,13 @@ export default function Actualites({
     evenementsPasses = [],
 }) {
     return (
-        <div className="bg-slate-50">
+        <div className="bg-paper">
 
             {/* HERO */}
-            <section className="bg-linear-to-br from-blue-700 via-blue-800 to-indigo-900 py-20 text-white">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="max-w-3xl">
-
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
-                            <Sparkles size={17} />
-                            Vie de l'établissement
-                        </div>
-
-                        <h1 className="text-4xl font-extrabold sm:text-5xl">
-                            Actualités
-                        </h1>
-
-                        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">
-                            Retrouvez les dernières informations,
-                            annonces, événements et moments forts
-                            du Complexe Scolaire Bilingue EMGE.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
+            <PageHero
+                title="Actualités"
+                description="Retrouvez les dernières informations, annonces, événements et moments forts du Complexe Scolaire Bilingue EMGE."
+            />
 
 
             {/* ACTUALITÉS */}
@@ -57,7 +35,7 @@ export default function Actualites({
                             À la une
                         </p>
 
-                        <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                        <h2 className="mt-2 text-3xl text-blue-950">
                             Dernières actualités
                         </h2>
 
@@ -120,7 +98,7 @@ export default function Actualites({
                                 Prochainement
                             </p>
 
-                            <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                            <h2 className="mt-2 text-3xl text-blue-950">
                                 Événements à venir
                             </h2>
 
@@ -151,7 +129,7 @@ export default function Actualites({
 
             {/* ÉVÉNEMENTS PASSÉS */}
             {evenementsPasses.length > 0 && (
-                <section className="border-t border-slate-200 bg-slate-50 py-16">
+                <section className="border-t border-slate-200 bg-paper py-16">
 
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -161,7 +139,7 @@ export default function Actualites({
                                 Nos souvenirs
                             </p>
 
-                            <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                            <h2 className="mt-2 text-3xl text-blue-950">
                                 Événements passés
                             </h2>
 
@@ -209,6 +187,8 @@ function ActualiteCard({ actualite }) {
 
                 {actualite.image ? (
                     <img
+ loading="lazy"
+ decoding="async"
                         src={`/storage/${actualite.image}`}
                         alt={actualite.title}
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

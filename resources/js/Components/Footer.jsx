@@ -1,613 +1,214 @@
-import {
-    Clock,
-    ExternalLink,
-    Mail,
-    MapPin,
-    Phone
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import {
-    Link,
-    usePage,
-} from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 
+const NAV = [
+    { label: "Accueil", href: "/" },
+    { label: "Nos cycles", href: "/cycles" },
+    { label: "Actualités", href: "/actualites" },
+    { label: "Événements", href: "/evenements" },
+    { label: "Médias", href: "/medias" },
+    { label: "Contact", href: "/contact" },
+];
+
+const ADMISSIONS = [
+    { label: "Maternelle", href: "/admissions/maternelle" },
+    { label: "Primaire", href: "/admissions/primaire" },
+    { label: "Collège", href: "/admissions/college" },
+    { label: "Prendre rendez-vous", href: "/visite" },
+    { label: "Préinscription", href: "/preinscription" },
+];
 
 export default function Footer() {
+    const { props, component } = usePage();
+    const settings = props.settings ?? {};
 
-    const {
-        settings = {},
-    } = usePage().props;
+    const currentYear = new Date().getFullYear();
+    const schoolName = settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.";
+    const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.png";
 
+    const socials = [
+        settings.facebook && { label: "Facebook", href: settings.facebook },
+        settings.instagram && { label: "Instagram", href: settings.instagram },
+        settings.youtube && { label: "YouTube", href: settings.youtube },
+        whatsappUrl && { label: "WhatsApp", href: whatsappUrl },
+    ].filter(Boolean);
 
-    const currentYear =
-        new Date().getFullYear();
-
-
-    const whatsappUrl =
-        buildWhatsappUrl(
-            settings.whatsapp
-        );
-
+    const fullAddress = [settings.address, settings.city, settings.country].filter(Boolean).join(", ");
 
     return (
-        <footer className="bg-slate-950 text-slate-300">
+        <footer className="relative overflow-hidden bg-blue-950 text-blue-100">
+            <div className="brand-stripe h-1.5 w-full" />
 
-            {/* =====================================================
-                CONTENU PRINCIPAL
-                ===================================================== */}
-
-            <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-
-                <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-
-
-                    {/* =================================================
-                        ÉTABLISSEMENT
-                        ================================================= */}
-
-                    <div>
-
-                        <div className="flex items-center gap-3">
-
-                            {settings.logo ? (
-
-                                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl bg-white">
-
-                                    <img
-                                        src={`/storage/${settings.logo}`}
-                                        alt={
-                                            settings.school_name ||
-                                            "Logo E.M.G.E."
-                                        }
-                                        className="h-full w-full object-contain p-1"
-                                    />
-
-                                </div>
-
-                            ) : (
-
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 font-extrabold text-white">
-
-                                    {
-                                        settings.school_short_name ||
-                                        "E.M.G.E."
-                                    }
-
-                                </div>
-
-                            )}
-
-
-                            <div>
-
-                                <p className="font-extrabold text-white">
-
-                                    {
-                                        settings.school_short_name ||
-                                        "E.M.G.E."
-                                    }
-
-                                </p>
-
-
-                                <p className="mt-0.5 text-xs text-slate-400">
-
-                                    {
-                                        settings.school_name ||
-                                        "Complexe Scolaire Bilingue E.M.G.E."
-                                    }
-
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <p className="mt-5 text-sm leading-7 text-slate-400">
-
-                            {
-                                settings.footer_description ||
-                                "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève."
-                            }
-
-                        </p>
-
-
-                        {settings.slogan && (
-
-                            <p className="mt-4 text-sm font-semibold italic text-blue-300">
-
-                                “{settings.slogan}”
-
-                            </p>
-
-                        )}
-
+            {/* BANDEAU D'APPEL (l'accueil a déjà le sien) */}
+            {component !== "Home" && (
+            <div className="border-b border-white/10">
+                <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+                    <p className="max-w-2xl font-display text-3xl leading-tight text-white sm:text-4xl">
+                        Votre enfant mérite le choix de la{" "}
+                        <span className="italic text-sun-300">différence</span>.
+                    </p>
+                    <div className="flex flex-col gap-3 sm:flex-row">
+                        <Link
+                            href="/preinscription"
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-semibold text-blue-950 transition-colors hover:bg-sun-300"
+                        >
+                            Préinscription
+                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <Link
+                            href="/visite"
+                            className="inline-flex items-center justify-center rounded-full px-6 py-3.5 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10"
+                        >
+                            Planifier une visite
+                        </Link>
                     </div>
-
-
-                    {/* =================================================
-                        LIENS RAPIDES
-                        ================================================= */}
-
-                    <div>
-
-                        <h3 className="font-bold text-white">
-                            Liens rapides
-                        </h3>
-
-
-                        <div className="mt-5 flex flex-col gap-3">
-
-                            <FooterLink href="/">
-                                Accueil
-                            </FooterLink>
-
-
-                            <FooterLink href="/cycles">
-                                Nos Cycles
-                            </FooterLink>
-
-
-                            <FooterLink href="/admissions/maternelle">
-                                Admissions
-                            </FooterLink>
-
-
-                            <FooterLink href="/actualites">
-                                Actualités
-                            </FooterLink>
-
-
-                            <FooterLink href="/medias">
-                                Médias
-                            </FooterLink>
-
-
-                            <FooterLink href="/visite">
-                                Prendre rendez-vous
-                            </FooterLink>
-
-
-                            <FooterLink href="/preinscription">
-                                Préinscription
-                            </FooterLink>
-
-                        </div>
-
-                    </div>
-
-
-                    {/* =================================================
-                        CONTACT
-                        ================================================= */}
-
-                    <div>
-
-                        <h3 className="font-bold text-white">
-                            Contact
-                        </h3>
-
-
-                        <div className="mt-5 space-y-4">
-
-
-                            {/* ADRESSE */}
-
-                            {settings.address && (
-                                <ContactItem icon={MapPin}>
-                                    <a
-                                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                                            [
-                                                settings.address,
-                                                settings.city,
-                                                settings.country,
-                                            ]
-                                                .filter(Boolean)
-                                                .join(", ")
-                                        )}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="transition hover:text-white hover:underline"
-                                    >
-                                        {settings.address}
-
-                                        {(settings.city ||
-                                            settings.country) && (
-                                                <>
-                                                    <br />
-
-                                                    {[
-                                                        settings.city,
-                                                        settings.country,
-                                                    ]
-                                                        .filter(Boolean)
-                                                        .join(", ")}
-                                                </>
-                                            )}
-                                    </a>
-                                </ContactItem>
-                            )}
-
-
-                            {/* TÉLÉPHONE PRINCIPAL */}
-
-                            {settings.phone && (
-
-                                <ContactItem
-                                    icon={Phone}
-                                >
-
-                                    <a
-                                        href={`tel:${normalizePhone(
-                                            settings.phone
-                                        )}`}
-                                        className="hover:text-white"
-                                    >
-
-                                        {settings.phone}
-
-                                    </a>
-
-                                </ContactItem>
-
-                            )}
-
-
-                            {/* TÉLÉPHONE SECONDAIRE */}
-
-                            {settings.phone_secondary && (
-
-                                <ContactItem
-                                    icon={Phone}
-                                >
-
-                                    <a
-                                        href={`tel:${normalizePhone(
-                                            settings.phone_secondary
-                                        )}`}
-                                        className="hover:text-white"
-                                    >
-
-                                        {settings.phone_secondary}
-
-                                    </a>
-
-                                </ContactItem>
-
-                            )}
-
-
-                            {/* EMAIL */}
-
-                            {settings.email && (
-
-                                <ContactItem
-                                    icon={Mail}
-                                >
-
-                                    <a
-                                        href={`mailto:${settings.email}`}
-                                        className="break-all hover:text-white"
-                                    >
-
-                                        {settings.email}
-
-                                    </a>
-
-                                </ContactItem>
-
-                            )}
-
-
-                            {/* HORAIRES */}
-
-                            {settings.opening_hours && (
-
-                                <ContactItem
-                                    icon={Clock}
-                                >
-
-                                    {settings.opening_hours}
-
-                                </ContactItem>
-
-                            )}
-
-                        </div>
-
-                    </div>
-
-
-                    {/* =================================================
-                        RÉSEAUX SOCIAUX
-                        ================================================= */}
-
-                    <div>
-
-                        <h3 className="font-bold text-white">
-                            Suivez-nous
-                        </h3>
-
-
-                        <p className="mt-5 text-sm leading-6 text-slate-400">
-
-                            Retrouvez les actualités et
-                            activités de l'établissement
-                            sur nos réseaux sociaux.
-
-                        </p>
-
-
-                        <div className="mt-5 flex flex-wrap gap-3">
-
-
-                            {/* FACEBOOK */}
-
-                            {settings.facebook && (
-
-                                <SocialLink
-                                    href={
-                                        settings.facebook
-                                    }
-                                    label="Facebook"
-                                    icon={
-                                        ExternalLink
-                                    }
-                                />
-
-                            )}
-
-
-                            {/* INSTAGRAM */}
-
-                            {settings.instagram && (
-
-                                <SocialLink
-                                    href={
-                                        settings.instagram
-                                    }
-                                    label="Instagram"
-                                    icon={
-                                        ExternalLink
-                                    }
-                                />
-
-                            )}
-
-
-                            {/* YOUTUBE */}
-
-                            {settings.youtube && (
-
-                                <SocialLink
-                                    href={
-                                        settings.youtube
-                                    }
-                                    label="YouTube"
-                                    icon={
-                                        ExternalLink
-                                    }
-                                />
-
-                            )}
-
-
-                            {/* WHATSAPP */}
-
-                            {whatsappUrl && (
-
-                                <SocialLink
-                                    href={
-                                        whatsappUrl
-                                    }
-                                    label="WhatsApp"
-                                    icon={
-                                        Phone
-                                    }
-                                />
-
-                            )}
-
-                        </div>
-
-
-                        {!settings.facebook &&
-                            !settings.instagram &&
-                            !settings.youtube &&
-                            !whatsappUrl && (
-
-                                <p className="mt-4 text-sm text-slate-500">
-
-                                    Les réseaux sociaux
-                                    seront bientôt disponibles.
-
-                                </p>
-
-                            )}
-
-                    </div>
-
                 </div>
-
             </div>
+            )}
 
+            {/* CONTENU PRINCIPAL */}
+            <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.4fr] lg:px-8">
+                {/* ÉTABLISSEMENT */}
+                <div>
+                    <div className="flex items-center gap-4">
+                        <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
+                            <img src={logo} alt="" width="64" height="64" loading="lazy" className="h-full w-full object-contain p-1" />
+                        </span>
+                        <div>
+                            <p className="font-display text-lg font-semibold leading-tight text-white">{schoolName}</p>
+                            <p className="mt-1 text-xs tracking-wide text-blue-300">
+                                {settings.slogan || "Discipline · Travail · Réussite"}
+                            </p>
+                        </div>
+                    </div>
 
-            {/* =====================================================
-                COPYRIGHT
-                ===================================================== */}
-
-            <div className="border-t border-white/10">
-
-                <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-sm text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-
-                    <p>
-
-                        © {currentYear}{" "}
-
-                        {
-                            settings.school_name ||
-                            "Complexe Scolaire Bilingue E.M.G.E."
-                        }.
-
-                        {" "}Tous droits réservés.
-
+                    <p className="mt-6 max-w-sm text-sm leading-7 text-blue-200">
+                        {settings.footer_description ||
+                            "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève."}
                     </p>
 
-
-                    <div className="flex flex-wrap gap-x-5 gap-y-2">
-
-                        <Link
-                            href="/"
-                            className="hover:text-slate-300"
-                        >
-                            Accueil
-                        </Link>
-
-
-                        <Link
-                            href="/admissions/maternelle"
-                            className="hover:text-slate-300"
-                        >
-                            Admissions
-                        </Link>
-
-                    </div>
-
+                    {socials.length > 0 && (
+                        <div className="mt-6 flex flex-wrap gap-2">
+                            {socials.map((s) => (
+                                <a
+                                    key={s.label}
+                                    href={s.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white hover:text-blue-950"
+                                >
+                                    {s.label === "WhatsApp" ? <MessageCircle size={14} /> : <ArrowUpRight size={14} />}
+                                    {s.label}
+                                </a>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
+                {/* LIENS */}
+                <FooterColumn title="L'école" links={NAV} />
+                <FooterColumn title="Admissions" links={ADMISSIONS} />
+
+                {/* CONTACT */}
+                <div>
+                    <h2 className="font-sans text-sm font-semibold tracking-normal text-white">Nous trouver</h2>
+                    <ul className="mt-5 space-y-4 text-sm">
+                        {settings.address && (
+                            <ContactItem icon={MapPin}>
+                                <a
+                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="transition-colors hover:text-white"
+                                >
+                                    {settings.address}
+                                    {(settings.city || settings.country) && (
+                                        <>
+                                            <br />
+                                            {[settings.city, settings.country].filter(Boolean).join(", ")}
+                                        </>
+                                    )}
+                                </a>
+                            </ContactItem>
+                        )}
+
+                        {[settings.phone, settings.phone_secondary].filter(Boolean).map((phone) => (
+                            <ContactItem key={phone} icon={Phone}>
+                                <a href={`tel:${normalizePhone(phone)}`} className="transition-colors hover:text-white">
+                                    {phone}
+                                </a>
+                            </ContactItem>
+                        ))}
+
+                        {settings.email && (
+                            <ContactItem icon={Mail}>
+                                <a href={`mailto:${settings.email}`} className="break-all transition-colors hover:text-white">
+                                    {settings.email}
+                                </a>
+                            </ContactItem>
+                        )}
+
+                        {settings.opening_hours && (
+                            <ContactItem icon={Clock}>
+                                <span className="whitespace-pre-line">{settings.opening_hours}</span>
+                            </ContactItem>
+                        )}
+                    </ul>
+                </div>
             </div>
 
+            {/* COPYRIGHT */}
+            <div className="border-t border-white/10">
+                <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-blue-300 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+                    <p>
+                        © {currentYear} {schoolName.replace(/\.$/, "")}. Tous droits réservés.
+                    </p>
+                    <p className="italic">Le choix de la différence</p>
+                </div>
+            </div>
         </footer>
     );
 }
 
-
-/* =========================================================
-   LIEN DU FOOTER
-   ========================================================= */
-
-function FooterLink({
-    href,
-    children,
-}) {
-
+function FooterColumn({ title, links }) {
     return (
-        <Link
-            href={href}
-            className="text-sm text-slate-400 transition hover:translate-x-1 hover:text-white"
-        >
-
-            {children}
-
-        </Link>
-    );
-}
-
-
-/* =========================================================
-   ÉLÉMENT DE CONTACT
-   ========================================================= */
-
-function ContactItem({
-    icon: Icon,
-    children,
-}) {
-
-    return (
-        <div className="flex items-start gap-3 text-sm text-slate-400">
-
-            <Icon
-                size={17}
-                className="mt-0.5 shrink-0 text-blue-400"
-            />
-
-
-            <div className="leading-6">
-
-                {children}
-
-            </div>
-
+        <div>
+            <h2 className="font-sans text-sm font-semibold tracking-normal text-white">{title}</h2>
+            <ul className="mt-5 space-y-3">
+                {links.map((link) => (
+                    <li key={link.href}>
+                        <Link
+                            href={link.href}
+                            className="text-sm text-blue-200 transition-colors hover:text-sun-300"
+                        >
+                            {link.label}
+                        </Link>
+                    </li>
+                ))}
+            </ul>
         </div>
     );
 }
 
-
-/* =========================================================
-   RÉSEAUX SOCIAUX
-   ========================================================= */
-
-function SocialLink({
-    href,
-    label,
-    icon: Icon,
-}) {
-
+function ContactItem({ icon: Icon, children }) {
     return (
-        <a
-            href={href}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={label}
-            title={label}
-            className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-slate-300 transition hover:bg-blue-600 hover:text-white"
-        >
-
-            <Icon
-                size={18}
-            />
-
-        </a>
+        <li className="flex items-start gap-3 text-blue-200">
+            <Icon size={17} className="mt-0.5 shrink-0 text-sun-300" />
+            <div>{children}</div>
+        </li>
     );
 }
 
-
-/* =========================================================
-   NORMALISATION DU NUMÉRO
-   ========================================================= */
-
-function normalizePhone(
-    phone
-) {
-
-    if (!phone) {
-        return "";
-    }
-
-
-    return phone.replace(
-        /[^\d+]/g,
-        ""
-    );
+function normalizePhone(phone) {
+    return phone ? phone.replace(/[^\d+]/g, "") : "";
 }
 
-
-/* =========================================================
-   LIEN WHATSAPP
-   ========================================================= */
-
-function buildWhatsappUrl(
-    phone
-) {
-
+function buildWhatsappUrl(phone) {
     if (!phone) {
         return null;
     }
-
-
-    const normalized =
-        phone.replace(
-            /\D/g,
-            ""
-        );
-
-
-    if (!normalized) {
-        return null;
-    }
-
-
-    return `https://wa.me/${normalized}`;
+    const normalized = phone.replace(/\D/g, "");
+    return normalized ? `https://wa.me/${normalized}` : null;
 }

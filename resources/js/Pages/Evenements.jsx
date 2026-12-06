@@ -1,6 +1,7 @@
 import { useState } from "react";
+import PageHero from "../Components/PageHero";
 
-import { CalendarDays, History, Sparkles } from "lucide-react";
+import { CalendarDays, History } from "lucide-react";
 
 import EventCard from "../Components/EventCard";
 
@@ -33,29 +34,12 @@ export default function Evenements({
     const events = tab === "upcoming" ? evenementsAVenir : evenementsPasses;
 
     return (
-        <div className="bg-slate-50">
+        <div className="bg-paper">
             {/* HERO */}
-            <section className="bg-linear-to-br from-blue-700 via-blue-800 to-indigo-900 py-20 text-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-3xl">
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
-                            <Sparkles size={17} />
-                            Vie de l'établissement
-                        </div>
-
-                        <h1 className="text-4xl font-extrabold sm:text-5xl">
-                            Événements
-                        </h1>
-
-                        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">
-                            Fêtes, cérémonies, sorties et rencontres :
-                            retrouvez les prochains rendez-vous de
-                            l'établissement et revivez les moments forts
-                            passés.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHero
+                title="Événements"
+                description="Fêtes, cérémonies, sorties et rencontres : retrouvez les prochains rendez-vous de l'établissement et revivez les moments forts passés."
+            />
 
             <section className="py-16">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -112,7 +96,7 @@ export default function Evenements({
                                     className="mx-auto mb-4 text-slate-300"
                                 />
 
-                                <h2 className="text-lg font-bold text-slate-900">
+                                <h2 className="text-lg text-blue-950">
                                     {tab === "upcoming"
                                         ? "Aucun événement programmé pour le moment"
                                         : "Aucun événement passé à afficher"}

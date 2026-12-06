@@ -1,93 +1,70 @@
-import { Quote } from 'lucide-react';
+import { Quote } from "lucide-react";
+
+import Reveal from "./Reveal";
 
 export default function FounderMessage() {
     return (
-        <div className="bg-white py-20">
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <section className="bg-white py-20 sm:py-28">
+            <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-8">
+                {/* CITATION */}
+                <Reveal className="relative">
+                    <div className="rounded-[2rem] bg-paper p-8 sm:p-12 lg:sticky lg:top-32">
+                        <Quote size={44} className="text-sun-400" fill="currentColor" strokeWidth={0} />
 
-                {/* Titre */}
-                <div className="mb-8 flex items-center justify-center gap-3">
-                    <div className="rounded-lg bg-blue-500 p-3">
-                        <Quote
-                            className="text-white"
-                            size={32}
-                        />
+                        <p className="mt-6 font-display text-3xl font-medium leading-snug text-blue-950 sm:text-4xl">
+                            Éduquer un enfant, c'est bâtir l'avenir d'une nation.
+                        </p>
+
+                        <p className="mt-6 text-sm font-medium text-slate-500">
+                            Un engagement durable pour l'excellence éducative
+                        </p>
+
+                        <div className="brand-stripe mt-10 h-1.5 w-24 rounded-full" />
+                    </div>
+                </Reveal>
+
+                {/* LETTRE */}
+                <Reveal delay={120}>
+                    <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">Mot de la Fondatrice</h2>
+
+                    <div className="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
+                        <p>
+                            Bienvenue au{" "}
+                            <strong className="font-semibold text-blue-950">Complexe Scolaire Bilingue E.M.G.E.</strong>{" "}
+                            Depuis sa création, notre mission est de former des citoyens responsables, instruits et
+                            épanouis, capables de relever les défis de demain.
+                        </p>
+
+                        <p>
+                            Notre vision repose sur trois piliers fondamentaux : la{" "}
+                            <strong className="font-semibold text-blue-700">Discipline</strong> qui forge le
+                            caractère, le <strong className="font-semibold text-sun-600">Travail</strong> qui
+                            développe l'excellence, et la{" "}
+                            <strong className="font-semibold text-green-600">Réussite</strong> qui couronne les
+                            efforts.
+                        </p>
+
+                        <p>
+                            Nous offrons un environnement d'apprentissage bilingue de qualité où chaque enfant est
+                            valorisé et accompagné dans son parcours éducatif. Notre équipe pédagogique dévouée
+                            s'engage à cultiver non seulement l'excellence académique, mais aussi les valeurs
+                            humaines essentielles.
+                        </p>
                     </div>
 
-                    <h2 className="text-4xl font-bold text-gray-900">
-                        Mot de la Fondatrice
-                    </h2>
-                </div>
-
-                {/* Message */}
-                <div className="space-y-6 text-center lg:text-left">
-
-                    <p className="text-lg italic leading-relaxed text-gray-700">
-                        Bienvenue au {" "}<strong>Complexe Scolaire Bilingue E.M.G.E. </strong>{" "} 
-                        Depuis sa création, notre mission est de former
-                        des citoyens responsables, instruits et épanouis,
-                        capables de relever les défis de demain.
-                    </p>
-
-                    <p className="text-lg leading-relaxed text-gray-700">
-                        Notre vision repose sur trois piliers fondamentaux :
-                        la{' '}
-                        <strong className="text-blue-700">
-                            Discipline
-                        </strong>{' '}
-                        qui forge le caractère, le{' '}
-                        <strong className="text-blue-600">
-                            Travail
-                        </strong>{' '}
-                        qui développe l'excellence, et la{' '}
-                        <strong className="text-blue-400">
-                            Réussite
-                        </strong>{' '}
-                        qui couronne les efforts.
-                    </p>
-
-                    <p className="text-lg leading-relaxed text-gray-700">
-                        Nous offrons un environnement d'apprentissage
-                        bilingue de qualité où chaque enfant est valorisé
-                        et accompagné dans son parcours éducatif. Notre
-                        équipe pédagogique dévouée s'engage à cultiver
-                        non seulement l'excellence académique, mais aussi
-                        les valeurs humaines essentielles.
-                    </p>
-
-                    {/* Signature */}
-                    <div className="border-t border-gray-200 pt-6 text-center lg:text-left">
-                        <p className="text-xl font-bold text-gray-900">
-                            Mme Ama DJIWONOU
-                        </p>
-
-                        <p className="text-gray-600">
-                            Fondatrice et Directrice Générale
-                        </p>
-
-                        <p className="mt-2 text-sm text-gray-500">
-                            Complexe Scolaire Bilingue E.M.G.E.
-                        </p>
+                    <div className="mt-10 flex items-center gap-4 border-t border-slate-200 pt-8">
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-blue-700 font-display text-xl font-semibold text-white">
+                            AD
+                        </span>
+                        <div>
+                            <p className="font-display text-xl font-semibold text-blue-950">Mme Ama DJIWONOU</p>
+                            <p className="text-sm text-slate-500">
+                                Fondatrice et Directrice Générale, Complexe Scolaire Bilingue E.M.G.E.
+                            </p>
+                        </div>
                     </div>
-                </div>
-
-                {/* Citation mise en avant */}
-                <div className="mt-16 rounded-2xl border-l-4 border-blue-500 bg-blue-100 p-8 text-center">
-                    <Quote
-                        className="mx-auto mb-4 text-blue-700"
-                        size={48}
-                    />
-
-                    <p className="mb-2 text-2xl font-bold text-gray-900">
-                        "Éduquer un enfant, c'est bâtir l'avenir d'une nation"
-                    </p>
-
-                    <p className="text-gray-600">
-                        Un engagement durable pour l'excellence éducative
-                    </p>
-                </div>
-
+                </Reveal>
             </div>
-        </div>
+        </section>
     );
 }

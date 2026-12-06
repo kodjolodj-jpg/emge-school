@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import PageHero from "../Components/PageHero";
 
 export default function Admissions() {
     const cycles = [
@@ -37,30 +38,16 @@ export default function Admissions() {
 
     return (
         <div className="bg-white">
-            <section className="bg-blue-600 py-20 text-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-3xl">
-                        <p className="mb-3 font-semibold uppercase tracking-wide text-blue-100">
-                            Rejoindre le CSB EMGE
-                        </p>
-
-                        <h1 className="mb-6 text-5xl font-bold">
-                            Admissions
-                        </h1>
-
-                        <p className="text-xl leading-relaxed text-blue-100">
-                            Sélectionnez le cycle concerné pour consulter les
-                            modalités d'admission, les frais et les documents requis.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHero
+                title="Admissions"
+                description="Sélectionnez le cycle concerné pour consulter les modalités d'admission, les frais et les documents requis."
+            />
 
             <section className="py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Choisissez un cycle
                         </h2>
 

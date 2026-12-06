@@ -22,8 +22,9 @@ const appName =
 
 createInertiaApp({
 
+    // PageMeta compose déjà "Page - École" : on n'ajoute pas de second suffixe.
     title: (title) =>
-        `${title} - ${appName}`,
+        title || appName,
 
 
     resolve: (name) =>
@@ -120,6 +121,6 @@ createInertiaApp({
 
 
     progress: {
-        color: "#3b82f6",
+        color: "#3a9a3f",
     },
 });
