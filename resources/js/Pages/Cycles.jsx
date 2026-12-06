@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import PageHero from "../Components/PageHero";
 
 export default function Cycles() {
     const cycles = [
@@ -170,25 +171,10 @@ export default function Cycles() {
         <div className="bg-white">
 
             {/* HERO */}
-            <section className="bg-blue-600 py-20 text-white">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="max-w-3xl">
-                        <p className="mb-3 font-semibold uppercase tracking-wide text-blue-100">
-                            Notre parcours scolaire
-                        </p>
-
-                        <h1 className="mb-6 text-5xl font-bold">
-                            Nos cycles d'enseignement
-                        </h1>
-
-                        <p className="text-xl leading-relaxed text-blue-100">
-                            Un parcours éducatif cohérent, de la maternelle au
-                            collège, conçu pour accompagner chaque élève à
-                            chaque étape de son développement.
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PageHero
+                title="Nos cycles d'enseignement"
+                description="Un parcours éducatif cohérent, de la maternelle au collège, conçu pour accompagner chaque élève à chaque étape de son développement."
+            />
 
             {/* CYCLES */}
             <section className="py-20">
@@ -216,7 +202,7 @@ export default function Cycles() {
                                             {cycle.age}
                                         </div>
 
-                                        <h2 className="mb-6 text-4xl font-bold text-gray-900">
+                                        <h2 className="mb-6 text-4xl text-blue-950">
                                             Cycle {cycle.title}
                                         </h2>
 
@@ -319,10 +305,10 @@ export default function Cycles() {
             </section>
 
             {/* CTA */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                     <div className="rounded-2xl bg-blue-600 p-8 text-center text-white lg:p-12">
-                        <h2 className="mb-4 text-3xl font-bold">
+                        <h2 className="mb-4 text-3xl">
                             Quel cycle correspond à votre enfant ?
                         </h2>
 

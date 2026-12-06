@@ -157,7 +157,7 @@ export default function EvenementShow({
 
 
     return (
-        <div className="bg-slate-50">
+        <div className="bg-paper">
 
             {/* =====================================================
                 HERO
@@ -171,6 +171,8 @@ export default function EvenementShow({
                         {/* FOND FLOU */}
 
                         <img
+ loading="lazy"
+ decoding="async"
                             src={`/storage/${evenement.image}`}
                             alt=""
                             className="absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
@@ -185,6 +187,8 @@ export default function EvenementShow({
                         <div className="relative mx-auto flex min-h-115 max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:min-h-600px lg:px-8">
 
                             <img
+ loading="lazy"
+ decoding="async"
                                 src={`/storage/${evenement.image}`}
                                 alt={
                                     evenement.title
@@ -197,7 +201,7 @@ export default function EvenementShow({
                     </>
                 ) : (
 
-                    <div className="bg-linear-to-br from-blue-700 via-blue-800 to-indigo-950 py-28">
+                    <div className="bg-blue-950 py-28">
 
                         <div className="mx-auto max-w-7xl px-4 text-center text-white sm:px-6 lg:px-8">
 
@@ -210,7 +214,7 @@ export default function EvenementShow({
                                 {evenement.category}
                             </p>
 
-                            <h1 className="text-4xl font-extrabold sm:text-5xl lg:text-6xl">
+                            <h1 className="text-4xl sm:text-5xl lg:text-6xl">
                                 {evenement.title}
                             </h1>
 
@@ -279,7 +283,7 @@ export default function EvenementShow({
 
                                 {/* TITRE */}
 
-                                <h1 className="text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                                <h1 className="text-3xl leading-tight text-blue-950 sm:text-4xl lg:text-5xl">
                                     {evenement.title}
                                 </h1>
 
@@ -359,7 +363,7 @@ export default function EvenementShow({
                                             Événement
                                         </p>
 
-                                        <h2 className="font-bold text-slate-900">
+                                        <h2 className="text-blue-950">
                                             Informations pratiques
                                         </h2>
 
@@ -468,7 +472,7 @@ export default function EvenementShow({
                             </div>
 
 
-                            <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
 
                                 {isPast
                                     ? "Retour en images"
@@ -525,6 +529,8 @@ export default function EvenementShow({
                                         >
 
                                             <img
+ loading="lazy"
+ decoding="async"
                                                 src={`/storage/${image.image}`}
                                                 alt={
                                                     image.caption ||
@@ -658,6 +664,8 @@ export default function EvenementShow({
                         >
 
                             <img
+ loading="lazy"
+ decoding="async"
                                 src={`/storage/${activeImage.image}`}
                                 alt={
                                     activeImage.caption ||

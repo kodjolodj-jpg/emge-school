@@ -45,11 +45,39 @@ export default function PageMeta() {
         ? image.startsWith("http") ? image : `/storage/${image.replace(/^\/?(storage\/)?/, "")}`
         : settings.logo
             ? `/storage/${String(settings.logo).replace(/^\/?(storage\/)?/, "")}`
-            : null;
+            : "/images/logo-emge.png";
     const absolute = (url) =>
         typeof window !== "undefined" && url && url.startsWith("/")
             ? window.location.origin + url
             : url;
+
+    const pageUrl = typeof window !== "undefined" ? window.location.href.split("#")[0] : null;
+
+    /* Données structurées (Google) pour la page d'accueil */
+    const jsonLd =
+        component === "Home"
+            ? {
+                  "@context": "https://schema.org",
+                  "@type": "School",
+                  name: settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.",
+                  alternateName: settings.school_short_name || "CSB E.M.G.E.",
+                  slogan: "Le choix de la différence",
+                  foundingDate: "2017",
+                  url: typeof window !== "undefined" ? window.location.origin : undefined,
+                  logo: absolute(imageUrl ?? "/images/logo-emge.png"),
+                  telephone: settings.phone || undefined,
+                  email: settings.email || undefined,
+                  address: settings.address
+                      ? {
+                            "@type": "PostalAddress",
+                            streetAddress: settings.address,
+                            addressLocality: settings.city || "Lomé",
+                            addressCountry: settings.country || "TG",
+                        }
+                      : undefined,
+                  sameAs: [settings.facebook, settings.instagram, settings.youtube].filter(Boolean),
+              }
+            : null;
 
     return (
         <Head title={fullTitle}>
@@ -60,6 +88,15 @@ export default function PageMeta() {
             <meta property="og:title" content={fullTitle} />
             {description && <meta property="og:description" content={description} />}
             {imageUrl && <meta property="og:image" content={absolute(imageUrl)} />}
+            {pageUrl && <meta property="og:url" content={pageUrl} />}
+            <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+            <meta name="twitter:title" content={fullTitle} />
+            {description && <meta name="twitter:description" content={description} />}
+            {jsonLd && (
+                <script type="application/ld+json" head-key="jsonld">
+                    {JSON.stringify(jsonLd)}
+                </script>
+            )}
         </Head>
     );
 }

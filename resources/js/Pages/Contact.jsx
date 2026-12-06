@@ -1,6 +1,8 @@
 import {
+    ArrowUpRight,
     Clock,
     Mail,
+    MessageCircle,
     MapPin,
     Phone,
     Send,
@@ -11,6 +13,7 @@ import {
     useForm,
     usePage,
 } from "@inertiajs/react";
+import PageHero from "../Components/PageHero";
 
 import FormGuard from "../Components/FormGuard";
 export default function Contact() {
@@ -57,33 +60,13 @@ export default function Contact() {
 
             {/* HERO */}
 
-            <section className="bg-blue-600 py-20 text-white">
+            <PageHero
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                title="Restons en contact"
 
-                    <div className="max-w-3xl">
+                description="Notre équipe est disponible pour répondre à vos questions concernant les inscriptions, les programmes et la vie scolaire."
 
-                        <p className="mb-3 font-semibold uppercase tracking-wide text-blue-100">
-                            Nous contacter
-                        </p>
-
-                        <h1 className="mb-6 text-4xl font-bold sm:text-5xl">
-                            Restons en contact
-                        </h1>
-
-                        <p className="text-lg leading-relaxed text-blue-100 sm:text-xl">
-                            Notre équipe est disponible
-                            pour répondre à vos questions
-                            concernant les inscriptions,
-                            les programmes et la vie
-                            scolaire.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </section>
+            />
 
 
             {/* COORDONNÉES + FORMULAIRE */}
@@ -102,7 +85,7 @@ export default function Contact() {
                                 Coordonnées
                             </p>
 
-                            <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                            <h2 className="mt-2 text-3xl text-blue-950">
                                 Comment nous joindre ?
                             </h2>
 
@@ -239,7 +222,7 @@ export default function Contact() {
                                             <SocialButton
                                                 href={settings.facebook}
                                                 label="Facebook"
-                                                icon={Facebook}
+                                                icon={ArrowUpRight}
                                             />
 
                                         )}
@@ -249,7 +232,7 @@ export default function Contact() {
                                             <SocialButton
                                                 href={settings.instagram}
                                                 label="Instagram"
-                                                icon={Instagram}
+                                                icon={ArrowUpRight}
                                             />
 
                                         )}
@@ -259,7 +242,7 @@ export default function Contact() {
                                             <SocialButton
                                                 href={settings.youtube}
                                                 label="YouTube"
-                                                icon={Youtube}
+                                                icon={ArrowUpRight}
                                             />
 
                                         )}
@@ -269,7 +252,7 @@ export default function Contact() {
                                             <SocialButton
                                                 href={whatsappUrl}
                                                 label="WhatsApp"
-                                                icon={Phone}
+                                                icon={MessageCircle}
                                             />
 
                                         )}
@@ -291,7 +274,7 @@ export default function Contact() {
                                 Envoyez-nous un message
                             </p>
 
-                            <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                            <h2 className="mt-2 text-3xl text-blue-950">
                                 Une question ?
                             </h2>
 
@@ -633,7 +616,7 @@ export default function Contact() {
 
             {/* VISITE */}
 
-            <section className="bg-slate-50 py-20">
+            <section className="bg-paper py-20">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -647,7 +630,7 @@ export default function Contact() {
                                     Vous souhaitez nous rencontrer ?
                                 </p>
 
-                                <h2 className="mt-2 text-3xl font-bold text-slate-900">
+                                <h2 className="mt-2 text-3xl text-blue-950">
                                     Visitez notre établissement
                                 </h2>
 
@@ -665,7 +648,7 @@ export default function Contact() {
 
                                 <Link
                                     href="/visite"
-                                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-bold text-white transition hover:bg-blue-700"
+                                    className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 font-bold text-white transition hover:bg-blue-700"
                                 >
                                     <Clock size={18} />
 
@@ -698,7 +681,7 @@ export default function Contact() {
 
                     <div className="rounded-3xl bg-blue-600 px-6 py-10 text-center text-white sm:px-10 lg:p-12">
 
-                        <h2 className="text-3xl font-bold">
+                        <h2 className="text-3xl">
                             Une question sur les admissions ?
                         </h2>
 
@@ -792,12 +775,11 @@ function SocialButton({
         <a
             href={href}
             target="_blank"
-            rel="noreferrer"
-            title={label}
-            aria-label={label}
-            className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-blue-900 ring-1 ring-inset ring-slate-200 transition hover:bg-blue-50 hover:ring-blue-200"
         >
-            <Icon size={18} />
+            <Icon size={16} />
+            {label}
         </a>
     );
 }

@@ -1,9 +1,11 @@
 import {
+    ArrowRight,
     Award,
     BookOpen,
-    Users,
+    Calendar,
     GraduationCap,
-    ChevronDown,
+    Plus,
+    Users,
 } from "lucide-react";
 
 import { useState } from "react";
@@ -12,17 +14,11 @@ import { Link } from "@inertiajs/react";
 import Hero from "../Components/Hero";
 import FounderMessage from "../Components/FounderMessage";
 import AboutSection from "../Components/AboutSection";
-
-import { useScrollAnimation } from "../Hooks/useScrollAnimation";
+import Reveal from "../Components/Reveal";
 
 export default function Home({
     actualites = [],
 }) {
-    const section1 = useScrollAnimation();
-    const section2 = useScrollAnimation();
-    const section3 = useScrollAnimation();
-    const logoSection = useScrollAnimation();
-
     /*
     |--------------------------------------------------------------------------
     | Pourquoi choisir notre école
@@ -35,21 +31,41 @@ export default function Home({
             title: "Excellence académique",
             description:
                 "Une formation solide et un accompagnement pédagogique permettant à chaque élève de développer pleinement son potentiel.",
+            accent: "bg-blue-700",
         },
         {
             icon: Users,
             title: "Accompagnement personnalisé",
             description:
                 "Une attention particulière portée à chaque élève afin de favoriser son épanouissement, sa progression et sa réussite.",
+            accent: "bg-sun-400",
         },
         {
             icon: Award,
             title: "Une éducation complète",
             description:
                 "Une approche qui associe apprentissages scolaires, développement personnel, discipline, activités et ouverture sur le monde.",
+            accent: "bg-green-500",
         },
     ];
 
+    const approach = [
+        {
+            icon: Award,
+            title: "Enseignants qualifiés",
+            description: "Une équipe pédagogique attentive et engagée dans la progression des élèves.",
+        },
+        {
+            icon: BookOpen,
+            title: "Apprentissages structurés",
+            description: "Des programmes pensés pour construire des bases solides à chaque étape du parcours.",
+        },
+        {
+            icon: Users,
+            title: "Suivi personnalisé",
+            description: "Une attention portée aux besoins, aux progrès et au développement de chaque élève.",
+        },
+    ];
 
     /*
     |--------------------------------------------------------------------------
@@ -90,7 +106,7 @@ export default function Home({
                 <div className="space-y-4">
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Maternelle
                         </p>
 
@@ -101,7 +117,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Primaire
                         </p>
 
@@ -112,7 +128,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Collège
                         </p>
 
@@ -133,7 +149,7 @@ export default function Home({
                 <div className="space-y-5">
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Première tranche
                         </p>
 
@@ -143,21 +159,21 @@ export default function Home({
 
                         <div className="mt-2 space-y-1 pl-4">
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Maternelle :
                                 </span>{" "}
                                 55 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Primaire :
                                 </span>{" "}
                                 50 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Collège :
                                 </span>{" "}
                                 70 000 F CFA
@@ -167,7 +183,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Deuxième tranche
                         </p>
 
@@ -177,21 +193,21 @@ export default function Home({
 
                         <div className="mt-2 space-y-1 pl-4">
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Maternelle :
                                 </span>{" "}
                                 35 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Primaire :
                                 </span>{" "}
                                 35 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Collège :
                                 </span>{" "}
                                 40 000 F CFA
@@ -201,7 +217,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="font-bold text-gray-900">
+                        <p className="font-bold text-blue-950">
                             Troisième tranche
                         </p>
 
@@ -211,21 +227,21 @@ export default function Home({
 
                         <div className="mt-2 space-y-1 pl-4">
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Maternelle :
                                 </span>{" "}
                                 15 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Primaire :
                                 </span>{" "}
                                 15 000 F CFA
                             </p>
 
                             <p>
-                                <span className="font-semibold text-gray-800">
+                                <span className="font-semibold text-slate-800">
                                     Collège :
                                 </span>{" "}
                                 20 000 F CFA
@@ -261,12 +277,12 @@ export default function Home({
                 <div className="space-y-6">
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Maternelle
                         </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les garçons :
                             </span>{" "}
                             Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
@@ -274,7 +290,7 @@ export default function Home({
                         </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les filles :
                             </span>{" "}
                             Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
@@ -284,19 +300,19 @@ export default function Home({
 
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Primaire
                         </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les garçons :
                             </span>{" "}
                             Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
                             un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une culotte/un pantalon bleu nuit ample.                        </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les filles :
                             </span>{" "}
                             Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
@@ -306,12 +322,12 @@ export default function Home({
 
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Collège
                         </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les garçons :
                             </span>{" "}
                             Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe
@@ -320,7 +336,7 @@ export default function Home({
                         </p>
 
                         <p className="leading-relaxed">
-                            <span className="font-semibold text-gray-800">
+                            <span className="font-semibold text-slate-800">
                                 Pour les filles :
                             </span>{" "}
                             Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur
@@ -341,7 +357,7 @@ export default function Home({
                 <div className="space-y-3">
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Maternelle
                         </p>
 
@@ -354,7 +370,7 @@ export default function Home({
                     </div>
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Primaire
                         </p>
 
@@ -367,7 +383,7 @@ export default function Home({
                     </div>
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-gray-900">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
                             Collège
                         </p>
 
@@ -390,28 +406,28 @@ export default function Home({
                 <div className="space-y-3">
 
                     <p className="leading-relaxed">
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-slate-800">
                             Maternelle :
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/maternelle" className="font-semibold text-blue-600 underline transition hover:text-blue-800">
+                        Cliquez ici : <Link href="/admissions/maternelle" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
                             Admission en Maternelle
                         </Link>
                     </p>
 
                     <p className="leading-relaxed">
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-slate-800">
                             Primaire :
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/primaire" className="font-semibold text-blue-600 underline transition hover:text-blue-800">
+                        Cliquez ici : <Link href="/admissions/primaire" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
                             Admission au Primaire
                         </Link>
                     </p>
 
                     <p className="leading-relaxed">
-                        <span className="font-semibold text-gray-800">
+                        <span className="font-semibold text-slate-800">
                             Collège :
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/college" className="font-semibold text-blue-600 underline transition hover:text-blue-800">
+                        Cliquez ici : <Link href="/admissions/college" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
                             Admission au Collège
                         </Link>
                     </p>
@@ -421,468 +437,232 @@ export default function Home({
         },
     ];
 
-    const [openFaq, setOpenFaq] =
-        useState(null);
-
+    const [openFaq, setOpenFaq] = useState(0);
 
     return (
         <div className="bg-white">
-
-            {/* =========================================================
-                HERO DYNAMIQUE
-            ========================================================== */}
-
-            <Hero
-                actualites={actualites}
-            />
-
-            {/* =========================================================
-                LOGO
-                ========================================================== */}
-
-            <section className="bg-white py-4 sm:py-6">
-                <div
-                    ref={logoSection.ref}
-                    className={`
-            mx-auto flex max-w-7xl justify-center px-4 sm:px-6 lg:px-8
-            transition-all duration-1000 ease-out
-            ${logoSection.isVisible
-                            ? "translate-y-0 scale-100 opacity-100"
-                            : "translate-y-10 scale-90 opacity-0"
-                        }
-        `}
-                >
-                    <img
-                        src="/images/Design.png"
-                        alt="Logo du Complexe Scolaire Bilingue E.M.G.E."
-                        className="
-                h-auto
-                w-64
-                object-contain
-                drop-shadow-xl
-                sm:w-80
-                lg:w-96
-                transition-transform
-                duration-700
-                hover:scale-105
-            "
-                    />
-                </div>
-            </section>
-
-
-            {/* =========================================================
-                MOT DE LA FONDATRICE
-            ========================================================== */}
+            <Hero actualites={actualites} />
 
             <FounderMessage />
-
 
             {/* =========================================================
                 POURQUOI CHOISIR NOTRE ÉCOLE
             ========================================================== */}
 
-            <section className="bg-white py-20">
-
+            <section className="bg-white py-20 sm:py-28">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div
-                        ref={section1.ref}
-                        className={`mb-14 text-center transition-all duration-1000 ${section1.isVisible
-                            ? "translate-y-0 opacity-100"
-                            : "translate-y-10 opacity-0"
-                            }`}
-                    >
-
-                        <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                            Notre engagement
-                        </span>
-
-                        <h2 className="mb-5 text-4xl font-bold text-gray-900 sm:text-5xl">
-                            Pourquoi choisir
-                            notre école ?
+                    <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
+                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
+                            Pourquoi choisir notre école ?
                         </h2>
-
-                        <p className="mx-auto max-w-3xl text-lg leading-relaxed text-gray-600">
-
-                            Choisir le
-                            Complexe Scolaire
-                            Bilingue E.M.G.E. ,
-                            c'est offrir à son
-                            enfant un
-                            environnement
-                            éducatif conçu
-                            pour favoriser
-                            l'apprentissage,
-                            l'épanouissement
-                            et la réussite.
-
+                        <p className="max-w-xl text-lg leading-relaxed text-slate-600 lg:justify-self-end">
+                            Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est offrir à son enfant
+                            un environnement éducatif conçu pour favoriser l'apprentissage,
+                            l'épanouissement et la réussite.
                         </p>
+                    </Reveal>
 
-                    </div>
+                    <div className="mt-14 grid gap-6 md:grid-cols-3">
+                        {reasons.map((reason, index) => {
+                            const Icon = reason.icon;
 
+                            return (
+                                <Reveal
+                                    key={reason.title}
+                                    delay={index * 120}
+                                    className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(18,23,58,0.35)]"
+                                >
+                                    <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${reason.accent}`} />
 
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-
-                        {reasons.map(
-                            (
-                                reason,
-                                index
-                            ) => {
-                                const Icon =
-                                    reason.icon;
-
-                                return (
-                                    <div
-                                        key={
-                                            reason.title
-                                        }
-                                        className={`group rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-all duration-700 hover:-translate-y-2 hover:border-blue-300 hover:shadow-xl ${section1.isVisible
-                                            ? "translate-y-0 opacity-100"
-                                            : "translate-y-10 opacity-0"
-                                            }`}
-                                        style={{
-                                            transitionDelay: `${index * 120}ms`,
-                                        }}
-                                    >
-
-                                        <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 transition-transform group-hover:scale-110">
-
-                                            <Icon
-                                                className="text-white"
-                                                size={
-                                                    30
-                                                }
-                                            />
-
-                                        </div>
-
-                                        <h3 className="mb-4 text-2xl font-bold text-gray-900">
-
-                                            {
-                                                reason.title
-                                            }
-
-                                        </h3>
-
-                                        <p className="leading-relaxed text-gray-600">
-
-                                            {
-                                                reason.description
-                                            }
-
-                                        </p>
-
+                                    <div className="flex items-center justify-between">
+                                        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                                            <Icon size={26} />
+                                        </span>
+                                        <span className="font-display text-5xl font-semibold text-slate-100 transition-colors group-hover:text-blue-100">
+                                            0{index + 1}
+                                        </span>
                                     </div>
-                                );
-                            }
-                        )}
 
+                                    <h3 className="mt-8 text-xl font-bold text-blue-950">{reason.title}</h3>
+                                    <p className="mt-3 leading-relaxed text-slate-600">{reason.description}</p>
+                                </Reveal>
+                            );
+                        })}
                     </div>
-
                 </div>
-
             </section>
-
 
             {/* =========================================================
                 APPROCHE PÉDAGOGIQUE
             ========================================================== */}
 
-            <section className="bg-gray-50 py-20">
+            <section className="relative overflow-hidden bg-blue-950 py-20 text-white sm:py-28">
+                <div aria-hidden="true" className="dot-grid absolute inset-0" />
+                <div
+                    aria-hidden="true"
+                    className="absolute -right-32 top-1/2 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full border-[40px] border-green-500/15"
+                />
 
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+                    <Reveal>
+                        <h2 className="text-4xl leading-tight sm:text-5xl">
+                            Une pédagogie tournée vers{" "}
+                            <span className="italic text-sun-300">l'avenir</span>
+                        </h2>
 
-                    <div
-                        ref={section2.ref}
-                        className={`grid grid-cols-1 items-center gap-14 transition-all duration-1000 lg:grid-cols-2 ${section2.isVisible
-                            ? "translate-x-0 opacity-100"
-                            : "-translate-x-10 opacity-0"
-                            }`}
-                    >
+                        <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">
+                            Notre approche pédagogique vise à transmettre des connaissances solides tout en
+                            développant l'autonomie, la curiosité, le sens des responsabilités et la confiance
+                            en soi.
+                        </p>
 
-                        {/* TEXTE */}
-                        <div>
+                        <ul className="mt-10 space-y-6">
+                            {approach.map(({ icon: Icon, title, description }) => (
+                                <li key={title} className="flex items-start gap-4">
+                                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sun-300 ring-1 ring-inset ring-white/15">
+                                        <Icon size={20} />
+                                    </span>
+                                    <div>
+                                        <h3 className="font-semibold text-white">{title}</h3>
+                                        <p className="mt-1 text-sm leading-relaxed text-blue-200">{description}</p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </Reveal>
 
-                            <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                                Notre approche
-                            </span>
-
-                            <h2 className="mb-6 text-4xl font-bold text-gray-900">
-                                Une pédagogie
-                                tournée vers
-                                l'avenir
-                            </h2>
-
-                            <p className="mb-8 text-lg leading-relaxed text-gray-600">
-
-                                Notre approche
-                                pédagogique vise
-                                à transmettre des
-                                connaissances
-                                solides tout en
-                                développant
-                                l'autonomie, la
-                                curiosité, le
-                                sens des
-                                responsabilités
-                                et la confiance
-                                en soi.
-
-                            </p>
-
-
-                            <div className="space-y-5">
-
-                                <Feature
-                                    icon={
-                                        Award
-                                    }
-                                    title="Enseignants qualifiés"
-                                    description="Une équipe pédagogique attentive et engagée dans la progression des élèves."
-                                />
-
-                                <Feature
-                                    icon={
-                                        BookOpen
-                                    }
-                                    title="Apprentissages structurés"
-                                    description="Des programmes pensés pour construire des bases solides à chaque étape du parcours."
-                                />
-
-                                <Feature
-                                    icon={
-                                        Users
-                                    }
-                                    title="Suivi personnalisé"
-                                    description="Une attention portée aux besoins, aux progrès et au développement de chaque élève."
-                                />
-
-                            </div>
-
-                        </div>
-
-
-                        {/* STATISTIQUES */}
-                        <div className="grid gap-5">
-
-                            <StatCard
-                                value="3"
-                                label="Cycles d'enseignement"
-                            />
-
-                            <StatCard
-                                value="FR / EN"
-                                label="Enseignement bilingue"
-
-                            />
-
-                            <StatCard
-                                value="100%"
-                                label="Engagement pédagogique"
-                            />
-
-                        </div>
-
-                    </div>
-
+                    <Reveal delay={150} className="grid grid-cols-2 gap-4">
+                        <StatCard value="3" label="Cycles d'enseignement" className="bg-white text-blue-950" />
+                        <StatCard value="FR · EN" label="Enseignement bilingue" className="bg-sun-400 text-blue-950" />
+                        <StatCard value="100%" label="Engagement pédagogique" className="col-span-2 bg-green-500 text-white" />
+                    </Reveal>
                 </div>
-
             </section>
-
 
             {/* =========================================================
                 À PROPOS
             ========================================================== */}
 
-            <div
-                ref={section3.ref}
-                className={`transition-all duration-1000 ${section3.isVisible
-                    ? "translate-y-0 opacity-100"
-                    : "translate-y-10 opacity-0"
-                    }`}
-            >
-                <AboutSection />
-            </div>
-
+            <AboutSection />
 
             {/* =========================================================
                 FAQ
             ========================================================== */}
 
-            <section className="bg-gray-50 py-20">
-
-                <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="mb-12 text-center">
-
-                        <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                            Questions fréquentes
-                        </span>
-
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
-                            Vous avez une
-                            question ?
+            <section className="bg-paper py-20 sm:py-28">
+                <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
+                    <Reveal className="lg:sticky lg:top-32 lg:self-start">
+                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
+                            Vous avez une question ?
                         </h2>
-
-                        <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                            Retrouvez les
-                            réponses aux
-                            questions
-                            fréquemment posées
-                            par les familles.
+                        <p className="mt-5 text-lg leading-relaxed text-slate-600">
+                            Retrouvez les réponses aux questions fréquemment posées par les familles.
                         </p>
+                        <Link
+                            href="/contact"
+                            className="group mt-8 inline-flex items-center gap-2 font-semibold text-blue-700"
+                        >
+                            Poser une autre question
+                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Reveal>
 
-                    </div>
+                    <div className="divide-y divide-slate-200 border-y border-slate-200">
+                        {faqItems.map((item, index) => {
+                            const isOpen = openFaq === index;
+                            const panelId = `faq-${index}`;
 
-
-                    <div className="space-y-4">
-
-                        {faqItems.map(
-                            (
-                                item,
-                                index
-                            ) => {
-                                const isOpen =
-                                    openFaq ===
-                                    index;
-
-                                return (
-                                    <div
-                                        key={
-                                            index
-                                        }
-                                        className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
-                                    >
-
+                            return (
+                                <div key={item.question}>
+                                    <h3>
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                setOpenFaq(
-                                                    isOpen
-                                                        ? null
-                                                        : index
-                                                )
-                                            }
-                                            className="flex w-full items-center justify-between gap-4 p-5 text-left"
+                                            onClick={() => setOpenFaq(isOpen ? null : index)}
+                                            aria-expanded={isOpen}
+                                            aria-controls={panelId}
+                                            className="flex w-full items-center justify-between gap-6 py-6 text-left"
                                         >
-
-                                            <span className="font-semibold text-gray-900">
-
-                                                {
-                                                    item.question
-                                                }
-
-                                            </span>
-
-                                            <ChevronDown
-                                                size={
-                                                    20
-                                                }
-                                                className={`shrink-0 text-blue-600 transition-transform duration-300 ${isOpen
-                                                    ? "rotate-180"
-                                                    : ""
-                                                    }`}
-                                            />
-
-                                        </button>
-
-
-                                        <div
-                                            className={`grid transition-all duration-300 ${isOpen
-                                                ? "grid-rows-[1fr]"
-                                                : "grid-rows-[0fr]"
+                                            <span
+                                                className={`text-lg font-semibold transition-colors ${
+                                                    isOpen ? "text-blue-700" : "text-blue-950"
                                                 }`}
-                                        >
-                                            <div className="overflow-hidden">
+                                            >
+                                                {item.question}
+                                            </span>
+                                            <span
+                                                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                                                    isOpen ? "rotate-45 bg-blue-700 text-white" : "bg-white text-blue-700 ring-1 ring-inset ring-slate-200"
+                                                }`}
+                                            >
+                                                <Plus size={18} />
+                                            </span>
+                                        </button>
+                                    </h3>
 
-                                                <div className="border-t border-gray-100 bg-gray-50/50 px-5 pb-6 pt-5 text-sm leading-relaxed text-gray-600 sm:px-6 sm:text-base">
-
-                                                    {item.answer}
-
-                                                </div>
+                                    <div
+                                        id={panelId}
+                                        role="region"
+                                        className={`grid transition-all duration-300 ${
+                                            isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                                        }`}
+                                    >
+                                        <div className="overflow-hidden">
+                                            <div className="pb-7 pr-12 leading-relaxed text-slate-600">
+                                                {item.answer}
                                             </div>
-
                                         </div>
-
                                     </div>
-                                );
-                            }
-                        )}
-
+                                </div>
+                            );
+                        })}
                     </div>
-
                 </div>
-
             </section>
-
 
             {/* =========================================================
                 CTA FINAL
             ========================================================== */}
 
-            <section className="relative overflow-hidden bg-linear-to-r from-blue-800 via-blue-700 to-indigo-700 py-20 text-white">
-
-                <div className="absolute -left-20 top-0 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-
-                <div className="absolute -right-20 bottom-0 h-72 w-72 rounded-full bg-indigo-300/20 blur-3xl" />
-
-
-                <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-
-                    <GraduationCap
-                        className="mx-auto mb-6"
-                        size={50}
+            <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
+                <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-blue-700 px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+                    <div aria-hidden="true" className="dot-grid absolute inset-0" />
+                    <div aria-hidden="true" className="brand-stripe absolute inset-x-0 bottom-0 h-2" />
+                    <div
+                        aria-hidden="true"
+                        className="absolute -left-20 -top-20 h-64 w-64 rounded-full border-[32px] border-white/10"
                     />
 
-                    <h2 className="mb-5 text-3xl font-bold sm:text-4xl">
+                    <div className="relative mx-auto max-w-3xl">
+                        <h2 className="text-4xl leading-tight sm:text-5xl">
+                            Préparons ensemble l'avenir de votre enfant
+                        </h2>
+                        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">
+                            Découvrez notre établissement, échangez avec notre équipe et commencez dès
+                            maintenant les démarches d'admission.
+                        </p>
 
-                        Préparons ensemble
-                        l'avenir de votre
-                        enfant
-
-                    </h2>
-
-                    <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-blue-100">
-
-                        Découvrez notre
-                        établissement,
-                        échangez avec notre
-                        équipe et commencez
-                        dès maintenant les
-                        démarches
-                        d'admission.
-
-                    </p>
-
-
-                    <div className="flex flex-col justify-center gap-4 sm:flex-row">
-
-                        <Link
-                            href="/visite"
-                            className="rounded-xl bg-white px-7 py-3 font-bold text-blue-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-blue-50"
-                        >
-                            Planifier une
-                            visite
-                        </Link>
-
-                        <Link
-                            href="/preinscription"
-                            className="rounded-xl border-2 border-white px-7 py-3 font-bold text-white transition-all hover:bg-white/10"
-                        >
-                            Se préinscrire
-                        </Link>
-
+                        <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
+                            <Link
+                                href="/preinscription"
+                                className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-4 font-semibold text-blue-950 transition-all hover:-translate-y-0.5 hover:bg-sun-300"
+                            >
+                                Se préinscrire
+                                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                            </Link>
+                            <Link
+                                href="/visite"
+                                className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-semibold text-white ring-1 ring-inset ring-white/40 transition-colors hover:bg-white/10"
+                            >
+                                <Calendar size={18} />
+                                Planifier une visite
+                            </Link>
+                        </div>
                     </div>
-
-                </div>
-
+                </Reveal>
             </section>
-
         </div>
     );
 }
-
 
 /*
 |--------------------------------------------------------------------------
@@ -890,61 +670,11 @@ export default function Home({
 |--------------------------------------------------------------------------
 */
 
-function Feature({
-    icon: Icon,
-    title,
-    description,
-}) {
+function StatCard({ value, label, className = "" }) {
     return (
-        <div className="flex items-start gap-4">
-
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100">
-
-                <Icon
-                    className="text-blue-600"
-                    size={23}
-                />
-
-            </div>
-
-            <div>
-
-                <h3 className="mb-1 font-bold text-gray-900">
-                    {title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-gray-600">
-                    {description}
-                </p>
-
-            </div>
-
-        </div>
-    );
-}
-
-
-function StatCard({
-    value,
-    label,
-    offset = false,
-}) {
-    return (
-        <div
-            className={`rounded-2xl border border-blue-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-2 hover:shadow-lg ${offset
-                ? "mt-8"
-                : ""
-                }`}
-        >
-
-            <p className="mb-2 text-3xl font-extrabold text-blue-700 sm:text-4xl">
-                {value}
-            </p>
-
-            <p className="text-sm font-medium leading-relaxed text-gray-600">
-                {label}
-            </p>
-
+        <div className={`rounded-3xl p-6 sm:p-8 ${className}`}>
+            <p className="whitespace-nowrap font-display text-3xl font-semibold sm:text-5xl">{value}</p>
+            <p className="mt-3 text-sm font-medium leading-snug opacity-80">{label}</p>
         </div>
     );
 }

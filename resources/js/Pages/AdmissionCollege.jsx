@@ -133,12 +133,12 @@ export default function AdmissionsCollege() {
         <div className="bg-white">
 
             {/* ================= HERO ================= */}
-            <section className="relative overflow-hidden bg-linear-to-br from-violet-800 via-violet-700 to-indigo-600 text-white">
+            <section className="relative overflow-hidden bg-linear-to-br from-indigo-900 via-indigo-800 to-blue-800 text-white">
 
                 {/* Décorations */}
                 <div className="absolute -left-24 top-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
 
-                <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-violet-300/20 blur-3xl" />
+                <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-indigo-300/20 blur-3xl" />
 
                 <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
 
@@ -147,27 +147,18 @@ export default function AdmissionsCollege() {
                         {/* TEXTE HERO */}
                         <div>
 
-                            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
 
-                                <GraduationCap size={20} />
-
-                                <span className="font-semibold">
-                                    Admissions — Cycle Collège
-                                </span>
-
-                            </div>
-
-                            <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                            <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
 
                                 Grandir, apprendre
 
-                                <span className="block text-violet-200">
+                                <span className="block text-indigo-200">
                                     et préparer son avenir
                                 </span>
 
                             </h1>
 
-                            <p className="mb-8 max-w-2xl text-lg leading-relaxed text-violet-100 sm:text-xl">
+                            <p className="mb-8 max-w-2xl text-lg leading-relaxed text-indigo-100 sm:text-xl">
 
                                 Découvrez les conditions d'admission, les frais,
                                 les documents requis et toutes les informations
@@ -180,7 +171,7 @@ export default function AdmissionsCollege() {
 
                                 <Link
                                     href="/preinscription"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-violet-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-violet-50"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-indigo-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-indigo-50"
                                 >
                                     Se préinscrire
                                     <ArrowRight size={18} />
@@ -208,7 +199,7 @@ export default function AdmissionsCollege() {
                                     11-15
                                 </p>
 
-                                <p className="text-violet-100">
+                                <p className="text-indigo-100">
                                     Âge indicatif
                                 </p>
 
@@ -221,7 +212,7 @@ export default function AdmissionsCollege() {
                                     4
                                 </p>
 
-                                <p className="text-violet-100">
+                                <p className="text-indigo-100">
                                     Niveaux du collège
                                 </p>
 
@@ -265,7 +256,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= NIVEAUX ================= */}
-            <section className="bg-violet-50 py-12">
+            <section className="bg-indigo-50 py-12">
 
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
@@ -275,11 +266,11 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={level}
-                                className="group rounded-2xl border border-violet-100 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-violet-300 hover:shadow-lg"
+                                className="group rounded-2xl border border-indigo-100 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg"
                             >
 
                                 <GraduationCap
-                                    className="mx-auto mb-3 text-violet-600 transition-transform group-hover:scale-110"
+                                    className="mx-auto mb-3 text-indigo-600 transition-transform group-hover:scale-110"
                                     size={30}
                                 />
 
@@ -307,11 +298,8 @@ export default function AdmissionsCollege() {
 
                         <div>
 
-                            <span className="mb-4 inline-block rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
-                                Entrer au collège
-                            </span>
 
-                            <h2 className="mb-6 text-4xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-4xl text-blue-950">
                                 Une étape importante dans le parcours scolaire
                             </h2>
 
@@ -335,10 +323,10 @@ export default function AdmissionsCollege() {
                         </div>
 
 
-                        <div className="rounded-3xl bg-linear-to-br from-violet-50 to-indigo-100 p-8 lg:p-10">
+                        <div className="rounded-3xl bg-linear-to-br from-indigo-50 to-indigo-100 p-8 lg:p-10">
 
                             <Trophy
-                                className="mb-5 text-violet-600"
+                                className="mb-5 text-indigo-600"
                                 size={45}
                             />
 
@@ -358,7 +346,7 @@ export default function AdmissionsCollege() {
                             <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
 
                                 <CheckCircle
-                                    className="shrink-0 text-violet-600"
+                                    className="shrink-0 text-indigo-600"
                                     size={22}
                                 />
 
@@ -378,17 +366,14 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= FRAIS ================= */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
-                            Tarifs
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Frais et services
                         </h2>
 
@@ -411,13 +396,13 @@ export default function AdmissionsCollege() {
 
                                 <div
                                     key={fee.title}
-                                    className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-violet-400 hover:shadow-xl"
+                                    className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-indigo-400 hover:shadow-xl"
                                 >
 
-                                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-violet-100 transition-transform group-hover:scale-110">
+                                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 transition-transform group-hover:scale-110">
 
                                         <Icon
-                                            className="text-violet-600"
+                                            className="text-indigo-600"
                                             size={26}
                                         />
 
@@ -427,7 +412,7 @@ export default function AdmissionsCollege() {
                                         {fee.title}
                                     </h3>
 
-                                    <p className="mb-3 text-2xl font-extrabold text-violet-700">
+                                    <p className="mb-3 text-2xl font-extrabold text-indigo-700">
                                         {fee.amount}
                                     </p>
 
@@ -454,11 +439,8 @@ export default function AdmissionsCollege() {
 
                     <div className="mb-14 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
-                            Procédure
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Comment se déroule l'admission ?
                         </h2>
 
@@ -478,10 +460,10 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={step.number}
-                                className="relative rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all hover:-translate-y-1 hover:border-violet-200 hover:bg-white hover:shadow-lg"
+                                className="relative rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all hover:-translate-y-1 hover:border-indigo-200 hover:bg-white hover:shadow-lg"
                             >
 
-                                <div className="mb-5 text-4xl font-extrabold text-violet-200">
+                                <div className="mb-5 text-4xl font-extrabold text-indigo-200">
                                     {step.number}
                                 </div>
 
@@ -495,7 +477,7 @@ export default function AdmissionsCollege() {
 
                                 {index < steps.length - 1 && (
 
-                                    <div className="absolute -right-3 top-1/2 hidden h-1 w-6 bg-violet-200 lg:block" />
+                                    <div className="absolute -right-3 top-1/2 hidden h-1 w-6 bg-indigo-200 lg:block" />
 
                                 )}
 
@@ -511,7 +493,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= DOCUMENTS + APPROCHE ================= */}
-            <section className="bg-violet-50 py-20">
+            <section className="bg-indigo-50 py-20">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -520,11 +502,8 @@ export default function AdmissionsCollege() {
                         {/* DOCUMENTS */}
                         <div>
 
-                            <span className="mb-3 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm">
-                                Dossier
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Documents requis
                             </h2>
 
@@ -540,7 +519,7 @@ export default function AdmissionsCollege() {
                                         >
 
                                             <CheckCircle
-                                                className="mt-0.5 shrink-0 text-violet-600"
+                                                className="mt-0.5 shrink-0 text-indigo-600"
                                                 size={21}
                                             />
 
@@ -562,11 +541,8 @@ export default function AdmissionsCollege() {
                         {/* APPROCHE */}
                         <div>
 
-                            <span className="mb-3 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-violet-700 shadow-sm">
-                                Notre approche
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Plus qu'un enseignement
                             </h2>
 
@@ -582,10 +558,10 @@ export default function AdmissionsCollege() {
                                             className="rounded-2xl bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
                                         >
 
-                                            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-violet-100">
+                                            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-100">
 
                                                 <Icon
-                                                    className="text-violet-600"
+                                                    className="text-indigo-600"
                                                     size={22}
                                                 />
 
@@ -622,11 +598,8 @@ export default function AdmissionsCollege() {
 
                     <div className="mb-12 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-violet-100 px-4 py-2 text-sm font-semibold text-violet-700">
-                            Notre collège
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Pourquoi choisir notre collège ?
                         </h2>
 
@@ -646,11 +619,11 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={reason}
-                                className="group flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 transition-all hover:-translate-y-1 hover:border-violet-300 hover:bg-violet-50 hover:shadow-md"
+                                className="group flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 transition-all hover:-translate-y-1 hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-md"
                             >
 
                                 <CheckCircle
-                                    className="mt-0.5 shrink-0 text-violet-600"
+                                    className="mt-0.5 shrink-0 text-indigo-600"
                                     size={20}
                                 />
 
@@ -670,11 +643,11 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= NOTE ================= */}
-            <section className="bg-gray-50 py-14">
+            <section className="bg-paper py-14">
 
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
-                    <div className="rounded-2xl border-l-4 border-violet-600 bg-violet-50 p-6">
+                    <div className="rounded-2xl border-l-4 border-indigo-600 bg-indigo-50 p-6">
 
                         <h3 className="mb-2 font-bold text-gray-900">
                             Information importante
@@ -682,7 +655,7 @@ export default function AdmissionsCollege() {
 
                         <div className="flex items-start gap-4">
 
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-violet-600"></span>
+                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-indigo-600"></span>
 
                             <p className="text-base leading-relaxed font-bold text-gray-900 md:text-lg">
                                 Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois
@@ -693,7 +666,7 @@ export default function AdmissionsCollege() {
 
                         <div className="flex items-start gap-4">
 
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-violet-600"></span>
+                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-indigo-600"></span>
 
                             <p className="text-base leading-relaxed text-slate-700 md:text-lg">
                                 Tout paiement donne droit à un reçu exigible.
@@ -703,7 +676,7 @@ export default function AdmissionsCollege() {
 
                         <div className="flex items-start gap-4">
 
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-violet-600"></span>
+                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-indigo-600"></span>
 
                             <p className="text-base leading-relaxed text-slate-700 md:text-lg">
                                 Une note de rappel sera envoyée aux parents en cas
@@ -717,7 +690,7 @@ export default function AdmissionsCollege() {
 
                         <div className="flex items-start gap-4">
 
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-violet-600"></span>
+                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-indigo-600"></span>
 
                             <p className="text-base leading-relaxed text-slate-700 md:text-lg">
                                 Toute somme versée reste définitivement acquise au
@@ -730,7 +703,7 @@ export default function AdmissionsCollege() {
 
                         <div className="flex items-start gap-4">
 
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-violet-600"></span>
+                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-indigo-600"></span>
 
                             <p className="text-base leading-relaxed text-slate-700 md:text-lg">
                                 Seul le Secrétariat est habilité à encaisser les frais de scolarité.
@@ -750,12 +723,12 @@ export default function AdmissionsCollege() {
 
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
-                    <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-violet-800 via-violet-700 to-indigo-600 p-8 text-center text-white shadow-xl lg:p-14">
+                    <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-indigo-800 via-indigo-700 to-indigo-600 p-8 text-center text-white shadow-xl lg:p-14">
 
                         {/* Décorations */}
                         <div className="absolute -left-10 top-0 h-44 w-44 rounded-full bg-white/10 blur-3xl" />
 
-                        <div className="absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-violet-300/20 blur-3xl" />
+                        <div className="absolute -right-10 bottom-0 h-44 w-44 rounded-full bg-indigo-300/20 blur-3xl" />
 
                         <div className="relative">
 
@@ -764,11 +737,11 @@ export default function AdmissionsCollege() {
                                 size={48}
                             />
 
-                            <h2 className="mb-4 text-3xl font-bold lg:text-4xl">
+                            <h2 className="mb-4 text-3xl lg:text-4xl">
                                 Préparons ensemble la prochaine étape
                             </h2>
 
-                            <p className="mx-auto mb-8 max-w-2xl text-lg text-violet-100">
+                            <p className="mx-auto mb-8 max-w-2xl text-lg text-indigo-100">
 
                                 Commencez la pré-inscription de votre enfant
                                 ou venez découvrir notre collège et rencontrer
@@ -780,7 +753,7 @@ export default function AdmissionsCollege() {
 
                                 <Link
                                     href="/preinscription"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-violet-700 transition-all hover:-translate-y-1 hover:bg-violet-50"
+                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-indigo-700 transition-all hover:-translate-y-1 hover:bg-indigo-50"
                                 >
                                     Se préinscrire
                                     <ArrowRight size={18} />

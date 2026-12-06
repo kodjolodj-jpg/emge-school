@@ -301,7 +301,7 @@ export default function Medias({
                 HERO
                 ===================================================== */}
 
-            <section className="relative overflow-hidden bg-linear-to-br from-blue-700 via-blue-800 to-indigo-950 py-20 sm:py-24">
+            <section className="relative overflow-hidden bg-blue-950 py-20 sm:py-24">
 
                 <div className="absolute -left-20 -top-20 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
 
@@ -312,18 +312,9 @@ export default function Medias({
 
                     <div className="max-w-3xl">
 
-                        <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-blue-100 backdrop-blur">
-
-                            <Camera
-                                size={17}
-                            />
-
-                            Vie de l'école
-
-                        </div>
 
 
-                        <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        <h1 className="text-4xl text-white sm:text-5xl lg:text-6xl">
 
                             Nos médias
 
@@ -375,7 +366,7 @@ export default function Medias({
                             </div>
 
 
-                            <h2 className="text-3xl font-extrabold text-slate-900 sm:text-4xl">
+                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
 
                                 La vie de l'école
                                 en images
@@ -721,6 +712,8 @@ export default function Medias({
                         >
 
                             <img
+ loading="lazy"
+ decoding="async"
                                 src={`/storage/${activePhoto.image}`}
                                 alt={
                                     activePhoto.title ||

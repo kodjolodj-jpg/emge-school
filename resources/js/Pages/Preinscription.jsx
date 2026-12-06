@@ -66,7 +66,7 @@ export default function Preinscription() {
                 HERO
                 ========================================================= */}
 
-            <section className="relative overflow-hidden bg-linear-to-br from-blue-700 via-blue-800 to-indigo-950 py-16 text-white lg:py-20">
+            <section className="relative overflow-hidden bg-blue-950 py-16 text-white lg:py-20">
 
                 {/* DÉCORATION */}
 
@@ -91,16 +91,9 @@ export default function Preinscription() {
 
                     <div className="max-w-3xl">
 
-                        <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-blue-100 backdrop-blur">
-
-                            <GraduationCap size={17} />
-
-                            Admissions
-
-                        </span>
 
 
-                        <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl">
                             Préinscription
                         </h1>
 
@@ -542,7 +535,7 @@ export default function Preinscription() {
                                 Cycles disponibles
                             </p>
 
-                            <h2 className="mt-2 text-xl font-extrabold text-slate-900">
+                            <h2 className="mt-2 text-xl text-blue-950">
                                 Choisissez le parcours adapté à votre enfant
                             </h2>
 
@@ -666,7 +659,7 @@ function FormSection({
 
                 <div>
 
-                    <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                    <h2 className="text-lg text-blue-950 sm:text-xl">
                         {title}
                     </h2>
 

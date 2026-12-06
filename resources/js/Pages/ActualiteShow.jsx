@@ -64,6 +64,8 @@ export default function ActualiteShow({
                 {imageUrl ? (
                     <>
                         <img
+ loading="lazy"
+ decoding="async"
                             src={imageUrl}
                             alt={actualite.title}
                             className="absolute inset-0 h-full w-full object-cover"
@@ -103,7 +105,7 @@ export default function ActualiteShow({
                         </div>
 
 
-                        <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                        <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
                             {actualite.title}
                         </h1>
 
@@ -221,7 +223,7 @@ export default function ActualiteShow({
 
                         <Link
                             href="/actualites"
-                            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue-700"
+                            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue-700"
                         >
                             <ArrowLeft
                                 size={18}
@@ -239,7 +241,7 @@ export default function ActualiteShow({
 
             {/* ================= AUTRES ACTUALITÉS ================= */}
             {autresActualites.length > 0 && (
-                <section className="bg-gray-50 py-16 lg:py-20">
+                <section className="bg-paper py-16 lg:py-20">
 
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -248,11 +250,8 @@ export default function ActualiteShow({
 
                             <div>
 
-                                <p className="mb-2 text-sm font-bold uppercase tracking-wider text-blue-600">
-                                    À découvrir
-                                </p>
 
-                                <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                                <h2 className="text-3xl text-blue-950 sm:text-4xl">
                                     Autres actualités
                                 </h2>
 
@@ -314,7 +313,7 @@ export default function ActualiteShow({
 
                     <div className="rounded-3xl bg-linear-to-r from-blue-800 to-indigo-700 p-8 text-center text-white shadow-xl lg:p-12">
 
-                        <h2 className="mb-4 text-3xl font-bold">
+                        <h2 className="mb-4 text-3xl">
                             Découvrez notre
                             établissement
                         </h2>
@@ -384,6 +383,8 @@ function ActualiteCard({ actualite }) {
 
                     {actualite.image ? (
                         <img
+ loading="lazy"
+ decoding="async"
                             src={`/storage/${actualite.image}`}
                             alt={
                                 actualite.title

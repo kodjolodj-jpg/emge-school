@@ -1,423 +1,257 @@
 import {
     ArrowLeft,
     ArrowRight,
+    ArrowUpRight,
     Calendar,
+    Languages,
+    Layers,
+    Star,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 
-export default function Hero({
-    actualites = [],
-}) {
-    /*
-    |--------------------------------------------------------------------------
-    | Transformer les données reçues de Laravel
-    |--------------------------------------------------------------------------
-    */
+const formatDate = (value) =>
+    value
+        ? new Date(value).toLocaleDateString("fr-FR", {
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+          })
+        : "";
 
-    const events = actualites.map((actualite) => ({
-        id: actualite.id,
-
-        title: actualite.title,
-
-        description:
-            actualite.excerpt ||
-            "Découvrez les dernières informations du Complexe Scolaire Bilingue E.M.G.E.",
-
-        category:
-            actualite.category ||
-            "Actualité",
-
-        image: actualite.image
-            ? `/storage/${actualite.image}`
-            : null,
-
-        slug: actualite.slug,
-
-        date: actualite.published_at
-            ? new Date(
-                  actualite.published_at
-              ).toLocaleDateString(
-                  "fr-FR",
-                  {
-                      day: "numeric",
-                      month: "long",
-                      year: "numeric",
-                  }
-              )
-            : "",
+export default function Hero({ actualites = [] }) {
+    const news = actualites.map((a) => ({
+        id: a.id,
+        title: a.title,
+        excerpt: a.excerpt,
+        category: a.category || "Actualité",
+        image: a.image ? `/storage/${a.image}` : null,
+        slug: a.slug,
+        date: formatDate(a.published_at),
     }));
 
-    const [currentEvent, setCurrentEvent] =
-        useState(0);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Remettre le carrousel au début si les données changent
-    |--------------------------------------------------------------------------
-    */
-
-    useEffect(() => {
-        setCurrentEvent(0);
-    }, [actualites]);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Défilement automatique
-    |--------------------------------------------------------------------------
-    */
-
+    const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
+
+    useEffect(() => setCurrent(0), [actualites]);
 
     useEffect(() => {
         const reduce =
             typeof window !== "undefined" &&
             window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-        if (events.length <= 1 || paused || reduce) {
+        if (news.length <= 1 || paused || reduce) {
             return;
         }
 
-        const interval = setInterval(() => {
-            setCurrentEvent((prev) =>
-                prev === events.length - 1
-                    ? 0
-                    : prev + 1
-            );
-        }, 6000);
+        const id = setInterval(() => setCurrent((i) => (i + 1) % news.length), 6500);
+        return () => clearInterval(id);
+    }, [news.length, paused]);
 
-        return () => {
-            clearInterval(interval);
-        };
-    }, [events.length, paused]);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | Navigation
-    |--------------------------------------------------------------------------
-    */
-
-    const nextEvent = () => {
-        if (events.length === 0) {
-            return;
-        }
-
-        setCurrentEvent((prev) =>
-            prev === events.length - 1
-                ? 0
-                : prev + 1
-        );
-    };
-
-
-    const previousEvent = () => {
-        if (events.length === 0) {
-            return;
-        }
-
-        setCurrentEvent((prev) =>
-            prev === 0
-                ? events.length - 1
-                : prev - 1
-        );
-    };
-
+    const go = (step) => setCurrent((i) => (i + step + news.length) % news.length);
 
     return (
-        <section
-            className="relative overflow-hidden bg-blue-950"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
-        >
+        <section className="relative overflow-hidden bg-paper">
+            {/* Motifs de fond */}
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border-[56px] border-green-500/10"
+            />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-sun-300/25 blur-3xl"
+            />
 
-            <div className="relative h-130 sm:h-145 lg:h-162.5">
-
-                {/* =====================================================
-                    ACTUALITÉS
-                ====================================================== */}
-
-                {events.length > 0 ? (
-                    events.map(
-                        (event, index) => (
-                            <div
-                                key={event.id}
-                                inert={index !== currentEvent}
-                                aria-hidden={index !== currentEvent}
-                                className={`absolute inset-0 transition-all duration-1000 ${
-                                    index === currentEvent
-                                        ? "opacity-100"
-                                        : "pointer-events-none opacity-0"
-                                }`}
+            <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20">
+                {/* TEXTE */}
+                <div className="animate-rise">
+                    <h1 className="text-[2.6rem] leading-[1.05] text-blue-950 sm:text-6xl lg:text-[4.25rem]">
+                        Le choix de la{" "}
+                        <span className="relative inline-block italic text-green-600">
+                            différence
+                            <svg
+                                aria-hidden="true"
+                                viewBox="0 0 300 16"
+                                preserveAspectRatio="none"
+                                className="absolute -bottom-2 left-0 h-3 w-full text-sun-400"
                             >
+                                <path
+                                    d="M2 11 C 70 3, 150 3, 298 9"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="5"
+                                    strokeLinecap="round"
+                                />
+                            </svg>
+                        </span>
+                    </h1>
 
-                                {/* IMAGE */}
-                                {event.image ? (
-                                    <img
-                                        src={
-                                            event.image
-                                        }
-                                        alt={
-                                            event.title
-                                        }
-                                        className="absolute inset-0 h-full w-full object-cover"
-                                    />
-                                ) : (
-                                    <div className="absolute inset-0 bg-linear-to-br from-blue-800 via-blue-700 to-indigo-700" />
-                                )}
+                    <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+                        Le Complexe Scolaire Bilingue E.M.G.E. accompagne chaque enfant de la maternelle au collège, en français et en anglais, dans un
+                        cadre où la discipline et le travail mènent à la réussite.
+                    </p>
 
+                    <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                        <Link
+                            href="/preinscription"
+                            className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-900/15 transition-all hover:-translate-y-0.5 hover:bg-blue-800"
+                        >
+                            Préinscrire mon enfant
+                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <Link
+                            href="/visite"
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-blue-900 ring-1 ring-inset ring-slate-200 transition-all hover:ring-blue-300"
+                        >
+                            <Calendar size={18} />
+                            Visiter l'école
+                        </Link>
+                    </div>
 
-                                {/* OVERLAY */}
-                                <div className="absolute inset-0 bg-linear-to-r from-slate-950/95 via-blue-950/85 to-blue-900/40" />
+                    <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-8">
+                        <KeyFact icon={Layers} value="3 cycles" label="Maternelle à collège" />
+                        <KeyFact icon={Languages} value="FR · EN" label="Enseignement bilingue" />
+                        <KeyFact icon={Star} value="3 valeurs" label="Discipline, travail, réussite" />
+                    </dl>
+                </div>
 
+                {/* ACTUALITÉS À LA UNE */}
+                <div
+                    className="relative animate-rise [animation-delay:150ms]"
+                    onMouseEnter={() => setPaused(true)}
+                    onMouseLeave={() => setPaused(false)}
+                    onFocus={() => setPaused(true)}
+                    onBlur={() => setPaused(false)}
+                >
+                    <div aria-hidden="true" className="absolute -bottom-4 -right-4 h-2/3 w-2/3 rounded-[2rem] bg-sun-400" />
+                    <div aria-hidden="true" className="absolute -left-4 -top-4 h-1/3 w-1/3 rounded-[2rem] bg-green-500/90" />
 
-                                {/* PETITES FORMES */}
-                                <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-blue-400/10 blur-3xl" />
+                    <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-blue-950 shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]">
+                        {news.length > 0 ? (
+                            news.map((item, index) => (
+                                <article
+                                    key={item.id}
+                                    inert={index !== current}
+                                    aria-hidden={index !== current}
+                                    className={`absolute inset-0 transition-opacity duration-700 ${
+                                        index === current ? "opacity-100" : "pointer-events-none opacity-0"
+                                    }`}
+                                >
+                                    {item.image ? (
+                                        <img
+                                            src={item.image}
+                                            alt=""
+                                            loading={index === 0 ? "eager" : "lazy"}
+                                            fetchPriority={index === 0 ? "high" : "auto"}
+                                            className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[7000ms] ease-out ${
+                                                index === current ? "scale-105" : "scale-100"
+                                            }`}
+                                        />
+                                    ) : (
+                                        <div className="dot-grid absolute inset-0 bg-blue-900" />
+                                    )}
 
-                                <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-indigo-300/10 blur-3xl" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-blue-950 via-blue-950/55 to-transparent" />
 
-
-                                {/* CONTENU */}
-                                <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-
-                                    <div className="max-w-3xl text-white">
-
-                                        {/* CATÉGORIE */}
-                                        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
-
-                                            <Calendar
-                                                size={
-                                                    17
-                                                }
-                                            />
-
-                                            {
-                                                event.category
-                                            }
-
-                                        </div>
-
-
-                                        {/* TITRE */}
-                                        <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-
-                                            {
-                                                event.title
-                                            }
-
-                                        </h1>
-
-
-                                        {/* DESCRIPTION */}
-                                        <p className="mb-6 max-w-2xl text-lg leading-relaxed text-blue-50 sm:text-xl">
-
-                                            {
-                                                event.description
-                                            }
-
+                                    <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
+                                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
+                                            <span className="font-semibold text-sun-300">{item.category}</span>
+                                            {item.date && <span>{item.date}</span>}
                                         </p>
-
-
-                                        {/* DATE */}
-                                        {event.date && (
-                                            <div className="mb-8 flex items-center gap-2 text-sm font-medium text-blue-100">
-
-                                                <Calendar
-                                                    size={
-                                                        18
-                                                    }
-                                                />
-
-                                                Publié le{" "}
-                                                {
-                                                    event.date
-                                                }
-
-                                            </div>
+                                        <h2 className="mt-3 line-clamp-3 text-2xl leading-tight sm:text-3xl">
+                                            {item.title}
+                                        </h2>
+                                        {item.excerpt && (
+                                            <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/80 sm:text-base">
+                                                {item.excerpt}
+                                            </p>
                                         )}
-
-
-                                        {/* CTA */}
                                         <Link
-                                            href={`/actualites/${event.slug}`}
-                                            className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-blue-700 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:gap-3 hover:bg-blue-50"
+                                            href={`/actualites/${item.slug}`}
+                                            className="group mt-5 inline-flex items-center gap-2 font-semibold text-white"
                                         >
-                                            Lire
-                                            l'actualité
-
-                                            <ArrowRight
-                                                size={
-                                                    20
-                                                }
+                                            Lire l'actualité
+                                            <ArrowUpRight
+                                                size={18}
+                                                className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                                             />
                                         </Link>
-
                                     </div>
-
-                                </div>
-
-                            </div>
-                        )
-                    )
-                ) : (
-
-                    /* =================================================
-                        HERO DE SECOURS
-                    ================================================== */
-
-                    <div className="absolute inset-0 bg-linear-to-br from-blue-800 via-blue-700 to-indigo-700">
-
-                        <div className="absolute -left-20 top-10 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
-
-                        <div className="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-indigo-300/20 blur-3xl" />
-
-                        <div className="relative mx-auto flex h-full max-w-7xl items-center px-4 sm:px-6 lg:px-8">
-
-                            <div className="max-w-3xl text-white">
-
-                                <p className="mb-4 font-semibold uppercase tracking-wide text-blue-100">
-                                    Discipline - Travail - Réussite
-                                </p>
-
-                                <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
-
-                                    Complexe Scolaire Bilingue
-
-                                    <span className="block text-blue-200">
-                                        E.M.G.E.
-                                    </span>
-
-                                </h1>
-
-                                <p className="mb-8 max-w-2xl text-lg leading-relaxed text-blue-100 sm:text-xl">
-
-                                    Bienvenue sur
-                                    le site
-                                    officiel de
-                                    notre
-                                    établissement,
-                                    un
-                                    environnement
-                                    dédié à
-                                    l'éducation,
-                                    à
-                                    l'épanouissement
-                                    et à la
-                                    réussite des
-                                    élèves.
-
-                                </p>
-
-                                <div className="flex flex-col gap-4 sm:flex-row">
-
-                                    <Link
-                                        href="/cycles"
-                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-blue-700 transition-all hover:-translate-y-1 hover:bg-blue-50"
-                                    >
-                                        Découvrir
-                                        nos cycles
-
-                                        <ArrowRight
-                                            size={
-                                                19
-                                            }
-                                        />
-                                    </Link>
-
-                                    <Link
-                                        href="/visite"
-                                        className="inline-flex items-center justify-center rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all hover:bg-white/10"
-                                    >
-                                        Planifier
-                                        une visite
-                                    </Link>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-                )}
-
-
-                {/* =====================================================
-                    FLÈCHES
-                ====================================================== */}
-
-                {events.length > 1 && (
-                    <>
-                        <button
-                            type="button"
-                            onClick={
-                                previousEvent
-                            }
-                            aria-label="Actualité précédente"
-                            className="absolute left-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-md transition-all hover:scale-110 hover:bg-white hover:text-blue-700 sm:left-6 sm:h-12 sm:w-12 lg:left-8"
-                        >
-                            <ArrowLeft
-                                size={24}
-                            />
-                        </button>
-
-
-                        <button
-                            type="button"
-                            onClick={
-                                nextEvent
-                            }
-                            aria-label="Actualité suivante"
-                            className="absolute right-3 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/20 text-white backdrop-blur-md transition-all hover:scale-110 hover:bg-white hover:text-blue-700 sm:right-6 sm:h-12 sm:w-12 lg:right-8"
-                        >
-                            <ArrowRight
-                                size={24}
-                            />
-                        </button>
-                    </>
-                )}
-
-
-                {/* =====================================================
-                    INDICATEURS
-                ====================================================== */}
-
-                {events.length > 1 && (
-                    <div className="absolute bottom-7 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/10 bg-black/10 px-3 py-2 backdrop-blur-sm">
-
-                        {events.map(
-                            (event, index) => (
-                                <button
-                                    key={
-                                        event.id
-                                    }
-                                    type="button"
-                                    onClick={() =>
-                                        setCurrentEvent(
-                                            index
-                                        )
-                                    }
-                                    aria-label={`Afficher ${event.title}`}
-                                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                                        index ===
-                                        currentEvent
-                                            ? "w-8 bg-white"
-                                            : "w-2.5 bg-white/40 hover:bg-white/70"
-                                    }`}
+                                </article>
+                            ))
+                        ) : (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center bg-white p-10 text-center">
+                                <img
+                                    src="/images/logo-emge.png"
+                                    alt="Logo du Complexe Scolaire Bilingue E.M.G.E."
+                                    width="256"
+                                    height="256"
+                                    className="w-52 sm:w-64"
                                 />
-                            )
+                                <p className="mt-6 font-display text-2xl italic text-green-700">
+                                    Le choix de la différence
+                                </p>
+                            </div>
                         )}
 
+                        {news.length > 1 && (
+                            <div className="absolute left-6 top-7 flex gap-1.5 sm:left-8">
+                                {news.map((item, index) => (
+                                    <button
+                                        key={item.id}
+                                        type="button"
+                                        onClick={() => setCurrent(index)}
+                                        aria-label={`Afficher : ${item.title}`}
+                                        aria-current={index === current}
+                                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                                            index === current ? "w-8 bg-sun-400" : "w-4 bg-white/40 hover:bg-white/70"
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        )}
+
+                        {news.length > 1 && (
+                            <div className="absolute right-5 top-5 flex items-center gap-2">
+                                <CarouselButton label="Actualité précédente" onClick={() => go(-1)}>
+                                    <ArrowLeft size={18} />
+                                </CarouselButton>
+                                <CarouselButton label="Actualité suivante" onClick={() => go(1)}>
+                                    <ArrowRight size={18} />
+                                </CarouselButton>
+                            </div>
+                        )}
                     </div>
-                )}
 
+                </div>
             </div>
-
         </section>
+    );
+}
+
+function KeyFact({ icon: Icon, value, label }) {
+    return (
+        <div>
+            <dt className="sr-only">{label}</dt>
+            <dd>
+                <Icon size={18} className="text-green-600" />
+                <p className="mt-2 font-display text-xl font-semibold text-blue-950 sm:text-2xl">{value}</p>
+                <p className="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">{label}</p>
+            </dd>
+        </div>
+    );
+}
+
+function CarouselButton({ label, onClick, children }) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            aria-label={label}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-white ring-1 ring-inset ring-white/25 backdrop-blur-md transition-colors hover:bg-white hover:text-blue-800"
+        >
+            {children}
+        </button>
     );
 }

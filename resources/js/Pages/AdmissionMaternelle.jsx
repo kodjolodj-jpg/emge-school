@@ -131,7 +131,7 @@ export default function AdmissionsMaternelle() {
         <div className="bg-white">
 
             {/* HERO */}
-            <section className="relative overflow-hidden bg-linear-to-br from-blue-700 via-blue-600 to-blue-500 text-white">
+            <section className="relative overflow-hidden bg-linear-to-br from-blue-900 via-blue-800 to-blue-700 text-white">
                 <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
                 <div className="absolute -right-16 bottom-0 h-80 w-80 rounded-full bg-blue-300/20 blur-3xl" />
 
@@ -139,14 +139,8 @@ export default function AdmissionsMaternelle() {
                     <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
 
                         <div>
-                            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
-                                <Baby size={20} />
-                                <span className="font-semibold">
-                                    Admissions — Préscolaire
-                                </span>
-                            </div>
 
-                            <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                            <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
                                 Offrez à votre enfant
                                 <span className="block text-blue-100">
                                     un excellent départ
@@ -215,11 +209,8 @@ export default function AdmissionsMaternelle() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
-                        <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                            Tarifs
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Frais et services
                         </h2>
                     </div>
@@ -263,15 +254,12 @@ export default function AdmissionsMaternelle() {
 
 
             {/* PROCESSUS */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-14 text-center">
-                        <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                            Procédure
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Comment se déroule l'admission ?
                         </h2>
 
@@ -320,11 +308,8 @@ export default function AdmissionsMaternelle() {
 
                         {/* Documents */}
                         <div>
-                            <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                                Dossier
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Documents requis
                             </h2>
 
@@ -354,11 +339,8 @@ export default function AdmissionsMaternelle() {
 
                         {/* Inclus */}
                         <div>
-                            <span className="mb-3 inline-block rounded-full bg-blue-100 px-4 py-2 text-sm font-semibold text-blue-700">
-                                Expérience scolaire
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Ce que comprend l'accompagnement
                             </h2>
 
@@ -404,7 +386,7 @@ export default function AdmissionsMaternelle() {
                 <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Pourquoi choisir notre maternelle ?
                         </h2>
 
@@ -516,7 +498,7 @@ export default function AdmissionsMaternelle() {
 
 
             {/* CTA FINAL */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
                     <div className="relative overflow-hidden rounded-3xl bg-blue-700 p-8 text-center text-white shadow-xl lg:p-14">
@@ -526,7 +508,7 @@ export default function AdmissionsMaternelle() {
 
                         <div className="relative">
 
-                            <h2 className="mb-4 text-3xl font-bold lg:text-4xl">
+                            <h2 className="mb-4 text-3xl lg:text-4xl">
                                 Prêt à commencer l'inscription ?
                             </h2>
 

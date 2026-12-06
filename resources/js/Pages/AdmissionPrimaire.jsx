@@ -133,7 +133,7 @@ export default function AdmissionsPrimaire() {
         <div className="bg-white">
 
             {/* ================= HERO ================= */}
-            <section className="relative overflow-hidden bg-linear-to-br from-green-700 via-green-600 to-emerald-500 text-white">
+            <section className="relative overflow-hidden bg-linear-to-br from-green-900 via-green-800 to-green-700 text-white">
 
                 {/* Décoration arrière-plan */}
                 <div className="absolute -left-20 top-10 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
@@ -146,15 +146,8 @@ export default function AdmissionsPrimaire() {
                         {/* Texte */}
                         <div>
 
-                            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 backdrop-blur-sm">
-                                <BookOpen size={20} />
 
-                                <span className="font-semibold">
-                                    Admissions — Cycle Primaire
-                                </span>
-                            </div>
-
-                            <h1 className="mb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+                            <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
                                 Construire aujourd'hui
 
                                 <span className="block text-green-100">
@@ -281,11 +274,8 @@ export default function AdmissionsPrimaire() {
 
                     <div className="mb-12 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
-                            Tarifs
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Frais et services
                         </h2>
 
@@ -337,17 +327,14 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= PROCESSUS ================= */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-14 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
-                            Procédure
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Les étapes de l'admission
                         </h2>
 
@@ -401,11 +388,8 @@ export default function AdmissionsPrimaire() {
                         {/* DOCUMENTS */}
                         <div>
 
-                            <span className="mb-3 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
-                                Dossier d'admission
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Documents requis
                             </h2>
 
@@ -441,11 +425,8 @@ export default function AdmissionsPrimaire() {
                         {/* ACCOMPAGNEMENT */}
                         <div>
 
-                            <span className="mb-3 inline-block rounded-full bg-green-100 px-4 py-2 text-sm font-semibold text-green-700">
-                                Vie scolaire
-                            </span>
 
-                            <h2 className="mb-6 text-3xl font-bold text-gray-900">
+                            <h2 className="mb-6 text-3xl text-blue-950">
                                 Un parcours scolaire complet
                             </h2>
 
@@ -496,11 +477,8 @@ export default function AdmissionsPrimaire() {
 
                     <div className="mb-12 text-center">
 
-                        <span className="mb-3 inline-block rounded-full bg-white px-4 py-2 text-sm font-semibold text-green-700 shadow-sm">
-                            Notre primaire
-                        </span>
 
-                        <h2 className="mb-4 text-4xl font-bold text-gray-900">
+                        <h2 className="mb-4 text-4xl text-blue-950">
                             Pourquoi choisir notre cycle primaire ?
                         </h2>
 
@@ -626,7 +604,7 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= CTA FINAL ================= */}
-            <section className="bg-gray-50 py-20">
+            <section className="bg-paper py-20">
 
                 <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
 
@@ -643,7 +621,7 @@ export default function AdmissionsPrimaire() {
                                 size={45}
                             />
 
-                            <h2 className="mb-4 text-3xl font-bold lg:text-4xl">
+                            <h2 className="mb-4 text-3xl lg:text-4xl">
                                 Préparez la prochaine étape
                                 du parcours de votre enfant
                             </h2>

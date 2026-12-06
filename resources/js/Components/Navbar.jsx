@@ -1,885 +1,389 @@
 import {
+    ArrowRight,
+    Baby,
+    BookOpen,
     Calendar,
     ChevronDown,
     GraduationCap,
     Menu,
+    Phone,
     UserPlus,
     X,
 } from "lucide-react";
 
-import {
-    Link,
-    usePage,
-} from "@inertiajs/react";
+import { Link, router, usePage } from "@inertiajs/react";
+import { useEffect, useRef, useState } from "react";
 
-import {
-    useEffect,
-    useState,
-} from "react";
+/* =========================================================
+   STRUCTURE DE LA NAVIGATION
+   ========================================================= */
 
+const ADMISSIONS = [
+    {
+        label: "Maternelle",
+        href: "/admissions/maternelle",
+        description: "Premiers apprentissages et éveil",
+        icon: Baby,
+    },
+    {
+        label: "Primaire",
+        href: "/admissions/primaire",
+        description: "Les fondamentaux, en français et en anglais",
+        icon: BookOpen,
+    },
+    {
+        label: "Collège",
+        href: "/admissions/college",
+        description: "Vers le BEPC avec méthode et rigueur",
+        icon: GraduationCap,
+    },
+];
+
+const LINKS = [
+    { label: "Accueil", href: "/" },
+    { label: "Nos cycles", href: "/cycles" },
+    { label: "Admissions", children: ADMISSIONS },
+    { label: "Actualités", href: "/actualites" },
+    { label: "Événements", href: "/evenements" },
+    { label: "Médias", href: "/medias" },
+    { label: "Contact", href: "/contact" },
+];
 
 export default function Navbar() {
+    const { url, props } = usePage();
+    const settings = props.settings ?? {};
 
-    const {
-        url,
-        props,
-    } = usePage();
-
-
-    const settings =
-        props.settings ?? {};
-
-
-    const [
-        isMenuOpen,
-        setIsMenuOpen,
-    ] = useState(false);
-
-
-    const [
-        isAdmissionsOpen,
-        setIsAdmissionsOpen,
-    ] = useState(false);
-
-
-    /* =========================================================
-       FERMETURE DES MENUS
-       ========================================================= */
-
-    useEffect(() => {
-        const onKeyDown = (e) => {
-            if (e.key === "Escape") {
-                setIsMenuOpen(false);
-                setIsAdmissionsOpen(false);
-            }
-        };
-
-        document.addEventListener("keydown", onKeyDown);
-
-        return () =>
-            document.removeEventListener("keydown", onKeyDown);
-    }, []);
-
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isAdmissionsOpen, setIsAdmissionsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const dropdownRef = useRef(null);
 
     const closeMenus = () => {
-
         setIsMenuOpen(false);
-
         setIsAdmissionsOpen(false);
     };
 
+    /* Ombre et header compact après défilement */
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 12);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
 
-    /* =========================================================
-       ADMISSIONS
-       ========================================================= */
+    /* Échap, clic extérieur et changement de page ferment les menus */
+    useEffect(() => {
+        const onKeyDown = (e) => e.key === "Escape" && closeMenus();
+        const onClick = (e) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+                setIsAdmissionsOpen(false);
+            }
+        };
+        const off = router.on("navigate", closeMenus);
 
-    const admissions = [
-        {
-            label: "Maternelle",
-            href: "/admissions/maternelle",
-        },
-        {
-            label: "Primaire",
-            href: "/admissions/primaire",
-        },
-        {
-            label: "Collège",
-            href: "/admissions/college",
-        },
-    ];
+        document.addEventListener("keydown", onKeyDown);
+        document.addEventListener("mousedown", onClick);
 
+        return () => {
+            document.removeEventListener("keydown", onKeyDown);
+            document.removeEventListener("mousedown", onClick);
+            off?.();
+        };
+    }, []);
 
-    /* =========================================================
-       DÉTECTION DE LA PAGE ACTIVE
-       ========================================================= */
+    /* Pas de défilement de la page derrière le menu mobile */
+    useEffect(() => {
+        document.body.style.overflow = isMenuOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isMenuOpen]);
 
-    const isActive = (
-        href
-    ) => {
+    const path = url.split("?")[0];
+    const isActive = (href) => (href === "/" ? path === "/" : path.startsWith(href));
+    const admissionsActive = path.startsWith("/admissions");
 
-        if (href === "/") {
-
-            return url === "/";
-        }
-
-
-        return url.startsWith(
-            href
-        );
-    };
-
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.png";
+    const shortName = settings.school_short_name || "E.M.G.E.";
 
     return (
+        <header
+            className={`sticky top-0 z-50 bg-white/90 backdrop-blur-xl transition-shadow duration-300 ${
+                scrolled ? "shadow-[0_8px_30px_-12px_rgba(18,23,58,0.25)]" : ""
+            }`}
+        >
+            <div className="brand-stripe h-1 w-full" />
 
-        <header className="sticky top-0 z-50 border-b border-blue-100 bg-white/95 shadow-md backdrop-blur-xl">
+            {/* BANDEAU D'INFORMATIONS (grand écran) */}
+            <div
+                className={`hidden overflow-hidden border-b border-slate-100 bg-paper text-xs text-slate-600 transition-all duration-300 lg:block ${
+                    scrolled ? "max-h-0 border-transparent" : "max-h-10"
+                }`}
+            >
+                <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-8">
+                    <p className="font-medium italic text-green-700">Le choix de la différence</p>
 
-            <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-
-
-                {/* =====================================================
-                    LOGO / IDENTITÉ
-                    ===================================================== */}
-
-                <Link
-                    href="/"
-                    onClick={closeMenus}
-                    className="group flex min-w-0 items-center gap-2 sm:gap-3"
-                >
-
-                    {settings.logo ? (
-
-                        <img
-                            src={`/storage/${settings.logo}`}
-                            alt={settings.school_name}
-                            className="
-                h-16
-                w-auto
-                max-w-65
-                object-contain
-                object-left
-                sm:h-20
-                sm:max-w-[320px]
-                lg:h-22.5
-                lg:max-w-400px
-            "
-                        />
-
-                    ) : (
-
-                        <span className="text-xl font-bold text-blue-900">
-                            {settings?.school_short_name}
-                        </span>
-
-                    )}
-
-
-                    {/* IDENTITÉ DE L'ÉCOLE */}
-
-                    <div className="min-w-0">
-
-                        <p
-                            className="
-                                max-w-220px
-                                truncate
-                                text-sm
-                                font-extrabold
-                                leading-tight
-                                text-blue-700
-                                transition-colors
-                                duration-200
-                                group-hover:text-blue-800
-                                sm:max-w-280px
-                                sm:text-base
-                                lg:max-w-310px
-                            "
-                        >
-                            {
-                                settings.school_name ||
-                                "Complexe Scolaire Bilingue EMGE"
-                            }
-                        </p>
-
-
-                        <p
-                            className="
-                                mt-0.5
-                                hidden
-                                max-w-70
-                                truncate
-                                text-xs
-                                font-medium
-                                text-slate-500
-                                sm:block
-                            "
-                        >
-                            {
-                                settings.slogan ||
-                                "Discipline - Travail - Réussite"
-                            }
-                        </p>
-
-                    </div>
-
-                </Link>
-
-
-                {/* =====================================================
-                    NAVIGATION DESKTOP
-                    ===================================================== */}
-
-                <nav className="hidden items-center gap-1 lg:flex">
-
-
-                    {/* ACCUEIL */}
-
-                    <NavLink
-                        href="/"
-                        active={
-                            isActive("/")
-                        }
-                    >
-
-                        Accueil
-
-                    </NavLink>
-
-
-                    {/* NOS CYCLES */}
-
-                    <NavLink
-                        href="/cycles"
-                        active={
-                            isActive(
-                                "/cycles"
-                            )
-                        }
-                    >
-
-                        Nos Cycles
-
-                    </NavLink>
-
-
-                    {/* =================================================
-                        ADMISSIONS
-                        ================================================= */}
-
-                    <div className="relative">
-
-                        <button
-                            type="button"
-                            aria-expanded={isAdmissionsOpen}
-                            aria-haspopup="true"
-                            onClick={() =>
-                                setIsAdmissionsOpen(
-                                    !isAdmissionsOpen
-                                )
-                            }
-                            className={`flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${url.startsWith(
-                                "/admissions"
-                            )
-                                ? "bg-blue-600 text-white shadow-sm"
-                                : "text-slate-700 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700"
-                                }`}
-                        >
-
-                            Admissions
-
-
-                            <ChevronDown
-                                size={15}
-                                className={`transition-transform duration-200 ${isAdmissionsOpen
-                                    ? "rotate-180"
-                                    : ""
-                                    }`}
-                            />
-
-                        </button>
-
-
-                        {isAdmissionsOpen && (
-
-                            <Dropdown>
-
-                                {admissions.map(
-                                    (item) => (
-
-                                        <Link
-                                            key={
-                                                item.label
-                                            }
-                                            href={
-                                                item.href
-                                            }
-                                            onClick={
-                                                closeMenus
-                                            }
-                                            className="block rounded-xl px-4 py-3 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-blue-50 hover:pl-5 hover:text-blue-700"
-                                        >
-
-                                            {
-                                                item.label
-                                            }
-
-                                        </Link>
-
-                                    )
-                                )}
-
-                            </Dropdown>
-
+                    <div className="flex items-center gap-6">
+                        {settings.phone && (
+                            <a
+                                href={`tel:${String(settings.phone).replace(/[^\d+]/g, "")}`}
+                                className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700"
+                            >
+                                <Phone size={13} />
+                                {settings.phone}
+                            </a>
                         )}
-
+                        <Link href="/visite" className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
+                            <Calendar size={13} />
+                            Visiter l'établissement
+                        </Link>
                     </div>
-
-
-                    {/* ACTUALITÉS */}
-
-                    <NavLink
-                        href="/actualites"
-                        active={
-                            isActive(
-                                "/actualites"
-                            )
-                        }
-                    >
-
-                        Actualités
-
-                    </NavLink>
-
-
-                    <NavLink
-                        href="/evenements"
-                        active={
-                            isActive(
-                                "/evenements"
-                            )
-                        }
-                    >
-
-                        Événements
-
-                    </NavLink>
-
-
-                    {/* MÉDIAS */}
-
-                    <NavLink
-                        href="/medias"
-                        active={
-                            isActive(
-                                "/medias"
-                            )
-                        }
-                    >
-
-                        Médias
-
-                    </NavLink>
-
-
-                    <NavLink
-                        href="/contact"
-                        active={
-                            isActive(
-                                "/contact"
-                            )
-                        }
-                    >
-
-                        Contact
-
-                    </NavLink>
-
-                </nav>
-
-
-                {/* =====================================================
-                    CTA DESKTOP
-                    ===================================================== */}
-
-                <div className="hidden items-center gap-2 lg:flex">
-
-
-                    {/* PRENDRE RDV — VERT */}
-
-                    <Link
-                        href="/visite"
-                        onClick={
-                            closeMenus
-                        }
-                        className="
-                            inline-flex
-                            items-center
-                            gap-2
-                            rounded-xl
-                            bg-linear-to-r
-                            from-emerald-500
-                            to-green-600
-                            px-4
-                            py-2.5
-                            text-sm
-                            font-bold
-                            text-white
-                            shadow-md
-                            transition-all
-                            duration-200
-                            hover:-translate-y-0.5
-                            hover:from-emerald-600
-                            hover:to-green-700
-                            hover:shadow-lg
-                            active:translate-y-0
-                        "
-                    >
-
-                        <Calendar
-                            size={17}
-                        />
-
-                        Prendre RDV
-
-                    </Link>
-
-
-                    {/* PRÉINSCRIPTION — BLEU */}
-
-                    <Link
-                        href="/preinscription"
-                        onClick={
-                            closeMenus
-                        }
-                        className="
-                            inline-flex
-                            items-center
-                            gap-2
-                            rounded-xl
-                            bg-linear-to-r
-                            from-blue-600
-                            to-blue-700
-                            px-4
-                            py-2.5
-                            text-sm
-                            font-bold
-                            text-white
-                            shadow-md
-                            transition-all
-                            duration-200
-                            hover:-translate-y-0.5
-                            hover:from-blue-700
-                            hover:to-blue-800
-                            hover:shadow-lg
-                            active:translate-y-0
-                        "
-                    >
-
-                        <UserPlus
-                            size={17}
-                        />
-
-                        Préinscription
-
-                    </Link>
-
                 </div>
-
-
-                {/* =====================================================
-                    BOUTON MENU MOBILE
-                    ===================================================== */}
-
-                <button
-                    type="button"
-                    onClick={() =>
-                        setIsMenuOpen(
-                            !isMenuOpen
-                        )
-                    }
-                    className="rounded-xl bg-blue-50 p-2.5 text-blue-700 transition-all duration-200 hover:bg-blue-100 hover:text-blue-800 lg:hidden"
-                    aria-expanded={isMenuOpen}
-                    aria-label={
-                        isMenuOpen
-                            ? "Fermer le menu"
-                            : "Ouvrir le menu"
-                    }
-                >
-
-                    {isMenuOpen ? (
-
-                        <X
-                            size={24}
-                        />
-
-                    ) : (
-
-                        <Menu
-                            size={24}
-                        />
-
-                    )}
-
-                </button>
-
             </div>
 
+            <div
+                className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+                    scrolled ? "py-2" : "py-3"
+                }`}
+            >
+                {/* LOGO */}
+                <Link href="/" onClick={closeMenus} aria-label="Accueil" className="group flex min-w-0 items-center gap-3 xl:shrink-0">
+                    <img
+                        src={logo}
+                        alt=""
+                        width="64"
+                        height="64"
+                        className={`w-auto shrink-0 object-contain transition-all duration-300 ${
+                            scrolled ? "h-11" : "h-14"
+                        }`}
+                    />
 
-            {/* =========================================================
-                MENU MOBILE
-                ========================================================= */}
+                    <span className="min-w-0 leading-tight">
+                        <span className="block truncate font-display text-lg font-semibold text-blue-900 sm:text-xl">
+                            {shortName}
+                        </span>
+                        <span className="mt-0.5 block truncate text-xs font-medium text-slate-500 xl:overflow-visible">
+                            Complexe Scolaire Bilingue
+                        </span>
+                    </span>
+                </Link>
 
-            {isMenuOpen && (
-
-                <div className="border-t border-blue-100 bg-white shadow-lg lg:hidden">
-
-                    <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 sm:px-6">
-
-
-                        {/* ACCUEIL */}
-
-                        <MobileLink
-                            href="/"
-                            active={
-                                isActive("/")
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Accueil
-
-                        </MobileLink>
-
-
-                        {/* NOS CYCLES */}
-
-                        <MobileLink
-                            href="/cycles"
-                            active={
-                                isActive(
-                                    "/cycles"
-                                )
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Nos Cycles
-
-                        </MobileLink>
-
-
-                        {/* =================================================
-                            ADMISSIONS MOBILE
-                            ================================================= */}
-
-                        <div
-                            className={`overflow-hidden rounded-2xl border transition-colors ${url.startsWith(
-                                "/admissions"
-                            )
-                                ? "border-blue-200 bg-blue-50"
-                                : "border-blue-100 bg-blue-50/30"
-                                }`}
-                        >
-
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setIsAdmissionsOpen(
-                                        !isAdmissionsOpen
-                                    )
-                                }
-                                className={`flex w-full items-center justify-between px-4 py-3 font-semibold transition-colors ${url.startsWith(
-                                    "/admissions"
-                                )
-                                    ? "text-blue-700"
-                                    : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
+                {/* NAVIGATION GRAND ÉCRAN */}
+                <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 xl:flex">
+                    {LINKS.map((item) =>
+                        item.children ? (
+                            <div key={item.label} className="relative" ref={dropdownRef}>
+                                <button
+                                    type="button"
+                                    aria-expanded={isAdmissionsOpen}
+                                    aria-haspopup="true"
+                                    onClick={() => setIsAdmissionsOpen((v) => !v)}
+                                    className={`group relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-sm font-semibold 2xl:px-3 transition-colors ${
+                                        admissionsActive ? "text-blue-800" : "text-slate-600 hover:text-blue-800"
                                     }`}
-                            >
+                                >
+                                    {item.label}
+                                    <ChevronDown
+                                        size={15}
+                                        className={`transition-transform duration-200 ${isAdmissionsOpen ? "rotate-180" : ""}`}
+                                    />
+                                    <Underline active={admissionsActive} />
+                                </button>
 
-                                Admissions
-
-
-                                <ChevronDown
-                                    size={16}
-                                    className={`transition-transform duration-200 ${isAdmissionsOpen
-                                        ? "rotate-180"
-                                        : ""
-                                        }`}
-                                />
-
-                            </button>
-
-
-                            {isAdmissionsOpen && (
-
-                                <div className="border-t border-blue-100 bg-white p-2">
-
-                                    {admissions.map(
-                                        (item) => (
-
+                                <div
+                                    className={`absolute left-1/2 top-full z-50 mt-3 w-80 -translate-x-1/2 rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(18,23,58,0.35)] transition-all duration-200 ${
+                                        isAdmissionsOpen
+                                            ? "visible translate-y-0 opacity-100"
+                                            : "invisible -translate-y-1 opacity-0"
+                                    }`}
+                                >
+                                    {item.children.map((child) => {
+                                        const Icon = child.icon;
+                                        return (
                                             <Link
-                                                key={
-                                                    item.label
-                                                }
-                                                href={
-                                                    item.href
-                                                }
-                                                onClick={
-                                                    closeMenus
-                                                }
-                                                className={`block rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${url.startsWith(
-                                                    item.href
-                                                )
-                                                    ? "bg-blue-50 text-blue-700"
-                                                    : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
-                                                    }`}
+                                                key={child.href}
+                                                href={child.href}
+                                                onClick={closeMenus}
+                                                className={`group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-blue-50 ${
+                                                    isActive(child.href) ? "bg-blue-50" : ""
+                                                }`}
                                             >
-
-                                                {
-                                                    item.label
-                                                }
-
+                                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white transition-colors group-hover/item:bg-green-600">
+                                                    <Icon size={18} />
+                                                </span>
+                                                <span>
+                                                    <span className="block text-sm font-semibold text-slate-900">
+                                                        {child.label}
+                                                    </span>
+                                                    <span className="mt-0.5 block text-xs leading-snug text-slate-500">
+                                                        {child.description}
+                                                    </span>
+                                                </span>
                                             </Link>
-
-                                        )
-                                    )}
-
+                                        );
+                                    })}
                                 </div>
-
-                            )}
-
-                        </div>
-
-
-                        {/* ACTUALITÉS */}
-
-                        <MobileLink
-                            href="/actualites"
-                            active={
-                                isActive(
-                                    "/actualites"
-                                )
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Actualités
-
-                        </MobileLink>
-
-
-                        <MobileLink
-                            href="/evenements"
-                            active={
-                                isActive(
-                                    "/evenements"
-                                )
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Événements
-
-                        </MobileLink>
-
-
-                        {/* MÉDIAS */}
-
-                        <MobileLink
-                            href="/medias"
-                            active={
-                                isActive(
-                                    "/medias"
-                                )
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Médias
-
-                        </MobileLink>
-
-
-                        <MobileLink
-                            href="/contact"
-                            active={
-                                isActive(
-                                    "/contact"
-                                )
-                            }
-                            onClick={
-                                closeMenus
-                            }
-                        >
-
-                            Contact
-
-                        </MobileLink>
-
-
-                        {/* =================================================
-                            CTA MOBILE
-                            ================================================= */}
-
-                        <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2">
-
-
-                            {/* PRENDRE RDV — VERT */}
-
+                            </div>
+                        ) : (
                             <Link
-                                href="/visite"
-                                onClick={
-                                    closeMenus
-                                }
-                                className="
-                                    inline-flex
-                                    items-center
-                                    justify-center
-                                    gap-2
-                                    rounded-xl
-                                    bg-linear-to-r
-                                    from-emerald-500
-                                    to-green-600
-                                    px-4
-                                    py-3
-                                    font-bold
-                                    text-white
-                                    shadow-md
-                                    transition-all
-                                    duration-200
-                                    hover:from-emerald-600
-                                    hover:to-green-700
-                                    hover:shadow-lg
-                                "
+                                key={item.href}
+                                href={item.href}
+                                aria-current={isActive(item.href) ? "page" : undefined}
+                                className={`group relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold 2xl:px-3 transition-colors ${
+                                    isActive(item.href) ? "text-blue-800" : "text-slate-600 hover:text-blue-800"
+                                }`}
                             >
-
-                                <Calendar
-                                    size={17}
-                                />
-
-                                Prendre RDV
-
+                                {item.label}
+                                <Underline active={isActive(item.href)} />
                             </Link>
+                        )
+                    )}
+                </nav>
 
-
-                            {/* PRÉINSCRIPTION — BLEU */}
-
-                            <Link
-                                href="/preinscription"
-                                onClick={
-                                    closeMenus
-                                }
-                                className="
-                                    inline-flex
-                                    items-center
-                                    justify-center
-                                    gap-2
-                                    rounded-xl
-                                    bg-linear-to-r
-                                    from-blue-600
-                                    to-blue-700
-                                    px-4
-                                    py-3
-                                    font-bold
-                                    text-white
-                                    shadow-md
-                                    transition-all
-                                    duration-200
-                                    hover:from-blue-700
-                                    hover:to-blue-800
-                                    hover:shadow-lg
-                                "
-                            >
-
-                                <UserPlus
-                                    size={17}
-                                />
-
-                                Préinscription
-
-                            </Link>
-
-                        </div>
-
-                    </div>
-
+                {/* APPELS À L'ACTION */}
+                <div className="hidden shrink-0 items-center gap-2 xl:flex">
+                    <Link
+                        href="/visite"
+                        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
+                    >
+                        <Calendar size={16} />
+                        Prendre RDV
+                    </Link>
+                    <Link
+                        href="/preinscription"
+                        className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-800"
+                    >
+                        Préinscription
+                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                    </Link>
                 </div>
 
-            )}
+                {/* BOUTON MENU MOBILE */}
+                <button
+                    type="button"
+                    onClick={() => setIsMenuOpen((v) => !v)}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-blue-900 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 xl:hidden"
+                    aria-expanded={isMenuOpen}
+                    aria-controls="menu-mobile"
+                    aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                >
+                    {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+                </button>
+            </div>
 
+            {/* MENU MOBILE */}
+            <div
+                id="menu-mobile"
+                className={`fixed inset-x-0 bottom-0 top-[var(--header-h,4.75rem)] z-40 overflow-y-auto bg-white transition-all duration-300 xl:hidden ${
+                    isMenuOpen ? "visible opacity-100" : "invisible opacity-0"
+                }`}
+                style={{ "--header-h": scrolled ? "4.25rem" : "5.25rem" }}
+            >
+                <nav aria-label="Navigation mobile" className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
+                    <ul className="divide-y divide-slate-100">
+                        {LINKS.map((item) =>
+                            item.children ? (
+                                <li key={item.label}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setIsAdmissionsOpen((v) => !v)}
+                                        aria-expanded={isAdmissionsOpen}
+                                        className={`flex w-full items-center justify-between py-4 font-display text-2xl ${
+                                            admissionsActive ? "text-blue-800" : "text-slate-900"
+                                        }`}
+                                    >
+                                        {item.label}
+                                        <ChevronDown
+                                            size={22}
+                                            className={`text-slate-400 transition-transform ${isAdmissionsOpen ? "rotate-180" : ""}`}
+                                        />
+                                    </button>
+
+                                    <div
+                                        className={`grid transition-all duration-300 ${
+                                            isAdmissionsOpen ? "grid-rows-[1fr] pb-4" : "grid-rows-[0fr]"
+                                        }`}
+                                    >
+                                        <div className="overflow-hidden">
+                                            {item.children.map((child) => {
+                                                const Icon = child.icon;
+                                                return (
+                                                    <Link
+                                                        key={child.href}
+                                                        href={child.href}
+                                                        onClick={closeMenus}
+                                                        className={`flex items-center gap-3 rounded-xl px-3 py-3 ${
+                                                            isActive(child.href) ? "bg-blue-50 text-blue-800" : "text-slate-700"
+                                                        }`}
+                                                    >
+                                                        <Icon size={18} className="text-green-600" />
+                                                        <span className="font-semibold">{child.label}</span>
+                                                    </Link>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+                                </li>
+                            ) : (
+                                <li key={item.href}>
+                                    <Link
+                                        href={item.href}
+                                        onClick={closeMenus}
+                                        aria-current={isActive(item.href) ? "page" : undefined}
+                                        className={`flex items-center justify-between py-4 font-display text-2xl ${
+                                            isActive(item.href) ? "text-blue-800" : "text-slate-900"
+                                        }`}
+                                    >
+                                        {item.label}
+                                        {isActive(item.href) && <span className="h-2 w-2 rounded-full bg-green-500" />}
+                                    </Link>
+                                </li>
+                            )
+                        )}
+                    </ul>
+
+                    <div className="mt-8 grid gap-3 sm:grid-cols-2">
+                        <Link
+                            href="/visite"
+                            onClick={closeMenus}
+                            className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200"
+                        >
+                            <Calendar size={18} />
+                            Prendre RDV
+                        </Link>
+                        <Link
+                            href="/preinscription"
+                            onClick={closeMenus}
+                            className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-5 py-3.5 font-semibold text-white"
+                        >
+                            <UserPlus size={18} />
+                            Préinscription
+                        </Link>
+                    </div>
+
+                    {settings.phone && (
+                        <a
+                            href={`tel:${String(settings.phone).replace(/[^\d+]/g, "")}`}
+                            className="mt-6 flex items-center justify-center gap-2 text-sm font-medium text-slate-500"
+                        >
+                            <Phone size={15} />
+                            {settings.phone}
+                        </a>
+                    )}
+                </nav>
+            </div>
         </header>
     );
 }
 
-
-/* =============================================================
-   LIEN NAVIGATION DESKTOP
-   ============================================================= */
-
-function NavLink({
-    href,
-    active,
-    children,
-}) {
-
+/* Soulignement animé du lien actif */
+function Underline({ active }) {
     return (
-
-        <Link
-            href={href}
-            className={`rounded-xl px-3 py-2 text-sm font-semibold transition-all duration-200 ${active
-                ? "bg-blue-600 text-white shadow-sm"
-                : "text-slate-700 hover:-translate-y-0.5 hover:bg-blue-50 hover:text-blue-700"
-                }`}
-        >
-
-            {children}
-
-        </Link>
-
-    );
-}
-
-
-/* =============================================================
-   LIEN NAVIGATION MOBILE
-   ============================================================= */
-
-function MobileLink({
-    href,
-    active,
-    onClick,
-    children,
-}) {
-
-    return (
-
-        <Link
-            href={href}
-            onClick={onClick}
-            className={`block rounded-xl px-4 py-3 font-semibold transition-all duration-200 ${active
-                ? "bg-blue-600 text-white shadow-sm"
-                : "text-slate-700 hover:bg-blue-50 hover:text-blue-700"
-                }`}
-        >
-
-            {children}
-
-        </Link>
-
-    );
-}
-
-
-/* =============================================================
-   MENU DÉROULANT
-   ============================================================= */
-
-function Dropdown({
-    children,
-}) {
-
-    return (
-
-        <div className="absolute left-0 top-full z-50 mt-3 w-56 rounded-2xl border border-blue-100 bg-white p-2 shadow-2xl">
-
-            <div className="absolute -top-2 left-6 h-4 w-4 rotate-45 border-l border-t border-blue-100 bg-white" />
-
-
-            <div className="relative">
-
-                {children}
-
-            </div>
-
-        </div>
-
+        <span
+            aria-hidden="true"
+            className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-left rounded-full bg-green-500 transition-transform duration-300 ${
+                active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
+            }`}
+        />
     );
 }
