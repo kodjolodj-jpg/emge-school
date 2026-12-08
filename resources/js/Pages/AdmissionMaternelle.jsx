@@ -1,8 +1,4 @@
 import {
-    Baby,
-    FileText,
-    WalletCards,
-    Utensils,
     Clock,
     CheckCircle,
     ArrowRight,
@@ -13,50 +9,12 @@ import {
     BookOpen,
     Heart,
     BadgeCheck,
-    Shirt,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import FeesGrid from "../Components/FeesGrid";
 
 export default function AdmissionsMaternelle() {
-    const fees = [
-        {
-            title: "Scolarité annuelle",
-            amount: "105 000 FCFA",
-            description: "Possibilité de paiement en trois tranches.",
-            icon: WalletCards,
-        },
-        {
-            title: "Cantine",
-            amount: "650 FCFA / jour",
-            description: "Service de restauration scolaire.",
-            icon: Utensils,
-        },
-        {
-            title: "Garderie",
-            amount: "25 000 FCFA / mois",
-            description: "Assurée de 14H00 à 18H00.",
-            icon: Baby,
-        },
-        {
-            title: "Frais de badge",
-            amount: "1 000 FCFA",
-            description: "Payable au moment de l'inscription.",
-            icon: BadgeCheck,
-        },
-        {
-            title: "Frais de Lacoste",
-            amount: "3 500 FCFA",
-            description: "Complément de la tenue scolaire.",
-            icon: Shirt,
-        },
-        {
-            title: "APE",
-            amount: "2 000 FCFA",
-            description: "Cotisation Association des Parents d'Elèves(APE).",
-            icon: FileText,
-        },
-    ];
 
     const steps = [
         {
@@ -215,39 +173,7 @@ export default function AdmissionsMaternelle() {
                         </h2>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-                        {fees.map((fee) => {
-                            const Icon = fee.icon;
-
-                            return (
-                                <div
-                                    key={fee.title}
-                                    className="card-lift overflow-hidden [--accent:var(--color-blue-600)] group rounded-2xl border border-gray-200 bg-white p-6"
-                                >
-                                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-100 transition-transform group-hover:scale-110">
-                                        <Icon
-                                            className="text-blue-600"
-                                            size={26}
-                                        />
-                                    </div>
-
-                                    <h3 className="mb-3 text-lg font-bold text-gray-900">
-                                        {fee.title}
-                                    </h3>
-
-                                    <p className="mb-3 text-2xl font-extrabold text-blue-700">
-                                        {fee.amount}
-                                    </p>
-
-                                    <p className="text-sm leading-relaxed text-gray-600">
-                                        {fee.description}
-                                    </p>
-                                </div>
-                            );
-                        })}
-
-                    </div>
+                    <FeesGrid cycle="maternelle" theme="blue" />
 
                 </div>
             </section>

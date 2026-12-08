@@ -15,10 +15,14 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import { useTarifs } from "../lib/tarifs";
 import PageHero from "../Components/PageHero";
 
 export default function Cycles() {
-    const cycles = [
+    /* Horaires publiés dans Admin > Tarifs */
+    const tarifs = useTarifs();
+
+    const baseCycles = [
         {
             id: "maternelle",
             icon: Baby,
@@ -28,11 +32,6 @@ export default function Cycles() {
                 "La maternelle constitue la première étape du parcours scolaire. Elle favorise l'éveil, la socialisation, l'autonomie et les premiers apprentissages.",
             color: "bg-blue-50",
             iconColor: "text-blue-500",
-            schedule: [
-                "Ouverture des portes : 6h30",
-                "Lundi au jeudi : 8h00 - 14h00",
-                "Vendredi : 8h00 - 11h30"
-            ],
             points: [
                 "Éveil et apprentissage progressif",
                 "Développement du langage",
@@ -77,11 +76,6 @@ export default function Cycles() {
                 "Le cycle primaire permet de consolider les apprentissages fondamentaux et de développer progressivement l'autonomie, la curiosité et le raisonnement.",
             color: "bg-blue-100",
             iconColor: "text-blue-600",
-            schedule: [
-                "Ouverture des portes : 6h30",
-                "Lundi au jeudi : 7h30 - 14h00",
-                "Vendredi : 7h30 - 13h00"
-            ],
             points: [
                 "Maîtrise de la lecture et de l'écriture",
                 "Consolidation des mathématiques",
@@ -126,11 +120,6 @@ export default function Cycles() {
                 "Le collège accompagne les élèves dans une étape essentielle de leur formation en développant leurs connaissances, leur autonomie et leur préparation à la poursuite de leurs études",
             color: "bg-blue-50",
             iconColor: "text-blue-700",
-            schedule: [
-                "Ouverture des portes : 6h30",
-                "Lundi au jeudi : 7h00 - 14h30",
-                "Vendredi : 7h00 - 14h30"
-            ],
             points: [
                 "Approfondissement des connaissances",
                 "Préparation aux examens",
@@ -166,6 +155,11 @@ export default function Cycles() {
             ],
         },
     ];
+
+    const cycles = baseCycles.map((cycle) => ({
+        ...cycle,
+        schedule: tarifs.cycles?.[cycle.id]?.schedule ?? [],
+    }));
 
     return (
         <div className="bg-white">

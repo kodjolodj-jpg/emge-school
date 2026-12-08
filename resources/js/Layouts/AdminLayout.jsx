@@ -14,6 +14,7 @@ import {
     Bell,
     MessageSquare,
     Trash2,
+    Banknote,
 } from "lucide-react";
 
 import { useState } from "react";
@@ -96,6 +97,11 @@ export default function AdminLayout({ children }) {
             label: "Messages",
             href: "/admin/messages",
             icon: MessageSquare,
+        },
+        {
+            label: "Tarifs et infos",
+            href: "/admin/tarifs",
+            icon: Banknote,
         },
         {
             label: "Paramètres",

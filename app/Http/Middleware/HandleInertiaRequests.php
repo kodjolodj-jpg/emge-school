@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\FeeSchedule;
 use App\Models\Setting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -94,6 +95,15 @@ class HandleInertiaRequests extends Middleware
                         $settings->footer_description,
                 ];
             },
+
+            /*
+            |--------------------------------------------------------------------------
+            | TARIFS ET INFOS PRATIQUES (année publiée)
+            |--------------------------------------------------------------------------
+            | Source unique pour les pages admission, cycles et la FAQ.
+            */
+
+            'tarifs' => fn () => FeeSchedule::publicData(),
 
             /*
             |--------------------------------------------------------------------------
