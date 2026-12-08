@@ -1,5 +1,6 @@
 import {
     CalendarCheck,
+    CalendarClock,
     CalendarDays,
     Check,
     Clock,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 
 import {
+    Link,
     router,
 } from "@inertiajs/react";
 
@@ -188,6 +190,7 @@ export default function Index({
             {/* HEADER */}
             {/* ========================================================= */}
 
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
 
                 <p className="text-sm font-semibold text-blue-600">
@@ -207,6 +210,15 @@ export default function Index({
                     des visites.
                 </p>
 
+            </div>
+
+                <Link
+                    href="/admin/visites/creneaux"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-800"
+                >
+                    <CalendarClock size={18} />
+                    Gérer les créneaux
+                </Link>
             </div>
 
 
