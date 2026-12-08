@@ -1,22 +1,17 @@
 import {
-    BookOpen,
     FileText,
     WalletCards,
     Utensils,
     ArrowRight,
     CalendarDays,
-    Users,
     ShieldCheck,
-    Sparkles,
     GraduationCap,
-    Trophy,
     BadgeCheck,
-    Languages,
     Shirt,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
-import { AdmissionCta, DocumentsSection, ImportantNote, ReasonsSection, StepsSection } from "../Components/AdmissionSections";
+import { AdmissionDetails } from "../Components/AdmissionSections";
 
 export default function AdmissionsPrimaire() {
     const fees = [
@@ -57,77 +52,9 @@ export default function AdmissionsPrimaire() {
         },
     ];
 
-    const steps = [
-        {
-            number: "01",
-            title: "Pré-inscription",
-            description:
-                "Renseignez les informations concernant l'élève, son niveau souhaité et son parcours scolaire.",
-        },
-        {
-            number: "02",
-            title: "Étude du dossier",
-            description:
-                "L'administration vérifie les documents fournis et le parcours scolaire de l'élève.",
-        },
-        {
-            number: "03",
-            title: "Évaluation si nécessaire",
-            description:
-                "Selon le niveau demandé, une courte évaluation peut être proposée afin de mieux connaître les acquis de l'élève.",
-        },
-        {
-            number: "04",
-            title: "Admission définitive",
-            description:
-                "Après validation du dossier, l'inscription est finalisée selon les modalités communiquées par l'établissement.",
-        },
-    ];
 
-    const documents = [
-        "Une (1) copie légalisée de l'acte de naissance",
-        "Une (01) copie du dernier bulletin trimestriel ou toute autre pièce justifiant le passage dans la classe demandée",
-        "Un (1) certificat de scolarité",
-        "Une (1) attestation de succès en fin de cycle Maternelle pour la classe de CP1",
-        "Les bulletins de notes de l'année écoulée",
-        "Une (1) chemise dossier à rabat",
-        "Un carnet de correspondance (à payer à l'inscription)",
-        "Un (1) carnet de santé",
-        "Un (1) certificat médical en cas de dispense",
-        "Deux (2) photos d'identité récentes",
-    ];
 
-    const included = [
-        {
-            icon: BookOpen,
-            title: "Suivi pédagogique",
-            text: "Un accompagnement régulier pour consolider les apprentissages fondamentaux.",
-        },
-        {
-            icon: Languages,
-            title: "Enseignement bilingue",
-            text: "Une pratique progressive du français et de l'anglais adaptée au niveau des élèves.",
-        },
-        {
-            icon: Trophy,
-            title: "Activités sportives",
-            text: "Des activités favorisant la santé, l'esprit d'équipe et le dépassement de soi.",
-        },
-        {
-            icon: Users,
-            title: "Développement personnel",
-            text: "Autonomie, responsabilité, coopération et confiance en soi sont encouragées.",
-        },
-    ];
 
-    const reasons = [
-        "Suivi pédagogique régulier et personnalisé",
-        "Enseignement bilingue français-anglais",
-        "Développement de l'autonomie et de la responsabilité",
-        "Activités sportives, culturelles et artistiques",
-        "Environnement scolaire structuré et sécurisé",
-        "Préparation progressive à l'entrée au collège",
-    ];
 
     return (
         <div className="bg-white">
@@ -326,45 +253,7 @@ export default function AdmissionsPrimaire() {
             </section>
 
 
-            <StepsSection
-                theme="green"
-                title="Les étapes de l'admission"
-                intro="Un processus simple et progressif pour préparer sereinement l'arrivée de votre enfant."
-                steps={steps}
-            />
-
-            <DocumentsSection
-                theme="green"
-                documents={documents}
-                extrasTitle="Un parcours scolaire complet"
-                extras={included}
-            />
-
-            <ReasonsSection
-                theme="green"
-                title="Pourquoi choisir notre cycle primaire ?"
-                intro="Une formation qui associe apprentissages fondamentaux, autonomie, ouverture et épanouissement."
-                reasons={reasons}
-            />
-
-            <ImportantNote
-                theme="green"
-                items={[
-                    { text: "Les candidats à l'examen du CEPD devront solder leur scolarité avant l'envoi de leur dossier. Ils devront également fournir les enveloppes timbrées et toute autre pièce exigée dans la constitution des dossiers d'examen.", strong: true },
-                    { text: "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au plus tard le 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.", strong: true },
-                    { text: "Tout paiement donne droit à un reçu exigible." },
-                    { text: "Une note de rappel sera envoyée aux parents en cas de non-respect des échéances et passé ce délai, l'élève sera purement et simplement renvoyé et ne pourra reprendre les cours qu'après règlement intégral des sommes dues." },
-                    { text: "Toute somme versée reste définitivement acquise au Complexe. Les frais d'inscription ne sont pas remboursables en cas d'annulation d'inscription ou de départ anticipé." },
-                    { text: "Seul le Secrétariat est habilité à encaisser les frais de scolarité." },
-                ]}
-            />
-
-            <AdmissionCta
-                theme="green"
-                icon={GraduationCap}
-                title="Préparez la prochaine étape du parcours de votre enfant"
-                text="Commencez votre demande de pré-inscription ou venez découvrir notre environnement scolaire lors d'une visite."
-            />
+            <AdmissionDetails cycle="primaire" />
 
         </div>
     );

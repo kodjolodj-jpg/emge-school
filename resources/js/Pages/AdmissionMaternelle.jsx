@@ -3,20 +3,15 @@ import {
     FileText,
     WalletCards,
     Utensils,
-    Clock,
     ArrowRight,
     CalendarDays,
-    Users,
     ShieldCheck,
-    Sparkles,
-    BookOpen,
-    Heart,
     BadgeCheck,
     Shirt,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
-import { AdmissionCta, DocumentsSection, ImportantNote, ReasonsSection, StepsSection } from "../Components/AdmissionSections";
+import { AdmissionDetails } from "../Components/AdmissionSections";
 
 export default function AdmissionsMaternelle() {
     const fees = [
@@ -58,74 +53,9 @@ export default function AdmissionsMaternelle() {
         },
     ];
 
-    const steps = [
-        {
-            number: "01",
-            title: "Pré-inscription",
-            description:
-                "Remplissez le formulaire en ligne avec les premières informations concernant l'enfant.",
-        },
-        {
-            number: "02",
-            title: "Étude du dossier",
-            description:
-                "L'administration examine les informations transmises et les pièces nécessaires à l'inscription.",
-        },
-        {
-            number: "03",
-            title: "Entretien ou visite",
-            description:
-                "Une rencontre peut être proposée afin de présenter l'école et répondre à vos questions.",
-        },
-        {
-            number: "04",
-            title: "Confirmation",
-            description:
-                "L'inscription devient définitive après validation du dossier et règlement des frais requis.",
-        },
-    ];
 
-    const documents = [
-        "Une (1) copie légalisée de l'acte de naissance ou un Jugement Supplétif légalisé (Dossier scolaire) pour tout le cycle",
-        "Un (01) certificat de scolarité",
-        "Les bulletins de notes de l'année écoulée (sauf pour enfant entrant en Maternelle 1)",
-        "Un carnet de correspondance (à payer à l'inscription)",
-        "Une (1) chemise dossier à rabat",
-        "Un (1) carnet de santé",
-        "Deux (2) photos d'identité récentes",
-    ];
 
-    const included = [
-        {
-            icon: BookOpen,
-            title: "Accompagnement pédagogique",
-            text: "Un suivi adapté à l'âge et au rythme de chaque enfant.",
-        },
-        {
-            icon: Sparkles,
-            title: "Activités d'éveil",
-            text: "Jeux éducatifs, activités créatives et expression artistique.",
-        },
-        {
-            icon: Users,
-            title: "Vie en communauté",
-            text: "Apprentissage du vivre-ensemble, de l'autonomie et du respect.",
-        },
-        {
-            icon: Heart,
-            title: "Cadre bienveillant",
-            text: "Un environnement rassurant et pensé pour le bien-être des enfants.",
-        },
-    ];
 
-    const reasons = [
-        "Classes adaptées à la petite enfance",
-        "Encadrement attentif et personnalisé",
-        "Apprentissage progressif du français et de l'anglais",
-        "Activités éducatives et ludiques",
-        "Développement de l'autonomie",
-        "Communication régulière avec les parents",
-    ];
 
     return (
         <div className="bg-white">
@@ -253,44 +183,7 @@ export default function AdmissionsMaternelle() {
             </section>
 
 
-            <StepsSection
-                theme="blue"
-                title="Comment se déroule l'admission ?"
-                intro="Un parcours simple pour vous accompagner du premier contact jusqu'à l'inscription définitive."
-                steps={steps}
-            />
-
-            <DocumentsSection
-                theme="blue"
-                documents={documents}
-                extrasTitle="Ce que comprend l'accompagnement"
-                extras={included}
-            />
-
-            <ReasonsSection
-                theme="blue"
-                title="Pourquoi choisir notre maternelle ?"
-                intro="Un environnement pensé pour accompagner l'enfant dans ses premières années de scolarité."
-                reasons={reasons}
-            />
-
-            <ImportantNote
-                theme="blue"
-                items={[
-                    { text: "Tout paiement donne droit à un reçu exigible." },
-                    { text: "Une note de rappel sera envoyée aux parents en cas de non-respect des échéances et passé ce délai, l'élève sera purement et simplement renvoyé et ne pourra reprendre les cours qu'après règlement intégral des sommes dues." },
-                    { text: "Toute somme versée reste définitivement acquise au Complexe. Les frais d'inscription ne sont pas remboursables en cas d'annulation d'inscription ou de départ anticipé." },
-                    { text: "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au plus tard le 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.", strong: true },
-                    { text: "Seul le Secrétariat est habilité à encaisser les frais de scolarité." },
-                ]}
-            />
-
-            <AdmissionCta
-                theme="blue"
-                icon={Baby}
-                title="Prêt à commencer l'inscription ?"
-                text="Effectuez une pré-inscription ou venez découvrir notre établissement lors d'une visite."
-            />
+            <AdmissionDetails cycle="maternelle" />
 
         </div>
     );

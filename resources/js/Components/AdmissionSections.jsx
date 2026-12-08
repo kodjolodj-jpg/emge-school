@@ -2,6 +2,7 @@ import { ArrowRight, CalendarDays, CheckCircle } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
 import Reveal from "./Reveal";
+import { ADMISSIONS } from "../data/admissions";
 
 /*
 |--------------------------------------------------------------------------
@@ -237,5 +238,26 @@ export function AdmissionCta({ icon: Icon, title, text, theme }) {
                 </Reveal>
             </div>
         </section>
+    );
+}
+
+/* Toutes les sections d'un cycle, à partir de data/admissions.js */
+export function AdmissionDetails({ cycle }) {
+    const content = ADMISSIONS[cycle];
+
+    if (!content) {
+        return null;
+    }
+
+    const { theme, steps, documents, extras, reasons, notes, cta } = content;
+
+    return (
+        <>
+            <StepsSection theme={theme} title={steps.title} intro={steps.intro} steps={steps.items} />
+            <DocumentsSection theme={theme} documents={documents} extrasTitle={extras.title} extras={extras.items} />
+            <ReasonsSection theme={theme} title={reasons.title} intro={reasons.intro} reasons={reasons.items} />
+            <ImportantNote theme={theme} items={notes} />
+            <AdmissionCta theme={theme} icon={cta.icon} title={cta.title} text={cta.text} />
+        </>
     );
 }

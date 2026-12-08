@@ -7,18 +7,13 @@ import {
     ArrowRight,
     CalendarDays,
     ShieldCheck,
-    Sparkles,
-    BookOpen,
     Trophy,
     BadgeCheck,
-    Languages,
-    Target,
-    Lightbulb,
     Shirt,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
-import { AdmissionCta, DocumentsSection, ImportantNote, ReasonsSection, StepsSection } from "../Components/AdmissionSections";
+import { AdmissionDetails } from "../Components/AdmissionSections";
 
 export default function AdmissionsCollege() {
     const fees = [
@@ -59,76 +54,9 @@ export default function AdmissionsCollege() {
         },
     ];
 
-    const steps = [
-        {
-            number: "01",
-            title: "Pré-inscription",
-            description:
-                "Renseignez les informations concernant l'élève, son niveau et son parcours scolaire.",
-        },
-        {
-            number: "02",
-            title: "Étude du dossier",
-            description:
-                "L'administration examine le parcours académique et les documents fournis.",
-        },
-        {
-            number: "03",
-            title: "Évaluation",
-            description:
-                "Une évaluation peut être organisée afin de déterminer le niveau et les acquis de l'élève.",
-        },
-        {
-            number: "04",
-            title: "Admission définitive",
-            description:
-                "Après validation, l'inscription est finalisée selon les modalités de l'établissement.",
-        },
-    ];
 
-    const documents = [
-        "Une (1) copie légalisée de l'acte de naissance",
-        "Une (1) copie légalisée du relevé du CEPD",
-        "Une (01) copie légalisée des bulletins de notes de l'année précédente (5e à 4e)",
-        "Un (1) certificat de scolarité",
-        "Une (1) chemise dossier à rabat",
-        "Un carnet de correspondance (à payer à l'inscription)",
-        "Un (1) carnet de santé",
-        "Un (1) certificat médical en cas de dispense",
-        "Deux (2) photos d'identité récentes",
-    ];
 
-    const education = [
-        {
-            icon: BookOpen,
-            title: "Excellence académique",
-            text: "Un enseignement structuré permettant de consolider les connaissances et les méthodes de travail.",
-        },
-        {
-            icon: Languages,
-            title: "Ouverture linguistique",
-            text: "Le français et l'anglais occupent une place importante dans le parcours des élèves.",
-        },
-        {
-            icon: Target,
-            title: "Orientation",
-            text: "Un accompagnement progressif pour aider chaque élève à réfléchir à son parcours futur.",
-        },
-        {
-            icon: Lightbulb,
-            title: "Esprit critique",
-            text: "Les élèves sont encouragés à analyser, argumenter, expérimenter et développer leur curiosité.",
-        },
-    ];
 
-    const reasons = [
-        "Encadrement pédagogique rigoureux",
-        "Suivi régulier des résultats scolaires",
-        "Enseignement bilingue français-anglais",
-        "Développement de l'autonomie",
-        "Activités sportives, scientifiques et culturelles",
-        "Préparation à la poursuite des études",
-    ];
 
     return (
         <div className="bg-white">
@@ -433,44 +361,7 @@ export default function AdmissionsCollege() {
             </section>
 
 
-            <StepsSection
-                theme="indigo"
-                title="Comment se déroule l'admission ?"
-                intro="Quatre étapes pour accompagner les familles jusqu'à l'inscription définitive."
-                steps={steps}
-            />
-
-            <DocumentsSection
-                theme="indigo"
-                documents={documents}
-                extrasTitle="Plus qu'un enseignement"
-                extras={education}
-            />
-
-            <ReasonsSection
-                theme="indigo"
-                title="Pourquoi choisir notre collège ?"
-                intro="Un environnement conçu pour accompagner les élèves dans une période essentielle de leur parcours."
-                reasons={reasons}
-            />
-
-            <ImportantNote
-                theme="indigo"
-                items={[
-                    { text: "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.", strong: true },
-                    { text: "Tout paiement donne droit à un reçu exigible." },
-                    { text: "Une note de rappel sera envoyée aux parents en cas de non-respect des échéances et passé ce délai, l'élève sera purement et simplement renvoyé et ne pourra reprendre les cours qu'après règlement intégral des sommes dues." },
-                    { text: "Toute somme versée reste définitivement acquise au Complexe. Les frais d'inscription ne sont pas remboursables en cas d'annulation d'inscription ou de départ anticipé." },
-                    { text: "Seul le Secrétariat est habilité à encaisser les frais de scolarité." },
-                ]}
-            />
-
-            <AdmissionCta
-                theme="indigo"
-                icon={GraduationCap}
-                title="Préparons ensemble la prochaine étape"
-                text="Commencez la pré-inscription de votre enfant ou venez découvrir notre collège et rencontrer notre équipe pédagogique."
-            />
+            <AdmissionDetails cycle="college" />
 
         </div>
     );
