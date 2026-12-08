@@ -1,0 +1,227 @@
+import { CheckCircle2, Mail, Phone, Send, User } from "lucide-react";
+
+import FormGuard from "./FormGuard";
+import PageHero from "./PageHero";
+
+/*
+|--------------------------------------------------------------------------
+| Formulaires publics (Préinscription, Visite)
+|--------------------------------------------------------------------------
+| Page, sections, champs, coordonnées du responsable, choix du cycle,
+| message de confirmation et bouton d'envoi : une seule mise en page.
+| Chaque champ lit et écrit dans l'objet "form" renvoyé par useForm.
+*/
+
+const inputClass =
+    "w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60";
+
+export const CYCLE_OPTIONS = [
+    { value: "maternelle", label: "Maternelle" },
+    { value: "primaire", label: "Primaire" },
+    { value: "college", label: "Collège" },
+];
+
+export function PublicFormPage({ title, description, form, onSubmit, success, submitLabel, aside, children }) {
+    const { data, setData, errors, processing, recentlySuccessful } = form;
+
+    return (
+        <div className="bg-white">
+            <PageHero title={title} description={description} />
+
+            <section className="py-16 sm:py-24">
+                <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+                    <form onSubmit={onSubmit} className="space-y-6 lg:col-span-2">
+                        <FormGuard data={data} setData={setData} errors={errors} />
+
+                        {recentlySuccessful && (
+                            <div
+                                role="status"
+                                className="flex items-start gap-3 rounded-2xl border border-green-200 bg-green-50 p-5 text-green-800 shadow-sm"
+                            >
+                                <CheckCircle2 size={22} className="mt-0.5 shrink-0" />
+                                <div>
+                                    <p className="font-bold">{success.title}</p>
+                                    <p className="mt-1 text-sm leading-relaxed">{success.text}</p>
+                                </div>
+                            </div>
+                        )}
+
+                        {children}
+
+                        <button
+                            type="submit"
+                            disabled={processing}
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                            <Send size={19} />
+                            {processing ? "Envoi en cours..." : submitLabel}
+                        </button>
+                    </form>
+
+                    <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">{aside}</aside>
+                </div>
+            </section>
+        </div>
+    );
+}
+
+export function FormSection({ title, description, icon: Icon, children }) {
+    return (
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md sm:p-7">
+            <div className="mb-7 flex items-start gap-4">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50">
+                    <Icon size={22} className="text-blue-600" />
+                </div>
+                <div>
+                    <h2 className="text-lg text-blue-950 sm:text-xl">{title}</h2>
+                    {description && <p className="mt-1 text-sm leading-relaxed text-slate-500">{description}</p>}
+                </div>
+            </div>
+            <div className="space-y-5">{children}</div>
+        </div>
+    );
+}
+
+function Label({ label, error, children }) {
+    return (
+        <label className="block">
+            <span className="mb-2 block text-sm font-bold text-slate-700">{label}</span>
+            {children}
+            {error && <span className="mt-2 block text-sm font-medium text-red-600">{error}</span>}
+        </label>
+    );
+}
+
+/* Champ texte, e-mail, téléphone, date ou heure, avec icône facultative */
+export function Input({ form, name, label, icon: Icon, ...props }) {
+    const input = (
+        <input
+            value={form.data[name] ?? ""}
+            onChange={(e) => form.setData(name, e.target.value)}
+            className={`${inputClass} ${Icon ? "pl-11" : ""}`}
+            {...props}
+        />
+    );
+
+    return (
+        <Label label={label} error={form.errors[name]}>
+            {Icon ? (
+                <div className="relative">
+                    <Icon
+                        size={18}
+                        className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                    />
+                    {input}
+                </div>
+            ) : (
+                input
+            )}
+        </Label>
+    );
+}
+
+export function Select({ form, name, label, placeholder, options, onChange, ...props }) {
+    return (
+        <Label label={label} error={form.errors[name]}>
+            <select
+                value={form.data[name] ?? ""}
+                onChange={(e) => (onChange ? onChange(e.target.value) : form.setData(name, e.target.value))}
+                className={inputClass}
+                {...props}
+            >
+                <option value="">{placeholder}</option>
+                {options.map((option) => (
+                    <option key={option.value} value={option.value}>
+                        {option.label}
+                    </option>
+                ))}
+            </select>
+        </Label>
+    );
+}
+
+export function Textarea({ form, name, label, ...props }) {
+    return (
+        <Label label={label} error={form.errors[name]}>
+            <textarea
+                rows={5}
+                value={form.data[name] ?? ""}
+                onChange={(e) => form.setData(name, e.target.value)}
+                className={`${inputClass} resize-none`}
+                {...props}
+            />
+        </Label>
+    );
+}
+
+/*
+ * Nom, téléphone et e-mail du responsable.
+ * nameField : nom du champ envoyé au serveur ("parent_name" ou "name").
+ */
+export function ContactFields({ form, nameField, nameLabel, namePlaceholder, emailLabel, emailRequired }) {
+    return (
+        <>
+            <Input
+                form={form}
+                name={nameField}
+                label={nameLabel}
+                icon={User}
+                required
+                placeholder={namePlaceholder}
+            />
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <Input
+                    form={form}
+                    name="phone"
+                    label="Téléphone *"
+                    type="tel"
+                    icon={Phone}
+                    required
+                    placeholder="Ex. +228 90 00 00 00"
+                />
+                <Input
+                    form={form}
+                    name="email"
+                    label={emailLabel}
+                    type="email"
+                    icon={Mail}
+                    required={emailRequired}
+                    placeholder="exemple@email.com"
+                />
+            </div>
+        </>
+    );
+}
+
+export function SideCard({ icon: Icon, title, text }) {
+    return (
+        <div className="card-lift group overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 [--accent:var(--color-green-500)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 transition-colors group-hover:bg-blue-100">
+                <Icon size={20} className="text-blue-600" />
+            </div>
+            <h3 className="mt-4 font-extrabold text-slate-900">{title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-500">{text}</p>
+        </div>
+    );
+}
+
+export function IntroCard({ title, text }) {
+    return (
+        <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6">
+            <h2 className="text-xl text-blue-950">{title}</h2>
+            {text && <p className="mt-3 text-sm leading-relaxed text-slate-600">{text}</p>}
+        </div>
+    );
+}
+
+export function NextStepCard({ icon: Icon, title, text }) {
+    return (
+        <div className="rounded-3xl bg-linear-to-br from-blue-700 to-indigo-900 p-6 text-white shadow-lg">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
+                <Icon size={21} />
+            </div>
+            <h3 className="mt-5 text-lg font-bold">{title}</h3>
+            <p className="mt-3 text-sm leading-relaxed text-blue-100">{text}</p>
+        </div>
+    );
+}
