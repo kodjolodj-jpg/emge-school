@@ -1,5 +1,8 @@
 import { Building2, CalendarDays, Clock, GraduationCap, MapPin, MessageSquare, User } from "lucide-react";
 import { useForm } from "@inertiajs/react";
+import { useState } from "react";
+
+import SlotPicker from "../Components/SlotPicker";
 
 import {
     CYCLE_OPTIONS,
@@ -14,7 +17,7 @@ import {
     Textarea,
 } from "../Components/PublicForm";
 
-export default function Visite() {
+export default function Visite({ slots = [] }) {
     const form = useForm({
         website: "",
         name: "",
@@ -22,13 +25,22 @@ export default function Visite() {
         phone: "",
         student_name: "",
         cycle: "",
+        visit_slot_id: null,
         preferred_date: "",
         preferred_time: "",
         message: "",
     });
 
+    const hasSlots = slots.length > 0;
+    const [freeRequest, setFreeRequest] = useState(!hasSlots);
+    const [booked, setBooked] = useState(false);
+
     const submit = (event) => {
         event.preventDefault();
+        setBooked(!freeRequest);
+        form.transform((data) =>
+            freeRequest ? { ...data, visit_slot_id: null } : { ...data, preferred_date: "", preferred_time: "" }
+        );
         form.post("/visite", {
             preserveScroll: true,
             onSuccess: () => form.reset(),
@@ -43,11 +55,18 @@ export default function Visite() {
             description="Venez découvrir le Complexe Scolaire Bilingue E.M.G.E., ses espaces et son environnement éducatif. Indiquez le créneau qui vous conviendrait et notre équipe pourra confirmer le rendez-vous."
             form={form}
             onSubmit={submit}
-            submitLabel="Envoyer la demande de visite"
-            success={{
-                title: "Demande de visite envoyée avec succès",
-                text: "Votre demande de visite a bien été enregistrée. Notre équipe vous contactera afin de confirmer la date et l'heure définitives du rendez-vous.",
-            }}
+            submitLabel={freeRequest ? "Envoyer la demande de visite" : "Réserver ce créneau"}
+            success={
+                booked
+                    ? {
+                          title: "Votre visite est réservée",
+                          text: "Un e-mail de confirmation vient de vous être envoyé avec la date, l'heure et l'adresse. Un rappel vous sera adressé la veille.",
+                      }
+                    : {
+                          title: "Demande de visite envoyée avec succès",
+                          text: "Votre demande de visite a bien été enregistrée. Notre équipe vous contactera afin de confirmer la date et l'heure définitives du rendez-vous.",
+                      }
+            }
             aside={
                 <>
                     <IntroCard
@@ -67,12 +86,20 @@ export default function Visite() {
                     <SideCard
                         icon={CalendarDays}
                         title="Sur rendez-vous"
-                        text="Choisissez une date qui vous convient. L'administration confirmera ensuite le rendez-vous."
+                        text={
+                            hasSlots
+                                ? "Choisissez un créneau libre : votre visite est confirmée immédiatement."
+                                : "Choisissez une date qui vous convient. L'administration confirmera ensuite le rendez-vous."
+                        }
                     />
                     <NextStepCard
                         icon={MapPin}
-                        title="Après votre demande"
-                        text="Après réception de votre demande, l'administration pourra vous contacter pour confirmer la date et l'heure définitives de la visite."
+                        title={freeRequest ? "Après votre demande" : "Après votre réservation"}
+                        text={
+                            freeRequest
+                                ? "Après réception de votre demande, l'administration pourra vous contacter pour confirmer la date et l'heure définitives de la visite."
+                                : "Vous recevez aussitôt un e-mail de confirmation, puis un rappel la veille. Un empêchement ? Appelez le secrétariat pour libérer la place."
+                        }
                     />
                 </>
             }
@@ -108,21 +135,52 @@ export default function Visite() {
                 />
             </FormSection>
 
-            <FormSection
-                title="Date souhaitée"
-                description="Proposez le créneau qui vous conviendrait pour découvrir l'établissement."
-                icon={CalendarDays}
-            >
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                    <Input form={form} name="preferred_date" label="Date souhaitée *" type="date" min={today} required />
-                    <Input form={form} name="preferred_time" label="Heure souhaitée" type="time" icon={Clock} />
-                </div>
-                <p className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800">
-                    <CalendarDays size={19} className="mt-0.5 shrink-0 text-blue-600" />
-                    Le créneau choisi constitue une préférence. L'établissement pourra vous proposer ou confirmer un
-                    créneau après réception de la demande.
-                </p>
-            </FormSection>
+            {hasSlots && !freeRequest ? (
+                <FormSection
+                    title="Choisissez votre créneau"
+                    description="Les créneaux affichés sont ouverts par l'école. Votre visite est confirmée dès la réservation."
+                    icon={CalendarDays}
+                >
+                    <SlotPicker
+                        slots={slots}
+                        value={form.data.visit_slot_id}
+                        onChange={(id) => form.setData("visit_slot_id", id)}
+                        error={form.errors.visit_slot_id ?? form.errors.preferred_date}
+                    />
+                    <button
+                        type="button"
+                        onClick={() => setFreeRequest(true)}
+                        className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline"
+                    >
+                        Aucun créneau ne vous convient ? Proposez une date
+                    </button>
+                </FormSection>
+            ) : (
+                <FormSection
+                    title="Date souhaitée"
+                    description="Proposez le créneau qui vous conviendrait pour découvrir l'établissement."
+                    icon={CalendarDays}
+                >
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <Input form={form} name="preferred_date" label="Date souhaitée *" type="date" min={today} required />
+                        <Input form={form} name="preferred_time" label="Heure souhaitée" type="time" icon={Clock} />
+                    </div>
+                    <p className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-relaxed text-blue-800">
+                        <CalendarDays size={19} className="mt-0.5 shrink-0 text-blue-600" />
+                        Le créneau choisi constitue une préférence. L'établissement pourra vous proposer ou confirmer un
+                        créneau après réception de la demande.
+                    </p>
+                    {hasSlots && (
+                        <button
+                            type="button"
+                            onClick={() => setFreeRequest(false)}
+                            className="text-sm font-semibold text-blue-700 underline-offset-4 hover:underline"
+                        >
+                            Revenir aux créneaux disponibles
+                        </button>
+                    )}
+                </FormSection>
+            )}
 
             <FormSection
                 title="Informations complémentaires"

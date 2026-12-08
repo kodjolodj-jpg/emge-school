@@ -489,6 +489,16 @@ class VisiteController extends Controller
 
 
             /*
+             * Un rendez-vous déplacé hors de son créneau libère la place.
+             */
+
+            'visit_slot_id' =>
+                $appointmentChanged
+                ? null
+                : $visite->visit_slot_id,
+
+
+            /*
              * Si un rendez-vous vient d'être confirmé
              * ou modifié, il doit pouvoir recevoir
              * un nouveau rappel.

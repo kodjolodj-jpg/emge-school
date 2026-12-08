@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PreinscriptionController as AdminPreinscriptionController;
 use App\Http\Controllers\VisiteController;
 use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
+use App\Http\Controllers\Admin\VisitSlotController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingController;
@@ -1143,6 +1144,13 @@ Route::middleware(['auth', 'active'])
                     'index',
                 ]
             )->name('visites.index');
+
+
+            // Créneaux de visite ouverts aux familles
+            Route::get('visites/creneaux', [VisitSlotController::class, 'index'])->name('visites.slots.index');
+            Route::post('visites/creneaux', [VisitSlotController::class, 'store'])->name('visites.slots.store');
+            Route::patch('visites/creneaux/{slot}', [VisitSlotController::class, 'update'])->name('visites.slots.update');
+            Route::delete('visites/creneaux/{slot}', [VisitSlotController::class, 'destroy'])->name('visites.slots.destroy');
 
 
             Route::patch(
