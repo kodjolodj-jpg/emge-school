@@ -6,6 +6,8 @@ use App\Http\Controllers\Admin\EvenementController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PreinscriptionController as AdminPreinscriptionController;
 use App\Http\Controllers\VisiteController;
+use App\Http\Controllers\VisiteVirtuelleController;
+use App\Http\Controllers\Admin\TourStopController;
 use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
 use App\Http\Controllers\Admin\VisitSlotController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -360,6 +362,9 @@ Route::get(
         'create',
     ]
 )->name('visite');
+
+
+Route::get('/visite-virtuelle', [VisiteVirtuelleController::class, 'show'])->name('visite-virtuelle');
 
 
 Route::post(
@@ -1151,6 +1156,19 @@ Route::middleware(['auth', 'active'])
             Route::post('visites/creneaux', [VisitSlotController::class, 'store'])->name('visites.slots.store');
             Route::patch('visites/creneaux/{slot}', [VisitSlotController::class, 'update'])->name('visites.slots.update');
             Route::delete('visites/creneaux/{slot}', [VisitSlotController::class, 'destroy'])->name('visites.slots.destroy');
+
+            // Visite virtuelle : espaces de l'école, photos et vue 360° facultative
+            Route::get('visite-virtuelle', [TourStopController::class, 'index'])->name('tour.index');
+            Route::post('visite-virtuelle', [TourStopController::class, 'store'])->name('tour.store');
+            Route::patch('visite-virtuelle/photos/{photo}', [TourStopController::class, 'updatePhoto'])->name('tour.photos.update');
+            Route::delete('visite-virtuelle/photos/{photo}', [TourStopController::class, 'destroyPhoto'])->name('tour.photos.destroy');
+            Route::patch('visite-virtuelle/{stop}', [TourStopController::class, 'update'])->name('tour.update');
+            Route::delete('visite-virtuelle/{stop}', [TourStopController::class, 'destroy'])->name('tour.destroy');
+            Route::post('visite-virtuelle/{stop}/publication', [TourStopController::class, 'togglePublished'])->name('tour.publish');
+            Route::post('visite-virtuelle/{stop}/deplacer', [TourStopController::class, 'move'])->name('tour.move');
+            Route::post('visite-virtuelle/{stop}/photos', [TourStopController::class, 'storePhotos'])->name('tour.photos.store');
+            Route::post('visite-virtuelle/{stop}/panorama', [TourStopController::class, 'storePanorama'])->name('tour.panorama.store');
+            Route::delete('visite-virtuelle/{stop}/panorama', [TourStopController::class, 'destroyPanorama'])->name('tour.panorama.destroy');
 
 
             Route::patch(

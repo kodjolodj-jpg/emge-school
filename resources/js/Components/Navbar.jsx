@@ -4,6 +4,7 @@ import {
     BookOpen,
     Calendar,
     ChevronDown,
+    Compass,
     GraduationCap,
     Menu,
     Phone,
@@ -38,6 +39,13 @@ const ADMISSIONS = [
         description: "Vers le BEPC avec méthode et rigueur",
         icon: GraduationCap,
     },
+    {
+        label: "Visite virtuelle",
+        href: "/visite-virtuelle",
+        description: "Découvrez l'école espace par espace",
+        icon: Compass,
+        tourOnly: true,
+    },
 ];
 
 const LINKS = [
@@ -53,6 +61,9 @@ const LINKS = [
 export default function Navbar() {
     const { url, props } = usePage();
     const settings = props.settings ?? {};
+    const links = LINKS.map((item) =>
+        item.children ? { ...item, children: item.children.filter((child) => !child.tourOnly || props.has_tour) } : item
+    );
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isAdmissionsOpen, setIsAdmissionsOpen] = useState(false);
@@ -189,7 +200,7 @@ export default function Navbar() {
 
                 {/* NAVIGATION GRAND ÉCRAN */}
                 <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
-                    {LINKS.map((item) =>
+                    {links.map((item) =>
                         item.children ? (
                             <div key={item.label} className="relative" ref={dropdownRef}>
                                 <button
@@ -304,7 +315,7 @@ export default function Navbar() {
             >
                 <nav aria-label="Navigation mobile" className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
                     <ul>
-                        {LINKS.map((item) =>
+                        {links.map((item) =>
                             item.children ? (
                                 <li key={item.label}>
                                     <button

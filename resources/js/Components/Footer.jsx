@@ -16,11 +16,12 @@ const ADMISSIONS = [
     { label: "Primaire", href: "/admissions/primaire" },
     { label: "Collège", href: "/admissions/college" },
     { label: "Prendre rendez-vous", href: "/visite" },
+    { label: "Visite virtuelle", href: "/visite-virtuelle", tourOnly: true },
     { label: "Préinscription", href: "/preinscription" },
     { label: "Suivre mon dossier", href: "/suivi" },
 ];
 
-const PAGES_WITH_CTA = ["Home", "AdmissionMaternelle", "AdmissionPrimaire", "AdmissionCollege"];
+const PAGES_WITH_CTA = ["Home", "AdmissionMaternelle", "AdmissionPrimaire", "AdmissionCollege", "VisiteVirtuelle"];
 
 export default function Footer() {
     const { props, component } = usePage();
@@ -115,7 +116,7 @@ export default function Footer() {
 
                 {/* LIENS */}
                 <FooterColumn title="L'école" links={NAV} />
-                <FooterColumn title="Admissions" links={ADMISSIONS} />
+                <FooterColumn title="Admissions" links={ADMISSIONS.filter((l) => !l.tourOnly || props.has_tour)} />
 
                 {/* CONTACT */}
                 <div>

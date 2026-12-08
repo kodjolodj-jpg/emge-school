@@ -10,6 +10,7 @@ const PAGES = {
     Evenements: ["Événements", "Les prochains rendez-vous de l'école et les souvenirs des événements passés."],
     Medias: ["Médias", "Photos et souvenirs de la vie de l'établissement."],
     Visite: ["Planifier une visite", "Réservez une visite de l'établissement."],
+    VisiteVirtuelle: ["Visite virtuelle", "Découvrez les espaces de l'école en photos, étape par étape."],
     Preinscription: ["Préinscription", "Préinscrivez votre enfant en ligne."],
     Suivi: ["Suivre mon dossier", "Consultez l'avancement de votre préinscription et envoyez les pièces demandées."],
     Contact: ["Contact", "Contactez le secrétariat de l'école : adresse, téléphone et formulaire."],

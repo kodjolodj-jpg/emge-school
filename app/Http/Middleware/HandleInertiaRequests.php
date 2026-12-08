@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\FeeSchedule;
 use App\Models\Setting;
+use App\Models\TourStop;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -104,6 +105,9 @@ class HandleInertiaRequests extends Middleware
             */
 
             'tarifs' => fn () => FeeSchedule::publicData(),
+
+            // La visite virtuelle n'apparaît dans le menu qu'une fois un espace publié.
+            'has_tour' => fn () => TourStop::query()->where('is_published', true)->exists(),
 
             /*
             |--------------------------------------------------------------------------

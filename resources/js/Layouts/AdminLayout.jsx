@@ -15,6 +15,7 @@ import {
     MessageSquare,
     Trash2,
     Banknote,
+    Compass,
 } from "lucide-react";
 
 import { useState } from "react";
@@ -87,6 +88,11 @@ export default function AdminLayout({ children }) {
             label: "Visites",
             href: "/admin/visites",
             icon: UserRoundCheck,
+        },
+        {
+            label: "Visite virtuelle",
+            href: "/admin/visite-virtuelle",
+            icon: Compass,
         },
         {
             label: "Préinscriptions",
