@@ -60,7 +60,7 @@ class Preinscription extends Model
 
     public function events(): HasMany
     {
-        return $this->hasMany(PreinscriptionEvent::class)->oldest('id');
+        return $this->hasMany(PreinscriptionEvent::class);
     }
 
     /** Numéro communiqué à la famille, par exemple EMGE-2026-00042. */

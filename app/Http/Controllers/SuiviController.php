@@ -116,7 +116,7 @@ class SuiviController extends Controller
     {
         $id = $request->session()->get(self::SESSION_KEY);
 
-        return $id ? Preinscription::with(['documents', 'events'])->find($id) : null;
+        return $id ? Preinscription::with(['documents', 'events' => fn ($q) => $q->oldest('id')])->find($id) : null;
     }
 
     /** Ce que la famille voit : aucune note interne de l'administration. */

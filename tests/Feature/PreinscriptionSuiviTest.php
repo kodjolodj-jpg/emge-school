@@ -67,7 +67,7 @@ class PreinscriptionSuiviTest extends TestCase
         $this->assertSame('pending', $dossier->status);
         $this->assertCount(1, $dossier->documents);
         Storage::disk('local')->assertExists($dossier->documents->first()->path);
-        $this->assertSame('created', $dossier->events->first()->type);
+        $this->assertSame('created', $dossier->events()->oldest('id')->first()->type);
     }
 
     public function test_document_with_wrong_format_is_rejected(): void

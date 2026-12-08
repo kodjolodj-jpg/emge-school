@@ -41,7 +41,7 @@ class PreinscriptionController extends Controller
 
         $selected = null;
         if ($openId = $request->integer('open')) {
-            $item = Preinscription::with(['documents', 'events.user'])->withCount('documents')->find($openId);
+            $item = Preinscription::with(['documents', 'events' => fn ($q) => $q->oldest('id'), 'events.user'])->withCount('documents')->find($openId);
             $selected = $item ? $this->detail($item) : null;
         }
 
