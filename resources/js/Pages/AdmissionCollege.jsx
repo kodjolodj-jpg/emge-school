@@ -1,61 +1,19 @@
 import {
     GraduationCap,
-    FileText,
-    WalletCards,
-    Utensils,
     CheckCircle,
     ArrowRight,
     CalendarDays,
     ShieldCheck,
     Trophy,
     BadgeCheck,
-    Shirt,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import FeesGrid from "../Components/FeesGrid";
+
 import { AdmissionDetails } from "../Components/AdmissionSections";
 
 export default function AdmissionsCollege() {
-    const fees = [
-        {
-            title: "Scolarité annuelle",
-            amount: "130 000 FCFA",
-            description:
-                "Possibilité de paiement en trois tranches.",
-            icon: WalletCards,
-        },
-        {
-            title: "Cantine scolaire",
-            amount: "800 FCFA / jour",
-            description:
-                "Service de restauration disponible pendant les jours de classe.",
-            icon: Utensils,
-        },
-        {
-            title: "Frais de Badge",
-            amount: "1 000 FCFA",
-            description:
-                "Payables lors de la validation définitive de l'inscription.",
-            icon: BadgeCheck,
-        },
-        {
-            title: "Frais de Lacoste",
-            amount: "3 500 FCFA",
-            description:
-                "Complément de la tenue scolaire.",
-            icon: Shirt,
-        },
-        {
-            title: "APE",
-            amount: "2 000 FCFA",
-            description:
-                "Cotisation Association des Parents d'Elèves(APE).",
-            icon: FileText,
-        },
-    ];
-
-
-
 
 
     return (
@@ -316,45 +274,7 @@ export default function AdmissionsCollege() {
                     </div>
 
 
-                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-
-                        {fees.map((fee) => {
-                            const Icon = fee.icon;
-
-                            return (
-
-                                <div
-                                    key={fee.title}
-                                    className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] group rounded-2xl border border-gray-200 bg-white p-6"
-                                >
-
-                                    <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 transition-transform group-hover:scale-110">
-
-                                        <Icon
-                                            className="text-indigo-600"
-                                            size={26}
-                                        />
-
-                                    </div>
-
-                                    <h3 className="mb-3 text-lg font-bold text-gray-900">
-                                        {fee.title}
-                                    </h3>
-
-                                    <p className="mb-3 text-2xl font-extrabold text-indigo-700">
-                                        {fee.amount}
-                                    </p>
-
-                                    <p className="text-sm leading-relaxed text-gray-600">
-                                        {fee.description}
-                                    </p>
-
-                                </div>
-
-                            );
-                        })}
-
-                    </div>
+                    <FeesGrid cycle="college" theme="indigo" />
 
                 </div>
 

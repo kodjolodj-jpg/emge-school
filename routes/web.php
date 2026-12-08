@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\FeeScheduleController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\PreinscriptionController;
@@ -1229,6 +1230,28 @@ Route::middleware(['auth', 'active'])
             )->name(
                     'parametres.update'
                 );
+
+
+            /*
+            |--------------------------------------------------------------------------
+            | TARIFS ET INFOS PRATIQUES (par année scolaire)
+            |--------------------------------------------------------------------------
+            */
+
+            Route::get('tarifs', [FeeScheduleController::class, 'index'])
+                ->name('tarifs.index');
+
+            Route::post('tarifs', [FeeScheduleController::class, 'store'])
+                ->name('tarifs.store');
+
+            Route::put('tarifs/{tarif}', [FeeScheduleController::class, 'update'])
+                ->name('tarifs.update');
+
+            Route::patch('tarifs/{tarif}/publier', [FeeScheduleController::class, 'publish'])
+                ->name('tarifs.publish');
+
+            Route::delete('tarifs/{tarif}', [FeeScheduleController::class, 'destroy'])
+                ->name('tarifs.destroy');
 
 
         });

@@ -16,6 +16,7 @@ import FounderMessage from "../Components/FounderMessage";
 import AboutSection from "../Components/AboutSection";
 import NousTrouver from "../Components/NousTrouver";
 import Reveal from "../Components/Reveal";
+import { CYCLE_KEYS, formatAmount, scolarite, useTarifs } from "../lib/tarifs";
 
 export default function Home({
     actualites = [],
@@ -77,6 +78,9 @@ export default function Home({
     |--------------------------------------------------------------------------
     */
 
+    /* Montants et horaires publiés dans Admin > Tarifs */
+    const tarifs = useTarifs();
+
     const faqItems = [
         {
             question: "Que veut dire E.M.G.E ?",
@@ -106,155 +110,14 @@ export default function Home({
             question:
                 "Les frais de scolarité au CSB E.M.G.E. s'élèvent à combien ?",
 
-            answer: (
-                <div className="space-y-4">
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Maternelle
-                        </p>
-
-                        <p className="mt-1">
-                            105 000 F CFA
-                        </p>
-                    </div>
-
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Primaire
-                        </p>
-
-                        <p className="mt-1">
-                            100 000 F CFA
-                        </p>
-                    </div>
-
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Collège
-                        </p>
-
-                        <p className="mt-1">
-                            130 000 F CFA
-                        </p>
-                    </div>
-
-                </div>
-            ),
+            answer: <FaqScolarite cycles={tarifs.cycles} />,
         },
 
         {
             question:
                 "Quelles sont les échéances de paiement ?",
 
-            answer: (
-                <div className="space-y-5">
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Première tranche
-                        </p>
-
-                        <p className="mt-1 leading-relaxed">
-                            À l'inscription :
-                        </p>
-
-                        <div className="mt-2 space-y-1 pl-4">
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Maternelle :
-                                </span>{" "}
-                                55 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Primaire :
-                                </span>{" "}
-                                50 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Collège :
-                                </span>{" "}
-                                70 000 F CFA
-                            </p>
-                        </div>
-                    </div>
-
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Deuxième tranche
-                        </p>
-
-                        <p className="mt-1">
-                            Fin novembre :
-                        </p>
-
-                        <div className="mt-2 space-y-1 pl-4">
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Maternelle :
-                                </span>{" "}
-                                35 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Primaire :
-                                </span>{" "}
-                                35 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Collège :
-                                </span>{" "}
-                                40 000 F CFA
-                            </p>
-                        </div>
-                    </div>
-
-
-                    <div>
-                        <p className="font-bold text-blue-950">
-                            Troisième tranche
-                        </p>
-
-                        <p className="mt-1">
-                            Fin mars :
-                        </p>
-
-                        <div className="mt-2 space-y-1 pl-4">
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Maternelle :
-                                </span>{" "}
-                                15 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Primaire :
-                                </span>{" "}
-                                15 000 F CFA
-                            </p>
-
-                            <p>
-                                <span className="font-semibold text-slate-800">
-                                    Collège :
-                                </span>{" "}
-                                20 000 F CFA
-                            </p>
-                        </div>
-                    </div>
-
-                </div>
-            ),
+            answer: <FaqEcheances cycles={tarifs.cycles} />,
         },
 
         {
@@ -357,49 +220,7 @@ export default function Home({
             question:
                 "Quels sont vos horaires ?",
 
-            answer: (
-                <div className="space-y-3">
-
-                    <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Maternelle
-                        </p>
-
-                        <p className="leading-relaxed">
-                            Lundi à jeudi : 8h à 14h
-                        </p>
-                        <p className="leading-relaxed">
-                            Vendredi : 8h à 11h30
-                        </p>
-                    </div>
-
-                    <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Primaire
-                        </p>
-
-                        <p className="leading-relaxed">
-                            Lundi à jeudi : 7h30 à 14h
-                        </p>
-                        <p className="leading-relaxed">
-                            Vendredi : 7h30 à 13h00
-                        </p>
-                    </div>
-
-                    <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Collège
-                        </p>
-
-                        <p className="leading-relaxed">
-                            Lundi à vendredi : 7h00 à 14h30
-                        </p>
-                        <p className="leading-relaxed">
-                            Les mardis et vendredis après-midi : sport
-                        </p>
-                    </div>
-                </div>
-            ),
+            answer: <FaqHoraires cycles={tarifs.cycles} />,
         },
 
         {
@@ -703,5 +524,79 @@ function Wave({ position, color }) {
         >
             <path d="M0 0h1440v20C1200 64 960 64 720 42S240 0 0 34V0z" />
         </svg>
+    );
+}
+
+/*
+|--------------------------------------------------------------------------
+| Réponses de la FAQ générées à partir des tarifs publiés
+|--------------------------------------------------------------------------
+*/
+
+function cycleList(cycles = {}) {
+    return CYCLE_KEYS.filter((key) => cycles[key]).map((key) => ({ key, ...cycles[key] }));
+}
+
+function FaqScolarite({ cycles }) {
+    return (
+        <ul className="grid gap-3 sm:grid-cols-3">
+            {cycleList(cycles).map((cycle) => (
+                <li key={cycle.key} className="rounded-2xl bg-white p-4 ring-1 ring-inset ring-slate-200">
+                    <p className="text-sm font-semibold text-slate-500">{cycle.label}</p>
+                    <p className="mt-1 font-display text-xl font-semibold text-blue-800">
+                        {formatAmount(scolarite(cycle.fees)?.amount)}
+                    </p>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+function FaqEcheances({ cycles }) {
+    const list = cycleList(cycles);
+    const rows = Math.max(0, ...list.map((c) => c.installments.length));
+
+    return (
+        <div className="space-y-4">
+            {Array.from({ length: rows }).map((_, i) => {
+                const ref = list.find((c) => c.installments[i])?.installments[i];
+
+                return (
+                    <div key={i}>
+                        <p className="font-semibold text-blue-950">
+                            {ref?.label}
+                            {ref?.due && <span className="font-normal text-slate-500"> : {ref.due}</span>}
+                        </p>
+                        <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1">
+                            {list.map((cycle) =>
+                                cycle.installments[i] ? (
+                                    <li key={cycle.key}>
+                                        {cycle.label} :{" "}
+                                        <strong className="text-blue-800">{formatAmount(cycle.installments[i].amount)}</strong>
+                                    </li>
+                                ) : null
+                            )}
+                        </ul>
+                    </div>
+                );
+            })}
+        </div>
+    );
+}
+
+function FaqHoraires({ cycles }) {
+    return (
+        <div className="grid gap-4 sm:grid-cols-3">
+            {cycleList(cycles).map((cycle) => (
+                <div key={cycle.key}>
+                    <p className="font-semibold text-blue-950">{cycle.label}</p>
+                    <ul className="mt-1 space-y-0.5">
+                        {cycle.schedule.map((line) => (
+                            <li key={line}>{line}</li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
     );
 }
