@@ -26,7 +26,7 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
     const schoolName = settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.";
     const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.png";
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.webp";
 
     const socials = [
         settings.facebook && { label: "Facebook", href: settings.facebook },
