@@ -61,7 +61,7 @@ class VisiteVirtuelleTest extends TestCase
 
         $this->actingAs($admin)->post("/admin/visite-virtuelle/{$stop->id}/photos", [
             'photos' => [UploadedFile::fake()->image('a.jpg', 1200, 800), UploadedFile::fake()->image('b.jpg', 1200, 800)],
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect()->assertSessionHasNoErrors();
 
         $this->assertSame(2, $stop->photos()->count());
         Storage::disk('public')->assertExists($stop->photos()->first()->path);
@@ -120,7 +120,7 @@ class VisiteVirtuelleTest extends TestCase
 
         $this->actingAs($admin)->post("/admin/visite-virtuelle/{$stop->id}/panorama", [
             'panorama' => UploadedFile::fake()->image('pano.jpg', 2000, 1000),
-        ])->assertSessionHasNoErrors();
+        ])->assertRedirect()->assertSessionHasNoErrors();
 
         $panorama = $stop->fresh()->panorama;
         Storage::disk('public')->assertExists($panorama);

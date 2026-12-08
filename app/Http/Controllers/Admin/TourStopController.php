@@ -17,10 +17,10 @@ use Inertia\Inertia;
  */
 class TourStopController extends Controller
 {
-    private const IMAGE_RULE = 'image|mimes:jpg,jpeg,png,webp|max:8192';
+    private const IMAGE_RULE = ['image', 'mimes:jpg,jpeg,png,webp', 'max:8192'];
 
     /** Un panorama 360° est une grande image équirectangulaire. */
-    private const PANORAMA_RULE = 'image|mimes:jpg,jpeg,webp|max:20480';
+    private const PANORAMA_RULE = ['image', 'mimes:jpg,jpeg,webp', 'max:20480'];
 
     private const MAX_PHOTOS_PER_STOP = 20;
 
@@ -113,7 +113,7 @@ class TourStopController extends Controller
 
         $request->validate([
             'photos' => ['required', 'array', 'min:1', 'max:'.max(1, $room)],
-            'photos.*' => [self::IMAGE_RULE],
+            'photos.*' => self::IMAGE_RULE,
         ], [
             'photos.max' => $room > 0
                 ? "Vous pouvez encore ajouter $room photo(s) à cet espace."
@@ -178,7 +178,7 @@ class TourStopController extends Controller
 
     public function storePanorama(Request $request, TourStop $stop)
     {
-        $request->validate(['panorama' => ['required', self::PANORAMA_RULE]], [
+        $request->validate(['panorama' => ['required', ...self::PANORAMA_RULE]], [
             'panorama.max' => 'Le panorama doit faire moins de 20 Mo.',
         ]);
 
