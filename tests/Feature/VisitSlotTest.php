@@ -134,13 +134,16 @@ class VisitSlotTest extends TestCase
             'capacity' => 2,
         ];
 
-        $this->actingAs($admin)->post('/admin/visites/creneaux', $payload)->assertSessionHasNoErrors();
+        $this->actingAs($admin)->post('/admin/visites/creneaux', $payload)
+            ->assertRedirect()
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('success', '8 créneaux ajoutés.');
 
         // 4 jours (lun 4, mer 6, lun 11, mer 13) x 2 horaires = 8
         $this->assertSame(8, VisitSlot::count());
         $this->assertSame(0, VisitSlot::whereDate('date', '2027-01-05')->count());
 
-        $this->actingAs($admin)->post('/admin/visites/creneaux', $payload);
+        $this->actingAs($admin)->post('/admin/visites/creneaux', $payload)->assertRedirect();
         $this->assertSame(8, VisitSlot::count());
 
         $this->actingAs($admin)->post('/admin/visites/creneaux', [

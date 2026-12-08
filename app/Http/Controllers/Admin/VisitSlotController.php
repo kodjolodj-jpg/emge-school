@@ -5,8 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\VisitSlot;
 use Illuminate\Http\Request;
-use Illuminate\Support\Carbon;
-use Illuminate\Support\CarbonPeriod;
+use Carbon\CarbonImmutable;
 use Inertia\Inertia;
 
 class VisitSlotController extends Controller
@@ -67,10 +66,10 @@ class VisitSlotController extends Controller
             'times.required' => 'Ajoutez au moins un horaire.',
         ]);
 
-        $from = Carbon::parse($validated['from']);
-        $to = Carbon::parse($validated['to']);
+        $from = CarbonImmutable::parse($validated['from'])->startOfDay();
+        $to = CarbonImmutable::parse($validated['to'])->startOfDay();
 
-        if ($from->diffInDays($to) > self::MAX_RANGE_DAYS) {
+        if ($from->diffInDays($to, true) > self::MAX_RANGE_DAYS) {
             return back()->withErrors(['to' => 'La période ne peut pas dépasser '.self::MAX_RANGE_DAYS.' jours.']);
         }
 
@@ -80,26 +79,44 @@ class VisitSlotController extends Controller
             }
         }
 
-        $days = collect(CarbonPeriod::create($from, $to))
-            ->filter(fn (Carbon $day) => in_array($day->dayOfWeekIso, $validated['weekdays']));
+        $weekdays = array_map('intval', $validated['weekdays']);
+        $days = [];
 
-        if ($days->count() * count($validated['times']) > self::MAX_SLOTS_PER_BATCH) {
+        // Boucle bornée : au plus MAX_RANGE_DAYS + 1 tours.
+        for ($day = $from; $day->lte($to); $day = $day->addDay()) {
+            if (in_array($day->dayOfWeekIso, $weekdays, true)) {
+                $days[] = $day->format('Y-m-d');
+            }
+        }
+
+        if (count($days) * count($validated['times']) > self::MAX_SLOTS_PER_BATCH) {
             return back()->withErrors(['to' => 'Trop de créneaux d\'un coup. Réduisez la période ou le nombre d\'horaires.']);
         }
 
         $created = 0;
 
-        foreach ($days as $day) {
+        foreach ($days as $date) {
             foreach ($validated['times'] as $time) {
-                $slot = VisitSlot::firstOrCreate(
-                    ['date' => $day->format('Y-m-d'), 'start_time' => $time['start'].':00'],
-                    ['end_time' => $time['end'].':00', 'capacity' => $validated['capacity'], 'is_open' => true],
-                );
+                $start = $time['start'].':00';
 
-                if ($slot->wasRecentlyCreated && $slot->startsAt()->isFuture()) {
+                if (CarbonImmutable::parse("$date $start")->isPast()) {
+                    continue;
+                }
+
+                $exists = VisitSlot::query()
+                    ->whereDate('date', $date)
+                    ->where('start_time', $start)
+                    ->exists();
+
+                if (! $exists) {
+                    VisitSlot::create([
+                        'date' => $date,
+                        'start_time' => $start,
+                        'end_time' => $time['end'].':00',
+                        'capacity' => $validated['capacity'],
+                        'is_open' => true,
+                    ]);
                     $created++;
-                } elseif ($slot->wasRecentlyCreated) {
-                    $slot->delete();
                 }
             }
         }
