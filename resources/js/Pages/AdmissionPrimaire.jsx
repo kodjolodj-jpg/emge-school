@@ -3,7 +3,6 @@ import {
     FileText,
     WalletCards,
     Utensils,
-    CheckCircle,
     ArrowRight,
     CalendarDays,
     Users,
@@ -17,6 +16,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import { AdmissionCta, DocumentsSection, ImportantNote, ReasonsSection, StepsSection } from "../Components/AdmissionSections";
 
 export default function AdmissionsPrimaire() {
     const fees = [
@@ -326,338 +326,45 @@ export default function AdmissionsPrimaire() {
             </section>
 
 
-            {/* ================= PROCESSUS ================= */}
-            <section className="bg-paper py-16 sm:py-24">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="mb-14 text-center">
-
-
-                        <h2 className="mb-4 text-4xl text-blue-950">
-                            Les étapes de l'admission
-                        </h2>
-
-                        <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                            Un processus simple et progressif pour préparer
-                            sereinement l'arrivée de votre enfant.
-                        </p>
-
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-
-                        {steps.map((step, index) => (
-                            <div
-                                key={step.number}
-                                className="card-lift overflow-hidden [--accent:var(--color-green-500)] relative rounded-2xl bg-white p-6"
-                            >
-
-                                <div className="mb-5 text-4xl font-extrabold text-green-100">
-                                    {step.number}
-                                </div>
-
-                                <h3 className="mb-3 text-xl font-bold text-gray-900">
-                                    {step.title}
-                                </h3>
-
-                                <p className="text-sm leading-relaxed text-gray-600">
-                                    {step.description}
-                                </p>
-
-                                {index < steps.length - 1 && (
-                                    <div className="absolute -right-3 top-1/2 hidden h-1 w-6 bg-green-200 lg:block" />
-                                )}
-
-                            </div>
-                        ))}
-
-                    </div>
-
-                </div>
-            </section>
-
-
-            {/* ================= DOCUMENTS + ACCOMPAGNEMENT ================= */}
-            <section className="bg-white py-16 sm:py-24">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-
-                        {/* DOCUMENTS */}
-                        <div>
-
-
-                            <h2 className="mb-6 text-3xl text-blue-950">
-                                Documents requis
-                            </h2>
-
-                            <div className="rounded-2xl bg-gray-50 p-8">
-
-                                <ul className="space-y-4">
-
-                                    {documents.map((document) => (
-                                        <li
-                                            key={document}
-                                            className="flex items-start gap-3"
-                                        >
-
-                                            <CheckCircle
-                                                className="mt-0.5 shrink-0 text-green-600"
-                                                size={21}
-                                            />
-
-                                            <span className="text-gray-700">
-                                                {document}
-                                            </span>
-
-                                        </li>
-                                    ))}
-
-                                </ul>
-
-                            </div>
-
-                        </div>
-
-
-                        {/* ACCOMPAGNEMENT */}
-                        <div>
-
-
-                            <h2 className="mb-6 text-3xl text-blue-950">
-                                Un parcours scolaire complet
-                            </h2>
-
-                            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-
-                                {included.map((item) => {
-                                    const Icon = item.icon;
-
-                                    return (
-                                        <div
-                                            key={item.title}
-                                            className="card-lift overflow-hidden [--accent:var(--color-green-500)] rounded-2xl border border-gray-200 p-5"
-                                        >
-
-                                            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100">
-                                                <Icon
-                                                    className="text-green-600"
-                                                    size={22}
-                                                />
-                                            </div>
-
-                                            <h3 className="mb-2 font-bold text-gray-900">
-                                                {item.title}
-                                            </h3>
-
-                                            <p className="text-sm leading-relaxed text-gray-600">
-                                                {item.text}
-                                            </p>
-
-                                        </div>
-                                    );
-                                })}
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </section>
-
-
-            {/* ================= POURQUOI ================= */}
-            <section className="bg-green-50 py-16 sm:py-24">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="mb-12 text-center">
-
-
-                        <h2 className="mb-4 text-4xl text-blue-950">
-                            Pourquoi choisir notre cycle primaire ?
-                        </h2>
-
-                        <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                            Une formation qui associe apprentissages
-                            fondamentaux, autonomie, ouverture et
-                            épanouissement.
-                        </p>
-
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-
-                        {reasons.map((reason) => (
-                            <div
-                                key={reason}
-                                className="card-lift overflow-hidden [--accent:var(--color-green-500)] flex items-start gap-3 rounded-xl bg-white p-5"
-                            >
-
-                                <CheckCircle
-                                    className="mt-0.5 shrink-0 text-green-600"
-                                    size={20}
-                                />
-
-                                <span className="font-medium text-gray-700">
-                                    {reason}
-                                </span>
-
-                            </div>
-                        ))}
-
-                    </div>
-
-                </div>
-            </section>
-
-
-            {/* ================= INFORMATION ================= */}
-            <section className="bg-white py-16 sm:py-24">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="rounded-2xl border-l-4 border-green-500 bg-green-50 p-6">
-
-                        <h3 className="mb-2 font-bold text-gray-900">
-                            Information importante
-                        </h3>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed font-bold text-gray-900 md:text-lg">
-                               Les candidats à l'examen du CEPD devront solder leur scolarité avant l'envoi de leur dossier. Ils devront également fournir les enveloppes timbrées
-                               et toute autre pièce exigée dans la constitution des dossiers d'examen.
-                            </p>
-
-                        </div>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed font-bold text-gray-900 md:text-lg">
-                                Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois
-                                au plus tard le 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.
-                            </p>
-
-                        </div>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-                                Tout paiement donne droit à un reçu exigible.
-                            </p>
-
-                        </div>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-                                Une note de rappel sera envoyée aux parents en cas
-                                de non-respect des échéances et passé ce délai,
-                                l'élève sera purement et simplement renvoyé et ne
-                                pourra reprendre les cours qu'après règlement
-                                intégral des sommes dues.
-                            </p>
-
-                        </div>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-                                Toute somme versée reste définitivement acquise au
-                                Complexe. Les frais d'inscription ne sont pas
-                                remboursables en cas d'annulation d'inscription ou
-                                de départ anticipé.
-                            </p>
-
-                        </div>
-
-                        <div className="flex items-start gap-4">
-
-                            <span className="mt-2 h-3 w-3 shrink-0 rounded-full bg-green-600"></span>
-
-                            <p className="text-base leading-relaxed text-slate-700 md:text-lg">
-                                Seul le Secrétariat est habilité à encaisser les frais de scolarité.
-                            </p>
-
-                        </div>
-
-
-                    </div>
-
-                </div>
-            </section>
-
-
-            {/* ================= CTA FINAL ================= */}
-            <section className="bg-paper py-16 sm:py-24">
-
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-                    <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-green-700 to-emerald-600 p-8 text-center text-white shadow-xl lg:p-14">
-
-                        <div className="absolute -left-10 top-0 h-40 w-40 rounded-full bg-white/10 blur-3xl" />
-
-                        <div className="absolute -right-10 bottom-0 h-40 w-40 rounded-full bg-green-300/20 blur-3xl" />
-
-                        <div className="relative">
-
-                            <GraduationCap
-                                className="mx-auto mb-5"
-                                size={45}
-                            />
-
-                            <h2 className="mb-4 text-3xl lg:text-4xl">
-                                Préparez la prochaine étape
-                                du parcours de votre enfant
-                            </h2>
-
-                            <p className="mx-auto mb-8 max-w-2xl text-lg text-green-100">
-                                Commencez votre demande de pré-inscription ou
-                                venez découvrir notre environnement scolaire
-                                lors d'une visite.
-                            </p>
-
-                            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-
-                                <Link
-                                    href="/preinscription"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3 font-bold text-green-700 transition-all hover:-translate-y-1 hover:bg-green-50"
-                                >
-                                    Se préinscrire
-                                    <ArrowRight size={18} />
-                                </Link>
-
-                                <Link
-                                    href="/visite"
-                                    className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-7 py-3 font-bold text-white transition-all hover:bg-white/10"
-                                >
-                                    <CalendarDays size={18} />
-                                    Planifier une visite
-                                </Link>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-            </section>
+            <StepsSection
+                theme="green"
+                title="Les étapes de l'admission"
+                intro="Un processus simple et progressif pour préparer sereinement l'arrivée de votre enfant."
+                steps={steps}
+            />
+
+            <DocumentsSection
+                theme="green"
+                documents={documents}
+                extrasTitle="Un parcours scolaire complet"
+                extras={included}
+            />
+
+            <ReasonsSection
+                theme="green"
+                title="Pourquoi choisir notre cycle primaire ?"
+                intro="Une formation qui associe apprentissages fondamentaux, autonomie, ouverture et épanouissement."
+                reasons={reasons}
+            />
+
+            <ImportantNote
+                theme="green"
+                items={[
+                    { text: "Les candidats à l'examen du CEPD devront solder leur scolarité avant l'envoi de leur dossier. Ils devront également fournir les enveloppes timbrées et toute autre pièce exigée dans la constitution des dossiers d'examen.", strong: true },
+                    { text: "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au plus tard le 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.", strong: true },
+                    { text: "Tout paiement donne droit à un reçu exigible." },
+                    { text: "Une note de rappel sera envoyée aux parents en cas de non-respect des échéances et passé ce délai, l'élève sera purement et simplement renvoyé et ne pourra reprendre les cours qu'après règlement intégral des sommes dues." },
+                    { text: "Toute somme versée reste définitivement acquise au Complexe. Les frais d'inscription ne sont pas remboursables en cas d'annulation d'inscription ou de départ anticipé." },
+                    { text: "Seul le Secrétariat est habilité à encaisser les frais de scolarité." },
+                ]}
+            />
+
+            <AdmissionCta
+                theme="green"
+                icon={GraduationCap}
+                title="Préparez la prochaine étape du parcours de votre enfant"
+                text="Commencez votre demande de pré-inscription ou venez découvrir notre environnement scolaire lors d'une visite."
+            />
 
         </div>
     );
