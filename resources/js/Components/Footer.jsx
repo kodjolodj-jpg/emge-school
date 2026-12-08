@@ -19,14 +19,19 @@ const ADMISSIONS = [
     { label: "Préinscription", href: "/preinscription" },
 ];
 
+const PAGES_WITH_CTA = ["Home", "AdmissionMaternelle", "AdmissionPrimaire", "AdmissionCollege"];
+
 export default function Footer() {
     const { props, component } = usePage();
+
+    // Pages qui ont déjà leur propre appel final : pas de bandeau en double.
+    const showCallout = !PAGES_WITH_CTA.includes(component);
     const settings = props.settings ?? {};
 
     const currentYear = new Date().getFullYear();
     const schoolName = settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.";
     const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.png";
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.webp";
 
     const socials = [
         settings.facebook && { label: "Facebook", href: settings.facebook },
@@ -42,7 +47,7 @@ export default function Footer() {
             <div className="brand-stripe h-1.5 w-full" />
 
             {/* BANDEAU D'APPEL (l'accueil a déjà le sien) */}
-            {component !== "Home" && (
+            {showCallout && (
             <div className="border-b border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
                     <p className="max-w-2xl font-display text-3xl leading-tight text-white sm:text-4xl">

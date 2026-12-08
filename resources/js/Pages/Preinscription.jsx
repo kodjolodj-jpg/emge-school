@@ -114,7 +114,7 @@ export default function Preinscription() {
                 FORMULAIRE
                 ========================================================= */}
 
-            <section className="py-12 lg:py-18">
+            <section className=" py-16 sm:py-24">
 
                 <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
 
@@ -482,32 +482,7 @@ export default function Preinscription() {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="
-                                flex
-                                w-full
-                                items-center
-                                justify-center
-                                gap-2
-                                rounded-2xl
-                                bg-linear-to-r
-                                from-blue-600
-                                to-blue-700
-                                px-6
-                                py-4
-                                text-base
-                                font-bold
-                                text-white
-                                shadow-lg
-                                shadow-blue-600/20
-                                transition-all
-                                duration-200
-                                hover:-translate-y-0.5
-                                hover:from-blue-700
-                                hover:to-blue-800
-                                hover:shadow-xl
-                                disabled:cursor-not-allowed
-                                disabled:opacity-50
-                            "
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/20 disabled:cursor-not-allowed disabled:opacity-50"
                         >
 
                             <Send size={19} />
@@ -732,7 +707,7 @@ function SideCard({
 
     return (
 
-        <div className="group rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md">
+        <div className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-3xl border border-slate-200 bg-white p-5">
 
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 transition-colors group-hover:bg-blue-100">
 

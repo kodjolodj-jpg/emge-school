@@ -616,7 +616,7 @@ export default function Contact() {
 
             {/* VISITE */}
 
-            <section className="bg-paper py-20">
+            <section className="bg-paper py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -675,9 +675,9 @@ export default function Contact() {
 
             {/* CTA */}
 
-            <section className="py-20">
+            <section className=" py-16 sm:py-24">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="rounded-3xl bg-blue-600 px-6 py-10 text-center text-white sm:px-10 lg:p-12">
 

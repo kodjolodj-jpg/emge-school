@@ -372,7 +372,7 @@ function ActualiteCard({ actualite }) {
         : "";
 
     return (
-        <article className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <article className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-2xl border border-gray-200 bg-white">
 
             {/* IMAGE */}
             <Link

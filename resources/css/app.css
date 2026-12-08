@@ -22,70 +22,105 @@
     --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
     /* Marine du logo */
-    --color-blue-50: #f2f4fb;
-    --color-blue-100: #e3e7f6;
-    --color-blue-200: #c7ceec;
-    --color-blue-300: #9eaadc;
-    --color-blue-400: #6f7fc7;
-    --color-blue-500: #4c5db1;
-    --color-blue-600: #36479b;
-    --color-blue-700: #2e3a87;
-    --color-blue-800: #26306e;
-    --color-blue-900: #1f2758;
-    --color-blue-950: #12173a;
+    --color-blue-50: #eef2ff;
+    --color-blue-100: #dfe5ff;
+    --color-blue-200: #bfcaff;
+    --color-blue-300: #94a5fb;
+    --color-blue-400: #6377f2;
+    --color-blue-500: #3f55e3;
+    --color-blue-600: #2a3fcc;
+    --color-blue-700: #2233a8;
+    --color-blue-800: #1d2b87;
+    --color-blue-900: #19246b;
+    --color-blue-950: #0f1646;
 
-    --color-indigo-50: #f3f2fb;
-    --color-indigo-100: #e4e3f5;
-    --color-indigo-200: #c9c7ea;
-    --color-indigo-300: #a3a0d8;
-    --color-indigo-400: #7a76c0;
-    --color-indigo-500: #5a55a8;
-    --color-indigo-600: #45408f;
-    --color-indigo-700: #383478;
-    --color-indigo-800: #2d2a60;
-    --color-indigo-900: #24224c;
-    --color-indigo-950: #15142e;
+    --color-indigo-50: #f1efff;
+    --color-indigo-100: #e3dfff;
+    --color-indigo-200: #c8c0ff;
+    --color-indigo-300: #a497fb;
+    --color-indigo-400: #7d6ef2;
+    --color-indigo-500: #5f4fe0;
+    --color-indigo-600: #4b3cc4;
+    --color-indigo-700: #3d31a0;
+    --color-indigo-800: #322a80;
+    --color-indigo-900: #2a2466;
+    --color-indigo-950: #18143f;
 
     /* Vert du logo */
-    --color-green-50: #f0f8f0;
-    --color-green-100: #dcefdd;
-    --color-green-200: #b9dfbb;
-    --color-green-300: #8bc98f;
-    --color-green-400: #5cb062;
-    --color-green-500: #3a9a3f;
-    --color-green-600: #2f8234;
-    --color-green-700: #27692b;
-    --color-green-800: #215425;
-    --color-green-900: #1c451f;
-    --color-green-950: #0d2610;
+    --color-green-50: #ecfbef;
+    --color-green-100: #d3f5da;
+    --color-green-200: #a8eab6;
+    --color-green-300: #6fd889;
+    --color-green-400: #3bc15f;
+    --color-green-500: #1fa847;
+    --color-green-600: #168a39;
+    --color-green-700: #146d30;
+    --color-green-800: #14562a;
+    --color-green-900: #124725;
+    --color-green-950: #05280f;
 
-    --color-emerald-50: #f0f8f0;
-    --color-emerald-100: #dcefdd;
-    --color-emerald-200: #b9dfbb;
-    --color-emerald-300: #8bc98f;
-    --color-emerald-400: #5cb062;
-    --color-emerald-500: #3a9a3f;
-    --color-emerald-600: #2f8234;
-    --color-emerald-700: #27692b;
-    --color-emerald-800: #215425;
-    --color-emerald-900: #1c451f;
-    --color-emerald-950: #0d2610;
+    --color-emerald-50: #ecfbef;
+    --color-emerald-100: #d3f5da;
+    --color-emerald-200: #a8eab6;
+    --color-emerald-300: #6fd889;
+    --color-emerald-400: #3bc15f;
+    --color-emerald-500: #1fa847;
+    --color-emerald-600: #168a39;
+    --color-emerald-700: #146d30;
+    --color-emerald-800: #14562a;
+    --color-emerald-900: #124725;
+    --color-emerald-950: #05280f;
 
     /* Jaune de l'étoile */
-    --color-sun-50: #fefbe8;
-    --color-sun-100: #fdf5c4;
-    --color-sun-200: #fbea8c;
-    --color-sun-300: #f7dd55;
-    --color-sun-400: #f3d43b;
-    --color-sun-500: #e0bc16;
-    --color-sun-600: #b9940e;
-    --color-sun-700: #8f6f0f;
+    --color-sun-50: #fffbe6;
+    --color-sun-100: #fff3bf;
+    --color-sun-200: #ffe680;
+    --color-sun-300: #ffda40;
+    --color-sun-400: #ffcc12;
+    --color-sun-500: #f0b400;
+    --color-sun-600: #c48c00;
+    --color-sun-700: #946700;
 
     /* Fond chaud pour alterner les sections */
     --color-paper: #faf8f3;
-    --color-ink: #161b33;
+    --color-ink: #0f1646;
 
     --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-spin-slow: spin 14s linear infinite;
+    --animate-shine: shine 4.5s ease-in-out infinite;
+    --animate-pulse-ring: pulse-ring 3.2s ease-out infinite;
+
+    @keyframes float {
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-10px);
+        }
+    }
+
+    @keyframes shine {
+        0%,
+        55% {
+            transform: translateX(-120%) rotate(18deg);
+        }
+        100% {
+            transform: translateX(220%) rotate(18deg);
+        }
+    }
+
+    @keyframes pulse-ring {
+        0% {
+            transform: scale(0.92);
+            opacity: 0.55;
+        }
+        100% {
+            transform: scale(1.25);
+            opacity: 0;
+        }
+    }
 
     @keyframes rise {
         from {
@@ -166,6 +201,63 @@
         var(--color-sun-400) 33.333% 66.666%,
         var(--color-green-500) 66.666% 100%
     );
+}
+
+/* Halo tricolore (marine, jaune, vert) qui tourne autour du logo */
+.brand-halo {
+    background: conic-gradient(
+        from 0deg,
+        var(--color-blue-600),
+        var(--color-sun-400),
+        var(--color-green-500),
+        var(--color-blue-600)
+    );
+}
+
+/*
+| Carte interactive commune à tout le site :
+| élévation, ombre et liseré de couleur au survol, retour au toucher.
+| La couleur du liseré se règle avec la variable --accent.
+| Écrit en CSS standard (hors couche Tailwind) pour primer sur les utilitaires.
+*/
+.card-lift {
+    position: relative;
+    isolation: isolate;
+    transition:
+        transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.card-lift::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--accent, var(--color-green-500));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.card-lift:hover,
+.card-lift:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px -28px rgb(15 22 70 / 0.45);
+    border-color: transparent;
+}
+
+.card-lift:hover::after,
+.card-lift:focus-within::after {
+    transform: scaleX(1);
+}
+
+.card-lift:active {
+    transform: translateY(-2px) scale(0.99);
 }
 
 /* Trame de points discrète pour les fonds sombres */
