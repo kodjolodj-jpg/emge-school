@@ -1,50 +1,8 @@
-import {
-    Target,
-    Heart,
-    Lightbulb,
-    Users,
-    MapPin,
-    Phone,
-    Mail,
-    Clock,
-} from 'lucide-react';
+import { Heart, Lightbulb, Target, Users } from "lucide-react";
 
-import { useForm, usePage } from "@inertiajs/react";
-
-import FormGuard from "./FormGuard";
 import Reveal from "./Reveal";
+
 export default function AboutSection() {
-    const { settings } = usePage().props;
-
-    const {
-        data,
-        setData,
-        post,
-        processing,
-        errors,
-        reset,
-        recentlySuccessful,
-    } = useForm({
-        website: "",
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: "",
-    });
-
-    const submitMessage = (e) => {
-        e.preventDefault();
-
-        post("/contact", {
-            preserveScroll: true,
-
-            onSuccess: () => {
-                reset();
-            },
-        });
-    };
-
     const values = [
         {
             icon: Target,
@@ -83,9 +41,10 @@ export default function AboutSection() {
     ];
 
     const accents = ['bg-blue-700', 'bg-sun-400 text-blue-950', 'bg-green-500', 'bg-blue-950'];
+    const accentVars = ['var(--color-blue-600)', 'var(--color-sun-400)', 'var(--color-green-500)', 'var(--color-blue-950)'];
 
     return (
-        <section className="bg-white py-20 sm:py-28">
+        <section className="bg-white py-16 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 {/* Notre histoire */}
@@ -160,12 +119,12 @@ export default function AboutSection() {
                             const Icon = value.icon;
 
                             return (
-                                <Reveal
-                                    key={value.title}
-                                    delay={i * 90}
-                                    className="group rounded-3xl border border-slate-200 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(18,23,58,0.35)]"
+                                <Reveal key={value.title} delay={i * 110} from="zoom" className="h-full">
+                                <article
+                                    style={{ "--accent": accentVars[i % accentVars.length] }}
+                                    className="card-lift group h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-7"
                                 >
-                                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white ${accents[i % accents.length]}`}>
+                                    <span className={`flex h-12 w-12 items-center justify-center rounded-2xl text-white transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110 ${accents[i % accents.length]}`}>
                                         <Icon size={22} />
                                     </span>
 
@@ -176,289 +135,12 @@ export default function AboutSection() {
                                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
                                         {value.description}
                                     </p>
+                                </article>
                                 </Reveal>
                             );
                         })}
                     </div>
                 </div>
-
-                {/* Contact */}
-                <div id="nous-contacter" className="mt-24 scroll-mt-28 rounded-[2rem] bg-paper p-6 sm:p-10 lg:p-14">
-                    <h2 className="mb-12 text-4xl text-blue-950 sm:text-5xl">
-                        Nous contacter
-                    </h2>
-
-                    <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
-
-                        {/* Coordonnées */}
-                        <div className="space-y-6">
-
-                            <div className="flex items-start gap-4">
-                                <div className="rounded-2xl bg-white p-3 shadow-sm">
-                                    <MapPin
-                                        className="text-blue-700"
-                                        size={24}
-                                    />
-                                </div>
-
-                                <div>
-                                    <h3 className="mb-1 font-bold text-blue-950">
-                                        Adresse
-                                    </h3>
-
-                                    <a
-                                        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                                            `${settings?.address ?? ""}, ${settings?.city ?? ""}, ${settings?.country ?? ""}`
-                                        )}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-gray-600 transition hover:text-blue-600 hover:underline"
-                                    >
-                                        {settings?.address && (
-                                            <>
-                                                {settings.address}
-                                                <br />
-                                            </>
-                                        )}
-
-                                        {settings?.city}
-
-                                        {settings?.country && (
-                                            <>
-                                                {settings?.city ? ", " : ""}
-                                                {settings.country}
-                                            </>
-                                        )}
-                                    </a>
-                                </div>
-                            </div>
-
-                            <div className="flex items-start gap-4">
-                                <div className="rounded-2xl bg-white p-3 shadow-sm">
-                                    <Phone
-                                        className="text-blue-700"
-                                        size={24}
-                                    />
-                                </div>
-
-                                <div>
-                                    <h3 className="mb-1 font-bold text-blue-950">
-                                        Téléphone
-                                    </h3>
-
-                                    <div className="space-y-1">
-
-                                        {settings?.phone && (
-                                            <a
-                                                href={`tel:${settings.phone.replace(/\s+/g, "")}`}
-                                                className="block text-gray-600 transition hover:text-blue-600 hover:underline"
-                                            >
-                                                {settings.phone}
-                                            </a>
-                                        )}
-
-                                        {settings?.phone_secondary && (
-                                            <a
-                                                href={`tel:${settings.phone_secondary.replace(/\s+/g, "")}`}
-                                                className="block text-gray-600 transition hover:text-blue-600 hover:underline"
-                                            >
-                                                {settings.phone_secondary}
-                                            </a>
-                                        )}
-
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="flex items-start gap-4">
-                                <div className="rounded-2xl bg-white p-3 shadow-sm">
-                                    <Mail
-                                        className="text-blue-700"
-                                        size={24}
-                                    />
-                                </div>
-
-                                <div>
-                                    <h3 className="mb-1 font-bold text-blue-950">
-                                        Email
-                                    </h3>
-
-                                    {settings?.email && (
-                                        <a
-                                            href={`mailto:${settings.email}`}
-                                            className="text-gray-600 transition hover:text-blue-600 hover:underline"
-                                        >
-                                            {settings.email}
-                                        </a>
-                                    )}
-                                </div>
-                            </div>
-
-                            <div className="flex items-start gap-4">
-                                <div className="rounded-2xl bg-white p-3 shadow-sm">
-                                    <Clock
-                                        className="text-green-600"
-                                        size={24}
-                                    />
-                                </div>
-
-                                <div>
-                                    <h3 className="mb-1 font-bold text-blue-950">
-                                        Horaires
-                                    </h3>
-
-                                    {settings?.opening_hours && (
-                                        <p className="whitespace-pre-line text-gray-600">
-                                            {settings.opening_hours}
-                                        </p>
-                                    )}
-                                </div>
-                            </div>
-
-                        </div>
-
-                        {/* Formulaire */}
-                        <div className="rounded-3xl bg-white p-6 shadow-[0_20px_50px_-30px_rgba(18,23,58,0.3)] sm:p-8">
-                            <h3 className="mb-6 text-xl font-bold text-blue-950">
-                                Envoyez-nous un message
-                            </h3>
-
-                            <form
-                                onSubmit={submitMessage}
-                                className="space-y-4"
-                            >
-                                <FormGuard
-                                    data={data}
-                                    setData={setData}
-                                    errors={errors}
-                                />
-
-                                {/* Message de succès */}
-
-                                {recentlySuccessful && (
-                                    <div className="rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
-                                        Votre message a bien été envoyé.
-                                        Nous vous répondrons dans les meilleurs délais.
-                                    </div>
-                                )}
-
-                                {/* Nom */}
-
-                                <div>
-                                    <input
-                                        type="text"
-                                        placeholder="Nom complet"
-                                        value={data.name}
-                                        onChange={(e) =>
-                                            setData("name", e.target.value)
-                                        }
-                                        className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-slate-900 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                                    />
-
-                                    {errors.name && (
-                                        <p className="mt-1 text-sm text-red-600">
-                                            {errors.name}
-                                        </p>
-                                    )}
-                                </div>
-
-                                {/* Email */}
-
-                                <div>
-                                    <input
-                                        type="email"
-                                        placeholder="Email"
-                                        value={data.email}
-                                        onChange={(e) =>
-                                            setData("email", e.target.value)
-                                        }
-                                        className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-slate-900 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                                    />
-
-                                    {errors.email && (
-                                        <p className="mt-1 text-sm text-red-600">
-                                            {errors.email}
-                                        </p>
-                                    )}
-                                </div>
-
-                                {/* Téléphone */}
-
-                                <div>
-                                    <input
-                                        type="tel"
-                                        placeholder="Téléphone (facultatif)"
-                                        value={data.phone}
-                                        onChange={(e) =>
-                                            setData("phone", e.target.value)
-                                        }
-                                        className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-slate-900 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                                    />
-
-                                    {errors.phone && (
-                                        <p className="mt-1 text-sm text-red-600">
-                                            {errors.phone}
-                                        </p>
-                                    )}
-                                </div>
-
-                                {/* Sujet */}
-
-                                <div>
-                                    <input
-                                        type="text"
-                                        placeholder="Sujet (facultatif)"
-                                        value={data.subject}
-                                        onChange={(e) =>
-                                            setData("subject", e.target.value)
-                                        }
-                                        className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-slate-900 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                                    />
-
-                                    {errors.subject && (
-                                        <p className="mt-1 text-sm text-red-600">
-                                            {errors.subject}
-                                        </p>
-                                    )}
-                                </div>
-
-                                {/* Message */}
-
-                                <div>
-                                    <textarea
-                                        placeholder="Votre message"
-                                        rows={4}
-                                        value={data.message}
-                                        onChange={(e) =>
-                                            setData("message", e.target.value)
-                                        }
-                                        className="w-full rounded-xl border-0 bg-slate-50 px-4 py-3.5 text-slate-900 ring-1 ring-inset ring-slate-200 transition placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                                    />
-
-                                    {errors.message && (
-                                        <p className="mt-1 text-sm text-red-600">
-                                            {errors.message}
-                                        </p>
-                                    )}
-                                </div>
-
-                                {/* Bouton */}
-
-                                <button
-                                    type="submit"
-                                    disabled={processing}
-                                    className="w-full rounded-full bg-blue-700 py-3.5 font-semibold text-white transition-colors hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
-                                >
-                                    {processing
-                                        ? "Envoi en cours..."
-                                        : "Envoyer le message"}
-                                </button>
-                            </form>
-                        </div>
-
-                    </div>
-                </div>
-
             </div>
         </section>
     );

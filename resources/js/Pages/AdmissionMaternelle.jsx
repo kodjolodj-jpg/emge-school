@@ -205,7 +205,7 @@ export default function AdmissionsMaternelle() {
 
 
             {/* FRAIS */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
@@ -223,7 +223,7 @@ export default function AdmissionsMaternelle() {
                             return (
                                 <div
                                     key={fee.title}
-                                    className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl"
+                                    className="card-lift overflow-hidden [--accent:var(--color-blue-600)] group rounded-2xl border border-gray-200 bg-white p-6"
                                 >
                                     <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-blue-100 transition-transform group-hover:scale-110">
                                         <Icon
@@ -254,7 +254,7 @@ export default function AdmissionsMaternelle() {
 
 
             {/* PROCESSUS */}
-            <section className="bg-paper py-20">
+            <section className="bg-paper py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-14 text-center">
@@ -301,7 +301,7 @@ export default function AdmissionsMaternelle() {
 
 
             {/* DOCUMENTS + INCLUS */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
@@ -382,8 +382,8 @@ export default function AdmissionsMaternelle() {
 
 
             {/* POURQUOI */}
-            <section className="bg-blue-50 py-20">
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <section className="bg-blue-50 py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
                         <h2 className="mb-4 text-4xl text-blue-950">
@@ -421,8 +421,8 @@ export default function AdmissionsMaternelle() {
 
 
             {/* INFO */}
-            <section className="bg-white py-16">
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <section className="bg-white py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="rounded-2xl border-l-4 border-blue-500 bg-blue-50 p-6 md:p-8">
 
@@ -498,8 +498,8 @@ export default function AdmissionsMaternelle() {
 
 
             {/* CTA FINAL */}
-            <section className="bg-paper py-20">
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <section className="bg-paper py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="relative overflow-hidden rounded-3xl bg-blue-700 p-8 text-center text-white shadow-xl lg:p-14">
 

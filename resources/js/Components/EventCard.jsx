@@ -16,7 +16,7 @@ export default function EventCard({
     return (
         <Link
             href={`/evenements/${event.slug}`}
-            className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+            className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-2xl border border-slate-200 bg-white"
         >
 
             <div className="relative h-60 overflow-hidden bg-slate-100">

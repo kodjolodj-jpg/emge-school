@@ -237,7 +237,7 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= NIVEAUX ================= */}
-            <section className="bg-green-50 py-12">
+            <section className="bg-green-50 py-10 sm:py-12">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -247,7 +247,7 @@ export default function AdmissionsPrimaire() {
                             (level) => (
                                 <div
                                     key={level}
-                                    className="rounded-xl border border-green-100 bg-white p-5 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                                    className="card-lift overflow-hidden [--accent:var(--color-green-500)] rounded-xl border border-green-100 bg-white p-5 text-center"
                                 >
                                     <GraduationCap
                                         className="mx-auto mb-2 text-green-600"
@@ -268,7 +268,7 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= FRAIS ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -294,7 +294,7 @@ export default function AdmissionsPrimaire() {
                             return (
                                 <div
                                     key={fee.title}
-                                    className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-green-400 hover:shadow-xl"
+                                    className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-2xl border border-gray-200 bg-white p-6"
                                 >
 
                                     <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-green-100 transition-transform group-hover:scale-110">
@@ -327,7 +327,7 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= PROCESSUS ================= */}
-            <section className="bg-paper py-20">
+            <section className="bg-paper py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -350,7 +350,7 @@ export default function AdmissionsPrimaire() {
                         {steps.map((step, index) => (
                             <div
                                 key={step.number}
-                                className="relative rounded-2xl bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                                className="card-lift overflow-hidden [--accent:var(--color-green-500)] relative rounded-2xl bg-white p-6"
                             >
 
                                 <div className="mb-5 text-4xl font-extrabold text-green-100">
@@ -379,7 +379,7 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= DOCUMENTS + ACCOMPAGNEMENT ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -438,7 +438,7 @@ export default function AdmissionsPrimaire() {
                                     return (
                                         <div
                                             key={item.title}
-                                            className="rounded-2xl border border-gray-200 p-5 transition-all hover:-translate-y-1 hover:border-green-300 hover:shadow-lg"
+                                            className="card-lift overflow-hidden [--accent:var(--color-green-500)] rounded-2xl border border-gray-200 p-5"
                                         >
 
                                             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-green-100">
@@ -471,9 +471,9 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= POURQUOI ================= */}
-            <section className="bg-green-50 py-20">
+            <section className="bg-green-50 py-16 sm:py-24">
 
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
 
@@ -495,7 +495,7 @@ export default function AdmissionsPrimaire() {
                         {reasons.map((reason) => (
                             <div
                                 key={reason}
-                                className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                                className="card-lift overflow-hidden [--accent:var(--color-green-500)] flex items-start gap-3 rounded-xl bg-white p-5"
                             >
 
                                 <CheckCircle
@@ -517,9 +517,9 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= INFORMATION ================= */}
-            <section className="bg-white py-16">
+            <section className="bg-white py-16 sm:py-24">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="rounded-2xl border-l-4 border-green-500 bg-green-50 p-6">
 
@@ -604,9 +604,9 @@ export default function AdmissionsPrimaire() {
 
 
             {/* ================= CTA FINAL ================= */}
-            <section className="bg-paper py-20">
+            <section className="bg-paper py-16 sm:py-24">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-green-700 to-emerald-600 p-8 text-center text-white shadow-xl lg:p-14">
 

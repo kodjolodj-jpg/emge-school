@@ -63,7 +63,7 @@ export default function Admissions() {
                             return (
                                 <div
                                     key={cycle.title}
-                                    className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm transition-all hover:-translate-y-2 hover:border-blue-400 hover:shadow-xl"
+                                    className="card-lift overflow-hidden [--accent:var(--color-green-500)] rounded-2xl border border-gray-200 bg-white p-8"
                                 >
                                     <div className="mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
                                         <Icon

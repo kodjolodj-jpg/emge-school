@@ -230,7 +230,7 @@ export default function EvenementShow({
                 CONTENU
                 ===================================================== */}
 
-            <section className="py-12 lg:py-16">
+            <section className=" py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -453,7 +453,7 @@ export default function EvenementShow({
                 ===================================================== */}
 
             {gallery.length > 0 && (
-                <section className="border-t border-slate-200 bg-white py-16 lg:py-20">
+                <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
 
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 

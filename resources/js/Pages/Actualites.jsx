@@ -88,7 +88,7 @@ export default function Actualites({
 
             {/* ÉVÉNEMENTS À VENIR */}
             {evenementsAVenir.length > 0 && (
-                <section className="border-t border-slate-200 bg-white py-16">
+                <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
 
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -129,7 +129,7 @@ export default function Actualites({
 
             {/* ÉVÉNEMENTS PASSÉS */}
             {evenementsPasses.length > 0 && (
-                <section className="border-t border-slate-200 bg-paper py-16">
+                <section className="border-t border-slate-200 bg-paper py-16 sm:py-24">
 
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -180,7 +180,7 @@ function ActualiteCard({ actualite }) {
     return (
         <Link
             href={`/actualites/${actualite.slug}`}
-            className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl"
+            className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-2xl border border-slate-200 bg-white"
         >
 
             <div className="relative h-60 overflow-hidden bg-slate-100">

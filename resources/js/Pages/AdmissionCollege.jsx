@@ -256,9 +256,9 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= NIVEAUX ================= */}
-            <section className="bg-indigo-50 py-12">
+            <section className="bg-indigo-50 py-10 sm:py-12">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
 
@@ -266,7 +266,7 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={level}
-                                className="group rounded-2xl border border-indigo-100 bg-white p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg"
+                                className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] group rounded-2xl border border-indigo-100 bg-white p-6 text-center"
                             >
 
                                 <GraduationCap
@@ -290,7 +290,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= INTRODUCTION ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -366,7 +366,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= FRAIS ================= */}
-            <section className="bg-paper py-20">
+            <section className="bg-paper py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -396,7 +396,7 @@ export default function AdmissionsCollege() {
 
                                 <div
                                     key={fee.title}
-                                    className="group rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-indigo-400 hover:shadow-xl"
+                                    className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] group rounded-2xl border border-gray-200 bg-white p-6"
                                 >
 
                                     <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-indigo-100 transition-transform group-hover:scale-110">
@@ -433,7 +433,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= PROCESSUS ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -460,7 +460,7 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={step.number}
-                                className="relative rounded-2xl border border-gray-100 bg-gray-50 p-6 transition-all hover:-translate-y-1 hover:border-indigo-200 hover:bg-white hover:shadow-lg"
+                                className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] relative rounded-2xl border border-gray-100 bg-gray-50 p-6 hover:bg-white"
                             >
 
                                 <div className="mb-5 text-4xl font-extrabold text-indigo-200">
@@ -493,7 +493,7 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= DOCUMENTS + APPROCHE ================= */}
-            <section className="bg-indigo-50 py-20">
+            <section className="bg-indigo-50 py-16 sm:py-24">
 
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -555,7 +555,7 @@ export default function AdmissionsCollege() {
 
                                         <div
                                             key={item.title}
-                                            className="rounded-2xl bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg"
+                                            className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] rounded-2xl bg-white p-5"
                                         >
 
                                             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-100">
@@ -592,9 +592,9 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= POURQUOI ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
-                <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
 
@@ -619,7 +619,7 @@ export default function AdmissionsCollege() {
 
                             <div
                                 key={reason}
-                                className="group flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 transition-all hover:-translate-y-1 hover:border-indigo-300 hover:bg-indigo-50 hover:shadow-md"
+                                className="card-lift overflow-hidden [--accent:var(--color-indigo-500)] group flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-5 hover:bg-indigo-50"
                             >
 
                                 <CheckCircle
@@ -643,9 +643,9 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= NOTE ================= */}
-            <section className="bg-paper py-14">
+            <section className="bg-paper py-16 sm:py-24">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="rounded-2xl border-l-4 border-indigo-600 bg-indigo-50 p-6">
 
@@ -719,9 +719,9 @@ export default function AdmissionsCollege() {
 
 
             {/* ================= CTA FINAL ================= */}
-            <section className="bg-white py-20">
+            <section className="bg-white py-16 sm:py-24">
 
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="relative overflow-hidden rounded-3xl bg-linear-to-r from-indigo-800 via-indigo-700 to-indigo-600 p-8 text-center text-white shadow-xl lg:p-14">
 

@@ -14,6 +14,7 @@ import { Link } from "@inertiajs/react";
 import Hero from "../Components/Hero";
 import FounderMessage from "../Components/FounderMessage";
 import AboutSection from "../Components/AboutSection";
+import NousTrouver from "../Components/NousTrouver";
 import Reveal from "../Components/Reveal";
 
 export default function Home({
@@ -32,6 +33,7 @@ export default function Home({
             description:
                 "Une formation solide et un accompagnement pédagogique permettant à chaque élève de développer pleinement son potentiel.",
             accent: "bg-blue-700",
+            accentVar: "var(--color-blue-600)",
         },
         {
             icon: Users,
@@ -39,6 +41,7 @@ export default function Home({
             description:
                 "Une attention particulière portée à chaque élève afin de favoriser son épanouissement, sa progression et sa réussite.",
             accent: "bg-sun-400",
+            accentVar: "var(--color-sun-400)",
         },
         {
             icon: Award,
@@ -46,6 +49,7 @@ export default function Home({
             description:
                 "Une approche qui associe apprentissages scolaires, développement personnel, discipline, activités et ouverture sur le monde.",
             accent: "bg-green-500",
+            accentVar: "var(--color-green-500)",
         },
     ];
 
@@ -449,7 +453,7 @@ export default function Home({
                 POURQUOI CHOISIR NOTRE ÉCOLE
             ========================================================== */}
 
-            <section className="bg-white py-20 sm:py-28">
+            <section className="bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
                         <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
@@ -467,15 +471,15 @@ export default function Home({
                             const Icon = reason.icon;
 
                             return (
-                                <Reveal
-                                    key={reason.title}
-                                    delay={index * 120}
-                                    className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-[0_30px_60px_-30px_rgba(18,23,58,0.35)]"
+                                <Reveal key={reason.title} delay={index * 140} className="h-full">
+                                <article
+                                    style={{ "--accent": reason.accentVar }}
+                                    className="card-lift group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-8"
                                 >
                                     <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${reason.accent}`} />
 
                                     <div className="flex items-center justify-between">
-                                        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition-colors group-hover:bg-blue-700 group-hover:text-white">
+                                        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-blue-700 group-hover:text-white">
                                             <Icon size={26} />
                                         </span>
                                         <span className="font-display text-5xl font-semibold text-slate-100 transition-colors group-hover:text-blue-100">
@@ -485,6 +489,7 @@ export default function Home({
 
                                     <h3 className="mt-8 text-xl font-bold text-blue-950">{reason.title}</h3>
                                     <p className="mt-3 leading-relaxed text-slate-600">{reason.description}</p>
+                                </article>
                                 </Reveal>
                             );
                         })}
@@ -496,7 +501,9 @@ export default function Home({
                 APPROCHE PÉDAGOGIQUE
             ========================================================== */}
 
-            <section className="relative overflow-hidden bg-blue-950 py-20 text-white sm:py-28">
+            <section className="relative overflow-hidden bg-blue-950 py-24 text-white sm:py-32">
+                <Wave position="top" color="fill-white" />
+                <Wave position="bottom" color="fill-white" />
                 <div aria-hidden="true" className="dot-grid absolute inset-0" />
                 <div
                     aria-hidden="true"
@@ -531,7 +538,7 @@ export default function Home({
                         </ul>
                     </Reveal>
 
-                    <Reveal delay={150} className="grid grid-cols-2 gap-4">
+                    <Reveal delay={150} from="right" className="grid grid-cols-2 gap-4">
                         <StatCard value="3" label="Cycles d'enseignement" className="bg-white text-blue-950" />
                         <StatCard value="FR · EN" label="Enseignement bilingue" className="bg-sun-400 text-blue-950" />
                         <StatCard value="100%" label="Engagement pédagogique" className="col-span-2 bg-green-500 text-white" />
@@ -549,7 +556,7 @@ export default function Home({
                 FAQ
             ========================================================== */}
 
-            <section className="bg-paper py-20 sm:py-28">
+            <section className="bg-paper py-16 sm:py-24">
                 <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
                     <Reveal className="lg:sticky lg:top-32 lg:self-start">
                         <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
@@ -619,12 +626,15 @@ export default function Home({
                 </div>
             </section>
 
+            <NousTrouver />
+
             {/* =========================================================
                 CTA FINAL
             ========================================================== */}
 
-            <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-                <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-blue-700 px-6 py-16 text-center text-white sm:px-12 sm:py-20">
+            <section className="bg-white pb-16 sm:pb-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <Reveal from="zoom" className="relative overflow-hidden rounded-[2rem] bg-blue-700 px-6 py-16 text-center text-white sm:px-12 sm:py-20">
                     <div aria-hidden="true" className="dot-grid absolute inset-0" />
                     <div aria-hidden="true" className="brand-stripe absolute inset-x-0 bottom-0 h-2" />
                     <div
@@ -659,6 +669,7 @@ export default function Home({
                         </div>
                     </div>
                 </Reveal>
+                </div>
             </section>
         </div>
     );
@@ -672,9 +683,25 @@ export default function Home({
 
 function StatCard({ value, label, className = "" }) {
     return (
-        <div className={`rounded-3xl p-6 sm:p-8 ${className}`}>
+        <div className={`rounded-3xl p-6 transition-transform duration-500 hover:-translate-y-1.5 hover:rotate-[-1deg] sm:p-8 ${className}`}>
             <p className="whitespace-nowrap font-display text-3xl font-semibold sm:text-5xl">{value}</p>
             <p className="mt-3 text-sm font-medium leading-snug opacity-80">{label}</p>
         </div>
+    );
+}
+
+/* Bord arrondi entre une section claire et une section sombre */
+function Wave({ position, color }) {
+    return (
+        <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 64"
+            preserveAspectRatio="none"
+            className={`absolute inset-x-0 z-10 h-10 w-full sm:h-16 ${color} ${
+                position === "top" ? "top-0" : "bottom-0 rotate-180"
+            }`}
+        >
+            <path d="M0 0h1440v20C1200 64 960 64 720 42S240 0 0 34V0z" />
+        </svg>
     );
 }

@@ -56,6 +56,7 @@ export default function Navbar() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isAdmissionsOpen, setIsAdmissionsOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const [progress, setProgress] = useState(0);
     const dropdownRef = useRef(null);
 
     const closeMenus = () => {
@@ -65,7 +66,11 @@ export default function Navbar() {
 
     /* Ombre et header compact après défilement */
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 12);
+        const onScroll = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            setScrolled(window.scrollY > 12);
+            setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
+        };
         onScroll();
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
@@ -103,7 +108,7 @@ export default function Navbar() {
     const isActive = (href) => (href === "/" ? path === "/" : path.startsWith(href));
     const admissionsActive = path.startsWith("/admissions");
 
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.png";
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.webp";
     const shortName = settings.school_short_name || "E.M.G.E.";
 
     return (
@@ -112,7 +117,16 @@ export default function Navbar() {
                 scrolled ? "shadow-[0_8px_30px_-12px_rgba(18,23,58,0.25)]" : ""
             }`}
         >
-            <div className="brand-stripe h-1 w-full" />
+            <div className="relative h-1 w-full">
+                <div className="brand-stripe absolute inset-0 opacity-45" />
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-y-0 left-0 overflow-hidden transition-[width] duration-150"
+                    style={{ width: `${progress * 100}%` }}
+                >
+                    <div className="brand-stripe h-full w-screen" />
+                </div>
+            </div>
 
             {/* BANDEAU D'INFORMATIONS (grand écran) */}
             <div
@@ -169,7 +183,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* NAVIGATION GRAND ÉCRAN */}
-                <nav aria-label="Navigation principale" className="hidden items-center gap-0.5 xl:flex">
+                <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
                     {LINKS.map((item) =>
                         item.children ? (
                             <div key={item.label} className="relative" ref={dropdownRef}>
@@ -178,8 +192,12 @@ export default function Navbar() {
                                     aria-expanded={isAdmissionsOpen}
                                     aria-haspopup="true"
                                     onClick={() => setIsAdmissionsOpen((v) => !v)}
-                                    className={`group relative flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-sm font-semibold 2xl:px-3 transition-colors ${
-                                        admissionsActive ? "text-blue-800" : "text-slate-600 hover:text-blue-800"
+                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                        admissionsActive
+                                            ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
+                                            : isAdmissionsOpen
+                                              ? "bg-blue-50 text-blue-800"
+                                              : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
                                     }`}
                                 >
                                     {item.label}
@@ -187,7 +205,6 @@ export default function Navbar() {
                                         size={15}
                                         className={`transition-transform duration-200 ${isAdmissionsOpen ? "rotate-180" : ""}`}
                                     />
-                                    <Underline active={admissionsActive} />
                                 </button>
 
                                 <div
@@ -205,7 +222,7 @@ export default function Navbar() {
                                                 href={child.href}
                                                 onClick={closeMenus}
                                                 className={`group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-blue-50 ${
-                                                    isActive(child.href) ? "bg-blue-50" : ""
+                                                    isActive(child.href) ? "bg-blue-50 ring-1 ring-inset ring-blue-200" : ""
                                                 }`}
                                             >
                                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white transition-colors group-hover/item:bg-green-600">
@@ -229,12 +246,13 @@ export default function Navbar() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive(item.href) ? "page" : undefined}
-                                className={`group relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold 2xl:px-3 transition-colors ${
-                                    isActive(item.href) ? "text-blue-800" : "text-slate-600 hover:text-blue-800"
+                                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                    isActive(item.href)
+                                        ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
+                                        : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
                                 }`}
                             >
                                 {item.label}
-                                <Underline active={isActive(item.href)} />
                             </Link>
                         )
                     )}
@@ -280,7 +298,7 @@ export default function Navbar() {
                 style={{ "--header-h": scrolled ? "4.25rem" : "5.25rem" }}
             >
                 <nav aria-label="Navigation mobile" className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
-                    <ul className="divide-y divide-slate-100">
+                    <ul>
                         {LINKS.map((item) =>
                             item.children ? (
                                 <li key={item.label}>
@@ -288,14 +306,14 @@ export default function Navbar() {
                                         type="button"
                                         onClick={() => setIsAdmissionsOpen((v) => !v)}
                                         aria-expanded={isAdmissionsOpen}
-                                        className={`flex w-full items-center justify-between py-4 font-display text-2xl ${
-                                            admissionsActive ? "text-blue-800" : "text-slate-900"
+                                        className={`my-1 flex w-full items-center justify-between rounded-2xl px-4 py-3 font-display text-2xl transition-colors ${
+                                            admissionsActive ? "bg-blue-700 text-white" : "text-slate-900 hover:bg-blue-50"
                                         }`}
                                     >
                                         {item.label}
                                         <ChevronDown
                                             size={22}
-                                            className={`text-slate-400 transition-transform ${isAdmissionsOpen ? "rotate-180" : ""}`}
+                                            className={`transition-transform ${admissionsActive ? "text-white/80" : "text-slate-400"} ${isAdmissionsOpen ? "rotate-180" : ""}`}
                                         />
                                     </button>
 
@@ -312,8 +330,8 @@ export default function Navbar() {
                                                         key={child.href}
                                                         href={child.href}
                                                         onClick={closeMenus}
-                                                        className={`flex items-center gap-3 rounded-xl px-3 py-3 ${
-                                                            isActive(child.href) ? "bg-blue-50 text-blue-800" : "text-slate-700"
+                                                        className={`ml-4 flex items-center gap-3 rounded-xl px-4 py-3 ${
+                                                            isActive(child.href) ? "bg-green-50 font-semibold text-green-800" : "text-slate-700"
                                                         }`}
                                                     >
                                                         <Icon size={18} className="text-green-600" />
@@ -330,12 +348,12 @@ export default function Navbar() {
                                         href={item.href}
                                         onClick={closeMenus}
                                         aria-current={isActive(item.href) ? "page" : undefined}
-                                        className={`flex items-center justify-between py-4 font-display text-2xl ${
-                                            isActive(item.href) ? "text-blue-800" : "text-slate-900"
+                                        className={`my-1 flex items-center justify-between rounded-2xl px-4 py-3 font-display text-2xl transition-colors active:scale-[0.98] ${
+                                            isActive(item.href) ? "bg-blue-700 text-white" : "text-slate-900 hover:bg-blue-50"
                                         }`}
                                     >
                                         {item.label}
-                                        {isActive(item.href) && <span className="h-2 w-2 rounded-full bg-green-500" />}
+                                        {isActive(item.href) && <span className="h-2 w-2 rounded-full bg-sun-400" />}
                                     </Link>
                                 </li>
                             )
@@ -373,17 +391,5 @@ export default function Navbar() {
                 </nav>
             </div>
         </header>
-    );
-}
-
-/* Soulignement animé du lien actif */
-function Underline({ active }) {
-    return (
-        <span
-            aria-hidden="true"
-            className={`absolute inset-x-2.5 -bottom-0.5 h-0.5 origin-left rounded-full bg-green-500 transition-transform duration-300 ${
-                active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-            }`}
-        />
     );
 }

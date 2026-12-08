@@ -19,7 +19,8 @@ export function useScrollAnimation() {
                 }
             },
             {
-                threshold: 0.1,
+                threshold: 0.12,
+                rootMargin: '0px 0px -6% 0px',
             }
         );
 

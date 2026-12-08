@@ -254,7 +254,7 @@ export default function Cycles() {
 
                                         <Link
                                             href="/preinscription"
-                                            className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                                            className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-semibold text-white shadow-md shadow-blue-700/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-95"
                                         >
                                             Préinscrire mon enfant
                                             <ArrowRight size={18} />
@@ -274,7 +274,7 @@ export default function Cycles() {
                                                 return (
                                                     <div
                                                         key={program.title}
-                                                        className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm"
+                                                        className="flex items-start gap-4 rounded-xl bg-white p-4 shadow-sm transition-all duration-300 hover:translate-x-1.5 hover:shadow-md"
                                                     >
                                                         <div className="rounded-lg bg-blue-100 p-2">
                                                             <ProgramIcon
@@ -305,8 +305,8 @@ export default function Cycles() {
             </section>
 
             {/* CTA */}
-            <section className="bg-paper py-20">
-                <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <section className="bg-paper py-16 sm:py-24">
+                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="rounded-2xl bg-blue-600 p-8 text-center text-white lg:p-12">
                         <h2 className="mb-4 text-3xl">
                             Quel cycle correspond à votre enfant ?
