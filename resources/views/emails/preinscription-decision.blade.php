@@ -192,7 +192,9 @@
                 @endif
 
 
-                <p style="
+                @include('emails.partials.suivi')
+
+            <p style="
                     margin-top: 30px;
                 ">
                     Cordialement,

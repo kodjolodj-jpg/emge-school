@@ -1,1280 +1,489 @@
 import {
-    Baby,
-    CalendarDays,
-    Check,
-    ClipboardList,
-    GraduationCap,
+    Download,
+    FileText,
+    Inbox,
+    KanbanSquare,
+    List,
     Mail,
-    MessageSquare,
+    MessageCircle,
+    Paperclip,
     Phone,
     Search,
     Trash2,
-    User,
-    Users,
     X,
 } from "lucide-react";
+import { router, useForm } from "@inertiajs/react";
+import { useEffect, useMemo, useState } from "react";
 
-import {
-    router,
-} from "@inertiajs/react";
+/*
+|--------------------------------------------------------------------------
+| Admin > Préinscriptions : pipeline des dossiers
+|--------------------------------------------------------------------------
+| Une colonne par statut. On fait glisser une carte pour changer son statut,
+| ou on l'ouvre pour voir les pièces, l'historique et écrire à la famille.
+*/
 
-import {
-    useEffect,
-    useState,
-} from "react";
+const CYCLES = { maternelle: "Maternelle", primaire: "Primaire", college: "Collège" };
 
+const TONES = {
+    pending: { dot: "bg-slate-400", head: "bg-slate-100 text-slate-700", ring: "ring-slate-300" },
+    contacted: { dot: "bg-blue-600", head: "bg-blue-50 text-blue-800", ring: "ring-blue-300" },
+    incomplete: { dot: "bg-amber-500", head: "bg-amber-50 text-amber-800", ring: "ring-amber-300" },
+    accepted: { dot: "bg-green-500", head: "bg-green-50 text-green-800", ring: "ring-green-300" },
+    rejected: { dot: "bg-red-400", head: "bg-red-50 text-red-700", ring: "ring-red-300" },
+};
 
-export default function Index({
-    preinscriptions,
-    filters = {},
-    selectedPreinscription = null,
-    stats = {},
-}) {
-    const items =
-        preinscriptions?.data ??
-        [];
+const shortDate = (value) =>
+    value ? new Date(value).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
+const longDate = (value) =>
+    value
+        ? new Date(value).toLocaleString("fr-FR", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" })
+        : "";
 
+export default function Index({ dossiers = [], statuses = {}, filters = {}, selected = null, stats = {} }) {
+    const [view, setView] = useState("pipeline");
+    const [search, setSearch] = useState(filters.search ?? "");
+    const [dragging, setDragging] = useState(null);
+    const [pendingMove, setPendingMove] = useState(null);
 
-    /*
-    |--------------------------------------------------------------------------
-    | RECHERCHE
-    |--------------------------------------------------------------------------
-    */
-
-    const [
-        search,
-        setSearch,
-    ] = useState(
-        filters.search ?? ""
-    );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | FILTRE STATUT
-    |--------------------------------------------------------------------------
-    */
-
-    const [
-        status,
-        setStatus,
-    ] = useState(
-        filters.status ?? ""
-    );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | PRÉINSCRIPTION SÉLECTIONNÉE
-    |--------------------------------------------------------------------------
-    */
-
-    const [
-        selected,
-        setSelected,
-    ] = useState(
-        selectedPreinscription
-    );
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | OUVERTURE DIRECTE DEPUIS UNE URL / NOTIFICATION
-    |--------------------------------------------------------------------------
-    */
-
+    /* Recherche avec un léger délai */
     useEffect(() => {
-        if (
-            selectedPreinscription
-        ) {
-            setSelected(
-                selectedPreinscription
-            );
-        }
-    }, [
-        selectedPreinscription,
-    ]);
+        if (search === (filters.search ?? "")) return undefined;
+        const id = setTimeout(() => reload({ search: search || undefined }), 350);
+        return () => clearTimeout(id);
+    }, [search]);
 
+    const reload = (changes) =>
+        router.get("/admin/preinscriptions", { ...filters, ...changes }, { preserveState: true, preserveScroll: true, replace: true });
 
-    /*
-    |--------------------------------------------------------------------------
-    | RECHERCHE
-    |--------------------------------------------------------------------------
-    */
+    const open = (id) => reload({ open: id });
+    const close = () => reload({ open: undefined });
 
-    useEffect(() => {
-        const timeout =
-            setTimeout(() => {
+    const columns = useMemo(() => {
+        const grouped = Object.fromEntries(Object.keys(statuses).map((s) => [s, []]));
+        dossiers.forEach((d) => grouped[d.status]?.push(d));
+        return grouped;
+    }, [dossiers, statuses]);
 
-                router.get(
-                    "/admin/preinscriptions",
-                    {
-                        search,
-                        status,
-                    },
-                    {
-                        preserveState:
-                            true,
-
-                        replace:
-                            true,
-
-                        preserveScroll:
-                            true,
-                    }
-                );
-
-            }, 400);
-
-
-        return () =>
-            clearTimeout(
-                timeout
-            );
-
-    }, [
-        search,
-        status,
-    ]);
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | METTRE À JOUR
-    |--------------------------------------------------------------------------
-    */
-
-    const updateRequest = (
-        item,
-        newStatus,
-        adminNote
-    ) => {
-        router.patch(
-            `/admin/preinscriptions/${item.id}/status`,
-            {
-                status:
-                    newStatus,
-
-                admin_note:
-                    adminNote,
-            },
-            {
-                preserveScroll:
-                    true,
-
-                onSuccess: () => {
-                    setSelected(
-                        null
-                    );
-                },
-            }
-        );
-    };
-
-
-    /*
-    |--------------------------------------------------------------------------
-    | SUPPRIMER
-    |--------------------------------------------------------------------------
-    */
-
-    const removeRequest = (
-        item
-    ) => {
-        if (
-            !window.confirm(
-                "Voulez-vous vraiment supprimer cette demande ?"
-            )
-        ) {
+    const move = (dossier, status) => {
+        if (!dossier || dossier.status === status) return;
+        // « Pièces manquantes » demande un message à la famille : on ouvre la fiche.
+        if (status === "incomplete") {
+            setPendingMove({ id: dossier.id, status });
+            open(dossier.id);
             return;
         }
-
-
-        router.delete(
-            `/admin/preinscriptions/${item.id}`,
-            {
-                preserveScroll:
-                    true,
-
-                onSuccess:
-                    () => {
-                        setSelected(
-                            null
-                        );
-                    },
-            }
-        );
+        router.patch(`/admin/preinscriptions/${dossier.id}/status`, { status }, { preserveScroll: true, preserveState: true });
     };
 
-
     return (
-        <div className="space-y-8">
-
-            {/* =====================================================
-                HEADER
-            ====================================================== */}
-
-            <div>
-
-                <p className="text-sm font-semibold text-blue-600">
-                    Admissions
-                </p>
-
-                <h1 className="mt-1 text-3xl font-bold text-slate-900">
-                    Préinscriptions
-                </h1>
-
-                <p className="mt-2 text-slate-500">
-                    Consultez et traitez les
-                    demandes reçues depuis le
-                    formulaire de préinscription.
-                </p>
-
+        <div className="space-y-6">
+            {/* EN-TÊTE */}
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                <div>
+                    <h1 className="text-3xl font-bold text-slate-900">Préinscriptions</h1>
+                    <p className="mt-2 text-slate-500">
+                        {stats.total ?? 0} dossier{(stats.total ?? 0) > 1 ? "s" : ""} au total, dont {stats.this_week ?? 0} cette
+                        semaine. Faites glisser une carte pour changer son statut.
+                    </p>
+                </div>
+                <div className="inline-flex rounded-xl bg-slate-100 p-1">
+                    <ViewButton active={view === "pipeline"} onClick={() => setView("pipeline")} icon={KanbanSquare} label="Pipeline" />
+                    <ViewButton active={view === "list"} onClick={() => setView("list")} icon={List} label="Liste" />
+                </div>
             </div>
 
-
-            {/* =====================================================
-                STATISTIQUES
-            ====================================================== */}
-
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-
-                <Stat
-                    label="Total"
-                    value={
-                        stats.total ??
-                        preinscriptions?.total ??
-                        items.length
-                    }
-                    icon={
-                        ClipboardList
-                    }
-                />
-
-                <Stat
-                    label="En attente"
-                    value={
-                        stats.pending ?? 0
-                    }
-                />
-
-                <Stat
-                    label="Contactées"
-                    value={
-                        stats.contacted ?? 0
-                    }
-                />
-
-                <Stat
-                    label="Acceptées"
-                    value={
-                        stats.accepted ?? 0
-                    }
-                />
-
-            </div>
-
-
-            {/* =====================================================
-                FILTRES
-            ====================================================== */}
-
-            <div className="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:flex-row">
-
+            {/* FILTRES */}
+            <div className="flex flex-col gap-3 sm:flex-row">
                 <div className="relative flex-1">
-
-                    <Search
-                        size={18}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-                    />
-
+                    <Search size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                         type="search"
-                        value={
-                            search
-                        }
-                        onChange={(
-                            e
-                        ) =>
-                            setSearch(
-                                e.target.value
-                            )
-                        }
-                        placeholder="Rechercher un élève, parent, téléphone..."
-                        className="w-full rounded-xl border-2 border-slate-200 py-3 pl-11 pr-4 outline-none focus:border-blue-500"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Rechercher un numéro, un élève, un parent, un téléphone..."
+                        className="w-full rounded-xl border-2 border-slate-200 bg-white py-3 outline-none transition-colors focus:border-blue-500 pl-11 pr-4"
                     />
-
                 </div>
-
-
                 <select
-                    value={
-                        status
-                    }
-                    onChange={(
-                        e
-                    ) =>
-                        setStatus(
-                            e.target.value
-                        )
-                    }
-                    className="rounded-xl border-2 border-slate-200 bg-white px-4 py-3 outline-none focus:border-blue-500"
+                    value={filters.cycle ?? ""}
+                    onChange={(e) => reload({ cycle: e.target.value || undefined })}
+                    className="w-full rounded-xl border-2 border-slate-200 bg-white py-3 outline-none transition-colors focus:border-blue-500 px-4 sm:w-56"
                 >
-
-                    <option value="">
-                        Tous les statuts
-                    </option>
-
-                    <option value="pending">
-                        En attente
-                    </option>
-
-                    <option value="contacted">
-                        Contactée
-                    </option>
-
-                    <option value="accepted">
-                        Acceptée
-                    </option>
-
-                    <option value="rejected">
-                        Refusée
-                    </option>
-
+                    <option value="">Tous les cycles</option>
+                    {Object.entries(CYCLES).map(([value, label]) => (
+                        <option key={value} value={value}>
+                            {label}
+                        </option>
+                    ))}
                 </select>
-
             </div>
 
-
-            {/* =====================================================
-                LISTE
-            ====================================================== */}
-
-            {items.length === 0 ? (
-
-                <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-
-                    <ClipboardList
-                        size={40}
-                        className="mx-auto text-slate-300"
-                    />
-
-                    <h2 className="mt-4 font-bold text-slate-800">
-                        Aucune préinscription
-                    </h2>
-
-                    <p className="mt-2 text-sm text-slate-500">
-                        Les demandes envoyées depuis
-                        le site apparaîtront ici.
-                    </p>
-
+            {dossiers.length === 0 ? (
+                <div className="rounded-2xl border border-dashed border-slate-300 p-16 text-center text-slate-500">
+                    <Inbox size={36} className="mx-auto mb-3 text-slate-400" />
+                    Aucun dossier ne correspond à votre recherche.
                 </div>
+            ) : view === "pipeline" ? (
+                <div className="-mx-2 flex gap-4 overflow-x-auto px-2 pb-4">
+                    {Object.entries(statuses).map(([status, label]) => (
+                        <section
+                            key={status}
+                            onDragOver={(e) => e.preventDefault()}
+                            onDrop={() => {
+                                move(dragging, status);
+                                setDragging(null);
+                            }}
+                            className={`flex w-72 shrink-0 flex-col rounded-2xl bg-slate-50 p-3 transition ${
+                                dragging && dragging.status !== status ? `ring-2 ring-dashed ${TONES[status].ring}` : ""
+                            }`}
+                        >
+                            <header className={`mb-3 flex items-center justify-between rounded-xl px-3 py-2 ${TONES[status].head}`}>
+                                <span className="flex items-center gap-2 text-sm font-bold">
+                                    <span className={`h-2.5 w-2.5 rounded-full ${TONES[status].dot}`} />
+                                    {label}
+                                </span>
+                                <span className="text-sm font-semibold">{columns[status].length}</span>
+                            </header>
 
+                            <div className="flex min-h-24 flex-col gap-3">
+                                {columns[status].map((dossier) => (
+                                    <DossierCard
+                                        key={dossier.id}
+                                        dossier={dossier}
+                                        onOpen={() => open(dossier.id)}
+                                        onDragStart={() => setDragging(dossier)}
+                                        onDragEnd={() => setDragging(null)}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+                    ))}
+                </div>
             ) : (
-
-                <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-                    <div className="overflow-x-auto">
-
-                        <table className="min-w-full">
-
-                            <thead className="bg-slate-50">
-
-                                <tr className="text-left text-xs font-bold uppercase tracking-wide text-slate-500">
-
-                                    <th className="px-6 py-4">
-                                        Élève
-                                    </th>
-
-                                    <th className="px-6 py-4">
-                                        Cycle
-                                    </th>
-
-                                    <th className="px-6 py-4">
-                                        Responsable
-                                    </th>
-
-                                    <th className="px-6 py-4">
-                                        Date
-                                    </th>
-
-                                    <th className="px-6 py-4">
-                                        Statut
-                                    </th>
-
-                                    <th className="px-6 py-4">
-                                        Action
-                                    </th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody className="divide-y divide-slate-100">
-
-                                {items.map(
-                                    (item) => (
-
-                                        <tr
-                                            key={
-                                                item.id
-                                            }
-                                            className="text-sm text-slate-600 transition hover:bg-slate-50"
-                                        >
-
-                                            {/* Élève */}
-                                            <td className="px-6 py-4">
-
-                                                <p className="font-bold text-slate-900">
-                                                    {
-                                                        item.student_name
-                                                    }
-                                                </p>
-
-                                                {item.class_level && (
-                                                    <p className="mt-1 text-xs text-slate-500">
-                                                        Classe :{" "}
-                                                        {
-                                                            item.class_level
-                                                        }
-                                                    </p>
-                                                )}
-
-                                            </td>
-
-
-                                            {/* Cycle */}
-                                            <td className="px-6 py-4">
-
-                                                <CycleBadge
-                                                    cycle={
-                                                        item.cycle
-                                                    }
-                                                />
-
-                                            </td>
-
-
-                                            {/* Responsable */}
-                                            <td className="px-6 py-4">
-
-                                                <p className="font-semibold text-slate-800">
-                                                    {
-                                                        item.parent_name
-                                                    }
-                                                </p>
-
-                                                <p className="mt-1 text-xs text-slate-500">
-                                                    {
-                                                        item.phone
-                                                    }
-                                                </p>
-
-                                            </td>
-
-
-                                            {/* Date */}
-                                            <td className="px-6 py-4">
-                                                {
-                                                    formatDateTime(
-                                                        item.created_at
-                                                    )
-                                                }
-                                            </td>
-
-
-                                            {/* Statut */}
-                                            <td className="px-6 py-4">
-
-                                                <StatusBadge
-                                                    status={
-                                                        item.status
-                                                    }
-                                                />
-
-                                            </td>
-
-
-                                            {/* Action */}
-                                            <td className="px-6 py-4">
-
-                                                <button
-                                                    type="button"
-                                                    onClick={() =>
-                                                        setSelected(
-                                                            item
-                                                        )
-                                                    }
-                                                    className="font-semibold text-blue-600 transition hover:text-blue-800"
-                                                >
-                                                    Consulter
-                                                </button>
-
-                                            </td>
-
-                                        </tr>
-
-                                    )
-                                )}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
+                <ListView dossiers={dossiers} statuses={statuses} onOpen={open} />
             )}
-
-
-            {/* =====================================================
-                PAGINATION
-            ====================================================== */}
-
-            {preinscriptions
-                ?.links
-                ?.length >
-                3 && (
-
-                <div className="flex flex-wrap justify-center gap-2">
-
-                    {preinscriptions.links.map(
-                        (
-                            link,
-                            index
-                        ) => (
-
-                            <button
-                                key={
-                                    index
-                                }
-                                type="button"
-                                disabled={
-                                    !link.url
-                                }
-                                onClick={() => {
-                                    if (
-                                        link.url
-                                    ) {
-                                        router.visit(
-                                            link.url,
-                                            {
-                                                preserveScroll:
-                                                    true,
-                                            }
-                                        );
-                                    }
-                                }}
-                                dangerouslySetInnerHTML={{
-                                    __html:
-                                        link.label,
-                                }}
-                                className={`rounded-lg border px-3 py-2 text-sm transition ${
-                                    link.active
-                                        ? "border-blue-600 bg-blue-600 text-white"
-                                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
-                                } disabled:opacity-40`}
-                            />
-
-                        )
-                    )}
-
-                </div>
-
-            )}
-
-
-            {/* =====================================================
-                MODAL
-            ====================================================== */}
 
             {selected && (
-
-                <RequestModal
-                    request={
-                        selected
-                    }
-                    onClose={() =>
-                        setSelected(
-                            null
-                        )
-                    }
-                    onSave={
-                        updateRequest
-                    }
-                    onDelete={
-                        removeRequest
-                    }
+                <DossierPanel
+                    key={selected.id}
+                    dossier={selected}
+                    statuses={statuses}
+                    presetStatus={pendingMove?.id === selected.id ? pendingMove.status : null}
+                    onClose={() => {
+                        setPendingMove(null);
+                        close();
+                    }}
                 />
-
             )}
-
         </div>
     );
 }
 
-
-/*
-|--------------------------------------------------------------------------
-| MODAL
-|--------------------------------------------------------------------------
-*/
-
-function RequestModal({
-    request,
-    onClose,
-    onSave,
-    onDelete,
-}) {
-    const [
-        status,
-        setStatus,
-    ] = useState(
-        request.status
-    );
-
-
-    const [
-        note,
-        setNote,
-    ] = useState(
-        request.admin_note ??
-        ""
-    );
-
-
+function ViewButton({ active, onClick, icon: Icon, label }) {
     return (
-        <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Fenêtre de détails"
-            className="fixed inset-0 z-100 flex items-center justify-center bg-black/50 p-4"
-            onClick={
-                onClose
-            }
-        >
-
-            <div
-                className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
-                onClick={(
-                    e
-                ) =>
-                    e.stopPropagation()
-                }
-            >
-
-                {/* Header modal */}
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white p-5">
-
-                    <div>
-
-                        <p className="text-xs font-semibold uppercase text-blue-600">
-                            Préinscription{" "}
-                            #
-                            {
-                                request.id
-                            }
-                        </p>
-
-                        <h2 className="mt-1 text-xl font-bold text-slate-900">
-                            {
-                                request.student_name
-                            }
-                        </h2>
-
-                    </div>
-
-
-                    <button
-                        type="button"
-                        onClick={
-                            onClose
-                        }
-                        aria-label="Fermer"
-                        className="rounded-lg p-2 text-slate-500 transition hover:bg-slate-100"
-                    >
-                        <X
-                            size={21}
-                        />
-                    </button>
-
-                </div>
-
-
-                <div className="space-y-6 p-6">
-
-                    {/* =================================================
-                        ÉLÈVE
-                    ================================================== */}
-
-                    <InfoSection
-                        title="Élève"
-                    >
-
-                        <Info
-                            icon={User}
-                            label="Nom"
-                            value={
-                                request.student_name
-                            }
-                        />
-
-                        <Info
-                            icon={
-                                CalendarDays
-                            }
-                            label="Date de naissance"
-                            value={
-                                formatDate(
-                                    request.birth_date
-                                ) ||
-                                "Non renseignée"
-                            }
-                        />
-
-                        <Info
-                            icon={
-                                GraduationCap
-                            }
-                            label="Cycle"
-                            value={
-                                formatCycle(
-                                    request.cycle
-                                )
-                            }
-                        />
-
-                        <Info
-                            icon={
-                                Baby
-                            }
-                            label="Classe souhaitée"
-                            value={
-                                request.class_level ||
-                                "Non renseignée"
-                            }
-                        />
-
-                    </InfoSection>
-
-
-                    {/* =================================================
-                        RESPONSABLE
-                    ================================================== */}
-
-                    <InfoSection
-                        title="Responsable"
-                    >
-
-                        <Info
-                            icon={Users}
-                            label="Nom"
-                            value={
-                                request.parent_name
-                            }
-                        />
-
-                        <Info
-                            icon={Phone}
-                            label="Téléphone"
-                            value={
-                                request.phone
-                            }
-                        />
-
-                        <Info
-                            icon={Mail}
-                            label="E-mail"
-                            value={
-                                request.email ||
-                                "Non renseigné"
-                            }
-                        />
-
-                    </InfoSection>
-
-
-                    {/* =================================================
-                        DATE DE LA DEMANDE
-                    ================================================== */}
-
-                    <InfoSection
-                        title="Demande"
-                    >
-
-                        <Info
-                            icon={
-                                CalendarDays
-                            }
-                            label="Date de réception"
-                            value={
-                                formatDateTimeFull(
-                                    request.created_at
-                                )
-                            }
-                        />
-
-                    </InfoSection>
-
-
-                    {/* =================================================
-                        MESSAGE
-                    ================================================== */}
-
-                    {request.message && (
-
-                        <InfoSection
-                            title="Message"
-                        >
-
-                            <div className="col-span-full flex gap-3 rounded-xl bg-slate-50 p-4">
-
-                                <MessageSquare
-                                    size={18}
-                                    className="mt-0.5 shrink-0 text-blue-500"
-                                />
-
-                                <p className="whitespace-pre-line text-sm leading-relaxed text-slate-600">
-                                    {
-                                        request.message
-                                    }
-                                </p>
-
-                            </div>
-
-                        </InfoSection>
-
-                    )}
-
-
-                    {/* =================================================
-                        TRAITEMENT ADMINISTRATIF
-                    ================================================== */}
-
-                    <div className="border-t border-slate-200 pt-6">
-
-                        <h3 className="mb-4 font-bold text-slate-900">
-                            Traitement administratif
-                        </h3>
-
-
-                        <label className="block">
-
-                            <span className="mb-2 block text-sm font-semibold text-slate-700">
-                                Statut
-                            </span>
-
-                            <select
-                                value={
-                                    status
-                                }
-                                onChange={(
-                                    e
-                                ) =>
-                                    setStatus(
-                                        e.target.value
-                                    )
-                                }
-                                className="w-full rounded-xl border-2 border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-blue-500"
-                            >
-
-                                <option value="pending">
-                                    En attente
-                                </option>
-
-                                <option value="contacted">
-                                    Contactée
-                                </option>
-
-                                <option value="accepted">
-                                    Acceptée
-                                </option>
-
-                                <option value="rejected">
-                                    Refusée
-                                </option>
-
-                            </select>
-
-                        </label>
-
-
-                        <label className="mt-5 block">
-
-                            <span className="mb-2 block text-sm font-semibold text-slate-700">
-                                Note interne
-                            </span>
-
-                            <textarea
-                                rows={4}
-                                value={
-                                    note
-                                }
-                                onChange={(
-                                    e
-                                ) =>
-                                    setNote(
-                                        e.target.value
-                                    )
-                                }
-                                placeholder="Note réservée à l'administration..."
-                                className="w-full resize-none rounded-xl border-2 border-slate-200 px-4 py-3 outline-none transition focus:border-blue-500"
-                            />
-
-                        </label>
-
-                    </div>
-
-
-                    {/* =================================================
-                        ACTIONS
-                    ================================================== */}
-
-                    <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                onDelete(
-                                    request
-                                )
-                            }
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 font-semibold text-red-600 transition hover:bg-red-50"
-                        >
-                            <Trash2
-                                size={17}
-                            />
-
-                            Supprimer
-                        </button>
-
-
-                        <button
-                            type="button"
-                            onClick={() =>
-                                onSave(
-                                    request,
-                                    status,
-                                    note
-                                )
-                            }
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700"
-                        >
-                            <Check
-                                size={18}
-                            />
-
-                            Enregistrer
-                        </button>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-    );
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| STATISTIQUE
-|--------------------------------------------------------------------------
-*/
-
-function Stat({
-    label,
-    value,
-    icon: Icon =
-        ClipboardList,
-}) {
-    return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-            <div className="flex items-center justify-between">
-
-                <div>
-
-                    <p className="text-sm text-slate-500">
-                        {label}
-                    </p>
-
-                    <p className="mt-1 text-2xl font-bold text-slate-900">
-                        {value}
-                    </p>
-
-                </div>
-
-                <div className="rounded-xl bg-blue-50 p-3">
-
-                    <Icon
-                        size={20}
-                        className="text-blue-600"
-                    />
-
-                </div>
-
-            </div>
-
-        </div>
-    );
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| BADGE STATUT
-|--------------------------------------------------------------------------
-*/
-
-function StatusBadge({
-    status,
-}) {
-    const styles = {
-        pending:
-            "bg-amber-50 text-amber-700",
-
-        contacted:
-            "bg-blue-50 text-blue-700",
-
-        accepted:
-            "bg-green-50 text-green-700",
-
-        rejected:
-            "bg-red-50 text-red-700",
-    };
-
-
-    const labels = {
-        pending:
-            "En attente",
-
-        contacted:
-            "Contactée",
-
-        accepted:
-            "Acceptée",
-
-        rejected:
-            "Refusée",
-    };
-
-
-    return (
-        <span
-            className={`inline-flex rounded-full px-3 py-1 text-xs font-bold ${
-                styles[status] ??
-                "bg-slate-100 text-slate-600"
+        <button
+            type="button"
+            onClick={onClick}
+            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                active ? "bg-white text-blue-800 shadow-sm" : "text-slate-600 hover:text-slate-900"
             }`}
         >
-            {labels[status] ??
-                status}
-        </span>
+            <Icon size={16} />
+            {label}
+        </button>
     );
 }
 
-
-/*
-|--------------------------------------------------------------------------
-| BADGE CYCLE
-|--------------------------------------------------------------------------
-*/
-
-function CycleBadge({
-    cycle,
-}) {
+function DossierCard({ dossier, onOpen, onDragStart, onDragEnd }) {
     return (
-        <span className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-
-            {
-                formatCycle(
-                    cycle
-                )
-            }
-
-        </span>
-    );
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| SECTION INFORMATION
-|--------------------------------------------------------------------------
-*/
-
-function InfoSection({
-    title,
-    children,
-}) {
-    return (
-        <div>
-
-            <h3 className="mb-4 font-bold text-slate-900">
-                {title}
-            </h3>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                {children}
+        <button
+            type="button"
+            draggable
+            onDragStart={onDragStart}
+            onDragEnd={onDragEnd}
+            onClick={onOpen}
+            className="group cursor-grab rounded-xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md active:cursor-grabbing"
+        >
+            <p className="text-xs font-semibold text-slate-400">{dossier.reference}</p>
+            <p className="mt-1 font-bold text-slate-900 group-hover:text-blue-800">{dossier.student_name}</p>
+            <p className="text-sm text-slate-500">
+                {CYCLES[dossier.cycle]} · {dossier.class_level}
+            </p>
+            <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
+                <span className="truncate">{dossier.parent_name}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                    {dossier.documents_count > 0 && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5">
+                            <Paperclip size={12} />
+                            {dossier.documents_count}
+                        </span>
+                    )}
+                    {shortDate(dossier.created_at)}
+                </span>
             </div>
+        </button>
+    );
+}
 
+function ListView({ dossiers, statuses, onOpen }) {
+    return (
+        <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+            <table className="w-full text-left text-sm">
+                <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    <tr>
+                        {["Dossier", "Élève", "Classe", "Responsable", "Statut", "Reçu le"].map((h) => (
+                            <th key={h} className="px-4 py-3">
+                                {h}
+                            </th>
+                        ))}
+                    </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                    {dossiers.map((d) => (
+                        <tr key={d.id} onClick={() => onOpen(d.id)} className="cursor-pointer transition hover:bg-blue-50/50">
+                            <td className="px-4 py-3 font-semibold text-slate-500">{d.reference}</td>
+                            <td className="px-4 py-3 font-bold text-slate-900">{d.student_name}</td>
+                            <td className="px-4 py-3 text-slate-600">
+                                {CYCLES[d.cycle]} · {d.class_level}
+                            </td>
+                            <td className="px-4 py-3 text-slate-600">
+                                {d.parent_name}
+                                <span className="block text-xs text-slate-400">{d.phone}</span>
+                            </td>
+                            <td className="px-4 py-3">
+                                <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold ${TONES[d.status]?.head}`}>
+                                    <span className={`h-2 w-2 rounded-full ${TONES[d.status]?.dot}`} />
+                                    {statuses[d.status]}
+                                </span>
+                            </td>
+                            <td className="px-4 py-3 text-slate-500">{shortDate(d.created_at)}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 }
 
-
 /*
 |--------------------------------------------------------------------------
-| INFORMATION
+| Fiche d'un dossier (panneau latéral)
 |--------------------------------------------------------------------------
 */
 
-function Info({
-    icon: Icon,
-    label,
-    value,
-}) {
-    return (
-        <div className="flex gap-3">
+function DossierPanel({ dossier, statuses, presetStatus, onClose }) {
+    const form = useForm({
+        status: presetStatus ?? dossier.status,
+        parent_message: dossier.parent_message ?? "",
+        admin_note: dossier.admin_note ?? "",
+    });
 
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50">
+    useEffect(() => {
+        const onKey = (e) => e.key === "Escape" && onClose();
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, []);
 
-                <Icon
-                    size={17}
-                    className="text-blue-600"
-                />
-
-            </div>
-
-
-            <div>
-
-                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                    {label}
-                </p>
-
-                <p className="mt-1 text-sm font-semibold text-slate-800">
-                    {value}
-                </p>
-
-            </div>
-
-        </div>
-    );
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| FORMAT DU CYCLE
-|--------------------------------------------------------------------------
-*/
-
-function formatCycle(
-    cycle
-) {
-    const labels = {
-        maternelle:
-            "Maternelle",
-
-        primaire:
-            "Primaire",
-
-        college:
-            "Collège",
+    const save = (e) => {
+        e.preventDefault();
+        form.patch(`/admin/preinscriptions/${dossier.id}/status`, { preserveScroll: true, preserveState: true });
     };
 
-    return labels[cycle] ??
-        cycle ??
-        "—";
-}
-
-
-/*
-|--------------------------------------------------------------------------
-| DATE SIMPLE
-|--------------------------------------------------------------------------
-*/
-
-function formatDate(
-    date
-) {
-    if (!date) {
-        return "";
-    }
-
-    return new Date(
-        `${date}T00:00:00`
-    ).toLocaleDateString(
-        "fr-FR",
-        {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
+    const destroy = () => {
+        if (window.confirm(`Supprimer définitivement le dossier ${dossier.reference} et ses pièces ?`)) {
+            router.delete(`/admin/preinscriptions/${dossier.id}`);
         }
+    };
+
+    const phoneDigits = String(dossier.phone ?? "").replace(/\D/g, "");
+
+    return (
+        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-label={`Dossier ${dossier.reference}`}>
+            <button type="button" aria-label="Fermer" onClick={onClose} className="absolute inset-0 bg-slate-900/40 backdrop-blur-sm" />
+
+            <div className="relative flex h-full w-full max-w-2xl flex-col overflow-y-auto bg-white shadow-2xl">
+                <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-100 bg-white px-6 py-5">
+                    <div>
+                        <p className="text-sm font-semibold text-slate-400">{dossier.reference}</p>
+                        <h2 className="text-2xl font-bold text-slate-900">{dossier.student_name}</h2>
+                        <p className="text-slate-500">
+                            {CYCLES[dossier.cycle]} · {dossier.class_level}
+                            {dossier.birth_date && ` · né(e) le ${new Date(dossier.birth_date).toLocaleDateString("fr-FR")}`}
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        onClick={onClose}
+                        aria-label="Fermer la fiche"
+                        className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+                    >
+                        <X size={20} />
+                    </button>
+                </div>
+
+                <div className="space-y-8 px-6 py-6">
+                    {/* RESPONSABLE */}
+                    <section>
+                        <h3 className="text-sm font-semibold text-slate-500">Responsable</h3>
+                        <p className="mt-1 text-lg font-bold text-slate-900">{dossier.parent_name}</p>
+                        <div className="mt-3 flex flex-wrap gap-2">
+                            <ContactLink href={`tel:${phoneDigits}`} icon={Phone} label={dossier.phone} />
+                            {phoneDigits && (
+                                <ContactLink href={`https://wa.me/${phoneDigits}`} icon={MessageCircle} label="WhatsApp" external />
+                            )}
+                            {dossier.email && <ContactLink href={`mailto:${dossier.email}`} icon={Mail} label={dossier.email} />}
+                        </div>
+                        {dossier.message && (
+                            <blockquote className="mt-4 rounded-xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                                {dossier.message}
+                            </blockquote>
+                        )}
+                    </section>
+
+                    {/* PIÈCES */}
+                    <section>
+                        <h3 className="text-sm font-semibold text-slate-500">Pièces du dossier</h3>
+                        {dossier.documents.length ? (
+                            <ul className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+                                {dossier.documents.map((doc) => (
+                                    <li key={doc.id} className="flex items-center gap-3 px-4 py-3">
+                                        <FileText size={18} className="shrink-0 text-blue-600" />
+                                        <div className="min-w-0 flex-1">
+                                            <p className="font-semibold text-slate-900">{doc.label}</p>
+                                            <p className="truncate text-xs text-slate-500">
+                                                {doc.name} · {Math.max(1, Math.round(doc.size / 1024))} Ko · {shortDate(doc.uploaded_at)}
+                                            </p>
+                                        </div>
+                                        <a
+                                            href={doc.url}
+                                            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-100"
+                                        >
+                                            <Download size={15} />
+                                            Télécharger
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="mt-2 text-sm text-slate-500">Aucune pièce jointe pour le moment.</p>
+                        )}
+                    </section>
+
+                    {/* DÉCISION */}
+                    <form onSubmit={save} className="space-y-5 rounded-2xl border border-slate-200 p-5">
+                        <div>
+                            <span className="text-sm font-semibold text-slate-700">Statut</span>
+                            <div className="mt-2 flex flex-wrap gap-2">
+                                {Object.entries(statuses).map(([value, label]) => (
+                                    <button
+                                        key={value}
+                                        type="button"
+                                        onClick={() => form.setData("status", value)}
+                                        className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-inset transition ${
+                                            form.data.status === value
+                                                ? `${TONES[value].head} ${TONES[value].ring} ring-2`
+                                                : "text-slate-600 ring-slate-200 hover:bg-slate-50"
+                                        }`}
+                                    >
+                                        <span className={`h-2 w-2 rounded-full ${TONES[value].dot}`} />
+                                        {label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <label className="block">
+                            <span className="text-sm font-semibold text-slate-700">
+                                Message à la famille {form.data.status === "incomplete" && <span className="text-amber-600">(obligatoire)</span>}
+                            </span>
+                            <span className="mt-0.5 block text-xs text-slate-500">
+                                Visible sur sa page de suivi et repris dans l'e-mail envoyé.
+                            </span>
+                            <textarea
+                                rows={3}
+                                value={form.data.parent_message}
+                                onChange={(e) => form.setData("parent_message", e.target.value)}
+                                placeholder={
+                                    form.data.status === "incomplete"
+                                        ? "Ex. Merci d'envoyer l'acte de naissance et le dernier bulletin."
+                                        : "Facultatif"
+                                }
+                                className="admin-input mt-2 resize-y"
+                            />
+                            {form.errors.parent_message && <span className="mt-1 block text-sm text-red-600">{form.errors.parent_message}</span>}
+                        </label>
+
+                        <label className="block">
+                            <span className="text-sm font-semibold text-slate-700">Note interne</span>
+                            <span className="mt-0.5 block text-xs text-slate-500">Visible uniquement par l'administration.</span>
+                            <textarea
+                                rows={3}
+                                value={form.data.admin_note}
+                                onChange={(e) => form.setData("admin_note", e.target.value)}
+                                className="admin-input mt-2 resize-y"
+                            />
+                        </label>
+
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <button
+                                type="button"
+                                onClick={destroy}
+                                className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50"
+                            >
+                                <Trash2 size={16} />
+                                Supprimer
+                            </button>
+                            <button
+                                type="submit"
+                                disabled={form.processing || !form.isDirty}
+                                className="rounded-full bg-blue-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:opacity-40"
+                            >
+                                {form.processing ? "Enregistrement..." : "Enregistrer"}
+                            </button>
+                        </div>
+                    </form>
+
+                    {/* HISTORIQUE */}
+                    <section>
+                        <h3 className="text-sm font-semibold text-slate-500">Historique</h3>
+                        <ol className="mt-4 space-y-4 border-l-2 border-slate-100 pl-5">
+                            {dossier.events.map((event, i) => (
+                                <li key={i} className="relative">
+                                    <span className="absolute -left-[27px] top-1.5 h-3 w-3 rounded-full bg-blue-600 ring-4 ring-white" />
+                                    <p className="text-sm font-semibold text-slate-900">{historyTitle(event)}</p>
+                                    <p className="text-xs text-slate-400">
+                                        {longDate(event.date)}
+                                        {event.user && ` · ${event.user}`}
+                                    </p>
+                                    {event.message && <p className="mt-1 text-sm text-slate-600">{event.message}</p>}
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+
+                </div>
+            </div>
+        </div>
     );
 }
 
-
-/*
-|--------------------------------------------------------------------------
-| DATE DU TABLEAU
-|--------------------------------------------------------------------------
-*/
-
-function formatDateTime(
-    value
-) {
-    if (!value) {
-        return "—";
-    }
-
-    return new Date(
-        value.replace(
-            " ",
-            "T"
-        )
-    ).toLocaleDateString(
-        "fr-FR",
-        {
-            day: "numeric",
-            month: "short",
-            year: "numeric",
-        }
-    );
+function historyTitle(event) {
+    if (event.type === "created") return "Demande reçue";
+    if (event.type === "documents") return "Pièces ajoutées par la famille";
+    if (event.type === "message") return "Message à la famille modifié";
+    return event.from ? `${event.from} → ${event.to}` : `Statut : ${event.to}`;
 }
 
-
-/*
-|--------------------------------------------------------------------------
-| DATE COMPLÈTE DU MODAL
-|--------------------------------------------------------------------------
-*/
-
-function formatDateTimeFull(
-    value
-) {
-    if (!value) {
-        return "—";
-    }
-
-    return new Date(
-        value.replace(
-            " ",
-            "T"
-        )
-    ).toLocaleString(
-        "fr-FR",
-        {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-        }
+function ContactLink({ href, icon: Icon, label, external }) {
+    return (
+        <a
+            href={href}
+            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-blue-50 hover:text-blue-800"
+        >
+            <Icon size={15} />
+            {label}
+        </a>
     );
 }

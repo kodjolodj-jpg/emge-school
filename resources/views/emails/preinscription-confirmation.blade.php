@@ -108,6 +108,8 @@
             </div>
 
 
+            @include('emails.partials.suivi')
+
             <p style="line-height: 1.7;">
                 Notre équipe examinera votre demande et vous
                 contactera prochainement afin de vous indiquer

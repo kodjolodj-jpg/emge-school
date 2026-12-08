@@ -1,4 +1,4 @@
-import { CheckCircle2, Mail, Phone, Send, User } from "lucide-react";
+import { Check, CheckCircle2, FileCheck2, Mail, Paperclip, Phone, Send, Upload, User, X } from "lucide-react";
 
 import FormGuard from "./FormGuard";
 import PageHero from "./PageHero";
@@ -21,7 +21,7 @@ export const CYCLE_OPTIONS = [
     { value: "college", label: "Collège" },
 ];
 
-export function PublicFormPage({ title, description, form, onSubmit, success, submitLabel, aside, children }) {
+export function PublicFormPage({ title, description, form, onSubmit, success, submitLabel, aside, footer, children }) {
     const { data, setData, errors, processing, recentlySuccessful } = form;
 
     return (
@@ -48,14 +48,7 @@ export function PublicFormPage({ title, description, form, onSubmit, success, su
 
                         {children}
 
-                        <button
-                            type="submit"
-                            disabled={processing}
-                            className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                            <Send size={19} />
-                            {processing ? "Envoi en cours..." : submitLabel}
-                        </button>
+                        {footer ?? <SubmitButton processing={processing} label={submitLabel} />}
                     </form>
 
                     <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">{aside}</aside>
@@ -225,3 +218,121 @@ export function NextStepCard({ icon: Icon, title, text }) {
         </div>
     );
 }
+
+export function SubmitButton({ processing, label, className = "w-full" }) {
+    return (
+        <button
+            type="submit"
+            disabled={processing}
+            className={`flex items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+        >
+            <Send size={19} />
+            {processing ? "Envoi en cours..." : label}
+        </button>
+    );
+}
+
+/* Barre d'étapes : les étapes passées sont cliquables pour revenir en arrière */
+export function Stepper({ steps, current, onGo }) {
+    return (
+        <ol className="grid gap-2 sm:grid-cols-4">
+            {steps.map((step, index) => {
+                const done = index < current;
+                const active = index === current;
+
+                return (
+                    <li key={step}>
+                        <button
+                            type="button"
+                            disabled={!done}
+                            onClick={() => onGo(index)}
+                            aria-current={active ? "step" : undefined}
+                            className={`flex w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
+                                active
+                                    ? "border-blue-700 bg-blue-700 text-white shadow-lg shadow-blue-700/20"
+                                    : done
+                                      ? "border-green-200 bg-green-50 text-green-800 hover:bg-green-100"
+                                      : "border-slate-200 bg-white text-slate-400"
+                            }`}
+                        >
+                            <span
+                                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                                    active ? "bg-white text-blue-700" : done ? "bg-green-500 text-white" : "bg-slate-100"
+                                }`}
+                            >
+                                {done ? <Check size={16} /> : index + 1}
+                            </span>
+                            <span className="text-sm font-semibold">{step}</span>
+                        </button>
+                    </li>
+                );
+            })}
+        </ol>
+    );
+}
+
+/*
+ * Dépôt d'un fichier (PDF, JPG, PNG ou WEBP, 5 Mo maximum).
+ * name : clé dans l'objet form.data.documents (par exemple "birth_certificate").
+ */
+export function FileField({ form, name, label, hint }) {
+    const file = form.data.documents?.[name] ?? null;
+    const error = form.errors[`documents.${name}`];
+
+    const set = (value) => form.setData("documents", { ...form.data.documents, [name]: value });
+
+    return (
+        <div
+            className={`rounded-2xl border-2 border-dashed p-4 transition-colors ${
+                file ? "border-green-300 bg-green-50" : "border-slate-300 hover:border-blue-400 hover:bg-blue-50/40"
+            }`}
+        >
+            <div className="flex items-center gap-4">
+                <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                        file ? "bg-green-500 text-white" : "bg-blue-50 text-blue-600"
+                    }`}
+                >
+                    {file ? <FileCheck2 size={20} /> : <Paperclip size={20} />}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-slate-900">{label}</p>
+                    <p className="truncate text-sm text-slate-500">
+                        {file ? `${file.name} (${Math.max(1, Math.round(file.size / 1024))} Ko)` : hint}
+                    </p>
+                </div>
+
+                {file ? (
+                    <button
+                        type="button"
+                        onClick={() => set(null)}
+                        aria-label={`Retirer ${label}`}
+                        className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-white hover:text-red-600"
+                    >
+                        <X size={18} />
+                    </button>
+                ) : (
+                    <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-blue-700 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50">
+                        <Upload size={16} />
+                        Choisir
+                        <input
+                            type="file"
+                            accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"
+                            className="sr-only"
+                            onChange={(e) => set(e.target.files?.[0] ?? null)}
+                        />
+                    </label>
+                )}
+            </div>
+            {error && <p className="mt-2 text-sm font-medium text-red-600">{error}</p>}
+        </div>
+    );
+}
+
+export const DOCUMENT_HINTS = {
+    birth_certificate: "PDF ou photo lisible de l'acte",
+    report_card: "Bulletins de l'année précédente",
+    photo: "Photo récente, sur fond clair",
+    other: "Certificat de scolarité, carnet de santé...",
+};
