@@ -17,6 +17,7 @@ const ADMISSIONS = [
     { label: "Collège", href: "/admissions/college" },
     { label: "Prendre rendez-vous", href: "/visite" },
     { label: "Préinscription", href: "/preinscription" },
+    { label: "Suivre mon dossier", href: "/suivi" },
 ];
 
 const PAGES_WITH_CTA = ["Home", "AdmissionMaternelle", "AdmissionPrimaire", "AdmissionCollege"];

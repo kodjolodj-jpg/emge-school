@@ -6,175 +6,83 @@ use App\Mail\PreinscriptionConfirmationMail;
 use App\Models\Preinscription;
 use App\Models\User;
 use App\Notifications\NewPreinscriptionNotification;
-use Illuminate\Http\Request;
+use App\Support\PreinscriptionFiles;
 use App\Support\SafeMailer;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Inertia\Inertia;
+use Inertia\Response;
 
 class PreinscriptionController extends Controller
 {
     /*
     |--------------------------------------------------------------------------
-    | FORMULAIRE PUBLIC
+    | FORMULAIRE PUBLIC (en étapes)
     |--------------------------------------------------------------------------
     */
-
-    public function create()
+    public function create(): Response
     {
-        return Inertia::render(
-            'Preinscription'
-        );
+        return Inertia::render('Preinscription', [
+            'documentTypes' => Preinscription::DOCUMENT_TYPES,
+        ]);
     }
-
 
     /*
     |--------------------------------------------------------------------------
     | ENREGISTRER UNE DEMANDE
     |--------------------------------------------------------------------------
     */
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'student_first_name' => ['required', 'string', 'max:100'],
+            'student_last_name' => ['required', 'string', 'max:100'],
+            'birth_date' => ['nullable', 'date', 'before:today'],
+            'cycle' => ['required', 'in:maternelle,primaire,college'],
+            'class_level' => ['required', 'string', 'max:100'],
+            'parent_name' => ['required', 'string', 'max:150'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:50'],
+            'message' => ['nullable', 'string', 'max:2000'],
+            ...PreinscriptionFiles::rules(),
+        ], PreinscriptionFiles::messages());
 
-    public function store(
-        Request $request
-    ) {
-        /*
-        |--------------------------------------------------------------------------
-        | Validation
-        |--------------------------------------------------------------------------
-        */
+        unset($validated['documents']);
 
-        $validated =
-            $request->validate([
-                'student_first_name' => [
-                    'required',
-                    'string',
-                    'max:100',
-                ],
+        $preinscription = DB::transaction(function () use ($validated, $request) {
+            $preinscription = Preinscription::create([...$validated, 'status' => 'pending']);
+            $preinscription->assignReference();
 
-                'student_last_name' => [
-                    'required',
-                    'string',
-                    'max:100',
-                ],
+            $documents = PreinscriptionFiles::store($preinscription, $request);
 
-                'birth_date' => [
-                    'nullable',
-                    'date',
-                    'before:today',
-                ],
-
-                'cycle' => [
-                    'required',
-                    'in:maternelle,primaire,college',
-                ],
-
-                'class_level' => [
-                    'required',
-                    'string',
-                    'max:100',
-                ],
-
-                'parent_name' => [
-                    'required',
-                    'string',
-                    'max:150',
-                ],
-
-                'email' => [
-                    'nullable',
-                    'email',
-                    'max:255',
-                ],
-
-                'phone' => [
-                    'required',
-                    'string',
-                    'max:50',
-                ],
-
-                'message' => [
-                    'nullable',
-                    'string',
-                    'max:2000',
-                ],
+            $preinscription->log('created', [
+                'to_status' => 'pending',
+                'message' => $documents ? 'Pièces jointes : '.implode(', ', $documents).'.' : null,
             ]);
 
+            return $preinscription;
+        });
 
-        /*
-        |--------------------------------------------------------------------------
-        | Création de la préinscription
-        |--------------------------------------------------------------------------
-        */
+        // Notification de l'administration
+        $recipients = User::query()
+            ->where('is_active', true)
+            ->whereIn('role', ['secretary', 'super_admin'])
+            ->get();
 
-        $preinscription =
-            Preinscription::create([
-                ...$validated,
-
-                'status' =>
-                    'pending',
-            ]);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Notification de l'administration
-        |--------------------------------------------------------------------------
-        */
-
-        $recipients =
-            User::query()
-                ->where(
-                    'is_active',
-                    true
-                )
-                ->whereIn(
-                    'role',
-                    [
-                        'secretary',
-                        'super_admin',
-                    ]
-                )
-                ->get();
-
-
-        if (
-            $recipients->isNotEmpty()
-        ) {
-            Notification::send(
-                $recipients,
-
-                new NewPreinscriptionNotification(
-                    $preinscription
-                )
-            );
+        if ($recipients->isNotEmpty()) {
+            Notification::send($recipients, new NewPreinscriptionNotification($preinscription));
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | Email de confirmation au parent
-        |--------------------------------------------------------------------------
-        */
-
-        if (
-            $preinscription->email
-        ) {
-            SafeMailer::sendAfterResponse(
-                $preinscription->email,
-                new PreinscriptionConfirmationMail(
-                    $preinscription
-                )
-            );
+        // E-mail de confirmation au parent, avec le numéro de dossier
+        if ($preinscription->email) {
+            SafeMailer::sendAfterResponse($preinscription->email, new PreinscriptionConfirmationMail($preinscription));
         }
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Retour vers le formulaire
-        |--------------------------------------------------------------------------
-        */
 
         return redirect()
             ->back()
+            ->with('reference', $preinscription->reference)
             ->with(
                 'success',
                 'Votre demande de préinscription a bien été envoyée. Notre équipe vous contactera prochainement pour la suite de la procédure.'

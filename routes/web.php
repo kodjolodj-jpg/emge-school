@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\FeeScheduleController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\PreinscriptionController;
+use App\Http\Controllers\SuiviController;
 
 use App\Models\Actualite;
 use App\Models\Evenement;
@@ -396,6 +397,24 @@ Route::post(
     ->name(
         'preinscription.store'
     );
+
+/*
+|--------------------------------------------------------------------------
+| SUIVI D'UN DOSSIER DE PRÉINSCRIPTION (familles)
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/suivi', [SuiviController::class, 'show'])->name('suivi');
+
+Route::post('/suivi', [SuiviController::class, 'lookup'])
+    ->middleware(['throttle:public-forms', 'honeypot'])
+    ->name('suivi.lookup');
+
+Route::post('/suivi/documents', [SuiviController::class, 'upload'])
+    ->middleware('throttle:public-forms')
+    ->name('suivi.documents');
+
+Route::post('/suivi/quitter', [SuiviController::class, 'logout'])->name('suivi.logout');
 
 /*
 |--------------------------------------------------------------------------
@@ -1172,6 +1191,12 @@ Route::middleware(['auth', 'active'])
             )->name(
                     'preinscriptions.status'
                 );
+
+            // Pièce jointe d'un dossier (fichier privé, réservé à l'administration)
+            Route::get(
+                'preinscriptions/{preinscription}/documents/{document}',
+                [AdminPreinscriptionController::class, 'document']
+            )->name('preinscriptions.document');
 
 
             Route::delete(

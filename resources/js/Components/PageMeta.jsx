@@ -11,6 +11,7 @@ const PAGES = {
     Medias: ["Médias", "Photos et souvenirs de la vie de l'établissement."],
     Visite: ["Planifier une visite", "Réservez une visite de l'établissement."],
     Preinscription: ["Préinscription", "Préinscrivez votre enfant en ligne."],
+    Suivi: ["Suivre mon dossier", "Consultez l'avancement de votre préinscription et envoyez les pièces demandées."],
     Contact: ["Contact", "Contactez le secrétariat de l'école : adresse, téléphone et formulaire."],
 };
 

@@ -123,6 +123,13 @@ class HandleInertiaRequests extends Middleware
                     $request
                         ->session()
                         ->get('error'),
+
+                // Numéro de dossier affiché après une préinscription
+                'reference' =>
+                    fn () =>
+                    $request
+                        ->session()
+                        ->get('reference'),
             ],
 
             /*

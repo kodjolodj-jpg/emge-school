@@ -3,396 +3,202 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Preinscription;
-use Illuminate\Http\Request;
-use Inertia\Inertia;
 use App\Mail\PreinscriptionDecisionMail;
+use App\Mail\PreinscriptionIncompleteMail;
+use App\Models\Preinscription;
+use App\Models\PreinscriptionDocument;
+use App\Support\PreinscriptionFiles;
 use App\Support\SafeMailer;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/**
+ * Admin > Préinscriptions : pipeline des dossiers par statut.
+ */
 class PreinscriptionController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | LISTE
-    |--------------------------------------------------------------------------
-    */
+    public function index(Request $request): Response
+    {
+        $query = Preinscription::query()->withCount('documents')->latest();
 
-    public function index(
-        Request $request
-    ) {
-        $query =
-            Preinscription::query()
-                ->latest();
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | FILTRE PAR STATUT
-        |--------------------------------------------------------------------------
-        */
-
-        if (
-            $request->filled(
-                'status'
-            )
-        ) {
-            $query->where(
-                'status',
-                $request->status
-            );
+        if ($request->filled('cycle')) {
+            $query->where('cycle', $request->string('cycle'));
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | RECHERCHE
-        |--------------------------------------------------------------------------
-        */
-
-        if (
-            $request->filled(
-                'search'
-            )
-        ) {
-            $search =
-                $request->search;
-
-            $query->where(
-                function ($query) use ($search) {
-                    $query
-                        ->where(
-                            'student_first_name',
-                            'like',
-                            "%{$search}%"
-                        )
-                        ->orWhere(
-                            'student_last_name',
-                            'like',
-                            "%{$search}%"
-                        )
-                        ->orWhere(
-                            'parent_name',
-                            'like',
-                            "%{$search}%"
-                        )
-                        ->orWhere(
-                            'phone',
-                            'like',
-                            "%{$search}%"
-                        )
-                        ->orWhere(
-                            'email',
-                            'like',
-                            "%{$search}%"
-                        );
+        if ($request->filled('search')) {
+            $search = $request->string('search');
+            $query->where(function ($q) use ($search) {
+                foreach (['reference', 'student_first_name', 'student_last_name', 'parent_name', 'phone', 'email'] as $column) {
+                    $q->orWhere($column, 'like', "%{$search}%");
                 }
-            );
+            });
         }
 
-
-        /*
-        |--------------------------------------------------------------------------
-        | LISTE PAGINÉE
-        |--------------------------------------------------------------------------
-        */
-
-        $preinscriptions =
-            $query
-                ->paginate(15)
-                ->withQueryString()
-                ->through(
-                    function ($preinscription) {
-                        return $this
-                            ->formatPreinscription(
-                                $preinscription
-                            );
-                    }
-                );
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | PRÉINSCRIPTION À OUVRIR DIRECTEMENT
-        |--------------------------------------------------------------------------
-        */
-
-        $selectedPreinscription =
-            null;
-
-        $openId =
-            $request->integer(
-                'open'
-            );
-
-
-        if ($openId) {
-
-            $item =
-                Preinscription::find(
-                    $openId
-                );
-
-
-            if ($item) {
-
-                $selectedPreinscription =
-                    $this
-                        ->formatPreinscription(
-                            $item
-                        );
-            }
+        $selected = null;
+        if ($openId = $request->integer('open')) {
+            $item = Preinscription::with(['documents', 'events' => fn ($q) => $q->oldest('id'), 'events.user'])->withCount('documents')->find($openId);
+            $selected = $item ? $this->detail($item) : null;
         }
 
+        $counts = Preinscription::query()->selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status');
 
-        /*
-        |--------------------------------------------------------------------------
-        | RENDU INERTIA
-        |--------------------------------------------------------------------------
-        */
-
-        return Inertia::render(
-            'Admin/Preinscription/Index',
-            [
-                'preinscriptions' =>
-                    $preinscriptions,
-
-                'filters' => [
-                    'status' =>
-                        $request->status,
-
-                    'search' =>
-                        $request->search,
-                ],
-
-                'selectedPreinscription' =>
-                    $selectedPreinscription,
-
-                'stats' => [
-                    'total' =>
-                        Preinscription::count(),
-
-                    'pending' =>
-                        Preinscription::where(
-                            'status',
-                            'pending'
-                        )->count(),
-
-                    'contacted' =>
-                        Preinscription::where(
-                            'status',
-                            'contacted'
-                        )->count(),
-
-                    'accepted' =>
-                        Preinscription::where(
-                            'status',
-                            'accepted'
-                        )->count(),
-                ],
-            ]
-        );
+        return Inertia::render('Admin/Preinscription/Index', [
+            'dossiers' => $query->limit(500)->get()->map(fn ($p) => $this->summary($p)),
+            'statuses' => Preinscription::STATUSES,
+            'filters' => $request->only(['search', 'cycle']),
+            'selected' => $selected,
+            'stats' => [
+                'total' => $counts->sum(),
+                'by_status' => $counts,
+                'this_week' => Preinscription::where('created_at', '>=', now()->startOfWeek())->count(),
+            ],
+        ]);
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | METTRE À JOUR LE STATUT
-    |--------------------------------------------------------------------------
-    */
-
-    public function updateStatus(
-        Request $request,
-        Preinscription $preinscription
-    ) {
-        $validated =
-            $request->validate([
-                'status' => [
-                    'required',
-                    'in:pending,contacted,accepted,rejected',
-                ],
-
-                'admin_note' => [
-                    'nullable',
-                    'string',
-                    'max:2000',
-                ],
-            ]);
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | ANCIEN STATUT
-        |--------------------------------------------------------------------------
-        */
-
-        $oldStatus =
-            $preinscription->status;
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | MISE À JOUR
-        |--------------------------------------------------------------------------
-        */
-
-        $preinscription->update([
-            'status' =>
-                $validated['status'],
-
-            'admin_note' =>
-                $validated['admin_note']
-                ?? null,
+    public function updateStatus(Request $request, Preinscription $preinscription): RedirectResponse
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(array_keys(Preinscription::STATUSES))],
+            'admin_note' => ['nullable', 'string', 'max:2000'],
+            'parent_message' => ['nullable', 'string', 'max:2000'],
         ]);
 
+        // Un champ absent de la requête est conservé (déplacement d'une carte dans le pipeline).
+        $parentMessage = array_key_exists('parent_message', $validated)
+            ? $validated['parent_message']
+            : $preinscription->parent_message;
+        $adminNote = array_key_exists('admin_note', $validated)
+            ? $validated['admin_note']
+            : $preinscription->admin_note;
 
-        /*
-        |--------------------------------------------------------------------------
-        | ENVOI DE LA DÉCISION AU PARENT
-        |--------------------------------------------------------------------------
-        |
-        | Le mail est envoyé uniquement si le statut vient réellement
-        | de passer à "accepted" ou "rejected".
-        |
-        */
-
-        $decisionStatuses = [
-            'accepted',
-            'rejected',
-        ];
-
-        $isDecision =
-            $oldStatus !== $preinscription->status
-            && in_array(
-                $preinscription->status,
-                $decisionStatuses,
-                true
-            );
-
-        if ($isDecision && blank($preinscription->email)) {
-            return back()->with(
-                'success',
-                'Préinscription mise à jour. Aucun e-mail renseigné : pensez à informer la famille par téléphone.'
-            );
+        if ($validated['status'] === 'incomplete' && blank($parentMessage)) {
+            return back()->withErrors([
+                'parent_message' => 'Indiquez à la famille les pièces qui manquent : ce message apparaît sur sa page de suivi.',
+            ]);
         }
 
-        if (
-            $isDecision
-            && ! SafeMailer::sendNow(
-                $preinscription->email,
-                new PreinscriptionDecisionMail($preinscription)
-            )
-        ) {
-            return back()->with(
-                'error',
-                'Préinscription mise à jour, mais l\'e-mail de décision n\'a pas pu être envoyé. Informez la famille par téléphone.'
-            );
+        $oldStatus = $preinscription->status;
+        $oldMessage = $preinscription->parent_message;
+
+        $preinscription->update([
+            'status' => $validated['status'],
+            'admin_note' => $adminNote,
+            'parent_message' => $parentMessage,
+        ]);
+
+        $statusChanged = $oldStatus !== $preinscription->status;
+        $messageChanged = $oldMessage !== $preinscription->parent_message;
+
+        // L'historique (visible par la famille) ne contient jamais la note interne.
+        if ($statusChanged || $messageChanged) {
+            $preinscription->log($statusChanged ? 'status' : 'message', [
+                'user_id' => $request->user()?->id,
+                'from_status' => $oldStatus,
+                'to_status' => $preinscription->status,
+                'message' => $messageChanged ? $preinscription->parent_message : null,
+            ]);
         }
 
-
-        return back()->with(
-            'success',
-            'Préinscription mise à jour.'
-        );
+        return $this->notifyFamily($preinscription, $statusChanged);
     }
 
+    /** Téléchargement d'une pièce, réservé à l'administration. */
+    public function document(Preinscription $preinscription, PreinscriptionDocument $document): StreamedResponse
+    {
+        abort_unless($document->preinscription_id === $preinscription->id, 404);
+        abort_unless(Storage::disk(PreinscriptionFiles::DISK)->exists($document->path), 404);
+
+        $extension = pathinfo($document->path, PATHINFO_EXTENSION);
+        $name = "{$preinscription->reference}-{$document->type}.{$extension}";
+
+        return Storage::disk(PreinscriptionFiles::DISK)->download($document->path, $name);
+    }
+
+    public function destroy(Preinscription $preinscription): RedirectResponse
+    {
+        PreinscriptionFiles::deleteAll($preinscription);
+        $preinscription->delete();
+
+        return redirect('/admin/preinscriptions')->with('success', 'Préinscription supprimée.');
+    }
 
     /*
     |--------------------------------------------------------------------------
-    | SUPPRIMER
+    | E-mails à la famille selon le nouveau statut
     |--------------------------------------------------------------------------
     */
+    private function notifyFamily(Preinscription $preinscription, bool $statusChanged): RedirectResponse
+    {
+        $mail = match (true) {
+            ! $statusChanged => null,
+            in_array($preinscription->status, ['accepted', 'rejected'], true) => new PreinscriptionDecisionMail($preinscription),
+            $preinscription->status === 'incomplete' => new PreinscriptionIncompleteMail($preinscription),
+            default => null,
+        };
 
-    public function destroy(
-        Preinscription $preinscription
-    ) {
-        $preinscription
-            ->delete();
+        if (! $mail) {
+            return back()->with('success', 'Dossier mis à jour.');
+        }
 
+        if (blank($preinscription->email)) {
+            return back()->with('success', 'Dossier mis à jour. Aucun e-mail renseigné : pensez à informer la famille par téléphone.');
+        }
 
-        return back()->with(
-            'success',
-            'Préinscription supprimée.'
-        );
+        if (! SafeMailer::sendNow($preinscription->email, $mail)) {
+            return back()->with('error', "Dossier mis à jour, mais l'e-mail n'a pas pu être envoyé. Informez la famille par téléphone.");
+        }
+
+        return back()->with('success', 'Dossier mis à jour et famille prévenue par e-mail.');
     }
 
-
-    /*
-    |--------------------------------------------------------------------------
-    | FORMATTER UNE PRÉINSCRIPTION
-    |--------------------------------------------------------------------------
-    */
-
-    private function formatPreinscription(
-        Preinscription $preinscription
-    ): array {
+    private function summary(Preinscription $p): array
+    {
         return [
-            'id' =>
-                $preinscription->id,
+            'id' => $p->id,
+            'reference' => $p->reference,
+            'student_name' => $p->studentName(),
+            'cycle' => $p->cycle,
+            'class_level' => $p->class_level,
+            'parent_name' => $p->parent_name,
+            'phone' => $p->phone,
+            'status' => $p->status,
+            'documents_count' => $p->documents_count ?? 0,
+            'created_at' => $p->created_at?->toIso8601String(),
+        ];
+    }
 
-            'student_first_name' =>
-                $preinscription
-                    ->student_first_name,
-
-            'student_last_name' =>
-                $preinscription
-                    ->student_last_name,
-
-            'student_name' =>
-                trim(
-                    $preinscription
-                        ->student_first_name
-                    .
-                    ' '
-                    .
-                    $preinscription
-                        ->student_last_name
-                ),
-
-            'birth_date' =>
-                $preinscription
-                    ->birth_date
-                        ?->format(
-                        'Y-m-d'
-                    ),
-
-            'cycle' =>
-                $preinscription
-                    ->cycle,
-
-            'class_level' =>
-                $preinscription
-                    ->class_level,
-
-            'parent_name' =>
-                $preinscription
-                    ->parent_name,
-
-            'email' =>
-                $preinscription
-                    ->email,
-
-            'phone' =>
-                $preinscription
-                    ->phone,
-
-            'message' =>
-                $preinscription
-                    ->message,
-
-            'status' =>
-                $preinscription
-                    ->status,
-
-            'admin_note' =>
-                $preinscription
-                    ->admin_note,
-
-            'created_at' =>
-                $preinscription
-                    ->created_at
-                        ?->format(
-                        'Y-m-d H:i'
-                    ),
+    private function detail(Preinscription $p): array
+    {
+        return [
+            ...$this->summary($p),
+            'student_first_name' => $p->student_first_name,
+            'student_last_name' => $p->student_last_name,
+            'birth_date' => $p->birth_date?->format('Y-m-d'),
+            'email' => $p->email,
+            'message' => $p->message,
+            'admin_note' => $p->admin_note,
+            'parent_message' => $p->parent_message,
+            'documents' => $p->documents->map(fn ($d) => [
+                'id' => $d->id,
+                'label' => $d->typeLabel(),
+                'name' => $d->original_name,
+                'size' => $d->size,
+                'url' => "/admin/preinscriptions/{$p->id}/documents/{$d->id}",
+                'uploaded_at' => $d->created_at?->toIso8601String(),
+            ])->values(),
+            'events' => $p->events->map(fn ($e) => [
+                'type' => $e->type,
+                'from' => Preinscription::STATUSES[$e->from_status] ?? null,
+                'to' => Preinscription::STATUSES[$e->to_status] ?? null,
+                'message' => $e->message,
+                'user' => $e->user?->name,
+                'date' => $e->created_at?->toIso8601String(),
+            ])->values(),
         ];
     }
 }

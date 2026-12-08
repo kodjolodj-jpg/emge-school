@@ -9,6 +9,7 @@ import {
     Phone,
     UserPlus,
     X,
+    FileSearch,
 } from "lucide-react";
 
 import { Link, router, usePage } from "@inertiajs/react";
@@ -150,6 +151,10 @@ export default function Navbar() {
                         <Link href="/visite" className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
                             <Calendar size={13} />
                             Visiter l'établissement
+                        </Link>
+                        <Link href="/suivi" className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
+                            <FileSearch size={13} />
+                            Suivre mon dossier
                         </Link>
                     </div>
                 </div>
@@ -378,6 +383,15 @@ export default function Navbar() {
                             Préinscription
                         </Link>
                     </div>
+
+                    <Link
+                        href="/suivi"
+                        onClick={closeMenus}
+                        className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-blue-800"
+                    >
+                        <FileSearch size={17} />
+                        Suivre mon dossier
+                    </Link>
 
                     {settings.phone && (
                         <a
