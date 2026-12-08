@@ -1,4 +1,4 @@
-import { ArrowLeft, Image as ImageIcon, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Eye, Image as ImageIcon, Save, Star, Trash2 } from "lucide-react";
 import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 
@@ -294,4 +294,59 @@ export function formatDateTime(date) {
         hour: "2-digit",
         minute: "2-digit",
     });
+}
+
+/*
+ * Squelette commun : en-tête, formulaire sur deux colonnes, boutons.
+ * main : contenu de la colonne principale ; side : cartes de la colonne droite.
+ */
+export function AdminFormLayout({ header, onSubmit, main, side, processing, editing, cancelHref }) {
+    return (
+        <div>
+            <AdminFormHeader backHref={cancelHref} {...header} />
+            <form onSubmit={onSubmit}>
+                <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
+                    <div className="space-y-6 xl:col-span-2">{main}</div>
+                    <div className="space-y-6">
+                        {side}
+                        <SubmitActions processing={processing} editing={editing} cancelHref={cancelHref} />
+                    </div>
+                </div>
+            </form>
+        </div>
+    );
+}
+
+/* Carte « Publication » : visible sur le site et mise en avant */
+export function PublicationCard({ form, publishTitle, publishText, featuredText }) {
+    const { data, setData } = form;
+
+    return (
+        <SideCard title="Publication">
+            <div className="space-y-3">
+                <ToggleField
+                    icon={Eye}
+                    title={publishTitle}
+                    description={publishText}
+                    checked={data.is_published}
+                    onChange={(value) => setData("is_published", value)}
+                />
+                <ToggleField
+                    icon={Star}
+                    title="Mettre en avant"
+                    description={featuredText}
+                    checked={data.is_featured}
+                    onChange={(value) => setData("is_featured", value)}
+                />
+            </div>
+        </SideCard>
+    );
+}
+
+/* Envoi d'un formulaire avec fichier, en création (POST) ou modification (PUT simulé) */
+export function submitWithFiles(form, baseUrl, id) {
+    return (e) => {
+        e.preventDefault();
+        form.post(id ? `${baseUrl}/${id}` : baseUrl, { forceFormData: true, preserveScroll: true });
+    };
 }

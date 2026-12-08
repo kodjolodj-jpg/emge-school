@@ -1,17 +1,17 @@
-import { Eye, Image, Info, Newspaper, Star } from "lucide-react";
+import { Image, Info, Newspaper } from "lucide-react";
 import { useForm } from "@inertiajs/react";
 
 import {
-    AdminFormHeader,
+    AdminFormLayout,
     ImagePicker,
     InfoLine,
     Panel,
+    PublicationCard,
     SelectField,
     SideCard,
-    SubmitActions,
     TextField,
-    ToggleField,
     formatDateTime,
+    submitWithFiles,
 } from "./FormKit";
 
 /**
@@ -32,131 +32,87 @@ export default function ActualiteForm({ actualite = null, categories = [] }) {
         ...(editing ? { _method: "PUT", remove_image: false } : {}),
     });
 
-    const { data, setData, post, processing, errors, progress } = form;
+    const selectImage = (file) => {
+        form.setData("image", file);
+        if (editing) {
+            form.setData("remove_image", false);
+        }
+    };
 
-    const submit = (e) => {
-        e.preventDefault();
-        post(editing ? `/admin/actualites/${actualite.id}` : "/admin/actualites", {
-            forceFormData: true,
-            preserveScroll: true,
-        });
+    const removeImage = () => {
+        form.setData("image", null);
+        form.setData("remove_image", true);
     };
 
     return (
-        <div>
-            <AdminFormHeader
-                backHref="/admin/actualites"
-                backLabel="Retour à la liste des actualités"
-                section="Actualités"
-                title={editing ? "Modifier l'actualité" : "Nouvelle actualité"}
-                description={
-                    editing
-                        ? "Modifiez le contenu, l'image ou les options de publication."
-                        : "Créez une nouvelle publication pour le site."
-                }
-            />
+        <AdminFormLayout
+            header={{
+                backLabel: "Retour à la liste des actualités",
+                section: "Actualités",
+                title: editing ? "Modifier l'actualité" : "Nouvelle actualité",
+                description: editing
+                    ? "Modifiez le contenu, l'image ou les options de publication."
+                    : "Créez une nouvelle publication pour le site.",
+            }}
+            onSubmit={submitWithFiles(form, "/admin/actualites", actualite?.id)}
+            processing={form.processing}
+            editing={editing}
+            cancelHref="/admin/actualites"
+            main={
+                <>
+                    <Panel
+                        icon={Newspaper}
+                        title="Contenu de l'actualité"
+                        description={editing ? "Modifiez les informations principales." : "Renseignez les informations principales."}
+                    >
+                        <TextField form={form} name="title" label="Titre *" required placeholder="Titre de l'actualité" />
+                        <SelectField form={form} name="category" label="Catégorie *" options={categories} required />
+                        <TextField form={form} name="excerpt" label="Résumé" textarea rows={3} maxLength={500} placeholder="Courte description..." />
+                        <TextField form={form} name="content" label="Contenu *" textarea rows={12} required placeholder="Rédigez ici le contenu complet..." />
+                    </Panel>
 
-            <form onSubmit={submit}>
-                <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-                    <div className="space-y-6 xl:col-span-2">
-                        <Panel
-                            icon={Newspaper}
-                            title="Contenu de l'actualité"
-                            description={
-                                editing ? "Modifiez les informations principales." : "Renseignez les informations principales."
-                            }
-                        >
-                            <TextField form={form} name="title" label="Titre *" required placeholder="Titre de l'actualité" />
-                            <SelectField form={form} name="category" label="Catégorie *" options={categories} required />
-                            <TextField
-                                form={form}
-                                name="excerpt"
-                                label="Résumé"
-                                textarea
-                                rows={3}
-                                maxLength={500}
-                                placeholder="Courte description..."
-                            />
-                            <TextField
-                                form={form}
-                                name="content"
-                                label="Contenu *"
-                                textarea
-                                rows={12}
-                                required
-                                placeholder="Rédigez ici le contenu complet..."
-                            />
-                        </Panel>
-
-                        <Panel
-                            icon={Image}
-                            title="Image principale"
-                            description={
-                                editing
-                                    ? "Vous pouvez conserver, remplacer ou supprimer l'image actuelle."
-                                    : "Cette image sera utilisée sur le site public."
-                            }
-                        >
-                            <ImagePicker
-                                initialUrl={actualite?.image ? `/storage/${actualite.image}` : null}
-                                alt="Aperçu de l'actualité"
-                                onSelect={(file) => {
-                                    setData("image", file);
-                                    if (editing) {
-                                        setData("remove_image", false);
-                                    }
-                                }}
-                                onRemove={
-                                    editing
-                                        ? () => {
-                                              setData("image", null);
-                                              setData("remove_image", true);
-                                          }
-                                        : undefined
-                                }
-                                removed={data.remove_image}
-                                error={errors.image}
-                                progress={progress}
-                            />
-                        </Panel>
-                    </div>
-
-                    <div className="space-y-6">
-                        <SideCard title="Publication">
-                            <div className="space-y-4">
-                                <ToggleField
-                                    icon={Eye}
-                                    title={editing ? "Publier l'actualité" : "Publier maintenant"}
-                                    description="L'actualité sera visible sur le site public."
-                                    checked={data.is_published}
-                                    onChange={(value) => setData("is_published", value)}
-                                />
-                                <ToggleField
-                                    icon={Star}
-                                    title="Mettre en avant"
-                                    description="Afficher cette actualité dans le Hero de l'accueil."
-                                    checked={data.is_featured}
-                                    onChange={(value) => setData("is_featured", value)}
-                                />
-                            </div>
+                    <Panel
+                        icon={Image}
+                        title="Image principale"
+                        description={
+                            editing
+                                ? "Vous pouvez conserver, remplacer ou supprimer l'image actuelle."
+                                : "Cette image sera utilisée sur le site public."
+                        }
+                    >
+                        <ImagePicker
+                            initialUrl={actualite?.image ? `/storage/${actualite.image}` : null}
+                            alt="Aperçu de l'actualité"
+                            onSelect={selectImage}
+                            onRemove={editing ? removeImage : undefined}
+                            removed={form.data.remove_image}
+                            error={form.errors.image}
+                            progress={form.progress}
+                        />
+                    </Panel>
+                </>
+            }
+            side={
+                <>
+                    <PublicationCard
+                        form={form}
+                        publishTitle={editing ? "Publier l'actualité" : "Publier maintenant"}
+                        publishText="L'actualité sera visible sur le site public."
+                        featuredText="Afficher cette actualité dans le Hero de l'accueil."
+                    />
+                    {editing && (
+                        <SideCard title="Informations" icon={Info}>
+                            <InfoLine label="Identifiant" value={`#${actualite.id}`} />
+                            <InfoLine label="Slug" value={actualite.slug} />
+                            <InfoLine label="Créée le" value={formatDateTime(actualite.created_at)} />
+                            <InfoLine label="Dernière modification" value={formatDateTime(actualite.updated_at)} />
+                            {actualite.published_at && (
+                                <InfoLine label="Publiée le" value={formatDateTime(actualite.published_at)} />
+                            )}
                         </SideCard>
-
-                        {editing && (
-                            <SideCard title="Informations" icon={Info}>
-                                <InfoLine label="Identifiant" value={`#${actualite.id}`} />
-                                <InfoLine label="Slug" value={actualite.slug} />
-                                <InfoLine label="Créée le" value={formatDateTime(actualite.created_at)} />
-                                <InfoLine label="Dernière modification" value={formatDateTime(actualite.updated_at)} />
-                                {actualite.published_at && (
-                                    <InfoLine label="Publiée le" value={formatDateTime(actualite.published_at)} />
-                                )}
-                            </SideCard>
-                        )}
-
-                        <SubmitActions processing={processing} editing={editing} cancelHref="/admin/actualites" />
-                    </div>
-                </div>
-            </form>
-        </div>
+                    )}
+                </>
+            }
+        />
     );
 }
