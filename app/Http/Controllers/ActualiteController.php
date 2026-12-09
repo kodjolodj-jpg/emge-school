@@ -22,6 +22,8 @@ class ActualiteController extends Controller
             ->get();
 
         $evenementsAVenir = Evenement::query()
+            ->with('coverVideo')
+            ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
             ->where('is_published', true)
             ->whereDate('event_date', '>=', today())
             ->orderBy('event_date')
@@ -29,15 +31,23 @@ class ActualiteController extends Controller
             ->get();
 
         $evenementsPasses = Evenement::query()
+            ->with('coverVideo')
+            ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
             ->where('is_published', true)
             ->whereDate('event_date', '<', today())
             ->orderByDesc('event_date')
             ->get();
 
+        // La vidéo de couverture remplace la relation brute dans les données envoyées.
+        $withVideo = fn ($evenement) => [
+            ...$evenement->makeHidden(['coverVideo', 'published_videos_count'])->toArray(),
+            'video' => $evenement->cardVideo(),
+        ];
+
         return Inertia::render('Actualites', [
             'actualites' => $actualites,
-            'evenementsAVenir' => $evenementsAVenir,
-            'evenementsPasses' => $evenementsPasses,
+            'evenementsAVenir' => $evenementsAVenir->map($withVideo)->values(),
+            'evenementsPasses' => $evenementsPasses->map($withVideo)->values(),
         ]);
     }
 

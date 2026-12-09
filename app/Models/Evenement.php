@@ -41,6 +41,34 @@ class Evenement extends Model
         );
     }
 
+    /** Première vidéo publiée, utilisée comme visuel quand l'événement n'a pas de photo. */
+    public function coverVideo()
+    {
+        return $this->hasOne(Video::class)
+            ->where('is_published', true)
+            ->orderBy('sort_order')
+            ->orderBy('id');
+    }
+
+    /** Données de vidéo pour les cartes d'événement (null s'il n'y en a pas). */
+    public function cardVideo(): ?array
+    {
+        $video = $this->relationLoaded('coverVideo') ? $this->coverVideo : null;
+
+        if (! $video) {
+            return null;
+        }
+
+        $data = $video->present();
+
+        return [
+            'source' => $data['source'],
+            'src' => $data['src'],
+            'thumbnail' => $data['thumbnail'],
+            'count' => $this->published_videos_count ?? 1,
+        ];
+    }
+
     public function videos()
     {
         return $this->hasMany(Video::class)->orderBy('sort_order')->orderBy('id');

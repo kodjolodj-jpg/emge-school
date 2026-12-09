@@ -488,6 +488,9 @@ Route::get(
         $evenementsAVenir =
             Evenement::query()
 
+                ->with('coverVideo')
+                ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
+
                 ->where(
                     'is_published',
                     true
@@ -552,6 +555,9 @@ Route::get(
                             'is_featured' =>
                                 $evenement
                                     ->is_featured,
+
+                            'video' =>
+                                $evenement->cardVideo(),
                         ];
                     }
                 );
@@ -565,6 +571,9 @@ Route::get(
 
         $evenementsPasses =
             Evenement::query()
+
+                ->with('coverVideo')
+                ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
 
                 ->where(
                     'is_published',
@@ -626,6 +635,9 @@ Route::get(
                             'image' =>
                                 $evenement
                                     ->image,
+
+                            'video' =>
+                                $evenement->cardVideo(),
                         ];
                     }
                 );

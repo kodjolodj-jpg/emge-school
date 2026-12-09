@@ -131,19 +131,7 @@ function VideoModal({ video, onClose }) {
                     <X size={22} />
                 </button>
                 <div className="aspect-video overflow-hidden rounded-2xl bg-black">
-                    {video.source === "file" ? (
-                        <video src={video.src} controls autoPlay playsInline className="h-full w-full">
-                            Votre navigateur ne peut pas lire cette vidéo.
-                        </video>
-                    ) : (
-                        <iframe
-                            src={`${video.src}${video.src.includes("?") ? "&" : "?"}autoplay=1`}
-                            title={title}
-                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                            allowFullScreen
-                            className="h-full w-full"
-                        />
-                    )}
+                    <VideoPlayer video={video} autoPlay />
                 </div>
                 {(video.title || video.caption) && (
                     <div className="mt-4 text-white">
@@ -152,6 +140,52 @@ function VideoModal({ video, onClose }) {
                     </div>
                 )}
             </div>
+        </div>
+    );
+}
+
+/* Lecteur : fichier envoyé ou lecteur intégré du site d'origine */
+export function VideoPlayer({ video, autoPlay = false }) {
+    const title = video.title || video.caption || "Vidéo";
+
+    if (video.source === "file") {
+        return (
+            <video src={video.src} controls autoPlay={autoPlay} playsInline preload="metadata" className="h-full w-full">
+                Votre navigateur ne peut pas lire cette vidéo.
+            </video>
+        );
+    }
+
+    const src = autoPlay ? `${video.src}${video.src.includes("?") ? "&" : "?"}autoplay=1` : video.src;
+
+    return (
+        <iframe
+            src={src}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="h-full w-full"
+        />
+    );
+}
+
+/* Vidéo affichée dans la page : aperçu, puis lecteur au clic */
+export function InlineVideo({ video }) {
+    const [playing, setPlaying] = useState(video.source === "file");
+    const label = video.title || video.caption || "Vidéo";
+
+    return (
+        <div className="group relative aspect-video overflow-hidden rounded-2xl bg-black shadow-2xl">
+            {playing ? (
+                <VideoPlayer video={video} autoPlay={video.source !== "file"} />
+            ) : (
+                <button type="button" onClick={() => setPlaying(true)} className="block h-full w-full" aria-label={`Lire : ${label}`}>
+                    <VideoThumbnail video={video} />
+                    <span className="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-blue-800 shadow-xl transition group-hover:scale-110">
+                        <Play size={32} className="translate-x-0.5" fill="currentColor" />
+                    </span>
+                </button>
+            )}
         </div>
     );
 }
