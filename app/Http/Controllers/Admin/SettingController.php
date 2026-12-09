@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\SvgSanitizer;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
@@ -185,9 +188,20 @@ class SettingController extends Controller
 
                 'logo' => [
                     'nullable',
-                    'image',
-                    'mimes:jpg,jpeg,png,webp',
+                    'file',
+                    'extensions:jpg,jpeg,png,webp,svg',
                     'max:5120',
+                    function (string $attribute, $file, $fail) {
+                        $isSvg = strtolower($file->getClientOriginalExtension()) === 'svg';
+
+                        if ($isSvg && SvgSanitizer::clean((string) file_get_contents($file->getRealPath())) === null) {
+                            $fail('Ce fichier SVG n\'est pas valide.');
+                        }
+
+                        if (! $isSvg && @getimagesize($file->getRealPath()) === false) {
+                            $fail('Le logo doit être une image PNG, JPG, WebP ou SVG.');
+                        }
+                    },
                 ],
             ]);
 
@@ -213,13 +227,9 @@ class SettingController extends Controller
             }
 
 
-            $logoPath =
-                $request
-                    ->file('logo')
-                    ->store(
-                        'settings',
-                        'public'
-                    );
+            $logoPath = $this->storeLogo(
+                $request->file('logo')
+            );
         }
 
 
@@ -245,5 +255,39 @@ class SettingController extends Controller
             'success',
             'Les paramètres de l’établissement ont été mis à jour.'
         );
+    }
+
+
+    /*
+    |--------------------------------------------------------------------------
+    | RETOUR AU LOGO OFFICIEL
+    |--------------------------------------------------------------------------
+    */
+
+    public function resetLogo()
+    {
+        $settings = Setting::current();
+
+        if ($settings?->logo) {
+            Storage::disk('public')->delete($settings->logo);
+            $settings->update(['logo' => null]);
+        }
+
+        return back()->with('success', 'Le logo officiel de l\'école est de nouveau affiché.');
+    }
+
+    /**
+     * Enregistre le logo. Un SVG est nettoyé avant d'être stocké.
+     */
+    private function storeLogo(UploadedFile $file): string
+    {
+        if (strtolower($file->getClientOriginalExtension()) !== 'svg') {
+            return $file->store('settings', 'public');
+        }
+
+        $path = 'settings/'.Str::random(40).'.svg';
+        Storage::disk('public')->put($path, SvgSanitizer::clean((string) file_get_contents($file->getRealPath())));
+
+        return $path;
     }
 }

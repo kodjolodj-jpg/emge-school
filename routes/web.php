@@ -1283,6 +1283,9 @@ Route::middleware(['auth', 'active'])
                 );
 
 
+            Route::delete('parametres/logo', [SettingController::class, 'resetLogo'])->name('parametres.logo.reset');
+
+
             /*
             |--------------------------------------------------------------------------
             | TARIFS ET INFOS PRATIQUES (par année scolaire)
