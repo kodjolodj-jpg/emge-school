@@ -8,11 +8,13 @@ import {
     Link,
     MapPin,
     Phone,
+    RotateCcw,
     Save,
     Upload,
 } from "lucide-react";
 
 import {
+    router,
     useForm,
 } from "@inertiajs/react";
 
@@ -20,6 +22,9 @@ import {
     useEffect,
     useState,
 } from "react";
+
+/* Logo par défaut du site, affiché tant qu'aucun autre n'est envoyé */
+const OFFICIAL_LOGO = "/images/logo-emge.svg";
 
 
 export default function Index({
@@ -88,8 +93,18 @@ export default function Index({
     ] = useState(
         settings?.logo
             ? `/storage/${settings.logo}`
-            : null
+            : OFFICIAL_LOGO
     );
+
+    useEffect(() => {
+        setLogoPreview(settings?.logo ? `/storage/${settings.logo}` : OFFICIAL_LOGO);
+    }, [settings?.logo]);
+
+    const resetLogo = () => {
+        if (window.confirm("Remplacer le logo envoyé par le logo officiel de l'école ?")) {
+            router.delete("/admin/parametres/logo", { preserveScroll: true });
+        }
+    };
 
 
     /*
@@ -167,6 +182,7 @@ export default function Index({
             {
                 forceFormData: true,
                 preserveScroll: true,
+                onSuccess: () => setData("logo", null),
             }
         );
     };
@@ -350,17 +366,35 @@ export default function Index({
 
                                     <input
                                         type="file"
-                                        accept="image/png,image/jpeg,image/webp"
+                                        accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg"
                                         onChange={selectLogo}
+                                        className="sr-only"
                                     />
 
                                 </label>
 
 
                                 <p className="mt-3 text-xs text-slate-500">
-                                    PNG, JPG ou WebP.
+                                    SVG (recommandé), PNG, JPG ou WebP.
                                     Maximum 5 Mo.
                                 </p>
+
+                                {settings?.logo ? (
+                                    <button
+                                        type="button"
+                                        onClick={resetLogo}
+                                        className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800"
+                                    >
+                                        <RotateCcw size={15} />
+                                        Revenir au logo officiel de l'école
+                                    </button>
+                                ) : (
+                                    !data.logo && (
+                                        <p className="mt-3 text-xs font-medium text-green-700">
+                                            Le logo officiel de l'école est affiché.
+                                        </p>
+                                    )
+                                )}
 
 
                                 {errors.logo && (
