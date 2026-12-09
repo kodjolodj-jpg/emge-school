@@ -160,4 +160,23 @@ class VideoTest extends TestCase
         $this->assertSame('Kermesse', $a->fresh()->title);
         $this->assertFalse($a->fresh()->is_published);
     }
+
+    public function test_event_cards_carry_their_first_published_video(): void
+    {
+        $evenement = $this->evenement();
+        Video::create(['evenement_id' => $evenement->id, 'source' => 'youtube', 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'sort_order' => 1]);
+        Video::create(['evenement_id' => $evenement->id, 'source' => 'youtube', 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'sort_order' => 2]);
+        Video::create(['evenement_id' => $evenement->id, 'source' => 'youtube', 'url' => 'https://youtu.be/dQw4w9WgXcQ', 'is_published' => false]);
+
+        $this->get('/evenements')->assertInertia(fn (Assert $page) => $page
+            ->where('evenementsPasses.0.video.source', 'youtube')
+            ->where('evenementsPasses.0.video.thumbnail', 'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg')
+            ->where('evenementsPasses.0.video.count', 2)
+        );
+
+        $this->get('/actualites')->assertInertia(fn (Assert $page) => $page
+            ->where('evenementsPasses.0.video.count', 2)
+            ->missing('evenementsPasses.0.cover_video')
+        );
+    }
 }

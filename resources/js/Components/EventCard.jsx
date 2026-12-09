@@ -9,6 +9,7 @@ import {
     Music,
     PartyPopper,
     PenLine,
+    Play,
     Trophy,
     Users,
 } from "lucide-react";
@@ -88,6 +89,24 @@ export default function EventCard({ event }) {
                             past ? "grayscale-[60%] group-hover:grayscale-0" : ""
                         }`}
                     />
+                ) : event.video?.thumbnail || event.video?.source === "file" ? (
+                    // Pas de photo : l'image de la première vidéo sert de couverture.
+                    event.video.thumbnail ? (
+                        <img
+                            src={event.video.thumbnail}
+                            alt=""
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-all duration-700 group-hover:scale-110"
+                        />
+                    ) : (
+                        <video
+                            src={`${event.video.src}#t=0.5`}
+                            preload="metadata"
+                            muted
+                            playsInline
+                            className="h-full w-full object-cover transition-all duration-700 group-hover:scale-110"
+                        />
+                    )
                 ) : (
                     <div className="dot-grid relative flex h-full items-center justify-center bg-blue-900">
                         <div className={`absolute inset-0 bg-gradient-to-br ${style.glow} to-transparent`} />
@@ -122,6 +141,14 @@ export default function EventCard({ event }) {
                         className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-bold shadow backdrop-blur-sm ${status.className}`}
                     >
                         {status.label}
+                    </span>
+                )}
+
+                {/* Vidéos */}
+                {event.video && (
+                    <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                        <Play size={12} fill="currentColor" />
+                        {event.video.count > 1 ? `${event.video.count} vidéos` : "Vidéo"}
                     </span>
                 )}
 

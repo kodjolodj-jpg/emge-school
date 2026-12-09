@@ -1,4 +1,4 @@
-import VideoGallery from "../Components/VideoGallery";
+import VideoGallery, { InlineVideo } from "../Components/VideoGallery";
 import {
     ArrowLeft,
     CalendarDays,
@@ -41,6 +41,10 @@ export default function EvenementShow({
 
     const videos =
         evenement.videos ?? [];
+
+    // Sans photo, la première vidéo est déjà en tête de page.
+    const otherVideos =
+        !evenement.image && videos.length > 0 ? videos.slice(1) : videos;
 
     const [
         activeImageIndex,
@@ -203,6 +207,19 @@ export default function EvenementShow({
                         </div>
 
                     </>
+                ) : videos.length > 0 ? (
+
+                    /* Événement sans photo : la première vidéo sert de visuel */
+                    <div className="dot-grid bg-blue-950 py-14 sm:py-20">
+                        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                            <div className="mb-8 text-center text-white">
+                                <p className="mb-3 font-semibold text-blue-200">{evenement.category}</p>
+                                <h1 className="text-4xl sm:text-5xl">{evenement.title}</h1>
+                            </div>
+                            <InlineVideo video={videos[0]} />
+                        </div>
+                    </div>
+
                 ) : (
 
                     <div className="bg-blue-950 py-28">
@@ -586,18 +603,20 @@ export default function EvenementShow({
 
 
             {/* VIDÉOS */}
-            {videos.length > 0 && (
+            {otherVideos.length > 0 && (
                 <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="mb-10 max-w-2xl">
                             <h2 className="text-3xl text-blue-950 sm:text-4xl">
-                                {videos.length > 1 ? "Les vidéos" : "La vidéo"} de l'événement
+                                {otherVideos === videos
+                                    ? `${videos.length > 1 ? "Les vidéos" : "La vidéo"} de l'événement`
+                                    : `${otherVideos.length > 1 ? "Les autres vidéos" : "L'autre vidéo"} de l'événement`}
                             </h2>
                             <p className="mt-4 leading-relaxed text-slate-500">
                                 {isPast ? "Revivez l'événement en vidéo." : "Découvrez l'événement en vidéo."}
                             </p>
                         </div>
-                        <VideoGallery videos={videos} />
+                        <VideoGallery videos={otherVideos} />
                     </div>
                 </section>
             )}
