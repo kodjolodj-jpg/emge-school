@@ -24,9 +24,8 @@ class LogoSettingsTest extends TestCase
 
     private function admin(): User
     {
-        return User::create([
+        return User::firstOrCreate(['email' => 'direction@example.com'], [
             'name' => 'Direction',
-            'email' => 'direction@example.com',
             'password' => Hash::make('Bon-MotDePasse-123'),
             'role' => 'super_admin',
             'is_active' => true,
