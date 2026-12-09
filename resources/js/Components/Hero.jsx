@@ -218,9 +218,9 @@ function BrandSlide({ active }) {
                     <div aria-hidden="true" className="brand-halo absolute inset-0 animate-spin-slow rounded-full" />
 
                     {/* Disque blanc, logo et reflet lumineux */}
-                    <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white p-3 sm:h-72 sm:w-72">
+                    <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white sm:h-72 sm:w-72">
                         <img
-                            src="/images/logo-emge-hd.webp"
+                            src="/images/logo-emge.svg"
                             alt="Logo du Complexe Scolaire Bilingue E.M.G.E."
                             width="640"
                             height="640"

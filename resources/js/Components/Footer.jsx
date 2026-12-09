@@ -33,7 +33,7 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
     const schoolName = settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.";
     const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.webp";
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
 
     const socials = [
         settings.facebook && { label: "Facebook", href: settings.facebook },
@@ -80,9 +80,7 @@ export default function Footer() {
                 {/* ÉTABLISSEMENT */}
                 <div>
                     <div className="flex items-center gap-4">
-                        <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
-                            <img src={logo} alt="" width="64" height="64" loading="lazy" className="h-full w-full object-contain p-1" />
-                        </span>
+                        <img src={logo} alt="" width="64" height="64" loading="lazy" className="h-16 w-16 shrink-0 rounded-full bg-white object-contain" />
                         <div>
                             <p className="font-display text-lg font-semibold leading-tight text-white">{schoolName}</p>
                             <p className="mt-1 text-xs tracking-wide text-blue-300">

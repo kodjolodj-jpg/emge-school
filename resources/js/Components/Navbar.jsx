@@ -120,7 +120,7 @@ export default function Navbar() {
     const isActive = (href) => (href === "/" ? path === "/" : path.startsWith(href));
     const admissionsActive = path.startsWith("/admissions");
 
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.webp";
+    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
     const shortName = settings.school_short_name || "E.M.G.E.";
 
     return (
