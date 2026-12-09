@@ -39,11 +39,14 @@ class EnglishSiteTest extends TestCase
         $this->get('/admin/login')->assertOk();
     }
 
-    public function test_home_follows_the_remembered_or_browser_language(): void
+    public function test_home_follows_the_remembered_language(): void
     {
         $this->withUnencryptedCookie('locale', 'en')->get('/')->assertRedirect('/en');
         $this->withUnencryptedCookie('locale', 'fr')->withHeader('Accept-Language', 'en-GB,en')->get('/')->assertOk();
+    }
 
+    public function test_home_follows_the_browser_language_on_first_visit(): void
+    {
         $this->withHeader('Accept-Language', 'en-US,en;q=0.9')->get('/')->assertRedirect('/en');
         $this->withHeader('Accept-Language', 'fr-FR,fr;q=0.9,en;q=0.8')->get('/')->assertOk();
     }
