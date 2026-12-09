@@ -6,7 +6,7 @@
 </head>
 <body style="margin: 0; padding: 0; background-color: #f8fafc; font-family: Arial, Helvetica, sans-serif; color: #1e293b;">
     <div style="max-width: 650px; margin: 40px auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06);">
-        <div style="background: #1d4ed8; color: white; padding: 30px;">
+        <div style="background: #1c54ce; color: white; padding: 30px;">
             <h1 style="margin: 0; font-size: 24px;">{{ __('Complexe Scolaire Bilingue EMGE') }}</h1>
             <p style="margin-top: 8px; margin-bottom: 0; opacity: 0.9;">{{ __('Discipline - Travail - Réussite') }}</p>
         </div>

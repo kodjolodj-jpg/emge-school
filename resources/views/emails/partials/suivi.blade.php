@@ -10,7 +10,7 @@
         </p>
         <p style="margin: 16px 0 0;">
             <a href="{{ \App\Support\LocalizedRoute::url('/suivi?ref='.urlencode($preinscription->reference)) }}"
-               style="display: inline-block; padding: 12px 22px; background: #2233a8; color: #ffffff; text-decoration: none; border-radius: 999px; font-weight: bold;">
+               style="display: inline-block; padding: 12px 22px; background: #1c54ce; color: #ffffff; text-decoration: none; border-radius: 999px; font-weight: bold;">
                 {{ __('Suivre mon dossier') }}
             </a>
         </p>
