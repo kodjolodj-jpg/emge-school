@@ -15,6 +15,8 @@ import {
 
 import { Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useRef, useState } from "react";
+import LanguageSwitch from "./LanguageSwitch";
+import { t, lp } from "../lib/i18n";
 
 /* =========================================================
    STRUCTURE DE LA NAVIGATION
@@ -22,40 +24,40 @@ import { useEffect, useRef, useState } from "react";
 
 const ADMISSIONS = [
     {
-        label: "Maternelle",
-        href: "/admissions/maternelle",
-        description: "Premiers apprentissages et éveil",
+        label: t("Maternelle"),
+        href: lp("/admissions/maternelle"),
+        description: t("Premiers apprentissages et éveil"),
         icon: Baby,
     },
     {
-        label: "Primaire",
-        href: "/admissions/primaire",
-        description: "Les fondamentaux, en français et en anglais",
+        label: t("Primaire"),
+        href: lp("/admissions/primaire"),
+        description: t("Les fondamentaux, en français et en anglais"),
         icon: BookOpen,
     },
     {
-        label: "Collège",
-        href: "/admissions/college",
-        description: "Vers le BEPC avec méthode et rigueur",
+        label: t("Collège"),
+        href: lp("/admissions/college"),
+        description: t("Vers le BEPC avec méthode et rigueur"),
         icon: GraduationCap,
     },
     {
-        label: "Visite virtuelle",
-        href: "/visite-virtuelle",
-        description: "Découvrez l'école espace par espace",
+        label: t("Visite virtuelle"),
+        href: lp("/visite-virtuelle"),
+        description: t("Découvrez l'école espace par espace"),
         icon: Compass,
         tourOnly: true,
     },
 ];
 
 const LINKS = [
-    { label: "Accueil", href: "/" },
-    { label: "Nos cycles", href: "/cycles" },
-    { label: "Admissions", children: ADMISSIONS },
-    { label: "Actualités", href: "/actualites" },
-    { label: "Événements", href: "/evenements" },
-    { label: "Médias", href: "/medias" },
-    { label: "Contact", href: "/contact" },
+    { label: t("Accueil"), href: lp("/") },
+    { label: t("Nos cycles"), href: lp("/cycles") },
+    { label: t("Admissions"), children: ADMISSIONS },
+    { label: t("Actualités"), href: lp("/actualites") },
+    { label: t("Événements"), href: lp("/evenements") },
+    { label: t("Médias"), href: lp("/medias") },
+    { label: t("Contact"), href: lp("/contact") },
 ];
 
 export default function Navbar() {
@@ -116,8 +118,13 @@ export default function Navbar() {
         };
     }, [isMenuOpen]);
 
-    const path = url.split("?")[0];
-    const isActive = (href) => (href === "/" ? path === "/" : path.startsWith(href));
+    // Les liens anglais commencent par /en : on compare les adresses sans ce préfixe.
+    const withoutLocale = (u) => u.replace(/^\/en(?=\/|$)/, "") || "/";
+    const path = withoutLocale(url.split("?")[0]);
+    const isActive = (href) => {
+        const target = withoutLocale(href);
+        return target === "/" ? path === "/" : path.startsWith(target);
+    };
     const admissionsActive = path.startsWith("/admissions");
 
     const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
@@ -147,7 +154,7 @@ export default function Navbar() {
                 }`}
             >
                 <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-8">
-                    <p className="font-medium italic text-green-700">Le choix de la différence</p>
+                    <p className="font-medium italic text-green-700">{t("Le choix de la différence")}</p>
 
                     <div className="flex items-center gap-6">
                         {settings.phone && (
@@ -159,13 +166,13 @@ export default function Navbar() {
                                 {settings.phone}
                             </a>
                         )}
-                        <Link href="/visite" className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
+                        <Link href={lp("/visite")} className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
                             <Calendar size={13} />
-                            Visiter l'établissement
+                            {t("Visiter l'établissement")}
                         </Link>
-                        <Link href="/suivi" className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
+                        <Link href={lp("/suivi")} className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
                             <FileSearch size={13} />
-                            Suivre mon dossier
+                            {t("Suivre mon dossier")}
                         </Link>
                     </div>
                 </div>
@@ -177,7 +184,7 @@ export default function Navbar() {
                 }`}
             >
                 {/* LOGO */}
-                <Link href="/" onClick={closeMenus} aria-label="Accueil" className="group flex min-w-0 items-center gap-3 xl:shrink-0">
+                <Link href={lp("/")} onClick={closeMenus} aria-label={t("Accueil")} className="group flex min-w-0 items-center gap-3 xl:shrink-0">
                     <img
                         src={logo}
                         alt=""
@@ -193,13 +200,13 @@ export default function Navbar() {
                             {shortName}
                         </span>
                         <span className="mt-0.5 block truncate text-xs font-medium text-slate-500 xl:overflow-visible">
-                            Complexe Scolaire Bilingue
+                            {t("Complexe Scolaire Bilingue")}
                         </span>
                     </span>
                 </Link>
 
                 {/* NAVIGATION GRAND ÉCRAN */}
-                <nav aria-label="Navigation principale" className="hidden items-center gap-1 xl:flex">
+                <nav aria-label={t("Navigation principale")} className="hidden items-center gap-1 xl:flex">
                     {links.map((item) =>
                         item.children ? (
                             <div key={item.label} className="relative" ref={dropdownRef}>
@@ -276,30 +283,32 @@ export default function Navbar() {
 
                 {/* APPELS À L'ACTION */}
                 <div className="hidden shrink-0 items-center gap-2 xl:flex">
+                    <LanguageSwitch />
                     <Link
-                        href="/visite"
+                        href={lp("/visite")}
                         className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
                     >
                         <Calendar size={16} />
-                        Prendre RDV
+                        {t("Prendre RDV")}
                     </Link>
                     <Link
-                        href="/preinscription"
+                        href={lp("/preinscription")}
                         className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-800"
                     >
-                        Préinscription
+                        {t("Préinscription")}
                         <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                     </Link>
                 </div>
 
-                {/* BOUTON MENU MOBILE */}
+                {/* LANGUE ET MENU MOBILE */}
+                <LanguageSwitch className="ml-auto xl:hidden" />
                 <button
                     type="button"
                     onClick={() => setIsMenuOpen((v) => !v)}
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-blue-900 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 xl:hidden"
                     aria-expanded={isMenuOpen}
                     aria-controls="menu-mobile"
-                    aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+                    aria-label={isMenuOpen ? t("Fermer le menu") : t("Ouvrir le menu")}
                 >
                     {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
@@ -313,7 +322,7 @@ export default function Navbar() {
                 }`}
                 style={{ "--header-h": scrolled ? "4.25rem" : "5.25rem" }}
             >
-                <nav aria-label="Navigation mobile" className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
+                <nav aria-label={t("Navigation mobile")} className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
                     <ul>
                         {links.map((item) =>
                             item.children ? (
@@ -378,30 +387,30 @@ export default function Navbar() {
 
                     <div className="mt-8 grid gap-3 sm:grid-cols-2">
                         <Link
-                            href="/visite"
+                            href={lp("/visite")}
                             onClick={closeMenus}
                             className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200"
                         >
                             <Calendar size={18} />
-                            Prendre RDV
+                            {t("Prendre RDV")}
                         </Link>
                         <Link
-                            href="/preinscription"
+                            href={lp("/preinscription")}
                             onClick={closeMenus}
                             className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-5 py-3.5 font-semibold text-white"
                         >
                             <UserPlus size={18} />
-                            Préinscription
+                            {t("Préinscription")}
                         </Link>
                     </div>
 
                     <Link
-                        href="/suivi"
+                        href={lp("/suivi")}
                         onClick={closeMenus}
                         className="mt-4 flex items-center justify-center gap-2 text-sm font-semibold text-blue-800"
                     >
                         <FileSearch size={17} />
-                        Suivre mon dossier
+                        {t("Suivre mon dossier")}
                     </Link>
 
                     {settings.phone && (

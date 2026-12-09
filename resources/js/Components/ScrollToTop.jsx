@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { t } from "../lib/i18n";
 
 export default function ScrollToTop() {
     const [isVisible, setIsVisible] = useState(false);
@@ -29,8 +30,8 @@ export default function ScrollToTop() {
         <button
             type="button"
             onClick={scrollToTop}
-            aria-label="Retour en haut de la page"
-            title="Retour en haut"
+            aria-label={t("Retour en haut de la page")}
+            title={t("Retour en haut")}
             className={`
                 fixed bottom-6 right-6 z-50
                 flex h-12 w-12 items-center justify-center

@@ -3,6 +3,7 @@ import { CalendarClock } from "lucide-react";
 import Reveal from "./Reveal";
 import { displayFees, formatAmount, useCycleTarifs } from "../lib/tarifs";
 import { themeStyle } from "../lib/theme";
+import { t } from "../lib/i18n";
 
 
 /**
@@ -29,10 +30,10 @@ export default function FeesGrid({ cycle, theme = "blue" }) {
                                     <Icon size={26} />
                                 </span>
 
-                                <h3 className="mt-6 text-lg font-bold text-blue-950">{fee.title}</h3>
+                                <h3 className="mt-6 text-lg font-bold text-blue-950">{t(fee.title)}</h3>
                                 <p className={`mt-2 font-display text-3xl font-semibold text-(--c-700)`}>{fee.amountLabel}</p>
                                 {fee.description && (
-                                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{fee.description}</p>
+                                    <p className="mt-3 text-sm leading-relaxed text-slate-600">{t(fee.description)}</p>
                                 )}
                             </article>
                         </Reveal>
@@ -45,10 +46,10 @@ export default function FeesGrid({ cycle, theme = "blue" }) {
                     <div className="flex flex-wrap items-center justify-between gap-3">
                         <h3 className="flex items-center gap-2 text-lg font-bold text-blue-950">
                             <CalendarClock size={20} className="text-green-600" />
-                            Échéancier de la scolarité
+                            {t("Échéancier de la scolarité")}
                         </h3>
                         {schoolYear && (
-                            <p className="text-sm font-medium text-slate-500">Année scolaire {schoolYear}</p>
+                            <p className="text-sm font-medium text-slate-500">{t("Année scolaire")}{" "}{schoolYear}</p>
                         )}
                     </div>
 
@@ -64,8 +65,8 @@ export default function FeesGrid({ cycle, theme = "blue" }) {
                                     {i + 1}
                                 </span>
                                 <div>
-                                    <p className="font-semibold text-blue-950">{row.label}</p>
-                                    {row.due && <p className="text-sm text-slate-500">{row.due}</p>}
+                                    <p className="font-semibold text-blue-950">{t(row.label)}</p>
+                                    {row.due && <p className="text-sm text-slate-500">{t(row.due)}</p>}
                                     <p className={`mt-1 font-bold text-(--c-700)`}>{formatAmount(row.amount)}</p>
                                 </div>
                             </li>

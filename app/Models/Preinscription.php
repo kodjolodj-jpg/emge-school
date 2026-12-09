@@ -34,6 +34,7 @@ class Preinscription extends Model
     public const DOCUMENT_RULE = 'file|mimes:pdf,jpg,jpeg,png,webp|max:5120';
 
     protected $fillable = [
+        'locale',
         'reference',
         'student_first_name',
         'student_last_name',
@@ -73,7 +74,7 @@ class Preinscription extends Model
 
     public function statusLabel(): string
     {
-        return self::STATUSES[$this->status] ?? $this->status;
+        return __(self::STATUSES[$this->status] ?? $this->status);
     }
 
     public function studentName(): string

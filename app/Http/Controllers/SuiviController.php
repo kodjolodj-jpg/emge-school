@@ -9,6 +9,7 @@ use App\Support\PreinscriptionFiles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
+use App\Support\LocalizedRoute;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -33,7 +34,7 @@ class SuiviController extends Controller
         return Inertia::render('Suivi', [
             'dossier' => $dossier ? $this->present($dossier) : null,
             'reference' => $request->query('ref'),
-            'documentTypes' => Preinscription::DOCUMENT_TYPES,
+            'documentTypes' => array_map(fn ($label) => __($label), Preinscription::DOCUMENT_TYPES),
         ]);
     }
 
@@ -43,22 +44,22 @@ class SuiviController extends Controller
             'reference' => ['required', 'string', 'max:20'],
             'phone' => ['required', 'string', 'max:50'],
         ], [
-            'reference.required' => 'Indiquez votre numéro de dossier.',
-            'phone.required' => 'Indiquez le numéro de téléphone donné lors de la demande.',
+            'reference.required' => __('Indiquez votre numéro de dossier.'),
+            'phone.required' => __('Indiquez le numéro de téléphone donné lors de la demande.'),
         ]);
 
         $dossier = Preinscription::findForTracking($validated['reference'], $validated['phone']);
 
         if (! $dossier) {
             return back()->withErrors([
-                'reference' => 'Aucun dossier ne correspond à ce numéro et à ce téléphone. Vérifiez votre saisie.',
+                'reference' => __('Aucun dossier ne correspond à ce numéro et à ce téléphone. Vérifiez votre saisie.'),
             ]);
         }
 
         $request->session()->put(self::SESSION_KEY, $dossier->id);
         $request->session()->regenerate();
 
-        return redirect()->route('suivi');
+        return redirect(LocalizedRoute::to('suivi'));
     }
 
     public function upload(Request $request): RedirectResponse
@@ -66,11 +67,11 @@ class SuiviController extends Controller
         $dossier = $this->current($request);
 
         if (! $dossier) {
-            return redirect()->route('suivi');
+            return redirect(LocalizedRoute::to('suivi'));
         }
 
         if (! in_array($dossier->status, self::OPEN_STATUSES, true)) {
-            return back()->with('error', "Ce dossier est clôturé : il n'est plus possible d'ajouter des pièces.");
+            return back()->with('error', __("Ce dossier est clôturé : il n'est plus possible d'ajouter des pièces."));
         }
 
         $request->validate(PreinscriptionFiles::rules(), PreinscriptionFiles::messages());
@@ -78,7 +79,7 @@ class SuiviController extends Controller
         $added = PreinscriptionFiles::store($dossier, $request);
 
         if (! $added) {
-            return back()->withErrors(['documents' => 'Choisissez au moins un fichier à envoyer.']);
+            return back()->withErrors(['documents' => __('Choisissez au moins un fichier à envoyer.')]);
         }
 
         // Un dossier incomplet repasse « en cours d'étude » dès que la famille complète.
@@ -102,14 +103,14 @@ class SuiviController extends Controller
             Notification::send($recipients, new PreinscriptionDocumentsNotification($dossier, $added));
         }
 
-        return back()->with('success', 'Merci, vos pièces ont bien été ajoutées au dossier.');
+        return back()->with('success', __('Merci, vos pièces ont bien été ajoutées au dossier.'));
     }
 
     public function logout(Request $request): RedirectResponse
     {
         $request->session()->forget(self::SESSION_KEY);
 
-        return redirect()->route('suivi');
+        return redirect(LocalizedRoute::to('suivi'));
     }
 
     private function current(Request $request): ?Preinscription
@@ -139,7 +140,7 @@ class SuiviController extends Controller
             ])->values(),
             'events' => $dossier->events->map(fn ($e) => [
                 'type' => $e->type,
-                'status_label' => Preinscription::STATUSES[$e->to_status] ?? null,
+                'status_label' => isset(Preinscription::STATUSES[$e->to_status]) ? __(Preinscription::STATUSES[$e->to_status]) : null,
                 'message' => $e->message,
                 'date' => $e->created_at?->toIso8601String(),
             ])->values(),

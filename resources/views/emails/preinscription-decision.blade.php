@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
@@ -10,7 +10,7 @@
     >
 
     <title>
-        Décision concernant votre préinscription
+        {{ __('Décision concernant votre préinscription') }}
     </title>
 </head>
 
@@ -48,13 +48,13 @@
                     margin: 0;
                     font-size: 25px;
                 ">
-                    Complexe Scolaire Bilingue E.M.G.E.
+                    {{ __('Complexe Scolaire Bilingue E.M.G.E.') }}
                 </h1>
 
                 <p style="
                     margin: 10px 0 0;
                 ">
-                    Suivi de votre demande de préinscription
+                    {{ __('Suivi de votre demande de préinscription') }}
                 </p>
 
             </div>
@@ -68,7 +68,7 @@
             ">
 
                 <p>
-                    Bonjour
+                    {{ __('Bonjour') }}
                     <strong>
                         {{ $preinscription->parent_name }}
                     </strong>,
@@ -83,24 +83,20 @@
                         color: #15803d;
                         margin-top: 25px;
                     ">
-                        Préinscription acceptée
+                        {{ __('Préinscription acceptée') }}
                     </h2>
 
                     <p>
-                        Nous avons le plaisir de vous informer
-                        que la demande de préinscription de
+                        {{ __('Nous avons le plaisir de vous informer que la demande de préinscription de') }}
                         <strong>
                             {{ $preinscription->student_first_name }}
                             {{ $preinscription->student_last_name }}
                         </strong>
-                        a été acceptée.
+                        {{ __('a été acceptée.') }}
                     </p>
 
                     <p>
-                        Notre équipe pourra vous contacter
-                        afin de vous communiquer les prochaines
-                        étapes nécessaires à la finalisation
-                        de l'inscription.
+                        {{ __('Notre équipe pourra vous contacter afin de vous communiquer les prochaines étapes nécessaires à la finalisation de l\'inscription.') }}
                     </p>
 
 
@@ -112,22 +108,20 @@
                         color: #b91c1c;
                         margin-top: 25px;
                     ">
-                        Décision concernant votre préinscription
+                        {{ __('Décision concernant votre préinscription') }}
                     </h2>
 
                     <p>
-                        Nous vous informons que la demande de
-                        préinscription de
+                        {{ __('Nous vous informons que la demande de préinscription de') }}
                         <strong>
                             {{ $preinscription->student_first_name }}
                             {{ $preinscription->student_last_name }}
                         </strong>
-                        n'a malheureusement pas pu être retenue.
+                        {{ __('n\'a malheureusement pas pu être retenue.') }}
                     </p>
 
                     <p>
-                        Nous vous remercions pour l'intérêt
-                        porté à notre établissement.
+                        {{ __('Nous vous remercions pour l\'intérêt porté à notre établissement.') }}
                     </p>
 
                 @endif
@@ -143,20 +137,20 @@
                 ">
 
                     <p style="margin-top: 0;">
-                        <strong>Élève :</strong>
+                        <strong>{{ __('Élève :') }}</strong>
 
                         {{ $preinscription->student_first_name }}
                         {{ $preinscription->student_last_name }}
                     </p>
 
                     <p>
-                        <strong>Cycle :</strong>
+                        <strong>{{ __('Cycle :') }}</strong>
 
                         {{ $preinscription->cycle }}
                     </p>
 
                     <p style="margin-bottom: 0;">
-                        <strong>Classe :</strong>
+                        <strong>{{ __('Classe :') }}</strong>
 
                         {{ $preinscription->class_level }}
                     </p>
@@ -164,9 +158,9 @@
                 </div>
 
 
-                {{-- NOTE DE L'ADMINISTRATION --}}
+                {{-- MESSAGE À LA FAMILLE (la note interne n'est jamais envoyée) --}}
 
-                @if ($preinscription->admin_note)
+                @if ($preinscription->parent_message)
 
                     <div style="
                         margin: 25px 0;
@@ -177,14 +171,14 @@
                     ">
 
                         <strong>
-                            Message de l'administration :
+                            {{ __('Message de l\'administration :') }}
                         </strong>
 
                         <p style="
                             margin-bottom: 0;
                             white-space: pre-line;
                         ">
-                            {{ $preinscription->admin_note }}
+                            {{ $preinscription->parent_message }}
                         </p>
 
                     </div>
@@ -197,12 +191,11 @@
             <p style="
                     margin-top: 30px;
                 ">
-                    Cordialement,
+                    {{ __('Cordialement,') }}
                     <br>
 
                     <strong>
-                        L'équipe du Complexe Scolaire
-                        Bilingue E.M.G.E.
+                        {{ __('L\'équipe du Complexe Scolaire Bilingue E.M.G.E.') }}
                     </strong>
                 </p>
 
@@ -219,7 +212,7 @@
                 color: #64748b;
             ">
 
-                Complexe Scolaire Bilingue E.M.G.E.
+                {{ __('Complexe Scolaire Bilingue E.M.G.E.') }}
 
             </div>
 

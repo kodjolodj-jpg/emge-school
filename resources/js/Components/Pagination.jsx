@@ -1,4 +1,5 @@
 import { router } from "@inertiajs/react";
+import { t } from "../lib/i18n";
 
 /**
  * Pagination Laravel (objet `links` d'un paginate()).
@@ -6,8 +7,8 @@ import { router } from "@inertiajs/react";
  * par du texte français : plus aucun HTML injecté.
  */
 function cleanLabel(label) {
-    if (/previous/i.test(label)) return "Précédent";
-    if (/next/i.test(label)) return "Suivant";
+    if (/previous/i.test(label)) return t("Précédent");
+    if (/next/i.test(label)) return t("Suivant");
     return label;
 }
 
@@ -18,7 +19,7 @@ export default function Pagination({ links = [], preserveScroll = false }) {
 
     return (
         <nav
-            aria-label="Pagination"
+            aria-label={t("Pagination")}
             className="flex flex-wrap justify-center gap-2"
         >
             {links.map((link, index) => (

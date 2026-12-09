@@ -10,10 +10,11 @@ import {
 
 import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 const formatDate = (value) =>
     value
-        ? new Date(value).toLocaleDateString("fr-FR", {
+        ? new Date(value).toLocaleDateString(dateLocale, {
               day: "numeric",
               month: "long",
               year: "numeric",
@@ -23,13 +24,13 @@ const formatDate = (value) =>
 export default function Hero({ actualites = [] }) {
     /* La première diapositive présente l'école, les suivantes les actualités */
     const slides = [
-        { id: "ecole", type: "brand", title: "Le Complexe Scolaire Bilingue E.M.G.E." },
+        { id: "ecole", type: "brand", title: t("Le Complexe Scolaire Bilingue E.M.G.E.") },
         ...actualites.map((a) => ({
             id: a.id,
             type: "news",
             title: a.title,
             excerpt: a.excerpt,
-            category: a.category || "Actualité",
+            category: a.category || t("Actualité"),
             image: a.image ? `/storage/${a.image}` : null,
             slug: a.slug,
             date: formatDate(a.published_at),
@@ -73,9 +74,9 @@ export default function Hero({ actualites = [] }) {
                 {/* TEXTE */}
                 <div className="animate-rise">
                     <h1 className="text-[2.6rem] leading-[1.05] text-blue-950 sm:text-6xl lg:text-[4.25rem]">
-                        Le choix de la{" "}
+                        {t("Le choix de la")}{" "}
                         <span className="relative inline-block italic text-green-600">
-                            différence
+                            {t("différence")}
                             <svg
                                 aria-hidden="true"
                                 viewBox="0 0 300 16"
@@ -94,32 +95,32 @@ export default function Hero({ actualites = [] }) {
                     </h1>
 
                     <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-                        Le Complexe Scolaire Bilingue E.M.G.E. accompagne chaque enfant de la maternelle au
-                        collège, en français et en anglais, dans un cadre où la discipline et le travail mènent
-                        à la réussite.
+                        {t(
+                            "Le Complexe Scolaire Bilingue E.M.G.E. accompagne chaque enfant de la maternelle au collège, en français et en anglais, dans un cadre où la discipline et le travail mènent à la réussite."
+                        )}
                     </p>
 
                     <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                         <Link
-                            href="/preinscription"
+                            href={lp("/preinscription")}
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-700/25 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-95"
                         >
-                            Préinscrire mon enfant
+                            {t("Préinscrire mon enfant")}
                             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <Link
-                            href="/visite"
+                            href={lp("/visite")}
                             className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-blue-900 ring-1 ring-inset ring-slate-200 transition-all hover:-translate-y-0.5 hover:ring-blue-300 active:scale-95"
                         >
                             <Calendar size={18} />
-                            Visiter l'école
+                            {t("Visiter l'école")}
                         </Link>
                     </div>
 
                     <dl className="mt-12 grid max-w-lg grid-cols-3 gap-4 border-t border-slate-200 pt-8">
-                        <KeyFact icon={Layers} value="3 cycles" label="Maternelle à collège" />
-                        <KeyFact icon={Languages} value="FR · EN" label="Enseignement bilingue" />
-                        <KeyFact icon={Star} value="3 valeurs" label="Discipline, travail, réussite" />
+                        <KeyFact icon={Layers} value={t("3 cycles")} label={t("Maternelle à collège")} />
+                        <KeyFact icon={Languages} value="FR · EN" label={t("Enseignement bilingue")} />
+                        <KeyFact icon={Star} value={t("3 valeurs")} label={t("Discipline, travail, réussite")} />
                     </dl>
                 </div>
 
@@ -136,7 +137,7 @@ export default function Hero({ actualites = [] }) {
 
                     <div
                         aria-roledescription="carrousel"
-                        aria-label="L'école et ses actualités"
+                        aria-label={t("L'école et ses actualités")}
                         className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-blue-950 shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]"
                     >
                         {slides.map((slide, index) => (
@@ -145,7 +146,10 @@ export default function Hero({ actualites = [] }) {
                                 inert={index !== current}
                                 aria-hidden={index !== current}
                                 aria-roledescription="diapositive"
-                                aria-label={`${index + 1} sur ${slides.length}`}
+                                aria-label={t("{v0} sur {v1}", {
+                                    v0: index + 1,
+                                    v1: slides.length
+                                })}
                                 className={`absolute inset-0 transition-all duration-700 ${
                                     index === current ? "scale-100 opacity-100" : "pointer-events-none scale-[1.03] opacity-0"
                                 }`}
@@ -166,7 +170,9 @@ export default function Hero({ actualites = [] }) {
                                             key={slide.id}
                                             type="button"
                                             onClick={() => setCurrent(index)}
-                                            aria-label={`Afficher : ${slide.title}`}
+                                            aria-label={t("Afficher : {v0}", {
+                                                v0: slide.title
+                                            })}
                                             aria-current={index === current}
                                             className={`h-1.5 rounded-full transition-all duration-300 ${
                                                 index === current
@@ -180,10 +186,10 @@ export default function Hero({ actualites = [] }) {
                                 </div>
 
                                 <div className="absolute right-5 top-5 z-10 flex items-center gap-2">
-                                    <CarouselButton label="Diapositive précédente" onClick={() => go(-1)} light={onBrand}>
+                                    <CarouselButton label={t("Diapositive précédente")} onClick={() => go(-1)} light={onBrand}>
                                         <ArrowLeft size={18} />
                                     </CarouselButton>
-                                    <CarouselButton label="Diapositive suivante" onClick={() => go(1)} light={onBrand}>
+                                    <CarouselButton label={t("Diapositive suivante")} onClick={() => go(1)} light={onBrand}>
                                         <ArrowRight size={18} />
                                     </CarouselButton>
                                 </div>
@@ -221,7 +227,7 @@ function BrandSlide({ active }) {
                     <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white sm:h-72 sm:w-72">
                         <img
                             src="/images/logo-emge.svg"
-                            alt="Logo du Complexe Scolaire Bilingue E.M.G.E."
+                            alt={t("Logo du Complexe Scolaire Bilingue E.M.G.E.")}
                             width="640"
                             height="640"
                             fetchPriority="high"
@@ -236,10 +242,10 @@ function BrandSlide({ active }) {
             </div>
 
             <p className="relative mt-10 font-display text-2xl italic text-green-700 sm:text-3xl">
-                Le choix de la différence
+                {t("Le choix de la différence")}
             </p>
             <p className="relative mt-2 text-sm font-semibold tracking-[0.2em] text-blue-900/70">
-                DISCIPLINE · TRAVAIL · RÉUSSITE
+                {t("DISCIPLINE · TRAVAIL · RÉUSSITE")}
             </p>
         </div>
     );
@@ -277,10 +283,10 @@ function NewsSlide({ slide, active, eager }) {
                     <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/80 sm:text-base">{slide.excerpt}</p>
                 )}
                 <Link
-                    href={`/actualites/${slide.slug}`}
+                    href={lp(`/actualites/${slide.slug}`)}
                     className="group mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-900"
                 >
-                    Lire l'actualité
+                    {t("Lire l'actualité")}
                     <ArrowUpRight
                         size={18}
                         className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"

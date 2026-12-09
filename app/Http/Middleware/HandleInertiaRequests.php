@@ -107,6 +107,8 @@ class HandleInertiaRequests extends Middleware
             'tarifs' => fn () => FeeSchedule::publicData(),
 
             // La visite virtuelle n'apparaît dans le menu qu'une fois un espace publié.
+            'locale' => fn () => app()->getLocale(),
+
             'has_tour' => fn () => TourStop::query()->where('is_published', true)->exists(),
 
             /*

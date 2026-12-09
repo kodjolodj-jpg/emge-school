@@ -23,7 +23,11 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'active' => \App\Http\Middleware\EnsureUserIsActive::class,
             'honeypot' => \App\Http\Middleware\Honeypot::class,
+            'locale' => \App\Http\Middleware\SetLocale::class,
         ]);
+
+        // Le choix de langue est écrit par le navigateur (bouton FR / EN) : cookie non chiffré.
+        $middleware->encryptCookies(except: ['locale']);
 
         $middleware->redirectGuestsTo('/admin/login');
 

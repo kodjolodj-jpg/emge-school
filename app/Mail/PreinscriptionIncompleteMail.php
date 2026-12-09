@@ -22,7 +22,7 @@ class PreinscriptionIncompleteMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: "Pièces manquantes pour votre dossier {$this->preinscription->reference} - EMGE");
+        return new Envelope(subject: __('Pièces manquantes pour votre dossier :reference - EMGE', ['reference' => $this->preinscription->reference]));
     }
 
     public function content(): Content

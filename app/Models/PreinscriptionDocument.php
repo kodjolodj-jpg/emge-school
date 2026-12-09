@@ -27,6 +27,6 @@ class PreinscriptionDocument extends Model
 
     public function typeLabel(): string
     {
-        return Preinscription::DOCUMENT_TYPES[$this->type] ?? $this->type;
+        return __(Preinscription::DOCUMENT_TYPES[$this->type] ?? $this->type);
     }
 }

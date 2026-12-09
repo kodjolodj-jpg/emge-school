@@ -1,4 +1,5 @@
 import { Head, usePage } from "@inertiajs/react";
+import { alternateUrl, isEnglish, t } from "../lib/i18n";
 
 const PAGES = {
     Home: ["Accueil", "Découvrez l'école : cycles, admissions, actualités et vie de l'établissement."],
@@ -23,9 +24,9 @@ const PAGES = {
 export default function PageMeta() {
     const { component, props } = usePage();
     const settings = props.settings ?? {};
-    const school = settings.school_short_name || settings.school_name || "École";
+    const school = settings.school_short_name || settings.school_name || t("École");
 
-    let [title, description] = PAGES[component] ?? [null, null];
+    let [title, description] = (PAGES[component] ?? [null, null]).map((text) => text && t(text));
     let image = null;
 
     if (component === "ActualiteShow" && props.actualite) {
@@ -54,6 +55,7 @@ export default function PageMeta() {
             : url;
 
     const pageUrl = typeof window !== "undefined" ? window.location.href.split("#")[0] : null;
+    const origin = typeof window !== "undefined" ? window.location.origin : null;
 
     /* Données structurées (Google) pour la page d'accueil */
     const jsonLd =
@@ -61,9 +63,9 @@ export default function PageMeta() {
             ? {
                   "@context": "https://schema.org",
                   "@type": "School",
-                  name: settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.",
-                  alternateName: settings.school_short_name || "CSB E.M.G.E.",
-                  slogan: "Le choix de la différence",
+                  name: settings.school_name || t("Complexe Scolaire Bilingue E.M.G.E."),
+                  alternateName: settings.school_short_name || t("CSB E.M.G.E."),
+                  slogan: t("Le choix de la différence"),
                   foundingDate: "2017",
                   url: typeof window !== "undefined" ? window.location.origin : undefined,
                   logo: absolute(imageUrl ?? "/images/logo-emge.png"),
@@ -73,7 +75,7 @@ export default function PageMeta() {
                       ? {
                             "@type": "PostalAddress",
                             streetAddress: settings.address,
-                            addressLocality: settings.city || "Lomé",
+                            addressLocality: settings.city || t("Lomé"),
                             addressCountry: settings.country || "TG",
                         }
                       : undefined,
@@ -85,7 +87,11 @@ export default function PageMeta() {
         <Head title={fullTitle}>
             {description && <meta name="description" content={description} />}
             <meta property="og:type" content="website" />
-            <meta property="og:locale" content="fr_FR" />
+            <meta property="og:locale" content={isEnglish ? "en_GB" : "fr_FR"} />
+            <meta property="og:locale:alternate" content={isEnglish ? "fr_FR" : "en_GB"} />
+            {origin && <link rel="alternate" hrefLang="fr" href={origin + alternateUrl("fr")} head-key="alt-fr" />}
+            {origin && <link rel="alternate" hrefLang="en" href={origin + alternateUrl("en")} head-key="alt-en" />}
+            {origin && <link rel="alternate" hrefLang="x-default" href={origin + alternateUrl("fr")} head-key="alt-default" />}
             <meta property="og:site_name" content={school} />
             <meta property="og:title" content={fullTitle} />
             {description && <meta property="og:description" content={description} />}

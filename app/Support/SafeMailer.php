@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -36,7 +37,7 @@ class SafeMailer
         }
 
         try {
-            Mail::to($to)->send($mailable);
+            Mail::to($to)->send(static::localize($mailable));
 
             return true;
         } catch (Throwable $e) {
@@ -48,5 +49,24 @@ class SafeMailer
 
             return false;
         }
+    }
+
+    /**
+     * Envoie l'e-mail dans la langue de la famille : celle enregistrée sur
+     * la demande (préinscription, visite, message), sinon le français.
+     */
+    private static function localize(Mailable $mailable): Mailable
+    {
+        if ($mailable->locale) {
+            return $mailable;
+        }
+
+        foreach (get_object_vars($mailable) as $value) {
+            if ($value instanceof Model && in_array($value->getAttribute('locale'), ['fr', 'en'], true)) {
+                return $mailable->locale($value->getAttribute('locale'));
+            }
+        }
+
+        return $mailable->locale('fr');
     }
 }

@@ -23,7 +23,7 @@ class Honeypot
         if (filled($request->input(self::FIELD))) {
             return back()->with(
                 'success',
-                'Votre demande a bien été envoyée.'
+                __('Votre demande a bien été envoyée.')
             );
         }
 

@@ -21,7 +21,7 @@ class VisiteConfirmeeMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Confirmation de votre rendez-vous - EMGE'
+            subject: __('Confirmation de votre rendez-vous - EMGE')
         );
     }
 

@@ -15,6 +15,7 @@ import { Link, router, useForm, usePage } from "@inertiajs/react";
 import PageHero from "../Components/PageHero";
 import FormGuard from "../Components/FormGuard";
 import { DOCUMENT_HINTS, FileField, Input } from "../Components/PublicForm";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 const CYCLES = { maternelle: "Maternelle", primaire: "Primaire", college: "Collège" };
 
@@ -22,14 +23,16 @@ const CYCLES = { maternelle: "Maternelle", primaire: "Primaire", college: "Coll�
 const PROGRESS = ["pending", "contacted", "decision"];
 
 const formatDate = (value) =>
-    value ? new Date(value).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+    value ? new Date(value).toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric" }) : "";
 
 export default function Suivi({ dossier = null, reference = "", documentTypes = {} }) {
     return (
         <div className="bg-white">
             <PageHero
-                title="Suivre mon dossier"
-                description="Consultez l'avancement de votre demande de préinscription et envoyez les pièces demandées par l'établissement."
+                title={t("Suivre mon dossier")}
+                description={t(
+                    "Consultez l'avancement de votre demande de préinscription et envoyez les pièces demandées par l'établissement."
+                )}
             />
 
             <section className="py-16 sm:py-24">
@@ -51,7 +54,7 @@ function Lookup({ reference }) {
 
     const submit = (e) => {
         e.preventDefault();
-        form.post("/suivi", { preserveScroll: true });
+        form.post(lp("/suivi"), { preserveScroll: true });
     };
 
     return (
@@ -63,7 +66,7 @@ function Lookup({ reference }) {
                     <Input
                         form={form}
                         name="reference"
-                        label="Numéro de dossier *"
+                        label={t("Numéro de dossier *")}
                         icon={Hash}
                         required
                         placeholder="EMGE-2026-00042"
@@ -73,11 +76,11 @@ function Lookup({ reference }) {
                     <Input
                         form={form}
                         name="phone"
-                        label="Téléphone donné lors de la demande *"
+                        label={t("Téléphone donné lors de la demande *")}
                         type="tel"
                         icon={Phone}
                         required
-                        placeholder="Ex. +228 90 00 00 00"
+                        placeholder={t("Ex. +228 90 00 00 00")}
                     />
                 </div>
 
@@ -87,32 +90,35 @@ function Lookup({ reference }) {
                     className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-800 disabled:opacity-50"
                 >
                     <Search size={19} />
-                    {form.processing ? "Recherche..." : "Voir mon dossier"}
+                    {form.processing ? t("Recherche...") : t("Voir mon dossier")}
                 </button>
             </form>
 
             <div className="space-y-5">
-                <h2 className="text-3xl leading-tight text-blue-950">Où trouver mon numéro de dossier ?</h2>
+                <h2 className="text-3xl leading-tight text-blue-950">{t("Où trouver mon numéro de dossier ?")}</h2>
                 <p className="leading-relaxed text-slate-600">
-                    Il s'affiche à la fin de la préinscription en ligne et figure dans l'e-mail de confirmation. Il
-                    ressemble à <strong className="text-blue-900">EMGE-2026-00042</strong>.
+                    {t(
+                        "Il s'affiche à la fin de la préinscription en ligne et figure dans l'e-mail de confirmation. Il ressemble à"
+                    )}{" "}<strong className="text-blue-900">EMGE-2026-00042</strong>.
                 </p>
                 <p className="leading-relaxed text-slate-600">
-                    Vous ne le retrouvez pas ? Contactez le secrétariat, qui vous le communiquera.
+                    {t(
+                        "Vous ne le retrouvez pas ? Contactez le secrétariat, qui vous le communiquera."
+                    )}
                 </p>
                 <div className="flex flex-wrap gap-3">
                     <Link
-                        href="/contact"
+                        href={lp("/contact")}
                         className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-5 py-3 font-semibold text-blue-800 transition hover:bg-blue-100"
                     >
                         <MessageCircle size={18} />
-                        Contacter l'école
+                        {t("Contacter l'école")}
                     </Link>
                     <Link
-                        href="/preinscription"
+                        href={lp("/preinscription")}
                         className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50"
                     >
-                        Faire une préinscription
+                        {t("Faire une préinscription")}
                     </Link>
                 </div>
             </div>
@@ -142,7 +148,7 @@ function Dossier({ dossier, documentTypes }) {
                 <div className="rounded-3xl bg-blue-950 p-6 text-white sm:p-8">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
-                            <p className="text-sm text-blue-200">Dossier {dossier.reference}</p>
+                            <p className="text-sm text-blue-200">{t("Dossier")}{" "}{dossier.reference}</p>
                             <h2 className="mt-1 text-3xl">{dossier.student_first_name}</h2>
                             <p className="mt-1 text-blue-200">
                                 {CYCLES[dossier.cycle]} · {dossier.class_level}
@@ -166,7 +172,7 @@ function Dossier({ dossier, documentTypes }) {
                             ) : (
                                 <MessageCircle size={19} className="text-blue-600" />
                             )}
-                            Message de l'établissement
+                            {t("Message de l'établissement")}
                         </h3>
                         <p className="mt-3 whitespace-pre-line leading-relaxed text-slate-700">{dossier.parent_message}</p>
                     </div>
@@ -177,7 +183,7 @@ function Dossier({ dossier, documentTypes }) {
 
             <aside className="space-y-6">
                 <div className="rounded-3xl border border-slate-200 bg-white p-6">
-                    <h3 className="font-bold text-blue-950">Pièces reçues</h3>
+                    <h3 className="font-bold text-blue-950">{t("Pièces reçues")}</h3>
                     {dossier.documents.length ? (
                         <ul className="mt-4 space-y-3">
                             {dossier.documents.map((doc) => (
@@ -189,12 +195,12 @@ function Dossier({ dossier, documentTypes }) {
                             ))}
                         </ul>
                     ) : (
-                        <p className="mt-3 text-sm text-slate-500">Aucune pièce reçue pour le moment.</p>
+                        <p className="mt-3 text-sm text-slate-500">{t("Aucune pièce reçue pour le moment.")}</p>
                     )}
                 </div>
 
                 <div className="rounded-3xl border border-slate-200 bg-white p-6">
-                    <h3 className="font-bold text-blue-950">Historique</h3>
+                    <h3 className="font-bold text-blue-950">{t("Historique")}</h3>
                     <ol className="relative mt-5 space-y-5 border-l-2 border-slate-100 pl-6">
                         {dossier.events.map((event, i) => (
                             <li key={i} className="relative">
@@ -211,11 +217,11 @@ function Dossier({ dossier, documentTypes }) {
 
                 <button
                     type="button"
-                    onClick={() => router.post("/suivi/quitter")}
+                    onClick={() => router.post(lp("/suivi/quitter"))}
                     className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-blue-800"
                 >
                     <LogOut size={16} />
-                    Consulter un autre dossier
+                    {t("Consulter un autre dossier")}
                 </button>
             </aside>
         </div>
@@ -223,10 +229,12 @@ function Dossier({ dossier, documentTypes }) {
 }
 
 function eventTitle(event) {
-    if (event.type === "created") return "Demande reçue";
-    if (event.type === "documents") return "Pièces ajoutées";
-    if (event.type === "message") return "Nouveau message de l'établissement";
-    return event.status_label ? `Statut : ${event.status_label}` : "Mise à jour du dossier";
+    if (event.type === "created") return t("Demande reçue");
+    if (event.type === "documents") return t("Pièces ajoutées");
+    if (event.type === "message") return t("Nouveau message de l'établissement");
+    return event.status_label ? t("Statut : {v0}", {
+        v0: event.status_label
+    }) : t("Mise à jour du dossier");
 }
 
 function StatusBadge({ status, label }) {
@@ -269,7 +277,7 @@ function UploadForm({ dossier, documentTypes }) {
 
     const submit = (e) => {
         e.preventDefault();
-        form.post("/suivi/documents", {
+        form.post(lp("/suivi/documents"), {
             forceFormData: true,
             preserveScroll: true,
             onSuccess: () => form.reset(),
@@ -280,10 +288,12 @@ function UploadForm({ dossier, documentTypes }) {
         <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
             <h3 className="flex items-center gap-2 text-lg font-bold text-blue-950">
                 <Upload size={20} className="text-blue-600" />
-                Envoyer des pièces
+                {t("Envoyer des pièces")}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                Une pièce déjà reçue peut être remplacée par une nouvelle version. PDF, JPG, PNG ou WEBP, 5 Mo maximum.
+                {t(
+                    "Une pièce déjà reçue peut être remplacée par une nouvelle version. PDF, JPG, PNG ou WEBP, 5 Mo maximum."
+                )}
             </p>
 
             <div className="mt-6 space-y-3">
@@ -292,7 +302,9 @@ function UploadForm({ dossier, documentTypes }) {
                         key={key}
                         form={form}
                         name={key}
-                        label={received.has(key) ? `${label} (déjà reçu)` : label}
+                        label={received.has(key) ? t("{label} (déjà reçu)", {
+                            label: label
+                        }) : label}
                         hint={DOCUMENT_HINTS[key]}
                     />
                 ))}
@@ -305,7 +317,7 @@ function UploadForm({ dossier, documentTypes }) {
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-40"
             >
                 <FileText size={18} />
-                {form.processing ? "Envoi..." : "Envoyer les pièces"}
+                {form.processing ? t("Envoi...") : t("Envoyer les pièces")}
             </button>
         </form>
     );

@@ -60,6 +60,9 @@ class VisitSlot extends Model
 
     public function label(): string
     {
-        return $this->date->translatedFormat('l j F Y').' à '.substr($this->start_time, 0, 5);
+        return __(':date à :time', [
+            'date' => $this->date->locale(app()->getLocale())->translatedFormat('l j F Y'),
+            'time' => substr($this->start_time, 0, 5),
+        ]);
     }
 }

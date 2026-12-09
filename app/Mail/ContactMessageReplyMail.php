@@ -25,7 +25,7 @@ class ContactMessageReplyMail extends Mailable
             subject:
             $this->contactMessage->subject
             ? 'Re: ' . $this->contactMessage->subject
-            : 'Réponse à votre message - EMGE'
+            : __('Réponse à votre message - EMGE')
         );
     }
 

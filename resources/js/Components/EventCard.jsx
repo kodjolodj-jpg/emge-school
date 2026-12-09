@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import { t, lp, dateLocale, isEnglish } from "../lib/i18n";
 
 /*
 |--------------------------------------------------------------------------
@@ -55,14 +56,17 @@ function statusOf(date) {
     if (!date) return null;
     const diff = daysFromToday(date);
 
-    if (diff < 0) return { label: "Passé", className: "bg-slate-900/70 text-white" };
-    if (diff === 0) return { label: "Aujourd'hui", className: "bg-sun-400 text-blue-950 animate-pulse" };
-    if (diff === 1) return { label: "Demain", className: "bg-green-500 text-white" };
-    if (diff <= 14) return { label: `Dans ${diff} jours`, className: "bg-green-500 text-white" };
-    return { label: "À venir", className: "bg-white/90 text-blue-900" };
+    if (diff < 0) return { label: t("Passé"), className: "bg-slate-900/70 text-white" };
+    if (diff === 0) return { label: t("Aujourd'hui"), className: "bg-sun-400 text-blue-950 animate-pulse" };
+    if (diff === 1) return { label: t("Demain"), className: "bg-green-500 text-white" };
+    if (diff <= 14) return { label: t("Dans {diff} jours", {
+        diff: diff
+    }), className: "bg-green-500 text-white" };
+    return { label: t("À venir"), className: "bg-white/90 text-blue-900" };
 }
 
-const formatTime = (time) => (time ? String(time).slice(0, 5).replace(":", "h") : "");
+// 14h30 en français, 14:30 en anglais
+const formatTime = (time) => (time ? String(time).slice(0, 5).replace(":", isEnglish ? ":" : "h") : "");
 
 export default function EventCard({ event }) {
     const date = parseDate(event.event_date);
@@ -124,13 +128,13 @@ export default function EventCard({ event }) {
                 {date && (
                     <div className="absolute left-4 top-4 flex min-w-[4.25rem] flex-col items-center rounded-2xl bg-white px-3 py-2 text-center shadow-xl transition-transform duration-500 group-hover:-translate-y-1">
                         <span className="text-[0.7rem] font-semibold uppercase tracking-wide text-green-600">
-                            {date.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "")}
+                            {date.toLocaleDateString(dateLocale, { weekday: "short" }).replace(".", "")}
                         </span>
                         <span className="font-display text-3xl font-semibold leading-none text-blue-950">
-                            {date.toLocaleDateString("fr-FR", { day: "2-digit" })}
+                            {date.toLocaleDateString(dateLocale, { day: "2-digit" })}
                         </span>
                         <span className="mt-0.5 text-xs font-semibold uppercase text-slate-500">
-                            {date.toLocaleDateString("fr-FR", { month: "short" }).replace(".", "")}
+                            {date.toLocaleDateString(dateLocale, { month: "short" }).replace(".", "")}
                         </span>
                     </div>
                 )}
@@ -148,7 +152,9 @@ export default function EventCard({ event }) {
                 {event.video && (
                     <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
                         <Play size={12} fill="currentColor" />
-                        {event.video.count > 1 ? `${event.video.count} vidéos` : "Vidéo"}
+                        {event.video.count > 1 ? t("{v0} vidéos", {
+                            v0: event.video.count
+                        }) : t("Vidéo")}
                     </span>
                 )}
 
@@ -158,7 +164,7 @@ export default function EventCard({ event }) {
                         className={`absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-lg ${style.chip}`}
                     >
                         <CategoryIcon size={14} />
-                        {event.category}
+                        {t(event.category)}
                     </span>
                 )}
             </div>
@@ -166,7 +172,7 @@ export default function EventCard({ event }) {
             {/* CONTENU */}
             <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold leading-snug text-blue-950 transition-colors group-hover:text-blue-700">
-                    <Link href={`/evenements/${event.slug}`} className="after:absolute after:inset-0 after:z-[1]">
+                    <Link href={lp(`/evenements/${event.slug}`)} className="after:absolute after:inset-0 after:z-[1]">
                         {event.title}
                     </Link>
                 </h3>
@@ -179,8 +185,9 @@ export default function EventCard({ event }) {
                     {event.start_time && (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5">
                             <Clock size={13} className="text-blue-600" />
-                            {formatTime(event.start_time)}
-                            {event.end_time && ` à ${formatTime(event.end_time)}`}
+                            {event.end_time
+                                ? t("{start} à {end}", { start: formatTime(event.start_time), end: formatTime(event.end_time) })
+                                : formatTime(event.start_time)}
                         </span>
                     )}
                     {event.location && (
@@ -193,7 +200,7 @@ export default function EventCard({ event }) {
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                     <span className="inline-flex items-center gap-2 font-semibold text-blue-700">
-                        {past ? "Revoir l'événement" : "Voir l'événement"}
+                        {past ? t("Revoir l'événement") : t("Voir l'événement")}
                         <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                     </span>
 
@@ -202,10 +209,12 @@ export default function EventCard({ event }) {
                             type="button"
                             onClick={() => downloadIcs(event, date)}
                             className="relative z-[2] inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-2 text-xs font-semibold text-green-700 transition hover:bg-green-600 hover:text-white active:scale-95"
-                            aria-label={`Ajouter « ${event.title} » à mon agenda`}
+                            aria-label={t("Ajouter « {v0} » à mon agenda", {
+                                v0: event.title
+                            })}
                         >
                             <CalendarPlus size={15} />
-                            Agenda
+                            {t("Agenda")}
                         </button>
                     )}
                 </div>

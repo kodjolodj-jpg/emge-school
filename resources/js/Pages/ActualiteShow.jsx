@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 export default function ActualiteShow({
     actualite,
@@ -15,7 +16,7 @@ export default function ActualiteShow({
     const formattedDate = actualite.published_at
         ? new Date(
             actualite.published_at
-        ).toLocaleDateString("fr-FR", {
+        ).toLocaleDateString(dateLocale, {
             day: "numeric",
             month: "long",
             year: "numeric",
@@ -31,7 +32,7 @@ export default function ActualiteShow({
             title: actualite.title,
             text:
                 actualite.excerpt ||
-                "Découvrez cette actualité du Complexe Scolaire Bilingue E.M.G.E.",
+                t("Découvrez cette actualité du Complexe Scolaire Bilingue E.M.G.E."),
             url: window.location.href,
         };
 
@@ -49,9 +50,9 @@ export default function ActualiteShow({
         try {
             await navigator.clipboard.writeText(window.location.href);
 
-            alert("Lien copié dans le presse-papiers.");
+            alert(t("Lien copié dans le presse-papiers."));
         } catch {
-            alert("Impossible de copier automatiquement le lien.");
+            alert(t("Impossible de copier automatiquement le lien."));
         }
     };
 
@@ -87,12 +88,12 @@ export default function ActualiteShow({
                     <div className="max-w-4xl">
 
                         <Link
-                            href="/actualites"
+                            href={lp("/actualites")}
                             className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-blue-100 transition-colors hover:text-white"
                         >
                             <ArrowLeft size={18} />
 
-                            Retour aux actualités
+                            {t("Retour aux actualités")}
                         </Link>
 
 
@@ -101,7 +102,7 @@ export default function ActualiteShow({
                             <Newspaper size={17} />
 
                             {actualite.category ||
-                                "Actualité"}
+                                t("Actualité")}
                         </div>
 
 
@@ -126,7 +127,7 @@ export default function ActualiteShow({
                                     size={18}
                                 />
 
-                                Publié le{" "}
+                                {t("Publié le")}{" "}
                                 {formattedDate}
                             </div>
                         )}
@@ -136,7 +137,6 @@ export default function ActualiteShow({
                 </div>
 
             </section>
-
 
             {/* ================= ARTICLE ================= */}
             <section className="py-16 lg:py-20">
@@ -149,12 +149,11 @@ export default function ActualiteShow({
                         <div>
                             <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
                                 {actualite.category ||
-                                    "Actualité"}
+                                    t("Actualité")}
                             </p>
 
                             <p className="mt-1 text-sm text-gray-500">
-                                Complexe Scolaire
-                                Bilingue E.M.G.E.
+                                {t("Complexe Scolaire Bilingue E.M.G.E.")}
                             </p>
                         </div>
 
@@ -170,7 +169,7 @@ export default function ActualiteShow({
                                 size={18}
                             />
 
-                            Partager
+                            {t("Partager")}
                         </button>
 
                     </div>
@@ -222,14 +221,14 @@ export default function ActualiteShow({
                     <div className="mt-12 border-t border-gray-200 pt-8">
 
                         <Link
-                            href="/actualites"
+                            href={lp("/actualites")}
                             className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-blue-700"
                         >
                             <ArrowLeft
                                 size={18}
                             />
 
-                            Retour aux actualités
+                            {t("Retour aux actualités")}
                         </Link>
 
                     </div>
@@ -237,7 +236,6 @@ export default function ActualiteShow({
                 </div>
 
             </section>
-
 
             {/* ================= AUTRES ACTUALITÉS ================= */}
             {autresActualites.length > 0 && (
@@ -252,25 +250,23 @@ export default function ActualiteShow({
 
 
                                 <h2 className="text-3xl text-blue-950 sm:text-4xl">
-                                    Autres actualités
+                                    {t("Autres actualités")}
                                 </h2>
 
                                 <p className="mt-3 max-w-2xl text-gray-600">
-                                    Retrouvez les
-                                    dernières nouvelles
-                                    et informations du
-                                    Complexe Scolaire
-                                    Bilingue E.M.G.E.
+                                    {t(
+                                        "Retrouvez les dernières nouvelles et informations du Complexe Scolaire Bilingue E.M.G.E."
+                                    )}
                                 </p>
 
                             </div>
 
 
                             <Link
-                                href="/actualites"
+                                href={lp("/actualites")}
                                 className="inline-flex items-center gap-2 font-bold text-blue-600 transition-colors hover:text-blue-800"
                             >
-                                Toutes les actualités
+                                {t("Toutes les actualités")}
 
                                 <ArrowRight
                                     size={18}
@@ -305,7 +301,6 @@ export default function ActualiteShow({
                 </section>
             )}
 
-
             {/* ================= CTA ================= */}
             <section className="bg-white py-16">
 
@@ -314,33 +309,30 @@ export default function ActualiteShow({
                     <div className="rounded-3xl bg-linear-to-r from-blue-800 to-indigo-700 p-8 text-center text-white shadow-xl lg:p-12">
 
                         <h2 className="mb-4 text-3xl">
-                            Découvrez notre
-                            établissement
+                            {t("Découvrez notre établissement")}
                         </h2>
 
                         <p className="mx-auto mb-8 max-w-2xl text-blue-100">
-                            Vous souhaitez en savoir
-                            davantage sur le Complexe
-                            Scolaire Bilingue E.M.G.E. ?
-                            Venez découvrir notre
-                            environnement scolaire.
+                            {t(
+                                "Vous souhaitez en savoir davantage sur le Complexe Scolaire Bilingue E.M.G.E. ? Venez découvrir notre environnement scolaire."
+                            )}
                         </p>
 
 
                         <div className="flex flex-col justify-center gap-4 sm:flex-row">
 
                             <Link
-                                href="/visite"
+                                href={lp("/visite")}
                                 className="rounded-xl bg-white px-7 py-3 font-bold text-blue-700 transition-all hover:bg-blue-50"
                             >
-                                Planifier une visite
+                                {t("Planifier une visite")}
                             </Link>
 
                             <Link
-                                href="/preinscription"
+                                href={lp("/preinscription")}
                                 className="rounded-xl border-2 border-white px-7 py-3 font-bold text-white transition-all hover:bg-white/10"
                             >
-                                Se préinscrire
+                                {t("Se préinscrire")}
                             </Link>
 
                         </div>
@@ -364,7 +356,7 @@ function ActualiteCard({ actualite }) {
     const date = actualite.published_at
         ? new Date(
             actualite.published_at
-        ).toLocaleDateString("fr-FR", {
+        ).toLocaleDateString(dateLocale, {
             day: "numeric",
             month: "long",
             year: "numeric",
@@ -376,7 +368,7 @@ function ActualiteCard({ actualite }) {
 
             {/* IMAGE */}
             <Link
-                href={`/actualites/${actualite.slug}`}
+                href={lp(`/actualites/${actualite.slug}`)}
                 className="block"
             >
                 <div className="relative h-56 overflow-hidden bg-linear-to-br from-blue-100 to-indigo-100">
@@ -406,13 +398,12 @@ function ActualiteCard({ actualite }) {
                     <div className="absolute left-4 top-4 rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm">
 
                         {actualite.category ||
-                            "Actualité"}
+                            t("Actualité")}
 
                     </div>
 
                 </div>
             </Link>
-
 
             {/* CONTENU */}
             <div className="p-6">
@@ -431,7 +422,7 @@ function ActualiteCard({ actualite }) {
 
 
                 <Link
-                    href={`/actualites/${actualite.slug}`}
+                    href={lp(`/actualites/${actualite.slug}`)}
                 >
                     <h3 className="mb-3 line-clamp-2 text-xl font-bold text-gray-900 transition-colors group-hover:text-blue-600">
 
@@ -451,10 +442,10 @@ function ActualiteCard({ actualite }) {
 
 
                 <Link
-                    href={`/actualites/${actualite.slug}`}
+                    href={lp(`/actualites/${actualite.slug}`)}
                     className="inline-flex items-center gap-2 font-bold text-blue-600 transition-all hover:gap-3 hover:text-blue-800"
                 >
-                    Lire la suite
+                    {t("Lire la suite")}
 
                     <ArrowRight
                         size={18}

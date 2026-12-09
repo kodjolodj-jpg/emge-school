@@ -2,6 +2,7 @@ import { Check, CheckCircle2, FileCheck2, Mail, Paperclip, Phone, Send, Upload, 
 
 import FormGuard from "./FormGuard";
 import PageHero from "./PageHero";
+import { t } from "../lib/i18n";
 
 /*
 |--------------------------------------------------------------------------
@@ -16,9 +17,9 @@ const inputClass =
     "w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100 disabled:cursor-not-allowed disabled:opacity-60";
 
 export const CYCLE_OPTIONS = [
-    { value: "maternelle", label: "Maternelle" },
-    { value: "primaire", label: "Primaire" },
-    { value: "college", label: "Collège" },
+    { value: "maternelle", label: t("Maternelle") },
+    { value: "primaire", label: t("Primaire") },
+    { value: "college", label: t("Collège") },
 ];
 
 export function PublicFormPage({ title, description, form, onSubmit, success, submitLabel, aside, footer, children }) {
@@ -166,11 +167,11 @@ export function ContactFields({ form, nameField, nameLabel, namePlaceholder, ema
                 <Input
                     form={form}
                     name="phone"
-                    label="Téléphone *"
+                    label={t("Téléphone *")}
                     type="tel"
                     icon={Phone}
                     required
-                    placeholder="Ex. +228 90 00 00 00"
+                    placeholder={t("Ex. +228 90 00 00 00")}
                 />
                 <Input
                     form={form}
@@ -179,7 +180,7 @@ export function ContactFields({ form, nameField, nameLabel, namePlaceholder, ema
                     type="email"
                     icon={Mail}
                     required={emailRequired}
-                    placeholder="exemple@email.com"
+                    placeholder={t("exemple@email.com")}
                 />
             </div>
         </>
@@ -227,7 +228,7 @@ export function SubmitButton({ processing, label, className = "w-full" }) {
             className={`flex items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-4 text-base font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
         >
             <Send size={19} />
-            {processing ? "Envoi en cours..." : label}
+            {processing ? t("Envoi en cours...") : label}
         </button>
     );
 }
@@ -299,7 +300,10 @@ export function FileField({ form, name, label, hint }) {
                 <div className="min-w-0 flex-1">
                     <p className="font-semibold text-slate-900">{label}</p>
                     <p className="truncate text-sm text-slate-500">
-                        {file ? `${file.name} (${Math.max(1, Math.round(file.size / 1024))} Ko)` : hint}
+                        {file ? t("{v0} ({v1} Ko)", {
+                            v0: file.name,
+                            v1: Math.max(1, Math.round(file.size / 1024))
+                        }) : hint}
                     </p>
                 </div>
 
@@ -307,7 +311,9 @@ export function FileField({ form, name, label, hint }) {
                     <button
                         type="button"
                         onClick={() => set(null)}
-                        aria-label={`Retirer ${label}`}
+                        aria-label={t("Retirer {label}", {
+                            label: label
+                        })}
                         className="flex h-10 w-10 items-center justify-center rounded-full text-slate-500 transition hover:bg-white hover:text-red-600"
                     >
                         <X size={18} />
@@ -315,7 +321,7 @@ export function FileField({ form, name, label, hint }) {
                 ) : (
                     <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-blue-700 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50">
                         <Upload size={16} />
-                        Choisir
+                        {t("Choisir")}
                         <input
                             type="file"
                             accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp"

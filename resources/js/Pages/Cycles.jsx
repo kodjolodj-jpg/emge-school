@@ -17,6 +17,7 @@ import {
 import { Link } from "@inertiajs/react";
 import { useTarifs } from "../lib/tarifs";
 import PageHero from "../Components/PageHero";
+import { t, lp } from "../lib/i18n";
 
 export default function Cycles() {
     /* Horaires publiés dans Admin > Tarifs */
@@ -26,43 +27,45 @@ export default function Cycles() {
         {
             id: "maternelle",
             icon: Baby,
-            title: "Maternelle",
+            title: t("Maternelle"),
             age: "3 - 6 ans",
             description:
-                "La maternelle constitue la première étape du parcours scolaire. Elle favorise l'éveil, la socialisation, l'autonomie et les premiers apprentissages.",
+                t(
+                    "La maternelle constitue la première étape du parcours scolaire. Elle favorise l'éveil, la socialisation, l'autonomie et les premiers apprentissages."
+                ),
             color: "bg-blue-50",
             iconColor: "text-blue-500",
             points: [
-                "Éveil et apprentissage progressif",
-                "Développement du langage",
-                "Activités artistiques et musicales",
-                "Développement de l'autonomie",
-                "Apprentissage du vivre-ensemble",
+                t("Éveil et apprentissage progressif"),
+                t("Développement du langage"),
+                t("Activités artistiques et musicales"),
+                t("Développement de l'autonomie"),
+                t("Apprentissage du vivre-ensemble"),
             ],
             programs: [
                 {
                     icon: Palette,
-                    title: "Éveil artistique",
+                    title: t("Éveil artistique"),
                     description:
-                        "Dessin, peinture, activités manuelles et créativité.",
+                        t("Dessin, peinture, activités manuelles et créativité."),
                 },
                 {
                     icon: Music,
-                    title: "Musique et expression",
+                    title: t("Musique et expression"),
                     description:
-                        "Chants, rythmes, mouvements et expression corporelle.",
+                        t("Chants, rythmes, mouvements et expression corporelle."),
                 },
                 {
                     icon: BookOpen,
-                    title: "Pré-apprentissages",
+                    title: t("Pré-apprentissages"),
                     description:
-                        "Premières notions de lecture, écriture et logique.",
+                        t("Premières notions de lecture, écriture et logique."),
                 },
                 {
                     icon: Users,
-                    title: "Socialisation",
+                    title: t("Socialisation"),
                     description:
-                        "Apprendre à communiquer, partager et vivre ensemble.",
+                        t("Apprendre à communiquer, partager et vivre ensemble."),
                 },
             ],
         },
@@ -70,43 +73,45 @@ export default function Cycles() {
         {
             id: "primaire",
             icon: BookOpen,
-            title: "Primaire",
+            title: t("Primaire"),
             age: "6 - 11 ans",
             description:
-                "Le cycle primaire permet de consolider les apprentissages fondamentaux et de développer progressivement l'autonomie, la curiosité et le raisonnement.",
+                t(
+                    "Le cycle primaire permet de consolider les apprentissages fondamentaux et de développer progressivement l'autonomie, la curiosité et le raisonnement."
+                ),
             color: "bg-blue-100",
             iconColor: "text-blue-600",
             points: [
-                "Maîtrise de la lecture et de l'écriture",
-                "Consolidation des mathématiques",
-                "Développement de l'anglais",
-                "Initiation aux sciences et au numérique",
-                "Développement de l'esprit critique",
+                t("Maîtrise de la lecture et de l'écriture"),
+                t("Consolidation des mathématiques"),
+                t("Développement de l'anglais"),
+                t("Initiation aux sciences et au numérique"),
+                t("Développement de l'esprit critique"),
             ],
             programs: [
                 {
                     icon: BookOpen,
-                    title: "Français",
+                    title: t("Français"),
                     description:
-                        "Lecture, écriture, compréhension et expression orale.",
+                        t("Lecture, écriture, compréhension et expression orale."),
                 },
                 {
                     icon: Globe,
-                    title: "Langues",
+                    title: t("Langues"),
                     description:
-                        "Apprentissage progressif du français et de l'anglais.",
+                        t("Apprentissage progressif du français et de l'anglais."),
                 },
                 {
                     icon: Laptop,
-                    title: "Numérique",
+                    title: t("Numérique"),
                     description:
-                        "Initiation à l'informatique et aux outils numériques.",
+                        t("Initiation à l'informatique et aux outils numériques."),
                 },
                 {
                     icon: FlaskConical,
-                    title: "Sciences",
+                    title: t("Sciences"),
                     description:
-                        "Observation, expérimentation et découverte du monde.",
+                        t("Observation, expérimentation et découverte du monde."),
                 },
             ],
         },
@@ -114,43 +119,45 @@ export default function Cycles() {
         {
             id: "college",
             icon: GraduationCap,
-            title: "Collège",
+            title: t("Collège"),
             age: "11 - 15 ans",
             description:
-                "Le collège accompagne les élèves dans une étape essentielle de leur formation en développant leurs connaissances, leur autonomie et leur préparation à la poursuite de leurs études",
+                t(
+                    "Le collège accompagne les élèves dans une étape essentielle de leur formation en développant leurs connaissances, leur autonomie et leur préparation à la poursuite de leurs études"
+                ),
             color: "bg-blue-50",
             iconColor: "text-blue-700",
             points: [
-                "Approfondissement des connaissances",
-                "Préparation aux examens",
-                "Renforcement des langues",
-                "Développement de l'autonomie",
-                "Orientation progressive",
+                t("Approfondissement des connaissances"),
+                t("Préparation aux examens"),
+                t("Renforcement des langues"),
+                t("Développement de l'autonomie"),
+                t("Orientation progressive"),
             ],
             programs: [
                 {
                     icon: FlaskConical,
-                    title: "Sciences",
+                    title: t("Sciences"),
                     description:
-                        "Mathématiques, sciences physiques et sciences de la vie.",
+                        t("Mathématiques, sciences physiques et sciences de la vie."),
                 },
                 {
                     icon: Globe,
-                    title: "Langues",
+                    title: t("Langues"),
                     description:
-                        "Renforcement du français et de l'anglais.",
+                        t("Renforcement du français et de l'anglais."),
                 },
                 {
                     icon: BookOpen,
-                    title: "Humanités",
+                    title: t("Humanités"),
                     description:
-                        "Histoire, géographie, littérature et culture générale.",
+                        t("Histoire, géographie, littérature et culture générale."),
                 },
                 {
                     icon: Trophy,
-                    title: "Accompagnement",
+                    title: t("Accompagnement"),
                     description:
-                        "Suivi pédagogique et préparation aux échéances scolaires.",
+                        t("Suivi pédagogique et préparation aux échéances scolaires."),
                 },
             ],
         },
@@ -166,8 +173,10 @@ export default function Cycles() {
 
             {/* HERO */}
             <PageHero
-                title="Nos cycles d'enseignement"
-                description="Un parcours éducatif cohérent, de la maternelle au collège, conçu pour accompagner chaque élève à chaque étape de son développement."
+                title={t("Nos cycles d'enseignement")}
+                description={t(
+                    "Un parcours éducatif cohérent, de la maternelle au collège, conçu pour accompagner chaque élève à chaque étape de son développement."
+                )}
             />
 
             {/* CYCLES */}
@@ -197,7 +206,7 @@ export default function Cycles() {
                                         </div>
 
                                         <h2 className="mb-6 text-4xl text-blue-950">
-                                            Cycle {cycle.title}
+                                            {t("Cycle")}{" "}{cycle.title}
                                         </h2>
 
                                         <p className="mb-8 text-lg leading-relaxed text-gray-700">
@@ -233,12 +242,12 @@ export default function Cycles() {
 
                                                 <div>
                                                     <p className="font-bold text-gray-900">
-                                                        Plage horaire
+                                                        {t("Plage horaire")}
                                                     </p>
                                                     <div className="space-y-1">
                                                         {cycle.schedule.map((schedule, index) => (
                                                             <p key={index}>
-                                                                {schedule}
+                                                                {t(schedule)}
                                                             </p>
                                                         ))}
                                                     </div>
@@ -247,10 +256,10 @@ export default function Cycles() {
                                         </div>
 
                                         <Link
-                                            href="/preinscription"
+                                            href={lp("/preinscription")}
                                             className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-semibold text-white shadow-md shadow-blue-700/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-95"
                                         >
-                                            Préinscrire mon enfant
+                                            {t("Préinscrire mon enfant")}
                                             <ArrowRight size={18} />
                                         </Link>
                                     </div>
@@ -258,7 +267,7 @@ export default function Cycles() {
                                     {/* PROGRAMME */}
                                     <div className={`${cycle.color} rounded-2xl p-8`}>
                                         <h3 className="mb-6 text-2xl font-bold text-gray-900">
-                                            Programme et activités
+                                            {t("Programme et activités")}
                                         </h3>
 
                                         <div className="space-y-5">
@@ -303,28 +312,28 @@ export default function Cycles() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="rounded-2xl bg-blue-600 p-8 text-center text-white lg:p-12">
                         <h2 className="mb-4 text-3xl">
-                            Quel cycle correspond à votre enfant ?
+                            {t("Quel cycle correspond à votre enfant ?")}
                         </h2>
 
                         <p className="mx-auto mb-8 max-w-2xl text-lg text-blue-100">
-                            Notre équipe est disponible pour vous renseigner sur
-                            les programmes, les niveaux et les modalités
-                            d'inscription.
+                            {t(
+                                "Notre équipe est disponible pour vous renseigner sur les programmes, les niveaux et les modalités d'inscription."
+                            )}
                         </p>
 
                         <div className="flex flex-col justify-center gap-4 sm:flex-row">
                             <Link
-                                href="/visite"
+                                href={lp("/visite")}
                                 className="rounded-lg bg-white px-7 py-3 font-semibold text-blue-700 transition hover:bg-blue-50"
                             >
-                                Planifier une visite
+                                {t("Planifier une visite")}
                             </Link>
 
                             <Link
-                                href="/preinscription"
+                                href={lp("/preinscription")}
                                 className="rounded-lg border-2 border-white px-7 py-3 font-semibold text-white transition hover:bg-white/10"
                             >
-                                Se préinscrire
+                                {t("Se préinscrire")}
                             </Link>
                         </div>
                     </div>

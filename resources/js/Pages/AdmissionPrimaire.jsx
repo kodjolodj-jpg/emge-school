@@ -10,6 +10,7 @@ import { Link } from "@inertiajs/react";
 import FeesGrid from "../Components/FeesGrid";
 
 import { AdmissionDetails } from "../Components/AdmissionSections";
+import { t, lp } from "../lib/i18n";
 
 export default function AdmissionsPrimaire() {
 
@@ -33,36 +34,35 @@ export default function AdmissionsPrimaire() {
 
 
                             <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
-                                Construire aujourd'hui
+                                {t("Construire aujourd'hui")}
 
                                 <span className="block text-green-100">
-                                    les bases de demain
+                                    {t("les bases de demain")}
                                 </span>
                             </h1>
 
                             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-green-50 sm:text-xl">
-                                Découvrez toutes les informations nécessaires
-                                pour préparer l'admission de votre enfant au
-                                cycle primaire du Complexe Scolaire Bilingue
-                                E.M.G.E.
+                                {t(
+                                    "Découvrez toutes les informations nécessaires pour préparer l'admission de votre enfant au cycle primaire du Complexe Scolaire Bilingue E.M.G.E."
+                                )}
                             </p>
 
                             <div className="flex flex-col gap-4 sm:flex-row">
 
                                 <Link
-                                    href="/preinscription"
+                                    href={lp("/preinscription")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-green-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-green-50"
                                 >
-                                    Se préinscrire
+                                    {t("Se préinscrire")}
                                     <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
-                                    href="/visite"
+                                    href={lp("/visite")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all hover:bg-white/10"
                                 >
                                     <CalendarDays size={18} />
-                                    Planifier une visite
+                                    {t("Planifier une visite")}
                                 </Link>
 
                             </div>
@@ -77,7 +77,7 @@ export default function AdmissionsPrimaire() {
                                 </p>
 
                                 <p className="text-green-100">
-                                    Âge indicatif
+                                    {t("Âge indicatif")}
                                 </p>
                             </div>
 
@@ -87,7 +87,7 @@ export default function AdmissionsPrimaire() {
                                 </p>
 
                                 <p className="text-green-100">
-                                    Niveaux du primaire
+                                    {t("Niveaux du primaire")}
                                 </p>
                             </div>
 
@@ -98,7 +98,7 @@ export default function AdmissionsPrimaire() {
                                 />
 
                                 <p className="font-bold">
-                                    Cadre structuré
+                                    {t("Cadre structuré")}
                                 </p>
                             </div>
 
@@ -109,7 +109,7 @@ export default function AdmissionsPrimaire() {
                                 />
 
                                 <p className="font-bold">
-                                    Suivi pédagogique
+                                    {t("Suivi pédagogique")}
                                 </p>
                             </div>
 
@@ -119,7 +119,6 @@ export default function AdmissionsPrimaire() {
 
                 </div>
             </section>
-
 
             {/* ================= NIVEAUX ================= */}
             <section className="bg-green-50 py-10 sm:py-12">
@@ -151,7 +150,6 @@ export default function AdmissionsPrimaire() {
                 </div>
             </section>
 
-
             {/* ================= FRAIS ================= */}
             <section className="bg-white py-16 sm:py-24">
 
@@ -161,12 +159,13 @@ export default function AdmissionsPrimaire() {
 
 
                         <h2 className="mb-4 text-4xl text-blue-950">
-                            Frais et services
+                            {t("Frais et services")}
                         </h2>
 
                         <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                            Une présentation claire des principaux frais liés
-                            à la scolarisation au cycle primaire.
+                            {t(
+                                "Une présentation claire des principaux frais liés à la scolarisation au cycle primaire."
+                            )}
                         </p>
 
                     </div>
@@ -175,7 +174,6 @@ export default function AdmissionsPrimaire() {
 
                 </div>
             </section>
-
 
             <AdmissionDetails cycle="primaire" />
 
