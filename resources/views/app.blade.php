@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-        <meta name="theme-color" content="#1f2758">
+        <meta name="theme-color" content="#041d59">
         <meta name="format-detection" content="telephone=no">
 
         <title inertia>{{ config('app.name') }}</title>

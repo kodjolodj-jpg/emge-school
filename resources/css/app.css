@@ -9,67 +9,92 @@
 |--------------------------------------------------------------------------
 | Identité visuelle E.M.G.E.
 |--------------------------------------------------------------------------
-| Les couleurs sont tirées du logo : bleu marine (texte et livre),
-| vert (cercle et sigle) et jaune (étoile). Les palettes "blue" et
-| "indigo" de Tailwind sont redéfinies sur le marine de l'école, et
-| "green" / "emerald" sur son vert : toutes les classes existantes
-| (bg-blue-600, text-green-700...) prennent donc les couleurs du logo
-| sans avoir à réécrire chaque page.
+| Trois couleurs de référence : bleu #2563EB, vert #009900 et violet
+| #6600CC, plus le jaune de l'étoile du logo. Chaque palette Tailwind
+| (blue, green / emerald, violet / purple / indigo) est recalculée en
+| OKLCH autour de ces couleurs : les nuances claires et foncées gardent
+| la même teinte, et toutes les classes existantes (bg-blue-600,
+| text-green-700...) suivent sans réécrire les pages.
 */
 
 @theme {
     --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
     --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
-    /* Marine du logo */
-    --color-blue-50: #eef2ff;
-    --color-blue-100: #dfe5ff;
-    --color-blue-200: #bfcaff;
-    --color-blue-300: #94a5fb;
-    --color-blue-400: #6377f2;
-    --color-blue-500: #3f55e3;
-    --color-blue-600: #2a3fcc;
-    --color-blue-700: #2233a8;
-    --color-blue-800: #1d2b87;
-    --color-blue-900: #19246b;
-    --color-blue-950: #0f1646;
+    /* Bleu de l'école (#2563EB) */
+    --color-blue-50: #f0f5ff;
+    --color-blue-100: #dee9fe;
+    --color-blue-200: #c5d9fe;
+    --color-blue-300: #a0c1ff;
+    --color-blue-400: #6d9efe;
+    --color-blue-500: #417eff;
+    --color-blue-600: #2563eb;
+    --color-blue-700: #1c54ce;
+    --color-blue-800: #1442a9;
+    --color-blue-900: #103586;
+    --color-blue-950: #041d59;
 
-    --color-indigo-50: #f1efff;
-    --color-indigo-100: #e3dfff;
-    --color-indigo-200: #c8c0ff;
-    --color-indigo-300: #a497fb;
-    --color-indigo-400: #7d6ef2;
-    --color-indigo-500: #5f4fe0;
-    --color-indigo-600: #4b3cc4;
-    --color-indigo-700: #3d31a0;
-    --color-indigo-800: #322a80;
-    --color-indigo-900: #2a2466;
-    --color-indigo-950: #18143f;
+    /* Vert de l'école (#009900) */
+    --color-green-50: #eef9ec;
+    --color-green-100: #daf0d7;
+    --color-green-200: #bce6b7;
+    --color-green-300: #90d58a;
+    --color-green-400: #57ba51;
+    --color-green-500: #24a220;
+    --color-green-600: #009900;
+    --color-green-700: #037603;
+    --color-green-800: #005f00;
+    --color-green-900: #024c02;
+    --color-green-950: #002e00;
 
-    /* Vert du logo */
-    --color-green-50: #ecfbef;
-    --color-green-100: #d3f5da;
-    --color-green-200: #a8eab6;
-    --color-green-300: #6fd889;
-    --color-green-400: #3bc15f;
-    --color-green-500: #1fa847;
-    --color-green-600: #168a39;
-    --color-green-700: #146d30;
-    --color-green-800: #14562a;
-    --color-green-900: #124725;
-    --color-green-950: #05280f;
+    --color-emerald-50: #eef9ec;
+    --color-emerald-100: #daf0d7;
+    --color-emerald-200: #bce6b7;
+    --color-emerald-300: #90d58a;
+    --color-emerald-400: #57ba51;
+    --color-emerald-500: #24a220;
+    --color-emerald-600: #009900;
+    --color-emerald-700: #037603;
+    --color-emerald-800: #005f00;
+    --color-emerald-900: #024c02;
+    --color-emerald-950: #002e00;
 
-    --color-emerald-50: #ecfbef;
-    --color-emerald-100: #d3f5da;
-    --color-emerald-200: #a8eab6;
-    --color-emerald-300: #6fd889;
-    --color-emerald-400: #3bc15f;
-    --color-emerald-500: #1fa847;
-    --color-emerald-600: #168a39;
-    --color-emerald-700: #146d30;
-    --color-emerald-800: #14562a;
-    --color-emerald-900: #124725;
-    --color-emerald-950: #05280f;
+    /* Violet de l'école (#6600CC), utilisé pour le collège et les accents */
+    --color-violet-50: #f5f3fe;
+    --color-violet-100: #e9e4ff;
+    --color-violet-200: #dad1fe;
+    --color-violet-300: #c4b3fe;
+    --color-violet-400: #a888ff;
+    --color-violet-500: #894af6;
+    --color-violet-600: #6600cc;
+    --color-violet-700: #5900b4;
+    --color-violet-800: #4a0097;
+    --color-violet-900: #3a0778;
+    --color-violet-950: #240050;
+
+    --color-purple-50: #f5f3fe;
+    --color-purple-100: #e9e4ff;
+    --color-purple-200: #dad1fe;
+    --color-purple-300: #c4b3fe;
+    --color-purple-400: #a888ff;
+    --color-purple-500: #894af6;
+    --color-purple-600: #6600cc;
+    --color-purple-700: #5900b4;
+    --color-purple-800: #4a0097;
+    --color-purple-900: #3a0778;
+    --color-purple-950: #240050;
+
+    --color-indigo-50: #f5f3fe;
+    --color-indigo-100: #e9e4ff;
+    --color-indigo-200: #dad1fe;
+    --color-indigo-300: #c4b3fe;
+    --color-indigo-400: #a888ff;
+    --color-indigo-500: #894af6;
+    --color-indigo-600: #6600cc;
+    --color-indigo-700: #5900b4;
+    --color-indigo-800: #4a0097;
+    --color-indigo-900: #3a0778;
+    --color-indigo-950: #240050;
 
     /* Jaune de l'étoile */
     --color-sun-50: #fffbe6;
@@ -83,7 +108,7 @@
 
     /* Fond chaud pour alterner les sections */
     --color-paper: #faf8f3;
-    --color-ink: #0f1646;
+    --color-ink: #041d59;
 
     --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     --animate-float: float 6s ease-in-out infinite;

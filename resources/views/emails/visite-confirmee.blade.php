@@ -26,7 +26,7 @@
     ">
 
         <div style="
-            background: #1d4ed8;
+            background: #1c54ce;
             color: white;
             padding: 30px;
         ">
