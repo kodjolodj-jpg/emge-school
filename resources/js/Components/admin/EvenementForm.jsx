@@ -3,6 +3,14 @@ import { useForm } from "@inertiajs/react";
 
 import EvenementGallery from "./EvenementGallery";
 import VideoManager from "./VideoManager";
+import EnglishVersion, { initialTranslations } from "./EnglishVersion";
+
+const ENGLISH_FIELDS = [
+    { name: "title", label: "Titre" },
+    { name: "excerpt", label: "Résumé", textarea: true, rows: 3 },
+    { name: "description", label: "Description", textarea: true, rows: 8 },
+    { name: "location", label: "Lieu" },
+];
 import {
     AdminFormLayout,
     ImagePicker,
@@ -51,6 +59,7 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
         start_time: toTimeInput(evenement?.start_time),
         end_time: toTimeInput(evenement?.end_time),
         location: evenement?.location ?? "",
+        translations: initialTranslations(evenement, ENGLISH_FIELDS),
         image: null,
         is_published: Boolean(evenement?.is_published),
         is_featured: Boolean(evenement?.is_featured),
@@ -89,6 +98,8 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
                             <TextField form={form} name="end_time" label="Heure de fin" type="time" icon={Clock} />
                         </div>
                     </Panel>
+
+                    <EnglishVersion form={form} fields={ENGLISH_FIELDS} />
 
                     <Panel
                         icon={Image}

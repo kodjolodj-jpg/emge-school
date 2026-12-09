@@ -3,11 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 
 class Evenement extends Model
 {
-    use HasFactory;
+    use HasFactory, HasTranslations;
+
+    /** Champs qui peuvent avoir une version anglaise (le premier sert de repère). */
+    protected array $translatable = ['title', 'excerpt', 'description', 'location'];
+
 
     protected $fillable = [
         'title',

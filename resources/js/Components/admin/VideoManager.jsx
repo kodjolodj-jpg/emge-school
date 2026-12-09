@@ -5,15 +5,19 @@ import {
     Eye,
     EyeOff,
     FileVideo,
+    Languages,
+    LoaderCircle,
     Link2,
     Play,
+    Sparkles,
     Trash2,
     Upload,
 } from "lucide-react";
-import { router, useForm } from "@inertiajs/react";
+import { router, useForm, usePage } from "@inertiajs/react";
 import { useRef, useState } from "react";
 
 import { UploadProgress, inputClass } from "./FormKit";
+import { translateTexts } from "./EnglishVersion";
 
 /*
 |--------------------------------------------------------------------------
@@ -222,6 +226,7 @@ function ModeButton({ active, onClick, icon: Icon, label }) {
 function VideoRow({ video, index, count, categories }) {
     const [title, setTitle] = useState(video.title ?? "");
     const [caption, setCaption] = useState(video.caption ?? "");
+    const [showEnglish, setShowEnglish] = useState(false);
 
     const patch = (data) => router.patch(`/admin/videos/${video.id}`, data, { preserveScroll: true, preserveState: true });
     const move = (direction) => router.post(`/admin/videos/${video.id}/deplacer`, { direction }, { preserveScroll: true, preserveState: true });
@@ -286,6 +291,16 @@ function VideoRow({ video, index, count, categories }) {
                         ))}
                     </select>
                 )}
+                <button
+                    type="button"
+                    onClick={() => setShowEnglish((v) => !v)}
+                    aria-expanded={showEnglish}
+                    className="ml-2 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 hover:text-blue-800"
+                >
+                    <Languages size={14} />
+                    {video.translations?.en?.title ? "Version anglaise" : "Ajouter la version anglaise"}
+                </button>
+                {showEnglish && <VideoEnglish video={video} title={title} caption={caption} onSave={patch} />}
             </div>
 
             <div className="flex shrink-0 items-start gap-1">
@@ -299,6 +314,57 @@ function VideoRow({ video, index, count, categories }) {
                 <RowButton label="Supprimer" icon={Trash2} danger onClick={remove} />
             </div>
         </li>
+    );
+}
+
+/* Titre et légende en anglais d'une vidéo, enregistrés en quittant le champ */
+function VideoEnglish({ video, title, caption, onSave }) {
+    const { autoTranslate } = usePage().props;
+    const [values, setValues] = useState({ title: video.translations?.en?.title ?? "", caption: video.translations?.en?.caption ?? "" });
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState(null);
+
+    const save = (next) => onSave({ translations: { en: next } });
+    const update = (name, value) => setValues((v) => ({ ...v, [name]: value }));
+
+    const auto = async () => {
+        setBusy(true);
+        setError(null);
+        try {
+            const result = await translateTexts({ title, caption });
+            const next = { ...values, ...result };
+            setValues(next);
+            save(next);
+        } catch (e) {
+            setError(e.message);
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <div className="mt-2 space-y-2 rounded-lg bg-blue-50/60 p-2">
+            {["title", "caption"].map((name) => (
+                <input
+                    key={name}
+                    lang="en"
+                    value={values[name]}
+                    onChange={(e) => update(name, e.target.value)}
+                    onBlur={() => save(values)}
+                    onKeyDown={onEnter((e) => e.target.blur())}
+                    placeholder={name === "title" ? "Titre en anglais" : "Légende en anglais"}
+                    aria-label={name === "title" ? "Titre en anglais" : "Légende en anglais"}
+                    className="w-full rounded-lg bg-white px-2 py-1.5 text-sm text-slate-700 outline-none ring-1 ring-inset ring-slate-200 focus:ring-blue-300"
+                />
+            ))}
+            {autoTranslate && (title || caption) && (
+                <button type="button" onClick={auto} disabled={busy} className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-700 disabled:opacity-50">
+                    {busy ? <LoaderCircle size={13} className="animate-spin" /> : <Sparkles size={13} />}
+                    {busy ? "Traduction..." : "Traduire automatiquement"}
+                </button>
+            )}
+            {error && <p className="text-xs text-red-600">{error}</p>}
+        </div>
     );
 }
 

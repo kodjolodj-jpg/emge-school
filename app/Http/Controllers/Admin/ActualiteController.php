@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\Translations;
 use App\Models\Actualite;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,6 +12,9 @@ use Inertia\Inertia;
 
 class ActualiteController extends Controller
 {
+    /** Champs de la version anglaise et leur longueur maximale. */
+    private const TRANSLATABLE = ['title' => 255, 'excerpt' => 500, 'content' => 20000];
+
     /*
     |--------------------------------------------------------------------------
     | Catégories disponibles
@@ -150,6 +154,7 @@ class ActualiteController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            ...Translations::rules(self::TRANSLATABLE),
             'title' => [
                 'required',
                 'string',
@@ -221,6 +226,9 @@ class ActualiteController extends Controller
         */
 
         Actualite::create([
+            'translations' =>
+                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+
             'title' =>
                 $validated['title'],
 
@@ -307,6 +315,7 @@ class ActualiteController extends Controller
         Actualite $actualite
     ) {
         $validated = $request->validate([
+            ...Translations::rules(self::TRANSLATABLE),
             'title' => [
                 'required',
                 'string',
@@ -428,6 +437,9 @@ class ActualiteController extends Controller
         */
 
         $actualite->update([
+            'translations' =>
+                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+
             'title' =>
                 $validated['title'],
 

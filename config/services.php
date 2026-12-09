@@ -14,6 +14,11 @@ return [
     |
     */
 
+    // Traduction automatique des contenus de l'admin (bouton « Traduire automatiquement »)
+    'deepl' => [
+        'key' => env('DEEPL_API_KEY'),
+    ],
+
     'postmark' => [
         'key' => env('POSTMARK_API_KEY'),
     ],

@@ -390,6 +390,11 @@ Route::middleware(['auth', 'active'])
                 );
 
 
+            // Traduction automatique des contenus (bouton dans les formulaires)
+            Route::post('traduction', \App\Http\Controllers\Admin\TranslationController::class)
+                ->middleware('throttle:30,1')
+                ->name('translate');
+
             // Vidéos de la galerie et des événements (fichier ou lien)
             Route::post('videos', [VideoController::class, 'store'])->name('videos.store');
             Route::patch('videos/{video}', [VideoController::class, 'update'])->name('videos.update');

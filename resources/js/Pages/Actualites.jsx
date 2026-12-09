@@ -209,7 +209,7 @@ function ActualiteCard({ actualite }) {
             <div className="p-6">
 
                 <p className="text-xs font-bold uppercase tracking-wide text-blue-600">
-                    {actualite.category ?? t("Actualité")}
+                    {actualite.category ? t(actualite.category) : t("Actualité")}
                 </p>
 
                 <h3 className="mt-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700">

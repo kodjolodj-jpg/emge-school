@@ -109,6 +109,9 @@ class HandleInertiaRequests extends Middleware
             // La visite virtuelle n'apparaît dans le menu qu'une fois un espace publié.
             'locale' => fn () => app()->getLocale(),
 
+            // Le bouton « Traduire automatiquement » n'apparaît que si DeepL est configuré.
+            'autoTranslate' => fn () => $request->user() !== null && \App\Support\AutoTranslator::available(),
+
             'has_tour' => fn () => TourStop::query()->where('is_published', true)->exists(),
 
             /*

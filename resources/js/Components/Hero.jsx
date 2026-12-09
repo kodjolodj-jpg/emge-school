@@ -275,7 +275,7 @@ function NewsSlide({ slide, active, eager }) {
 
             <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
-                    <span className="font-semibold text-sun-300">{slide.category}</span>
+                    <span className="font-semibold text-sun-300">{t(slide.category)}</span>
                     {slide.date && <span>{slide.date}</span>}
                 </p>
                 <h2 className="mt-3 line-clamp-3 text-2xl leading-tight sm:text-3xl">{slide.title}</h2>
