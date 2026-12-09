@@ -2,6 +2,7 @@ import { CalendarDays, Clock, Image, Info, MapPin, Sparkles } from "lucide-react
 import { useForm } from "@inertiajs/react";
 
 import EvenementGallery from "./EvenementGallery";
+import VideoManager from "./VideoManager";
 import {
     AdminFormLayout,
     ImagePicker,
@@ -37,7 +38,7 @@ const displayDate = (value) =>
  * Formulaire d'événement, commun à la création et à la modification.
  * En modification, la galerie photo s'affiche sous l'image principale.
  */
-export default function EvenementForm({ evenement = null }) {
+export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
     const editing = Boolean(evenement);
 
     const form = useForm({
@@ -108,6 +109,7 @@ export default function EvenementForm({ evenement = null }) {
                     </Panel>
 
                     {editing && <EvenementGallery evenement={evenement} />}
+                    {editing && <VideoManager videos={evenement.videos ?? []} evenementId={evenement.id} maxMb={maxVideoMb} />}
                 </>
             }
             side={

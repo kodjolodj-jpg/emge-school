@@ -41,6 +41,11 @@ class Evenement extends Model
         );
     }
 
+    public function videos()
+    {
+        return $this->hasMany(Video::class)->orderBy('sort_order')->orderBy('id');
+    }
+
     public function images()
     {
         return $this

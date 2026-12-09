@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Evenement;
 use App\Models\EvenementImage;
+use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -314,7 +315,16 @@ class EvenementController extends Controller
                                 }
                             )
                             ->values(),
+
+                    'videos' =>
+                        $evenement
+                            ->videos()
+                            ->get()
+                            ->map(fn (Video $video) => $video->present())
+                            ->values(),
                 ],
+
+                'maxVideoMb' => VideoController::maxUploadMb(),
             ]
         );
     }
@@ -502,6 +512,9 @@ class EvenementController extends Controller
         Evenement $evenement
     ) {
         $evenement->load('images');
+
+        // Supprime aussi les fichiers vidéo envoyés pour cet événement.
+        $evenement->videos()->get()->each->delete();
 
 
         if ($evenement->image) {

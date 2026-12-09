@@ -7,11 +7,14 @@ import {
     ExternalLink,
     Camera,
     Search,
+    Clapperboard,
 } from "lucide-react";
 
 import {
     Link,
 } from "@inertiajs/react";
+
+import VideoGallery from "../Components/VideoGallery";
 
 import {
     useEffect,
@@ -22,6 +25,7 @@ import {
 
 export default function Medias({
     photos = [],
+    videos = [],
 }) {
 
     /*
@@ -323,7 +327,7 @@ export default function Medias({
 
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">
 
-                            Découvrez en images les
+                            Découvrez en images{videos.length > 0 && " et en vidéos"} les
                             activités, célébrations,
                             sorties et moments qui
                             rythment la vie de notre
@@ -489,7 +493,7 @@ export default function Medias({
                         ================================================= */}
 
                     {photos.length ===
-                        0 && (
+                        0 && videos.length === 0 && (
 
                             <div className="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-20 text-center">
 
@@ -619,6 +623,28 @@ export default function Medias({
                 </div>
 
             </section>
+
+
+            {/* =====================================================
+                VIDÉOS
+                ===================================================== */}
+
+            {videos.length > 0 && (
+                <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="mb-10">
+                            <h2 className="flex items-center gap-3 text-3xl text-blue-950 sm:text-4xl">
+                                <Clapperboard size={30} className="text-blue-600" />
+                                La vie de l'école en vidéos
+                            </h2>
+                            <p className="mt-3 text-slate-500">
+                                {videos.length} vidéo{videos.length > 1 ? "s" : ""} disponible{videos.length > 1 ? "s" : ""}
+                            </p>
+                        </div>
+                        <VideoGallery videos={videos} withFilters />
+                    </div>
+                </section>
+            )}
 
 
             {/* =====================================================
