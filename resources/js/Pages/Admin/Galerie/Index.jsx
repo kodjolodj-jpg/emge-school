@@ -349,7 +349,7 @@ export default function Index({
                     </p>
 
                     <p className="mt-1 text-sm text-slate-500">
-                        JPG, PNG ou WEBP —
+                        JPG, PNG ou WEBP,
                         5 Mo maximum par photo
                     </p>
 
