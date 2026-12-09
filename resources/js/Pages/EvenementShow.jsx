@@ -1,3 +1,4 @@
+import VideoGallery from "../Components/VideoGallery";
 import {
     ArrowLeft,
     CalendarDays,
@@ -37,6 +38,9 @@ export default function EvenementShow({
 
     const gallery =
         evenement.images ?? [];
+
+    const videos =
+        evenement.videos ?? [];
 
     const [
         activeImageIndex,
@@ -577,6 +581,24 @@ export default function EvenementShow({
 
                     </div>
 
+                </section>
+            )}
+
+
+            {/* VIDÉOS */}
+            {videos.length > 0 && (
+                <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <div className="mb-10 max-w-2xl">
+                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
+                                {videos.length > 1 ? "Les vidéos" : "La vidéo"} de l'événement
+                            </h2>
+                            <p className="mt-4 leading-relaxed text-slate-500">
+                                {isPast ? "Revivez l'événement en vidéo." : "Découvrez l'événement en vidéo."}
+                            </p>
+                        </div>
+                        <VideoGallery videos={videos} />
+                    </div>
                 </section>
             )}
 

@@ -255,7 +255,7 @@ function StopMedia({ stop }) {
             </div>
 
             {fullscreen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label={stop.title}>
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/95 p-4" role="dialog" aria-modal="true" aria-label={stop.title}>
                     <button
                         type="button"
                         onClick={() => setFullscreen(false)}

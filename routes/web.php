@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PreinscriptionController as AdminPreinscriptionCo
 use App\Http\Controllers\VisiteController;
 use App\Http\Controllers\VisiteVirtuelleController;
 use App\Http\Controllers\Admin\TourStopController;
+use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
 use App\Http\Controllers\Admin\VisitSlotController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -23,6 +24,7 @@ use App\Models\Actualite;
 use App\Models\Evenement;
 use App\Models\EvenementImage;
 use App\Models\Media;
+use App\Models\Video;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -334,11 +336,39 @@ Route::get('/medias', function () {
             ->values();
 
 
+    /*
+    |--------------------------------------------------------------------------
+    | VIDÉOS (galerie générale et événements publiés)
+    |--------------------------------------------------------------------------
+    */
+
+    $videos = Video::query()
+        ->where('is_published', true)
+        ->where(fn ($query) => $query
+            ->whereNull('evenement_id')
+            ->orWhereHas('evenement', fn ($q) => $q->where('is_published', true)))
+        ->with('evenement:id,title,slug,category')
+        ->latest()
+        ->get()
+        ->map(fn (Video $video) => [
+            ...$video->present(),
+            'category' => $video->evenement?->category ?? $video->category,
+            'evenement' => $video->evenement ? [
+                'title' => $video->evenement->title,
+                'slug' => $video->evenement->slug,
+            ] : null,
+        ])
+        ->values();
+
+
     return Inertia::render(
         'Medias',
         [
             'photos' =>
                 $photos,
+
+            'videos' =>
+                $videos,
         ]
     );
 
@@ -724,6 +754,14 @@ Route::get(
                                 }
                             )
                             ->values(),
+
+                    'videos' =>
+                        $evenement
+                            ->videos()
+                            ->where('is_published', true)
+                            ->get()
+                            ->map(fn (Video $video) => $video->present())
+                            ->values(),
                 ],
             ]
         );
@@ -1091,6 +1129,13 @@ Route::middleware(['auth', 'active'])
             )->name(
                     'galerie.index'
                 );
+
+
+            // Vidéos de la galerie et des événements (fichier ou lien)
+            Route::post('videos', [VideoController::class, 'store'])->name('videos.store');
+            Route::patch('videos/{video}', [VideoController::class, 'update'])->name('videos.update');
+            Route::post('videos/{video}/deplacer', [VideoController::class, 'move'])->name('videos.move');
+            Route::delete('videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
 
 
             Route::post(

@@ -1,3 +1,4 @@
+import VideoManager from "../../../Components/admin/VideoManager";
 import {
     Images,
     Upload,
@@ -14,8 +15,12 @@ import {
 import { router } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 
+const VIDEO_CATEGORIES = ["Activités", "Vie scolaire", "Établissement", "Salles de classe", "Installations", "Autre"];
+
 export default function Index({
     medias = [],
+    videos = [],
+    maxVideoMb = 0,
 }) {
     const [gallery, setGallery] = useState(medias);
 
@@ -344,7 +349,7 @@ export default function Index({
                     </p>
 
                     <p className="mt-1 text-sm text-slate-500">
-                        JPG, PNG ou WEBP —
+                        JPG, PNG ou WEBP,
                         5 Mo maximum par photo
                     </p>
 
@@ -467,6 +472,11 @@ export default function Index({
                 )}
 
             </section>
+
+
+            {/* VIDÉOS */}
+
+            <VideoManager videos={videos} categories={VIDEO_CATEGORIES} maxMb={maxVideoMb} />
 
 
             {/* GALERIE EXISTANTE */}

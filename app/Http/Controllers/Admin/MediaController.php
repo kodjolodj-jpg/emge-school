@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Media;
+use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -32,6 +33,13 @@ class MediaController extends Controller
             'Admin/Galerie/Index',
             [
                 'medias' => $medias,
+                'videos' => Video::query()
+                    ->whereNull('evenement_id')
+                    ->ordered()
+                    ->get()
+                    ->map(fn (Video $video) => $video->present())
+                    ->values(),
+                'maxVideoMb' => VideoController::maxUploadMb(),
             ]
         );
     }
