@@ -33,6 +33,14 @@ const detectLink = (url) => {
     return null;
 };
 
+/* Entrée dans un champ ne doit pas envoyer le formulaire de l'événement */
+const onEnter = (action) => (e) => {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        action(e);
+    }
+};
+
 export default function VideoManager({ videos = [], evenementId = null, categories = null, maxMb = 0 }) {
     return (
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -106,15 +114,7 @@ function AddVideoForm({ evenementId, categories, maxMb }) {
 
     return (
         // Pas de <form> : ce bloc peut se trouver dans le formulaire de l'événement.
-        <div
-            className="space-y-4 rounded-2xl bg-slate-50 p-5"
-            onKeyDown={(e) => {
-                if (e.key === "Enter" && e.target.tagName === "INPUT") {
-                    e.preventDefault();
-                    if (ready && !form.processing) submit();
-                }
-            }}
-        >
+        <div className="space-y-4 rounded-2xl bg-slate-50 p-5">
             <div className="inline-flex rounded-xl bg-white p-1 ring-1 ring-slate-200">
                 <ModeButton active={mode === "file"} onClick={() => setMode("file")} icon={Upload} label="Envoyer un fichier" />
                 <ModeButton active={mode === "link"} onClick={() => setMode("link")} icon={Link2} label="Coller un lien" />
@@ -148,6 +148,7 @@ function AddVideoForm({ evenementId, categories, maxMb }) {
                         type="url"
                         value={form.data.url}
                         onChange={(e) => form.setData("url", e.target.value)}
+                        onKeyDown={onEnter(() => ready && !form.processing && submit())}
                         placeholder="https://www.youtube.com/watch?v=..."
                         className={inputClass}
                     />
@@ -164,6 +165,7 @@ function AddVideoForm({ evenementId, categories, maxMb }) {
                 <input
                     value={form.data.title}
                     onChange={(e) => form.setData("title", e.target.value)}
+                    onKeyDown={onEnter(() => ready && !form.processing && submit())}
                     placeholder="Titre (facultatif)"
                     maxLength={255}
                     className={inputClass}
@@ -181,6 +183,7 @@ function AddVideoForm({ evenementId, categories, maxMb }) {
             <input
                 value={form.data.caption}
                 onChange={(e) => form.setData("caption", e.target.value)}
+                onKeyDown={onEnter(() => ready && !form.processing && submit())}
                 placeholder="Légende (facultatif)"
                 maxLength={500}
                 className={inputClass}
@@ -227,13 +230,6 @@ function VideoRow({ video, index, count, categories }) {
 
     return (
         <li
-            onKeyDown={(e) => {
-                // Entrée enregistre le champ sans envoyer le formulaire de l'événement.
-                if (e.key === "Enter" && e.target.tagName === "INPUT") {
-                    e.preventDefault();
-                    e.target.blur();
-                }
-            }}
             className={`flex flex-col gap-4 rounded-xl border p-3 sm:flex-row ${video.is_published ? "border-slate-200" : "border-dashed border-slate-300 bg-slate-50"}`}>
             <a
                 href={video.source === "file" ? video.src : video.url}
@@ -262,6 +258,7 @@ function VideoRow({ video, index, count, categories }) {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     onBlur={() => title !== (video.title ?? "") && patch({ title })}
+                    onKeyDown={onEnter((e) => e.target.blur())}
                     placeholder="Titre"
                     aria-label="Titre de la vidéo"
                     className="w-full rounded-lg px-2 py-1.5 font-semibold text-slate-900 outline-none focus:bg-slate-50"
@@ -270,6 +267,7 @@ function VideoRow({ video, index, count, categories }) {
                     value={caption}
                     onChange={(e) => setCaption(e.target.value)}
                     onBlur={() => caption !== (video.caption ?? "") && patch({ caption })}
+                    onKeyDown={onEnter((e) => e.target.blur())}
                     placeholder="Légende"
                     aria-label="Légende de la vidéo"
                     className="w-full rounded-lg px-2 py-1.5 text-sm text-slate-600 outline-none focus:bg-slate-50"
