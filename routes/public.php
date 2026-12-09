@@ -466,188 +466,29 @@ Route::get(
 |--------------------------------------------------------------------------
 */
 
-Route::get(
-    '/evenements',
-    function () {
+Route::get('/evenements', function () {
+    // Événements publiés, avec la vidéo qui sert de visuel quand il n'y a pas de photo
+    $published = fn () => Evenement::query()
+        ->with('coverVideo')
+        ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
+        ->where('is_published', true);
 
-        /*
-        |--------------------------------------------------------------------------
-        | Événements à venir
-        |--------------------------------------------------------------------------
-        */
+    return Inertia::render('Evenements', [
+        'evenementsAVenir' => $published()
+            ->whereDate('event_date', '>=', today())
+            ->orderBy('event_date')
+            ->get()
+            ->map(fn (Evenement $evenement) => $evenement->cardData())
+            ->values(),
 
-        $evenementsAVenir =
-            Evenement::query()
-
-                ->with('coverVideo')
-                ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-
-                ->where(
-                    'is_published',
-                    true
-                )
-
-                ->whereDate(
-                    'event_date',
-                    '>=',
-                    today()
-                )
-
-                ->orderBy(
-                    'event_date'
-                )
-
-                ->get()
-
-                ->map(
-                    function ($evenement) {
-
-                        return [
-                            'id' =>
-                                $evenement->id,
-
-                            'title' =>
-                                $evenement->title,
-
-                            'slug' =>
-                                $evenement->slug,
-
-                            'category' =>
-                                $evenement
-                                    ->category,
-
-                            'excerpt' =>
-                                $evenement
-                                    ->excerpt,
-
-                            'event_date' =>
-                                $evenement
-                                    ->event_date
-                                        ?->format(
-                                        'Y-m-d'
-                                    ),
-
-                            'start_time' =>
-                                $evenement
-                                    ->start_time,
-
-                            'end_time' =>
-                                $evenement
-                                    ->end_time,
-
-                            'location' =>
-                                $evenement
-                                    ->location,
-
-                            'image' =>
-                                $evenement
-                                    ->image,
-
-                            'is_featured' =>
-                                $evenement
-                                    ->is_featured,
-
-                            'video' =>
-                                $evenement->cardVideo(),
-                        ];
-                    }
-                );
-
-
-        /*
-        |--------------------------------------------------------------------------
-        | Événements passés
-        |--------------------------------------------------------------------------
-        */
-
-        $evenementsPasses =
-            Evenement::query()
-
-                ->with('coverVideo')
-                ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-
-                ->where(
-                    'is_published',
-                    true
-                )
-
-                ->whereDate(
-                    'event_date',
-                    '<',
-                    today()
-                )
-
-                ->orderByDesc(
-                    'event_date'
-                )
-
-                ->get()
-
-                ->map(
-                    function ($evenement) {
-
-                        return [
-                            'id' =>
-                                $evenement->id,
-
-                            'title' =>
-                                $evenement->title,
-
-                            'slug' =>
-                                $evenement->slug,
-
-                            'category' =>
-                                $evenement
-                                    ->category,
-
-                            'excerpt' =>
-                                $evenement
-                                    ->excerpt,
-
-                            'event_date' =>
-                                $evenement
-                                    ->event_date
-                                        ?->format(
-                                        'Y-m-d'
-                                    ),
-
-                            'start_time' =>
-                                $evenement
-                                    ->start_time,
-
-                            'end_time' =>
-                                $evenement
-                                    ->end_time,
-
-                            'location' =>
-                                $evenement
-                                    ->location,
-
-                            'image' =>
-                                $evenement
-                                    ->image,
-
-                            'video' =>
-                                $evenement->cardVideo(),
-                        ];
-                    }
-                );
-
-
-        return Inertia::render(
-            'Evenements',
-            [
-                'evenementsAVenir' =>
-                    $evenementsAVenir,
-
-                'evenementsPasses' =>
-                    $evenementsPasses,
-            ]
-        );
-    }
-)->name(
-        'evenements.index'
-    );
+        'evenementsPasses' => $published()
+            ->whereDate('event_date', '<', today())
+            ->orderByDesc('event_date')
+            ->get()
+            ->map(fn (Evenement $evenement) => $evenement->cardData())
+            ->values(),
+    ]);
+})->name('evenements.index');
 
 
 /*

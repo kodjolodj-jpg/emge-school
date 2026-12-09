@@ -50,6 +50,25 @@ class Evenement extends Model
             ->orderBy('id');
     }
 
+    /** Données d'une carte d'événement (pages Événements et Actualités). */
+    public function cardData(): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'slug' => $this->slug,
+            'category' => $this->category,
+            'excerpt' => $this->excerpt,
+            'event_date' => $this->event_date?->format('Y-m-d'),
+            'start_time' => $this->start_time,
+            'end_time' => $this->end_time,
+            'location' => $this->location,
+            'image' => $this->image,
+            'is_featured' => $this->is_featured,
+            'video' => $this->cardVideo(),
+        ];
+    }
+
     /** Données de vidéo pour les cartes d'événement (null s'il n'y en a pas). */
     public function cardVideo(): ?array
     {
