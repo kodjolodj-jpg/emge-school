@@ -1,4 +1,5 @@
 import {
+    Languages,
     ArrowLeft,
     ArrowRight,
     Calendar,
@@ -101,7 +102,7 @@ export default function ActualiteShow({
 
                             <Newspaper size={17} />
 
-                            {actualite.category ||
+                            {t(actualite.category) ||
                                 t("Actualité")}
                         </div>
 
@@ -109,6 +110,13 @@ export default function ActualiteShow({
                         <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
                             {actualite.title}
                         </h1>
+
+                        {actualite.translation_missing && (
+                            <p lang="en" className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-blue-50">
+                                <Languages size={16} />
+                                {t("Cet article n'est disponible qu'en français.")}
+                            </p>
+                        )}
 
 
                         {actualite.excerpt && (
@@ -148,7 +156,7 @@ export default function ActualiteShow({
 
                         <div>
                             <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
-                                {actualite.category ||
+                                {t(actualite.category) ||
                                     t("Actualité")}
                             </p>
 
@@ -397,7 +405,7 @@ function ActualiteCard({ actualite }) {
 
                     <div className="absolute left-4 top-4 rounded-full bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm">
 
-                        {actualite.category ||
+                        {t(actualite.category) ||
                             t("Actualité")}
 
                     </div>

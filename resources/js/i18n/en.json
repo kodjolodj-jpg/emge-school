@@ -670,5 +670,12 @@
     "Vérification": "Review",
     "{start} à {end}": "{start} to {end}",
     "3 cycles": "3 levels",
-    "3 valeurs": "3 values"
+    "3 valeurs": "3 values",
+    "Cet article n'est disponible qu'en français.": "This article is only available in French.",
+    "Cette page n'est disponible qu'en français.": "This page is only available in French.",
+    "Annonce": "Announcement",
+    "Pédagogie": "Teaching",
+    "Information": "Information",
+    "Communiqué": "Announcement",
+    "Résultats": "Results"
 }

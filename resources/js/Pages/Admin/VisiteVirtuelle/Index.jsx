@@ -16,6 +16,13 @@ import { Link, router, useForm } from "@inertiajs/react";
 import { lazy, Suspense, useRef, useState } from "react";
 
 import { Field, inputClass } from "../../../Components/admin/FormKit";
+import EnglishVersion, { initialTranslations } from "../../../Components/admin/EnglishVersion";
+
+const ENGLISH_FIELDS = [
+    { name: "title", label: "Nom de l'espace" },
+    { name: "summary", label: "En une phrase" },
+    { name: "description", label: "Description", textarea: true, rows: 4 },
+];
 
 const Panorama360 = lazy(() => import("../../../Components/Panorama360"));
 
@@ -182,6 +189,7 @@ function StopForm({ stop, cycles, initialTitle = "", onCancel }) {
         cycle: stop?.cycle ?? "",
         summary: stop?.summary ?? "",
         description: stop?.description ?? "",
+        translations: initialTranslations(stop, ENGLISH_FIELDS),
     });
 
     const submit = (e) => {
@@ -227,6 +235,7 @@ function StopForm({ stop, cycles, initialTitle = "", onCancel }) {
                     placeholder="Ce que les familles doivent savoir sur ce lieu : équipements, activités, encadrement..."
                 />
             </Field>
+            {stop && <EnglishVersion form={form} fields={ENGLISH_FIELDS} />}
             <div className="flex justify-end gap-3">
                 {onCancel && (
                     <button type="button" onClick={onCancel} className="rounded-xl px-5 py-3 font-semibold text-slate-600 hover:bg-slate-100">

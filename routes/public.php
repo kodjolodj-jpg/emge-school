@@ -50,6 +50,7 @@ Route::get('/', function () {
         ->get([
             'id',
             'title',
+            'translations',
             'slug',
             'category',
             'excerpt',
@@ -77,6 +78,7 @@ Route::get('/', function () {
             ->get([
                 'id',
                 'title',
+                'translations',
                 'slug',
                 'category',
                 'excerpt',
@@ -531,6 +533,9 @@ Route::get(
 
                     'id' =>
                         $evenement->id,
+
+                    'translation_missing' =>
+                        ! $evenement->isTranslated(),
 
                     'title' =>
                         $evenement->title,

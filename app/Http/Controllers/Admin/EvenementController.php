@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Support\Translations;
 use App\Models\Evenement;
 use App\Models\EvenementImage;
 use App\Models\Video;
@@ -13,6 +14,9 @@ use Inertia\Inertia;
 
 class EvenementController extends Controller
 {
+    /** Champs de la version anglaise et leur longueur maximale. */
+    private const TRANSLATABLE = ['title' => 255, 'excerpt' => 500, 'description' => 20000, 'location' => 255];
+
     /*
     |--------------------------------------------------------------------------
     | Liste
@@ -89,6 +93,7 @@ class EvenementController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            ...Translations::rules(self::TRANSLATABLE),
             'title' => [
                 'required',
                 'string',
@@ -164,6 +169,9 @@ class EvenementController extends Controller
 
 
         Evenement::create([
+            'translations' =>
+                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+
             'title' =>
                 $validated['title'],
 
@@ -266,6 +274,9 @@ class EvenementController extends Controller
                     'description' =>
                         $evenement->description,
 
+                    'translations' =>
+                        $evenement->translations,
+
                     'event_date' =>
                         $evenement->event_date
                         ? $evenement
@@ -341,6 +352,7 @@ class EvenementController extends Controller
         Evenement $evenement
     ) {
         $validated = $request->validate([
+            ...Translations::rules(self::TRANSLATABLE),
             'title' => [
                 'required',
                 'string',
@@ -435,6 +447,9 @@ class EvenementController extends Controller
 
 
         $evenement->update([
+            'translations' =>
+                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+
             'title' =>
                 $validated['title'],
 

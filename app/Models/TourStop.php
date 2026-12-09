@@ -3,12 +3,18 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Facades\Storage;
 
 class TourStop extends Model
 {
+    use HasTranslations;
+
+    /** Champs qui peuvent avoir une version anglaise (le premier sert de repère). */
+    protected array $translatable = ['title', 'summary', 'description'];
+
     public const CYCLES = [
         'maternelle' => 'Maternelle',
         'primaire' => 'Primaire',

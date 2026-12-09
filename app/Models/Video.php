@@ -4,12 +4,18 @@ namespace App\Models;
 
 use App\Support\VideoLink;
 use Illuminate\Database\Eloquent\Builder;
+use App\Models\Concerns\HasTranslations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Storage;
 
 class Video extends Model
 {
+    use HasTranslations;
+
+    /** Champs qui peuvent avoir une version anglaise (le premier sert de repère). */
+    protected array $translatable = ['title', 'caption'];
+
     public const UPLOAD_MIMES = 'mp4,webm,mov';
 
     protected $fillable = [
@@ -57,6 +63,7 @@ class Video extends Model
             'url' => $this->url,
             'thumbnail' => $link['thumbnail'] ?? null,
             'is_published' => $this->is_published,
+            'translations' => request()->is('admin', 'admin/*') ? $this->translations : null,
             'created_at' => $this->created_at?->toISOString(),
         ];
     }

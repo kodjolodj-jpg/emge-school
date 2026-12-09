@@ -13,6 +13,13 @@ import {
     formatDateTime,
     submitWithFiles,
 } from "./FormKit";
+import EnglishVersion, { initialTranslations } from "./EnglishVersion";
+
+const ENGLISH_FIELDS = [
+    { name: "title", label: "Titre" },
+    { name: "excerpt", label: "Résumé", textarea: true, rows: 3 },
+    { name: "content", label: "Contenu", textarea: true, rows: 10 },
+];
 
 /**
  * Formulaire d'actualité, commun à la création et à la modification.
@@ -26,6 +33,7 @@ export default function ActualiteForm({ actualite = null, categories = [] }) {
         category: actualite?.category ?? categories[0] ?? "Actualité",
         excerpt: actualite?.excerpt ?? "",
         content: actualite?.content ?? "",
+        translations: initialTranslations(actualite, ENGLISH_FIELDS),
         image: null,
         is_published: Boolean(actualite?.is_published),
         is_featured: Boolean(actualite?.is_featured),
@@ -70,6 +78,8 @@ export default function ActualiteForm({ actualite = null, categories = [] }) {
                         <TextField form={form} name="excerpt" label="Résumé" textarea rows={3} maxLength={500} placeholder="Courte description..." />
                         <TextField form={form} name="content" label="Contenu *" textarea rows={12} required placeholder="Rédigez ici le contenu complet..." />
                     </Panel>
+
+                    <EnglishVersion form={form} fields={ENGLISH_FIELDS} />
 
                     <Panel
                         icon={Image}

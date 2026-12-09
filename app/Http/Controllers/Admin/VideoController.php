@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Video;
+use App\Support\Translations;
 use App\Support\UploadLimit;
 use App\Support\VideoLink;
 use Illuminate\Http\Request;
@@ -17,6 +18,9 @@ class VideoController extends Controller
 {
     /** Plafond applicatif des fichiers vidéo, en octets (200 Mo). */
     public const MAX_FILE_BYTES = 200 * 1024 * 1024;
+
+    /** Champs de la version anglaise et leur longueur maximale. */
+    private const TRANSLATABLE = ['title' => 255, 'caption' => 500];
 
     public static function maxUploadMb(): int
     {
@@ -81,7 +85,12 @@ class VideoController extends Controller
             'caption' => ['sometimes', 'nullable', 'string', 'max:500'],
             'category' => ['sometimes', 'nullable', 'string', 'max:100'],
             'is_published' => ['sometimes', 'boolean'],
+            ...Translations::rules(self::TRANSLATABLE),
         ]);
+
+        if (array_key_exists('translations', $validated)) {
+            $validated['translations'] = Translations::clean($validated['translations'], self::TRANSLATABLE);
+        }
 
         $video->update($validated);
 

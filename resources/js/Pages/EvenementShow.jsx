@@ -1,5 +1,6 @@
 import VideoGallery, { InlineVideo } from "../Components/VideoGallery";
 import {
+    Languages,
     ArrowLeft,
     CalendarDays,
     Clock,
@@ -304,6 +305,12 @@ export default function EvenementShow({
 
                                 {/* TITRE */}
 
+                                {evenement.translation_missing && (
+                                    <p lang="en" className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-medium text-blue-800">
+                                        <Languages size={16} />
+                                        {t("Cette page n'est disponible qu'en français.")}
+                                    </p>
+                                )}
                                 <h1 className="text-3xl leading-tight text-blue-950 sm:text-4xl lg:text-5xl">
                                     {evenement.title}
                                 </h1>

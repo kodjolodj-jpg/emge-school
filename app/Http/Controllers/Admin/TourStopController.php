@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TourStop;
 use App\Models\TourStopPhoto;
+use App\Support\Translations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -23,6 +24,9 @@ class TourStopController extends Controller
     private const PANORAMA_RULE = ['image', 'mimes:jpg,jpeg,webp', 'max:20480'];
 
     private const MAX_PHOTOS_PER_STOP = 20;
+
+    /** Champs de la version anglaise et leur longueur maximale. */
+    private const TRANSLATABLE = ['title' => 120, 'summary' => 300, 'description' => 3000];
 
     public function index(Request $request)
     {
@@ -44,6 +48,7 @@ class TourStopController extends Controller
                 'title' => $selected->title,
                 'summary' => $selected->summary,
                 'description' => $selected->description,
+                'translations' => $selected->translations,
                 'cycle' => $selected->cycle,
                 'is_published' => $selected->is_published,
                 'panorama' => $selected->panoramaUrl(),
@@ -209,12 +214,17 @@ class TourStopController extends Controller
 
     private function validateStop(Request $request): array
     {
-        return $request->validate([
+        $validated = $request->validate([
             'title' => ['required', 'string', 'max:120'],
             'summary' => ['nullable', 'string', 'max:300'],
             'description' => ['nullable', 'string', 'max:3000'],
             'cycle' => ['nullable', Rule::in(array_keys(TourStop::CYCLES))],
+            ...Translations::rules(self::TRANSLATABLE),
         ]);
+
+        $validated['translations'] = Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE);
+
+        return $validated;
     }
 
     /** Échange la position d'un élément avec son voisin (les positions sont uniques). */

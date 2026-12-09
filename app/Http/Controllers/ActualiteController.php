@@ -77,6 +77,7 @@ class ActualiteController extends Controller
             ->get([
                 'id',
                 'title',
+                'translations',
                 'slug',
                 'category',
                 'excerpt',
@@ -87,6 +88,7 @@ class ActualiteController extends Controller
         return Inertia::render('ActualiteShow', [
             'actualite' => [
                 'id' => $actualite->id,
+                'translation_missing' => ! $actualite->isTranslated(),
                 'title' => $actualite->title,
                 'slug' => $actualite->slug,
                 'category' => $actualite->category,
