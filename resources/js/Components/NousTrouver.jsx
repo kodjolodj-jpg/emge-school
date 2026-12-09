@@ -2,6 +2,7 @@ import { ArrowRight, Clock, MapPin, MessageCircle, Navigation, Phone } from "luc
 import { Link, usePage } from "@inertiajs/react";
 
 import Reveal from "./Reveal";
+import { t, lp } from "../lib/i18n";
 
 /**
  * Bande d'accès rapide de la page d'accueil : où nous trouver et comment
@@ -23,27 +24,27 @@ export default function NousTrouver() {
     const items = [
         {
             icon: MapPin,
-            title: "Adresse",
-            text: fullAddress || "Lomé, Togo",
-            action: mapsUrl && { label: "Itinéraire", href: mapsUrl, icon: Navigation, external: true },
+            title: t("Adresse"),
+            text: fullAddress || t("Lomé, Togo"),
+            action: mapsUrl && { label: t("Itinéraire"), href: mapsUrl, icon: Navigation, external: true },
             accent: "var(--color-blue-600)",
             tone: "bg-blue-700 text-white",
         },
         {
             icon: Phone,
-            title: "Téléphone",
-            text: phone || "Contactez le secrétariat",
+            title: t("Téléphone"),
+            text: phone || t("Contactez le secrétariat"),
             action: whatsapp
-                ? { label: "WhatsApp", href: `https://wa.me/${whatsapp}`, icon: MessageCircle, external: true }
-                : phone && { label: "Appeler", href: `tel:${phone.replace(/[^\d+]/g, "")}`, icon: Phone },
+                ? { label: t("WhatsApp"), href: `https://wa.me/${whatsapp}`, icon: MessageCircle, external: true }
+                : phone && { label: t("Appeler"), href: `tel:${phone.replace(/[^\d+]/g, "")}`, icon: Phone },
             accent: "var(--color-green-500)",
             tone: "bg-green-500 text-white",
         },
         {
             icon: Clock,
-            title: "Horaires",
-            text: settings.opening_hours || "Du lundi au vendredi",
-            action: { label: "Prendre RDV", href: "/visite", icon: ArrowRight },
+            title: t("Horaires"),
+            text: settings.opening_hours || t("Du lundi au vendredi"),
+            action: { label: t("Prendre RDV"), href: lp("/visite"), icon: ArrowRight },
             accent: "var(--color-sun-400)",
             tone: "bg-sun-400 text-blue-950",
         },
@@ -54,17 +55,18 @@ export default function NousTrouver() {
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">Venez nous rencontrer</h2>
+                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">{t("Venez nous rencontrer")}</h2>
                         <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
-                            Notre équipe vous accueille pour répondre à vos questions et vous faire découvrir
-                            l'établissement.
+                            {t(
+                                "Notre équipe vous accueille pour répondre à vos questions et vous faire découvrir l'établissement."
+                            )}
                         </p>
                     </div>
                     <Link
-                        href="/contact"
+                        href={lp("/contact")}
                         className="group inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-blue-50 px-6 py-3 font-semibold text-blue-800 transition-all hover:bg-blue-700 hover:text-white active:scale-95 lg:self-auto"
                     >
-                        Écrire à l'école
+                        {t("Écrire à l'école")}
                         <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                     </Link>
                 </Reveal>

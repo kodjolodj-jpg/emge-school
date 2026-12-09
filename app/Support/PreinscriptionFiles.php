@@ -32,9 +32,9 @@ class PreinscriptionFiles
     public static function messages(): array
     {
         return [
-            'documents.*.mimes' => 'Formats acceptés : PDF, JPG, PNG ou WEBP.',
-            'documents.*.max' => 'Chaque fichier doit faire 5 Mo au maximum.',
-            'documents.*.file' => "Le fichier n'a pas pu être envoyé, merci de réessayer.",
+            'documents.*.mimes' => __('Formats acceptés : PDF, JPG, PNG ou WEBP.'),
+            'documents.*.max' => __('Chaque fichier doit faire 5 Mo au maximum.'),
+            'documents.*.file' => __("Le fichier n'a pas pu être envoyé, merci de réessayer."),
         ];
     }
 

@@ -8,6 +8,7 @@ import { Link } from "@inertiajs/react";
 import PageHero from "../Components/PageHero";
 
 import EventCard from "../Components/EventCard";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 export default function Actualites({
     actualites = [],
@@ -19,10 +20,11 @@ export default function Actualites({
 
             {/* HERO */}
             <PageHero
-                title="Actualités"
-                description="Retrouvez les dernières informations, annonces, événements et moments forts du Complexe Scolaire Bilingue EMGE."
+                title={t("Actualités")}
+                description={t(
+                    "Retrouvez les dernières informations, annonces, événements et moments forts du Complexe Scolaire Bilingue EMGE."
+                )}
             />
-
 
             {/* ACTUALITÉS */}
             <section className="py-16">
@@ -32,16 +34,15 @@ export default function Actualites({
                     <div className="mb-10">
 
                         <p className="font-semibold text-blue-600">
-                            À la une
+                            {t("À la une")}
                         </p>
 
                         <h2 className="mt-2 text-3xl text-blue-950">
-                            Dernières actualités
+                            {t("Dernières actualités")}
                         </h2>
 
                         <p className="mt-3 text-slate-500">
-                            Les dernières nouvelles et informations
-                            de l'établissement.
+                            {t("Les dernières nouvelles et informations de l'établissement.")}
                         </p>
 
                     </div>
@@ -57,11 +58,11 @@ export default function Actualites({
                             />
 
                             <h3 className="text-lg font-bold text-slate-900">
-                                Aucune actualité publiée pour le moment
+                                {t("Aucune actualité publiée pour le moment")}
                             </h3>
 
                             <p className="mt-2 text-slate-500">
-                                Les nouvelles de l'établissement apparaîtront ici.
+                                {t("Les nouvelles de l'établissement apparaîtront ici.")}
                             </p>
 
                         </div>
@@ -85,7 +86,6 @@ export default function Actualites({
 
             </section>
 
-
             {/* ÉVÉNEMENTS À VENIR */}
             {evenementsAVenir.length > 0 && (
                 <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
@@ -95,15 +95,15 @@ export default function Actualites({
                         <div className="mb-10">
 
                             <p className="font-semibold text-blue-600">
-                                Prochainement
+                                {t("Prochainement")}
                             </p>
 
                             <h2 className="mt-2 text-3xl text-blue-950">
-                                Événements à venir
+                                {t("Événements à venir")}
                             </h2>
 
                             <p className="mt-3 text-slate-500">
-                                Les prochains rendez-vous de l'établissement.
+                                {t("Les prochains rendez-vous de l'établissement.")}
                             </p>
 
                         </div>
@@ -126,7 +126,6 @@ export default function Actualites({
                 </section>
             )}
 
-
             {/* ÉVÉNEMENTS PASSÉS */}
             {evenementsPasses.length > 0 && (
                 <section className="border-t border-slate-200 bg-paper py-16 sm:py-24">
@@ -136,16 +135,17 @@ export default function Actualites({
                         <div className="mb-10">
 
                             <p className="font-semibold text-blue-600">
-                                Nos souvenirs
+                                {t("Nos souvenirs")}
                             </p>
 
                             <h2 className="mt-2 text-3xl text-blue-950">
-                                Événements passés
+                                {t("Événements passés")}
                             </h2>
 
                             <p className="mt-3 text-slate-500">
-                                Retrouvez quelques-uns des événements déjà
-                                organisés par l'établissement.
+                                {t(
+                                    "Retrouvez quelques-uns des événements déjà organisés par l'établissement."
+                                )}
                             </p>
 
                         </div>
@@ -179,7 +179,7 @@ function ActualiteCard({ actualite }) {
 
     return (
         <Link
-            href={`/actualites/${actualite.slug}`}
+            href={lp(`/actualites/${actualite.slug}`)}
             className="card-lift overflow-hidden [--accent:var(--color-green-500)] group rounded-2xl border border-slate-200 bg-white"
         >
 
@@ -206,11 +206,10 @@ function ActualiteCard({ actualite }) {
 
             </div>
 
-
             <div className="p-6">
 
                 <p className="text-xs font-bold uppercase tracking-wide text-blue-600">
-                    {actualite.category ?? "Actualité"}
+                    {actualite.category ?? t("Actualité")}
                 </p>
 
                 <h3 className="mt-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-blue-700">
@@ -233,7 +232,7 @@ function ActualiteCard({ actualite }) {
                             className="text-blue-500"
                         />
 
-                        {date.toLocaleDateString("fr-FR", {
+                        {date.toLocaleDateString(dateLocale, {
                             day: "numeric",
                             month: "long",
                             year: "numeric",
@@ -245,7 +244,7 @@ function ActualiteCard({ actualite }) {
 
                 <div className="mt-6 flex items-center gap-2 font-semibold text-blue-700">
 
-                    Lire la suite
+                    {t("Lire la suite")}
 
                     <ArrowRight
                         size={17}

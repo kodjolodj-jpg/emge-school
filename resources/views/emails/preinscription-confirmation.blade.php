@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
 
     <title>
-        Confirmation de préinscription
+        {{ __('Confirmation de préinscription') }}
     </title>
 </head>
 
@@ -37,7 +37,7 @@
                 margin: 0;
                 font-size: 24px;
             ">
-                Complexe Scolaire Bilingue EMGE
+                {{ __('Complexe Scolaire Bilingue EMGE') }}
             </h1>
 
             <p style="
@@ -45,7 +45,7 @@
                 margin-bottom: 0;
                 opacity: 0.9;
             ">
-                Discipline - Travail - Réussite
+                {{ __('Discipline - Travail - Réussite') }}
             </p>
 
         </div>
@@ -59,12 +59,12 @@
                 margin-top: 0;
                 color: #0f172a;
             ">
-                Demande de préinscription reçue
+                {{ __('Demande de préinscription reçue') }}
             </h2>
 
 
             <p>
-                Bonjour
+                {{ __('Bonjour') }}
                 <strong>
                     {{ $preinscription->parent_name }}
                 </strong>,
@@ -72,9 +72,7 @@
 
 
             <p style="line-height: 1.7;">
-                Nous vous confirmons la bonne réception de votre
-                demande de préinscription auprès du
-                Complexe Scolaire Bilingue EMGE.
+                {{ __('Nous vous confirmons la bonne réception de votre demande de préinscription auprès du Complexe Scolaire Bilingue EMGE.') }}
             </p>
 
 
@@ -86,20 +84,20 @@
             ">
 
                 <p style="margin-top: 0;">
-                    <strong>Élève :</strong>
+                    <strong>{{ __('Élève :') }}</strong>
                     {{ $preinscription->student_first_name }}
                     {{ $preinscription->student_last_name }}
                 </p>
 
                 <p>
-                    <strong>Cycle demandé :</strong>
-                    {{ ucfirst($preinscription->cycle) }}
+                    <strong>{{ __('Cycle demandé :') }}</strong>
+                    {{ __(ucfirst($preinscription->cycle)) }}
                 </p>
 
                 @if($preinscription->class_level)
 
                     <p style="margin-bottom: 0;">
-                        <strong>Classe souhaitée :</strong>
+                        <strong>{{ __('Classe souhaitée :') }}</strong>
                         {{ $preinscription->class_level }}
                     </p>
 
@@ -111,16 +109,12 @@
             @include('emails.partials.suivi')
 
             <p style="line-height: 1.7;">
-                Notre équipe examinera votre demande et vous
-                contactera prochainement afin de vous indiquer
-                les prochaines étapes de la procédure d'admission.
+                {{ __('Notre équipe examinera votre demande et vous contactera prochainement afin de vous indiquer les prochaines étapes de la procédure d\'admission.') }}
             </p>
 
 
             <p style="line-height: 1.7;">
-                Cet e-mail confirme uniquement la réception de votre
-                demande. Il ne constitue pas encore une admission
-                définitive.
+                {{ __('Cet e-mail confirme uniquement la réception de votre demande. Il ne constitue pas encore une admission définitive.') }}
             </p>
 
 
@@ -128,10 +122,10 @@
                 margin-top: 30px;
                 line-height: 1.7;
             ">
-                Cordialement,<br>
+                {{ __('Cordialement,') }}<br>
 
                 <strong>
-                    L'administration du Complexe Scolaire Bilingue EMGE
+                    {{ __('L\'administration du Complexe Scolaire Bilingue EMGE') }}
                 </strong>
             </p>
 
@@ -145,8 +139,7 @@
             color: #64748b;
         ">
 
-            Ce message a été envoyé automatiquement à la suite
-            de votre demande de préinscription.
+            {{ __('Ce message a été envoyé automatiquement à la suite de votre demande de préinscription.') }}
 
         </div>
 

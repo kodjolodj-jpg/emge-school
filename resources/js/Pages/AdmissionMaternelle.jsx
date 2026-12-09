@@ -8,6 +8,7 @@ import {
 import { Link } from "@inertiajs/react";
 import FeesGrid from "../Components/FeesGrid";
 import { AdmissionDetails } from "../Components/AdmissionSections";
+import { t, lp } from "../lib/i18n";
 
 export default function AdmissionsMaternelle() {
 
@@ -26,60 +27,60 @@ export default function AdmissionsMaternelle() {
                         <div>
 
                             <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
-                                Offrez à votre enfant
+                                {t("Offrez à votre enfant")}
                                 <span className="block text-blue-100">
-                                    un excellent départ
+                                    {t("un excellent départ")}
                                 </span>
                             </h1>
 
                             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-blue-50 sm:text-xl">
-                                Découvrez toutes les informations utiles pour
-                                préparer l'entrée de votre enfant en maternelle :
-                                frais, documents, services et étapes d'admission.
+                                {t(
+                                    "Découvrez toutes les informations utiles pour préparer l'entrée de votre enfant en maternelle : frais, documents, services et étapes d'admission."
+                                )}
                             </p>
 
                             <div className="flex flex-col gap-4 sm:flex-row">
                                 <Link
-                                    href="/preinscription"
+                                    href={lp("/preinscription")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-blue-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-blue-50"
                                 >
-                                    Se préinscrire
+                                    {t("Se préinscrire")}
                                     <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
-                                    href="/visite"
+                                    href={lp("/visite")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all hover:bg-white/10"
                                 >
                                     <CalendarDays size={18} />
-                                    Planifier une visite
+                                    {t("Planifier une visite")}
                                 </Link>
                             </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                             <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
-                                <p className="mb-2 text-2xl font-bold">S1 : Au moins 3 ans</p>
-                                <p className="mb-2 text-2xl font-bold">S2 : 4 ans</p>
-                                <p className="text-blue-100">Âge d'accueil</p>
+                                <p className="mb-2 text-2xl font-bold">{t("S1 : Au moins 3 ans")}</p>
+                                <p className="mb-2 text-2xl font-bold">{t("S2 : 4 ans")}</p>
+                                <p className="text-blue-100">{t("Âge d'accueil")}</p>
                             </div>
 
                             <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
                                 <p className="mb-2 text-4xl font-bold">2</p>
                                 <p className="text-blue-100">
-                                    Sections de la maternelle
+                                    {t("Sections de la maternelle")}
                                 </p>
                             </div>
 
                             <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
                                 <ShieldCheck className="mb-3" size={34} />
-                                <p className="font-bold">Cadre sécurisé</p>
+                                <p className="font-bold">{t("Cadre sécurisé")}</p>
                             </div>
 
                             <div className="mt-8 rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-sm">
                                 <BadgeCheck className="mb-3" size={34} />
                                 <p className="font-bold">
-                                    Suivi personnalisé
+                                    {t("Suivi personnalisé")}
                                 </p>
                             </div>
                         </div>
@@ -87,7 +88,6 @@ export default function AdmissionsMaternelle() {
                     </div>
                 </div>
             </section>
-
 
             {/* FRAIS */}
             <section className="bg-white py-16 sm:py-24">
@@ -96,7 +96,7 @@ export default function AdmissionsMaternelle() {
                     <div className="mb-12 text-center">
 
                         <h2 className="mb-4 text-4xl text-blue-950">
-                            Frais et services
+                            {t("Frais et services")}
                         </h2>
                     </div>
 
@@ -104,7 +104,6 @@ export default function AdmissionsMaternelle() {
 
                 </div>
             </section>
-
 
             <AdmissionDetails cycle="maternelle" />
 

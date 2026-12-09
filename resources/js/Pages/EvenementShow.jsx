@@ -13,6 +13,7 @@ import {
 
 import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 export default function EvenementShow({
     evenement,
@@ -213,7 +214,7 @@ export default function EvenementShow({
                     <div className="dot-grid bg-blue-950 py-14 sm:py-20">
                         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
                             <div className="mb-8 text-center text-white">
-                                <p className="mb-3 font-semibold text-blue-200">{evenement.category}</p>
+                                <p className="mb-3 font-semibold text-blue-200">{t(evenement.category)}</p>
                                 <h1 className="text-4xl sm:text-5xl">{evenement.title}</h1>
                             </div>
                             <InlineVideo video={videos[0]} />
@@ -232,7 +233,7 @@ export default function EvenementShow({
                             />
 
                             <p className="mb-4 font-semibold uppercase tracking-wider text-blue-200">
-                                {evenement.category}
+                                {t(evenement.category)}
                             </p>
 
                             <h1 className="text-4xl sm:text-5xl lg:text-6xl">
@@ -246,7 +247,6 @@ export default function EvenementShow({
 
             </section>
 
-
             {/* =====================================================
                 CONTENU
                 ===================================================== */}
@@ -258,14 +258,14 @@ export default function EvenementShow({
                     {/* RETOUR */}
 
                     <Link
-                        href="/evenements"
+                        href={lp("/evenements")}
                         className="mb-8 inline-flex items-center gap-2 font-semibold text-slate-500 transition-colors hover:text-blue-700"
                     >
                         <ArrowLeft
                             size={18}
                         />
 
-                        Tous les événements
+                        {t("Tous les événements")}
                     </Link>
 
 
@@ -284,7 +284,7 @@ export default function EvenementShow({
                                 <div className="mb-5 flex flex-wrap items-center gap-3">
 
                                     <span className="rounded-full bg-blue-50 px-4 py-1.5 text-sm font-semibold text-blue-700">
-                                        {evenement.category}
+                                        {t(evenement.category)}
                                     </span>
 
 
@@ -295,8 +295,8 @@ export default function EvenementShow({
                                             }`}
                                     >
                                         {isPast
-                                            ? "Événement passé"
-                                            : "Événement à venir"}
+                                            ? t("Événement passé")
+                                            : t("Événement à venir")}
                                     </span>
 
                                 </div>
@@ -381,11 +381,11 @@ export default function EvenementShow({
                                     <div>
 
                                         <p className="text-sm font-semibold text-blue-600">
-                                            Événement
+                                            {t("Événement")}
                                         </p>
 
                                         <h2 className="text-blue-950">
-                                            Informations pratiques
+                                            {t("Informations pratiques")}
                                         </h2>
 
                                     </div>
@@ -400,10 +400,10 @@ export default function EvenementShow({
                                             icon={
                                                 CalendarDays
                                             }
-                                            title="Date"
+                                            title={t("Date")}
                                             value={
                                                 eventDate.toLocaleDateString(
-                                                    "fr-FR",
+                                                    dateLocale,
                                                     {
                                                         weekday:
                                                             "long",
@@ -428,7 +428,7 @@ export default function EvenementShow({
                                             icon={
                                                 Clock
                                             }
-                                            title="Horaire"
+                                            title={t("Horaire")}
                                             value={
                                                 evenement.end_time
                                                     ? `${formatTime(
@@ -449,7 +449,7 @@ export default function EvenementShow({
                                             icon={
                                                 MapPin
                                             }
-                                            title="Lieu"
+                                            title={t("Lieu")}
                                             value={
                                                 evenement.location
                                             }
@@ -467,7 +467,6 @@ export default function EvenementShow({
                 </div>
 
             </section>
-
 
             {/* =====================================================
                 GALERIE
@@ -488,7 +487,7 @@ export default function EvenementShow({
                                     size={17}
                                 />
 
-                                Galerie
+                                {t("Galerie")}
 
                             </div>
 
@@ -496,8 +495,8 @@ export default function EvenementShow({
                             <h2 className="text-3xl text-blue-950 sm:text-4xl">
 
                                 {isPast
-                                    ? "Retour en images"
-                                    : "Photos de l'événement"}
+                                    ? t("Retour en images")
+                                    : t("Photos de l'événement")}
 
                             </h2>
 
@@ -505,8 +504,10 @@ export default function EvenementShow({
                             <p className="mt-4 leading-relaxed text-slate-500">
 
                                 {isPast
-                                    ? "Revivez quelques moments de cet événement à travers notre sélection de photos."
-                                    : "Découvrez les images associées à cet événement."}
+                                    ? t(
+                                    "Revivez quelques moments de cet événement à travers notre sélection de photos."
+                                )
+                                    : t("Découvrez les images associées à cet événement.")}
 
                             </p>
 
@@ -601,7 +602,6 @@ export default function EvenementShow({
                 </section>
             )}
 
-
             {/* VIDÉOS */}
             {otherVideos.length > 0 && (
                 <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
@@ -609,18 +609,21 @@ export default function EvenementShow({
                         <div className="mb-10 max-w-2xl">
                             <h2 className="text-3xl text-blue-950 sm:text-4xl">
                                 {otherVideos === videos
-                                    ? `${videos.length > 1 ? "Les vidéos" : "La vidéo"} de l'événement`
-                                    : `${otherVideos.length > 1 ? "Les autres vidéos" : "L'autre vidéo"} de l'événement`}
+                                    ? videos.length > 1
+                                        ? t("Les vidéos de l'événement")
+                                        : t("La vidéo de l'événement")
+                                    : otherVideos.length > 1
+                                      ? t("Les autres vidéos de l'événement")
+                                      : t("L'autre vidéo de l'événement")}
                             </h2>
                             <p className="mt-4 leading-relaxed text-slate-500">
-                                {isPast ? "Revivez l'événement en vidéo." : "Découvrez l'événement en vidéo."}
+                                {isPast ? t("Revivez l'événement en vidéo.") : t("Découvrez l'événement en vidéo.")}
                             </p>
                         </div>
                         <VideoGallery videos={otherVideos} />
                     </div>
                 </section>
             )}
-
 
             {/* =====================================================
                 LIGHTBOX
@@ -632,7 +635,7 @@ export default function EvenementShow({
                     <div
                         role="dialog"
             aria-modal="true"
-            aria-label="Visionneuse de photos"
+            aria-label={t("Visionneuse de photos")}
                         className="fixed inset-0 z-100 flex items-center justify-center bg-black/95 px-4 py-6"
                         onClick={
                             closeLightbox

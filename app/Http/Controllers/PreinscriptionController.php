@@ -25,7 +25,7 @@ class PreinscriptionController extends Controller
     public function create(): Response
     {
         return Inertia::render('Preinscription', [
-            'documentTypes' => Preinscription::DOCUMENT_TYPES,
+            'documentTypes' => array_map(fn ($label) => __($label), Preinscription::DOCUMENT_TYPES),
         ]);
     }
 
@@ -52,7 +52,7 @@ class PreinscriptionController extends Controller
         unset($validated['documents']);
 
         $preinscription = DB::transaction(function () use ($validated, $request) {
-            $preinscription = Preinscription::create([...$validated, 'status' => 'pending']);
+            $preinscription = Preinscription::create([...$validated, 'status' => 'pending', 'locale' => app()->getLocale()]);
             $preinscription->assignReference();
 
             $documents = PreinscriptionFiles::store($preinscription, $request);
@@ -85,7 +85,7 @@ class PreinscriptionController extends Controller
             ->with('reference', $preinscription->reference)
             ->with(
                 'success',
-                'Votre demande de préinscription a bien été envoyée. Notre équipe vous contactera prochainement pour la suite de la procédure.'
+                __('Votre demande de préinscription a bien été envoyée. Notre équipe vous contactera prochainement pour la suite de la procédure.')
             );
     }
 }

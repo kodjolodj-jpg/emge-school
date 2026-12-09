@@ -7,40 +7,49 @@ import {
 
 import { Link } from "@inertiajs/react";
 import PageHero from "../Components/PageHero";
+import { t, lp } from "../lib/i18n";
 
 export default function Admissions() {
     const cycles = [
         {
-            title: "Maternelle",
+            title: t("Maternelle"),
             age: "3 - 6 ans",
             description:
-                "Découvrez les frais, les documents requis et les modalités d'admission pour la maternelle.",
+                t(
+                    "Découvrez les frais, les documents requis et les modalités d'admission pour la maternelle."
+                ),
             icon: Baby,
-            href: "/admissions/maternelle",
+            href: lp("/admissions/maternelle"),
         },
         {
-            title: "Primaire",
+            title: t("Primaire"),
             age: "6 - 11 ans",
             description:
-                "Retrouvez toutes les informations nécessaires pour une admission au primaire.",
+                t(
+                    "Retrouvez toutes les informations nécessaires pour une admission au primaire."
+                ),
             icon: BookOpen,
-            href: "/admissions/primaire",
+            href: lp("/admissions/primaire"),
         },
         {
-            title: "Collège",
+            title: t("Collège"),
             age: "11 - 15 ans",
             description:
-                "Consultez les conditions d'admission, les frais et les pièces à fournir pour le collège.",
+                t(
+                    "Consultez les conditions d'admission, les frais et les pièces à fournir pour le collège."
+                ),
             icon: GraduationCap,
-            href: "/admissions/college",
+            href: lp("/admissions/college"),
         },
     ];
 
     return (
         <div className="bg-white">
             <PageHero
-                title="Admissions"
-                description="Sélectionnez le cycle concerné pour consulter les modalités d'admission, les frais et les documents requis."
+                title={t("Admissions")}
+                description={t(
+                    "Sélectionnez le cycle concerné pour consulter les modalités d'admission, les frais et les documents requis."
+                )}
             />
 
             <section className="py-20">
@@ -48,11 +57,11 @@ export default function Admissions() {
 
                     <div className="mb-12 text-center">
                         <h2 className="mb-4 text-4xl text-blue-950">
-                            Choisissez un cycle
+                            {t("Choisissez un cycle")}
                         </h2>
 
                         <p className="mx-auto max-w-2xl text-lg text-gray-600">
-                            Chaque cycle dispose de ses propres conditions et informations.
+                            {t("Chaque cycle dispose de ses propres conditions et informations.")}
                         </p>
                     </div>
 
@@ -88,7 +97,7 @@ export default function Admissions() {
                                         href={cycle.href}
                                         className="inline-flex items-center gap-2 font-semibold text-blue-600 transition-all hover:gap-3"
                                     >
-                                        Voir les admissions
+                                        {t("Voir les admissions")}
                                         <ArrowRight size={18} />
                                     </Link>
                                 </div>

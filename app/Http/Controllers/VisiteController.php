@@ -60,24 +60,26 @@ class VisiteController extends Controller
             'preferred_time' => ['nullable', 'date_format:H:i'],
             'message' => ['nullable', 'string', 'max:2000'],
         ], [
-            'preferred_date.required_without' => 'Choisissez un créneau ou indiquez la date qui vous conviendrait.',
+            'preferred_date.required_without' => __('Choisissez un créneau ou indiquez la date qui vous conviendrait.'),
         ]);
 
         $visite = filled($validated['visit_slot_id'] ?? null)
             ? $this->book($validated)
-            : Visite::create([...$validated, 'visit_slot_id' => null, 'status' => 'pending']);
+            : Visite::create([...$validated, 'visit_slot_id' => null, 'status' => 'pending', 'locale' => app()->getLocale()]);
 
         $this->notifyAdmins($visite);
 
         if ($visite->status === 'confirmed') {
             SafeMailer::sendAfterResponse($visite->email, new VisiteConfirmeeMail($visite));
 
-            return back()->with('success', 'Votre visite est réservée pour le '.$visite->slot->label().'. Une confirmation vous a été envoyée par e-mail.');
+            return back()->with('success', __('Votre visite est réservée pour le :date. Une confirmation vous a été envoyée par e-mail.', [
+                'date' => $visite->slot->label(),
+            ]));
         }
 
         SafeMailer::sendAfterResponse($visite->email, new VisiteConfirmationMail($visite));
 
-        return back()->with('success', 'Votre demande de visite a bien été envoyée.');
+        return back()->with('success', __('Votre demande de visite a bien été envoyée.'));
     }
 
     /**
@@ -91,7 +93,7 @@ class VisiteController extends Controller
 
             if (! $slot || ! $slot->isBookable()) {
                 throw ValidationException::withMessages([
-                    'visit_slot_id' => "Ce créneau vient d'être réservé ou n'est plus disponible. Choisissez-en un autre.",
+                    'visit_slot_id' => __("Ce créneau vient d'être réservé ou n'est plus disponible. Choisissez-en un autre."),
                 ]);
             }
 
@@ -105,6 +107,7 @@ class VisiteController extends Controller
                 'confirmed_date' => $slot->date,
                 'confirmed_time' => $time,
                 'status' => 'confirmed',
+                'locale' => app()->getLocale(),
             ]);
         });
     }

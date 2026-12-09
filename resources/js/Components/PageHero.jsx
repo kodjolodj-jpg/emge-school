@@ -1,5 +1,6 @@
 import { ChevronRight } from "lucide-react";
 import { Link } from "@inertiajs/react";
+import { t, lp } from "../lib/i18n";
 
 /**
  * En-tête commun des pages intérieures du site public.
@@ -11,7 +12,7 @@ import { Link } from "@inertiajs/react";
  * />
  */
 export default function PageHero({ title, description, crumbs = [], children }) {
-    const trail = [{ label: "Accueil", href: "/" }, ...crumbs, { label: title }];
+    const trail = [{ label: t("Accueil"), href: lp("/") }, ...crumbs, { label: title }];
 
     return (
         <section className="relative overflow-hidden bg-paper">
@@ -25,7 +26,7 @@ export default function PageHero({ title, description, crumbs = [], children }) 
             />
 
             <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
-                <nav aria-label="Fil d'Ariane">
+                <nav aria-label={t("Fil d'Ariane")}>
                     <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
                         {trail.map((item, i) => (
                             <li key={item.label} className="flex items-center gap-1.5">

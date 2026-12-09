@@ -4,7 +4,10 @@ import { createRoot } from "react-dom/client";
 
 import {
     createInertiaApp,
+    router,
 } from "@inertiajs/react";
+
+import { locale } from "./lib/i18n";
 
 import {
     resolvePageComponent,
@@ -13,6 +16,23 @@ import {
 import MainLayout from "./Layouts/MainLayout";
 
 import AdminLayout from "./Layouts/AdminLayout";
+
+
+/*
+|--------------------------------------------------------------------------
+| CHANGEMENT DE LANGUE
+|--------------------------------------------------------------------------
+| Les textes sont choisis au chargement selon l'adresse (/en ou non). Si une
+| navigation change de langue, on recharge la page pour tout traduire.
+*/
+
+router.on("navigate", (event) => {
+    const next = /^\/en(\/|$|\?)/.test(event.detail.page.url) ? "en" : "fr";
+
+    if (next !== locale && !event.detail.page.url.startsWith("/admin")) {
+        window.location.reload();
+    }
+});
 
 
 const appName =

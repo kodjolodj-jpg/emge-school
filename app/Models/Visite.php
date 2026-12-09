@@ -11,6 +11,7 @@ class Visite extends Model
     use HasFactory;
 
     protected $fillable = [
+        'locale',
         'visit_slot_id',
         'name',
         'email',

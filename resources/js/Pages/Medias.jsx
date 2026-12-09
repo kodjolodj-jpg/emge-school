@@ -21,6 +21,7 @@ import {
     useMemo,
     useState,
 } from "react";
+import { t, lp, dateLocale } from "../lib/i18n";
 
 
 export default function Medias({
@@ -320,18 +321,16 @@ export default function Medias({
 
                         <h1 className="text-4xl text-white sm:text-5xl lg:text-6xl">
 
-                            Nos médias
+                            {t("Nos médias")}
 
                         </h1>
 
 
                         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">
 
-                            Découvrez en images{videos.length > 0 && " et en vidéos"} les
-                            activités, célébrations,
-                            sorties et moments qui
-                            rythment la vie de notre
-                            établissement.
+                            {videos.length > 0
+                                ? t("Découvrez en images et en vidéos les activités, célébrations, sorties et moments qui rythment la vie de notre établissement.")
+                                : t("Découvrez en images les activités, célébrations, sorties et moments qui rythment la vie de notre établissement.")}
 
                         </p>
 
@@ -340,7 +339,6 @@ export default function Medias({
                 </div>
 
             </section>
-
 
             {/* =====================================================
                 GALERIE
@@ -365,40 +363,23 @@ export default function Medias({
                                     size={18}
                                 />
 
-                                Galerie photos
+                                {t("Galerie photos")}
 
                             </div>
 
 
                             <h2 className="text-3xl text-blue-950 sm:text-4xl">
 
-                                La vie de l'école
-                                en images
+                                {t("La vie de l'école en images")}
 
                             </h2>
 
 
                             <p className="mt-3 text-slate-500">
 
-                                {photos.length}
-
-                                {" "}
-
-                                photo
-
-                                {photos.length !==
-                                    1
-                                    ? "s"
-                                    : ""}
-
-                                {" "}
-
-                                disponible
-
-                                {photos.length !==
-                                    1
-                                    ? "s"
-                                    : ""}
+                                {photos.length === 1
+                                    ? t("1 photo disponible")
+                                    : t("{n} photos disponibles", { n: photos.length })}
 
                             </p>
 
@@ -432,7 +413,7 @@ export default function Medias({
                                                     .value
                                             )
                                         }
-                                        placeholder="Rechercher une photo..."
+                                        placeholder={t("Rechercher une photo...")}
                                         className="w-full rounded-xl border-2 border-slate-200 bg-white py-3 pl-11 pr-4 outline-none transition-colors focus:border-blue-500"
                                     />
 
@@ -474,9 +455,7 @@ export default function Medias({
                                                 }`}
                                         >
 
-                                            {
-                                                category
-                                            }
+                                            {t(category)}
 
                                         </button>
 
@@ -509,16 +488,14 @@ export default function Medias({
 
                                 <h3 className="mt-5 text-xl font-bold text-slate-900">
 
-                                    La galerie sera bientôt disponible
+                                    {t("La galerie sera bientôt disponible")}
 
                                 </h3>
 
 
                                 <p className="mx-auto mt-3 max-w-lg leading-relaxed text-slate-500">
 
-                                    Les photos publiées
-                                    apparaîtront
-                                    automatiquement ici.
+                                    {t("Les photos publiées apparaîtront automatiquement ici.")}
 
                                 </p>
 
@@ -546,16 +523,14 @@ export default function Medias({
 
                                 <h3 className="mt-4 font-bold text-slate-800">
 
-                                    Aucun résultat
+                                    {t("Aucun résultat")}
 
                                 </h3>
 
 
                                 <p className="mt-2 text-sm text-slate-500">
 
-                                    Aucune photo ne
-                                    correspond à votre
-                                    recherche.
+                                    {t("Aucune photo ne correspond à votre recherche.")}
 
                                 </p>
 
@@ -574,7 +549,7 @@ export default function Medias({
                                     className="mt-5 font-semibold text-blue-600 hover:text-blue-700"
                                 >
 
-                                    Réinitialiser les filtres
+                                    {t("Réinitialiser les filtres")}
 
                                 </button>
 
@@ -624,7 +599,6 @@ export default function Medias({
 
             </section>
 
-
             {/* =====================================================
                 VIDÉOS
                 ===================================================== */}
@@ -635,17 +609,16 @@ export default function Medias({
                         <div className="mb-10">
                             <h2 className="flex items-center gap-3 text-3xl text-blue-950 sm:text-4xl">
                                 <Clapperboard size={30} className="text-blue-600" />
-                                La vie de l'école en vidéos
+                                {t("La vie de l'école en vidéos")}
                             </h2>
                             <p className="mt-3 text-slate-500">
-                                {videos.length} vidéo{videos.length > 1 ? "s" : ""} disponible{videos.length > 1 ? "s" : ""}
+                                {videos.length > 1 ? t("{n} vidéos disponibles", { n: videos.length }) : t("1 vidéo disponible")}
                             </p>
                         </div>
                         <VideoGallery videos={videos} withFilters />
                     </div>
                 </section>
             )}
-
 
             {/* =====================================================
                 LIGHTBOX
@@ -657,7 +630,7 @@ export default function Medias({
                     <div
                         role="dialog"
             aria-modal="true"
-            aria-label="Visionneuse de photos"
+            aria-label={t("Visionneuse de photos")}
                         className="fixed inset-0 z-100 flex items-center justify-center bg-black/95 px-4 py-6"
                         onClick={
                             closeLightbox
@@ -671,7 +644,7 @@ export default function Medias({
                             onClick={
                                 closeLightbox
                             }
-                            aria-label="Fermer"
+                            aria-label={t("Fermer")}
                             className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/20 sm:right-7 sm:top-7"
                         >
 
@@ -713,7 +686,7 @@ export default function Medias({
                                         previousPhoto();
 
                                     }}
-                                    aria-label="Photo précédente"
+                                    aria-label={t("Photo précédente")}
                                     className="absolute left-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/20 sm:left-7"
                                 >
 
@@ -747,7 +720,7 @@ export default function Medias({
                                     activePhoto
                                         .evenement
                                         ?.title ||
-                                    "Photo du Complexe Scolaire Bilingue EMGE"
+                                    t("Photo du Complexe Scolaire Bilingue EMGE")
                                 }
                                 className="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
                             />
@@ -792,9 +765,7 @@ export default function Medias({
 
                                         <span className="inline-flex rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white/80 backdrop-blur">
 
-                                            {
-                                                activePhoto.category
-                                            }
+                                            {t(activePhoto.category)}
 
                                         </span>
 
@@ -846,11 +817,11 @@ export default function Medias({
                                 {activePhoto.evenement && (
 
                                     <Link
-                                        href={`/evenements/${activePhoto.evenement.slug}`}
+                                        href={lp(`/evenements/${activePhoto.evenement.slug}`)}
                                         className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/20"
                                     >
 
-                                        Voir l'événement
+                                        {t("Voir l'événement")}
 
                                         <ExternalLink
                                             size={15}
@@ -881,7 +852,7 @@ export default function Medias({
                                         nextPhoto();
 
                                     }}
-                                    aria-label="Photo suivante"
+                                    aria-label={t("Photo suivante")}
                                     className="absolute right-3 top-1/2 z-20 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors hover:bg-white/20 sm:right-7"
                                 >
 
@@ -930,7 +901,7 @@ function PhotoCard({
                         photo.caption ||
                         photo.evenement
                             ?.title ||
-                        "Photo du Complexe Scolaire Bilingue EMGE"
+                        t("Photo du Complexe Scolaire Bilingue EMGE")
                     }
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -938,11 +909,9 @@ function PhotoCard({
 
             </div>
 
-
             {/* OVERLAY */}
 
             <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/0 to-transparent opacity-80 transition-opacity group-hover:opacity-100" />
-
 
             {/* TEXTE */}
 
@@ -952,9 +921,7 @@ function PhotoCard({
 
                     <span className="mb-2 inline-block rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
 
-                        {
-                            photo.category
-                        }
+                        {t(photo.category)}
 
                     </span>
 
@@ -968,7 +935,7 @@ function PhotoCard({
                         photo.caption ||
                         photo.evenement
                             ?.title ||
-                        "Photo EMGE"
+                        t("Photo EMGE")
                     }
 
                 </p>
@@ -1018,7 +985,7 @@ function formatDate(
     return new Date(
         `${date}T00:00:00`
     ).toLocaleDateString(
-        "fr-FR",
+        dateLocale,
         {
             day: "numeric",
             month: "long",

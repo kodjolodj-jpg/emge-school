@@ -16,6 +16,7 @@ import {
 import PageHero from "../Components/PageHero";
 
 import FormGuard from "../Components/FormGuard";
+import { t, lp } from "../lib/i18n";
 export default function Contact() {
     const {
         settings = {},
@@ -62,12 +63,13 @@ export default function Contact() {
 
             <PageHero
 
-                title="Restons en contact"
+                title={t("Restons en contact")}
 
-                description="Notre équipe est disponible pour répondre à vos questions concernant les inscriptions, les programmes et la vie scolaire."
+                description={t(
+                    "Notre équipe est disponible pour répondre à vos questions concernant les inscriptions, les programmes et la vie scolaire."
+                )}
 
             />
-
 
             {/* COORDONNÉES + FORMULAIRE */}
 
@@ -82,18 +84,17 @@ export default function Contact() {
                         <div>
 
                             <p className="font-semibold text-blue-600">
-                                Coordonnées
+                                {t("Coordonnées")}
                             </p>
 
                             <h2 className="mt-2 text-3xl text-blue-950">
-                                Comment nous joindre ?
+                                {t("Comment nous joindre ?")}
                             </h2>
 
                             <p className="mt-4 max-w-xl leading-7 text-slate-600">
-                                Vous pouvez contacter
-                                directement l'établissement
-                                par téléphone, e-mail ou
-                                vous rendre sur place.
+                                {t(
+                                    "Vous pouvez contacter directement l'établissement par téléphone, e-mail ou vous rendre sur place."
+                                )}
                             </p>
 
 
@@ -103,7 +104,7 @@ export default function Contact() {
 
                                     <ContactCard
                                         icon={MapPin}
-                                        title="Adresse"
+                                        title={t("Adresse")}
                                     >
 
                                         <p>
@@ -135,7 +136,7 @@ export default function Contact() {
 
                                     <ContactCard
                                         icon={Phone}
-                                        title="Téléphone"
+                                        title={t("Téléphone")}
                                     >
 
                                         <a
@@ -169,7 +170,7 @@ export default function Contact() {
 
                                     <ContactCard
                                         icon={Mail}
-                                        title="Adresse e-mail"
+                                        title={t("Adresse e-mail")}
                                     >
 
                                         <a
@@ -188,7 +189,7 @@ export default function Contact() {
 
                                     <ContactCard
                                         icon={Clock}
-                                        title="Horaires d'ouverture"
+                                        title={t("Horaires d'ouverture")}
                                     >
 
                                         <p>
@@ -212,7 +213,7 @@ export default function Contact() {
                                 <div className="mt-10">
 
                                     <p className="font-bold text-slate-900">
-                                        Retrouvez-nous également
+                                        {t("Retrouvez-nous également")}
                                     </p>
 
                                     <div className="mt-4 flex flex-wrap gap-3">
@@ -221,7 +222,7 @@ export default function Contact() {
 
                                             <SocialButton
                                                 href={settings.facebook}
-                                                label="Facebook"
+                                                label={t("Facebook")}
                                                 icon={ArrowUpRight}
                                             />
 
@@ -231,7 +232,7 @@ export default function Contact() {
 
                                             <SocialButton
                                                 href={settings.instagram}
-                                                label="Instagram"
+                                                label={t("Instagram")}
                                                 icon={ArrowUpRight}
                                             />
 
@@ -241,7 +242,7 @@ export default function Contact() {
 
                                             <SocialButton
                                                 href={settings.youtube}
-                                                label="YouTube"
+                                                label={t("YouTube")}
                                                 icon={ArrowUpRight}
                                             />
 
@@ -251,7 +252,7 @@ export default function Contact() {
 
                                             <SocialButton
                                                 href={whatsappUrl}
-                                                label="WhatsApp"
+                                                label={t("WhatsApp")}
                                                 icon={MessageCircle}
                                             />
 
@@ -271,18 +272,17 @@ export default function Contact() {
                         <div className="rounded-3xl bg-slate-50 p-7 sm:p-10">
 
                             <p className="font-semibold text-blue-600">
-                                Envoyez-nous un message
+                                {t("Envoyez-nous un message")}
                             </p>
 
                             <h2 className="mt-2 text-3xl text-blue-950">
-                                Une question ?
+                                {t("Une question ?")}
                             </h2>
 
                             <p className="mt-4 leading-7 text-slate-600">
-                                Remplissez le formulaire
-                                ci-dessous. Notre équipe
-                                vous répondra dans les
-                                meilleurs délais.
+                                {t(
+                                    "Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les meilleurs délais."
+                                )}
                             </p>
 
 
@@ -316,7 +316,7 @@ export default function Contact() {
                                         htmlFor="name"
                                         className="mb-2 block font-semibold text-slate-800"
                                     >
-                                        Nom complet
+                                        {t("Nom complet")}
                                         <span className="text-red-500">
                                             {" "}*
                                         </span>
@@ -332,7 +332,7 @@ export default function Contact() {
                                                 e.target.value
                                             )
                                         }
-                                        placeholder="Votre nom complet"
+                                        placeholder={t("Votre nom complet")}
                                         className={`
                                             w-full
                                             rounded-xl
@@ -370,7 +370,7 @@ export default function Contact() {
                                         htmlFor="email"
                                         className="mb-2 block font-semibold text-slate-800"
                                     >
-                                        Adresse e-mail
+                                        {t("Adresse e-mail")}
                                         <span className="text-red-500">
                                             {" "}*
                                         </span>
@@ -386,7 +386,7 @@ export default function Contact() {
                                                 e.target.value
                                             )
                                         }
-                                        placeholder="exemple@email.com"
+                                        placeholder={t("exemple@email.com")}
                                         className={`
                                             w-full
                                             rounded-xl
@@ -424,7 +424,7 @@ export default function Contact() {
                                         htmlFor="phone"
                                         className="mb-2 block font-semibold text-slate-800"
                                     >
-                                        Téléphone
+                                        {t("Téléphone")}
                                     </label>
 
                                     <input
@@ -475,7 +475,7 @@ export default function Contact() {
                                         htmlFor="subject"
                                         className="mb-2 block font-semibold text-slate-800"
                                     >
-                                        Sujet
+                                        {t("Sujet")}
                                     </label>
 
                                     <input
@@ -488,7 +488,7 @@ export default function Contact() {
                                                 e.target.value
                                             )
                                         }
-                                        placeholder="Objet de votre message"
+                                        placeholder={t("Objet de votre message")}
                                         className={`
                                             w-full
                                             rounded-xl
@@ -526,7 +526,7 @@ export default function Contact() {
                                         htmlFor="message"
                                         className="mb-2 block font-semibold text-slate-800"
                                     >
-                                        Message
+                                        {t("Message")}
                                         <span className="text-red-500">
                                             {" "}*
                                         </span>
@@ -542,7 +542,7 @@ export default function Contact() {
                                                 e.target.value
                                             )
                                         }
-                                        placeholder="Écrivez votre message..."
+                                        placeholder={t("Écrivez votre message...")}
                                         className={`
                                             w-full
                                             resize-none
@@ -599,8 +599,8 @@ export default function Contact() {
                                     <Send size={18} />
 
                                     {processing
-                                        ? "Envoi en cours..."
-                                        : "Envoyer le message"}
+                                        ? t("Envoi en cours...")
+                                        : t("Envoyer le message")}
                                 </button>
 
                             </form>
@@ -612,7 +612,6 @@ export default function Contact() {
                 </div>
 
             </section>
-
 
             {/* VISITE */}
 
@@ -627,19 +626,17 @@ export default function Contact() {
                             <div>
 
                                 <p className="font-semibold text-blue-600">
-                                    Vous souhaitez nous rencontrer ?
+                                    {t("Vous souhaitez nous rencontrer ?")}
                                 </p>
 
                                 <h2 className="mt-2 text-3xl text-blue-950">
-                                    Visitez notre établissement
+                                    {t("Visitez notre établissement")}
                                 </h2>
 
                                 <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-                                    Une visite vous permettra
-                                    de découvrir notre cadre,
-                                    d'échanger avec notre équipe
-                                    et d'obtenir les informations
-                                    nécessaires pour votre enfant.
+                                    {t(
+                                        "Une visite vous permettra de découvrir notre cadre, d'échanger avec notre équipe et d'obtenir les informations nécessaires pour votre enfant."
+                                    )}
                                 </p>
 
                             </div>
@@ -647,19 +644,19 @@ export default function Contact() {
                             <div className="space-y-3">
 
                                 <Link
-                                    href="/visite"
+                                    href={lp("/visite")}
                                     className="flex w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 font-bold text-white transition hover:bg-blue-700"
                                 >
                                     <Clock size={18} />
 
-                                    Planifier une visite
+                                    {t("Planifier une visite")}
                                 </Link>
 
                                 <Link
-                                    href="/preinscription"
+                                    href={lp("/preinscription")}
                                     className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-blue-600 px-6 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
                                 >
-                                    Préinscrire mon enfant
+                                    {t("Préinscrire mon enfant")}
                                 </Link>
 
                             </div>
@@ -672,7 +669,6 @@ export default function Contact() {
 
             </section>
 
-
             {/* CTA */}
 
             <section className=" py-16 sm:py-24">
@@ -682,29 +678,29 @@ export default function Contact() {
                     <div className="rounded-3xl bg-blue-600 px-6 py-10 text-center text-white sm:px-10 lg:p-12">
 
                         <h2 className="text-3xl">
-                            Une question sur les admissions ?
+                            {t("Une question sur les admissions ?")}
                         </h2>
 
                         <p className="mx-auto mt-4 max-w-2xl text-lg leading-7 text-blue-100">
-                            Consultez nos cycles ou
-                            commencez directement une
-                            demande de préinscription.
+                            {t(
+                                "Consultez nos cycles ou commencez directement une demande de préinscription."
+                            )}
                         </p>
 
                         <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
 
                             <Link
-                                href="/cycles"
+                                href={lp("/cycles")}
                                 className="rounded-xl bg-white px-7 py-3.5 font-bold text-blue-700 transition hover:bg-blue-50"
                             >
-                                Découvrir nos cycles
+                                {t("Découvrir nos cycles")}
                             </Link>
 
                             <Link
-                                href="/preinscription"
+                                href={lp("/preinscription")}
                                 className="rounded-xl border-2 border-white px-7 py-3.5 font-bold text-white transition hover:bg-white/10"
                             >
-                                Se préinscrire
+                                {t("Se préinscrire")}
                             </Link>
 
                         </div>

@@ -45,6 +45,7 @@ class ContactMessageController extends Controller
         ]);
 
         $contactMessage = ContactMessage::create([
+            'locale' => app()->getLocale(),
             ...$validated,
             'status' => 'new',
         ]);
@@ -80,7 +81,7 @@ class ContactMessageController extends Controller
 
         return back()->with(
             'success',
-            'Votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.'
+            __('Votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.')
         );
     }
 }

@@ -12,6 +12,7 @@ import { Link } from "@inertiajs/react";
 import FeesGrid from "../Components/FeesGrid";
 
 import { AdmissionDetails } from "../Components/AdmissionSections";
+import { t, lp } from "../lib/i18n";
 
 export default function AdmissionsCollege() {
 
@@ -37,39 +38,38 @@ export default function AdmissionsCollege() {
 
                             <h1 className="mb-6 text-4xl leading-tight sm:text-5xl lg:text-6xl">
 
-                                Grandir, apprendre
+                                {t("Grandir, apprendre")}
 
                                 <span className="block text-indigo-200">
-                                    et préparer son avenir
+                                    {t("et préparer son avenir")}
                                 </span>
 
                             </h1>
 
                             <p className="mb-8 max-w-2xl text-lg leading-relaxed text-indigo-100 sm:text-xl">
 
-                                Découvrez les conditions d'admission, les frais,
-                                les documents requis et toutes les informations
-                                nécessaires pour intégrer le cycle collège du
-                                Complexe Scolaire Bilingue E.M.G.E.
+                                {t(
+                                    "Découvrez les conditions d'admission, les frais, les documents requis et toutes les informations nécessaires pour intégrer le cycle collège du Complexe Scolaire Bilingue E.M.G.E."
+                                )}
 
                             </p>
 
                             <div className="flex flex-col gap-4 sm:flex-row">
 
                                 <Link
-                                    href="/preinscription"
+                                    href={lp("/preinscription")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-indigo-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-indigo-50"
                                 >
-                                    Se préinscrire
+                                    {t("Se préinscrire")}
                                     <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
-                                    href="/visite"
+                                    href={lp("/visite")}
                                     className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-6 py-3 font-bold text-white transition-all hover:bg-white/10"
                                 >
                                     <CalendarDays size={18} />
-                                    Planifier une visite
+                                    {t("Planifier une visite")}
                                 </Link>
 
                             </div>
@@ -87,7 +87,7 @@ export default function AdmissionsCollege() {
                                 </p>
 
                                 <p className="text-indigo-100">
-                                    Âge indicatif
+                                    {t("Âge indicatif")}
                                 </p>
 
                             </div>
@@ -100,7 +100,7 @@ export default function AdmissionsCollege() {
                                 </p>
 
                                 <p className="text-indigo-100">
-                                    Niveaux du collège
+                                    {t("Niveaux du collège")}
                                 </p>
 
                             </div>
@@ -114,7 +114,7 @@ export default function AdmissionsCollege() {
                                 />
 
                                 <p className="font-bold">
-                                    Cadre structuré
+                                    {t("Cadre structuré")}
                                 </p>
 
                             </div>
@@ -128,7 +128,7 @@ export default function AdmissionsCollege() {
                                 />
 
                                 <p className="font-bold">
-                                    Suivi personnalisé
+                                    {t("Suivi personnalisé")}
                                 </p>
 
                             </div>
@@ -140,7 +140,6 @@ export default function AdmissionsCollege() {
                 </div>
 
             </section>
-
 
             {/* ================= NIVEAUX ================= */}
             <section className="bg-indigo-50 py-10 sm:py-12">
@@ -175,7 +174,6 @@ export default function AdmissionsCollege() {
 
             </section>
 
-
             {/* ================= INTRODUCTION ================= */}
             <section className="bg-white py-16 sm:py-24">
 
@@ -187,23 +185,22 @@ export default function AdmissionsCollege() {
 
 
                             <h2 className="mb-6 text-4xl text-blue-950">
-                                Une étape importante dans le parcours scolaire
+                                {t("Une étape importante dans le parcours scolaire")}
                             </h2>
 
                             <p className="mb-5 text-lg leading-relaxed text-gray-600">
 
-                                Le collège accompagne progressivement l'élève
-                                vers davantage d'autonomie, de responsabilité
-                                et de rigueur dans son travail.
+                                {t(
+                                    "Le collège accompagne progressivement l'élève vers davantage d'autonomie, de responsabilité et de rigueur dans son travail."
+                                )}
 
                             </p>
 
                             <p className="leading-relaxed text-gray-600">
 
-                                Notre objectif est de permettre à chaque élève
-                                de consolider ses acquis, développer de nouvelles
-                                compétences et construire progressivement son
-                                projet académique.
+                                {t(
+                                    "Notre objectif est de permettre à chaque élève de consolider ses acquis, développer de nouvelles compétences et construire progressivement son projet académique."
+                                )}
 
                             </p>
 
@@ -218,15 +215,14 @@ export default function AdmissionsCollege() {
                             />
 
                             <h3 className="mb-4 text-2xl font-bold text-gray-900">
-                                Vers la réussite
+                                {t("Vers la réussite")}
                             </h3>
 
                             <p className="mb-6 leading-relaxed text-gray-700">
 
-                                L'accompagnement pédagogique ne se limite pas
-                                aux résultats scolaires. Nous encourageons
-                                également l'autonomie, la curiosité, la
-                                responsabilité et l'esprit d'initiative.
+                                {t(
+                                    "L'accompagnement pédagogique ne se limite pas aux résultats scolaires. Nous encourageons également l'autonomie, la curiosité, la responsabilité et l'esprit d'initiative."
+                                )}
 
                             </p>
 
@@ -238,7 +234,7 @@ export default function AdmissionsCollege() {
                                 />
 
                                 <span className="font-medium text-gray-700">
-                                    Accompagnement académique et personnel
+                                    {t("Accompagnement académique et personnel")}
                                 </span>
 
                             </div>
@@ -251,7 +247,6 @@ export default function AdmissionsCollege() {
 
             </section>
 
-
             {/* ================= FRAIS ================= */}
             <section className="bg-paper py-16 sm:py-24">
 
@@ -261,13 +256,14 @@ export default function AdmissionsCollege() {
 
 
                         <h2 className="mb-4 text-4xl text-blue-950">
-                            Frais et services
+                            {t("Frais et services")}
                         </h2>
 
                         <p className="mx-auto max-w-2xl text-lg text-gray-600">
 
-                            Retrouvez les principaux frais associés à
-                            l'inscription et à la scolarité au collège.
+                            {t(
+                                "Retrouvez les principaux frais associés à l'inscription et à la scolarité au collège."
+                            )}
 
                         </p>
 
@@ -279,7 +275,6 @@ export default function AdmissionsCollege() {
                 </div>
 
             </section>
-
 
             <AdmissionDetails cycle="college" />
 

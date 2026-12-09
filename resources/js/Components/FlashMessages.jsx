@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { usePage } from "@inertiajs/react";
 import { CheckCircle2, AlertTriangle, X } from "lucide-react";
+import { t } from "../lib/i18n";
 
 /**
  * Affiche les messages flash « success » et « error » envoyés par
@@ -56,7 +57,7 @@ export default function FlashMessages() {
                 type="button"
                 onClick={() => setMessage(null)}
                 className="shrink-0 rounded-lg p-1 hover:bg-black/5"
-                aria-label="Fermer le message"
+                aria-label={t("Fermer le message")}
             >
                 <X size={16} />
             </button>

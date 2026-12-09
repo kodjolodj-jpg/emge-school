@@ -4,6 +4,7 @@ import { Link } from "@inertiajs/react";
 import Reveal from "./Reveal";
 import { themeStyle } from "../lib/theme";
 import { ADMISSIONS } from "../data/admissions";
+import { t, lp } from "../lib/i18n";
 
 /*
 |--------------------------------------------------------------------------
@@ -59,7 +60,7 @@ export function DocumentsSection({ documents, extrasTitle, extras, theme }) {
         <section style={themeStyle(theme)} className="bg-white py-16 sm:py-24">
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <Reveal from="left">
-                    <h2 className="mb-6 text-3xl text-blue-950">Documents requis</h2>
+                    <h2 className="mb-6 text-3xl text-blue-950">{t("Documents requis")}</h2>
                     <ul className={`space-y-4 rounded-3xl p-8 bg-(--c-50)`}>
                         {documents.map((document) => (
                             <li key={document} className="flex items-start gap-3">
@@ -132,7 +133,7 @@ export function ImportantNote({ items, theme }) {
         <section style={themeStyle(theme)} className="bg-white py-16 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <Reveal className={`rounded-3xl border-l-4 bg-paper p-6 sm:p-8 border-(--c-600)`}>
-                    <h3 className="mb-5 text-xl font-bold text-blue-950">Information importante</h3>
+                    <h3 className="mb-5 text-xl font-bold text-blue-950">{t("Information importante")}</h3>
                     <ul className="space-y-4">
                         {items.map((item) => (
                             <li key={item.text} className="flex items-start gap-4">
@@ -173,18 +174,18 @@ export function AdmissionCta({ icon: Icon, title, text, theme }) {
 
                         <div className="flex flex-col justify-center gap-3 sm:flex-row">
                             <Link
-                                href="/preinscription"
+                                href={lp("/preinscription")}
                                 className={`group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold transition-all hover:-translate-y-0.5 active:scale-95 text-(--c-800) hover:bg-(--c-50)`}
                             >
-                                Se préinscrire
+                                {t("Se préinscrire")}
                                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                             <Link
-                                href="/visite"
+                                href={lp("/visite")}
                                 className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-bold text-white ring-2 ring-inset ring-white/70 transition-all hover:bg-white/10 active:scale-95"
                             >
                                 <CalendarDays size={18} />
-                                Planifier une visite
+                                {t("Planifier une visite")}
                             </Link>
                         </div>
                     </div>

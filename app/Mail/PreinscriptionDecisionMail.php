@@ -24,13 +24,13 @@ class PreinscriptionDecisionMail extends Mailable
             $this->preinscription->status
         ) {
             'accepted' =>
-                'Préinscription acceptée - EMGE',
+                __('Préinscription acceptée - EMGE'),
 
             'rejected' =>
-                'Décision concernant votre préinscription - EMGE',
+                __('Décision concernant votre préinscription - EMGE'),
 
             default =>
-                'Mise à jour de votre préinscription - EMGE',
+                __('Mise à jour de votre préinscription - EMGE'),
         };
 
         return new Envelope(

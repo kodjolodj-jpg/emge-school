@@ -82,7 +82,7 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('public-forms', function (Request $request) {
             $response = fn () => back()
                 ->withErrors([
-                    'form' => 'Vous avez envoyé trop de demandes. Merci de réessayer plus tard ou de nous appeler.',
+                    'form' => __('Vous avez envoyé trop de demandes. Merci de réessayer plus tard ou de nous appeler.'),
                 ])
                 ->withInput();
 

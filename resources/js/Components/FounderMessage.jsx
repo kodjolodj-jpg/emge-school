@@ -1,6 +1,7 @@
 import { Quote } from "lucide-react";
 
 import Reveal from "./Reveal";
+import { t } from "../lib/i18n";
 
 export default function FounderMessage() {
     return (
@@ -12,11 +13,11 @@ export default function FounderMessage() {
                         <Quote size={44} className="text-sun-400" fill="currentColor" strokeWidth={0} />
 
                         <p className="mt-6 font-display text-3xl font-medium leading-snug text-blue-950 sm:text-4xl">
-                            Éduquer un enfant, c'est bâtir l'avenir d'une nation.
+                            {t("Éduquer un enfant, c'est bâtir l'avenir d'une nation.")}
                         </p>
 
                         <p className="mt-6 text-sm font-medium text-slate-500">
-                            Un engagement durable pour l'excellence éducative
+                            {t("Un engagement durable pour l'excellence éducative")}
                         </p>
 
                         <div className="brand-stripe mt-10 h-1.5 w-24 rounded-full" />
@@ -25,30 +26,27 @@ export default function FounderMessage() {
 
                 {/* LETTRE */}
                 <Reveal delay={120}>
-                    <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">Mot de la Fondatrice</h2>
+                    <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">{t("Mot de la Fondatrice")}</h2>
 
                     <div className="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
                         <p>
-                            Bienvenue au{" "}
-                            <strong className="font-semibold text-blue-950">Complexe Scolaire Bilingue E.M.G.E.</strong>{" "}
-                            Depuis sa création, notre mission est de former des citoyens responsables, instruits et
-                            épanouis, capables de relever les défis de demain.
+                            {t("Bienvenue au")}{" "}
+                            <strong className="font-semibold text-blue-950">{t("Complexe Scolaire Bilingue E.M.G.E.")}</strong>{" "}
+                            {t(
+                                "Depuis sa création, notre mission est de former des citoyens responsables, instruits et épanouis, capables de relever les défis de demain."
+                            )}
                         </p>
 
                         <p>
-                            Notre vision repose sur trois piliers fondamentaux : la{" "}
-                            <strong className="font-semibold text-blue-700">Discipline</strong> qui forge le
-                            caractère, le <strong className="font-semibold text-sun-600">Travail</strong> qui
-                            développe l'excellence, et la{" "}
-                            <strong className="font-semibold text-green-600">Réussite</strong> qui couronne les
-                            efforts.
+                            {t("Notre vision repose sur trois piliers fondamentaux : la")}{" "}
+                            <strong className="font-semibold text-blue-700">{t("Discipline")}</strong>{" "}{t("qui forge le caractère, le")}{" "}<strong className="font-semibold text-sun-600">{t("Travail")}</strong>{" "}{t("qui développe l'excellence, et la")}{" "}
+                            <strong className="font-semibold text-green-600">{t("Réussite")}</strong>{" "}{t("qui couronne les efforts.")}
                         </p>
 
                         <p>
-                            Nous offrons un environnement d'apprentissage bilingue de qualité où chaque enfant est
-                            valorisé et accompagné dans son parcours éducatif. Notre équipe pédagogique dévouée
-                            s'engage à cultiver non seulement l'excellence académique, mais aussi les valeurs
-                            humaines essentielles.
+                            {t(
+                                "Nous offrons un environnement d'apprentissage bilingue de qualité où chaque enfant est valorisé et accompagné dans son parcours éducatif. Notre équipe pédagogique dévouée s'engage à cultiver non seulement l'excellence académique, mais aussi les valeurs humaines essentielles."
+                            )}
                         </p>
                     </div>
 
@@ -57,9 +55,9 @@ export default function FounderMessage() {
                             AD
                         </span>
                         <div>
-                            <p className="font-display text-xl font-semibold text-blue-950">Mme Ama DJIWONOU</p>
+                            <p className="font-display text-xl font-semibold text-blue-950">{t("Mme Ama DJIWONOU")}</p>
                             <p className="text-sm text-slate-500">
-                                Fondatrice et Directrice Générale, Complexe Scolaire Bilingue E.M.G.E.
+                                {t("Fondatrice et Directrice Générale, Complexe Scolaire Bilingue E.M.G.E.")}
                             </p>
                         </div>
                     </div>

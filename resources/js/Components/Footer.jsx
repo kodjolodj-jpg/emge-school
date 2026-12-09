@@ -1,24 +1,25 @@
 import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { Link, usePage } from "@inertiajs/react";
+import { t, lp } from "../lib/i18n";
 
 const NAV = [
-    { label: "Accueil", href: "/" },
-    { label: "Nos cycles", href: "/cycles" },
-    { label: "Actualités", href: "/actualites" },
-    { label: "Événements", href: "/evenements" },
-    { label: "Médias", href: "/medias" },
-    { label: "Contact", href: "/contact" },
+    { label: t("Accueil"), href: lp("/") },
+    { label: t("Nos cycles"), href: lp("/cycles") },
+    { label: t("Actualités"), href: lp("/actualites") },
+    { label: t("Événements"), href: lp("/evenements") },
+    { label: t("Médias"), href: lp("/medias") },
+    { label: t("Contact"), href: lp("/contact") },
 ];
 
 const ADMISSIONS = [
-    { label: "Maternelle", href: "/admissions/maternelle" },
-    { label: "Primaire", href: "/admissions/primaire" },
-    { label: "Collège", href: "/admissions/college" },
-    { label: "Prendre rendez-vous", href: "/visite" },
-    { label: "Visite virtuelle", href: "/visite-virtuelle", tourOnly: true },
-    { label: "Préinscription", href: "/preinscription" },
-    { label: "Suivre mon dossier", href: "/suivi" },
+    { label: t("Maternelle"), href: lp("/admissions/maternelle") },
+    { label: t("Primaire"), href: lp("/admissions/primaire") },
+    { label: t("Collège"), href: lp("/admissions/college") },
+    { label: t("Prendre rendez-vous"), href: lp("/visite") },
+    { label: t("Visite virtuelle"), href: lp("/visite-virtuelle"), tourOnly: true },
+    { label: t("Préinscription"), href: lp("/preinscription") },
+    { label: t("Suivre mon dossier"), href: lp("/suivi") },
 ];
 
 const PAGES_WITH_CTA = ["Home", "AdmissionMaternelle", "AdmissionPrimaire", "AdmissionCollege", "VisiteVirtuelle"];
@@ -31,15 +32,15 @@ export default function Footer() {
     const settings = props.settings ?? {};
 
     const currentYear = new Date().getFullYear();
-    const schoolName = settings.school_name || "Complexe Scolaire Bilingue E.M.G.E.";
+    const schoolName = settings.school_name || t("Complexe Scolaire Bilingue E.M.G.E.");
     const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
     const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
 
     const socials = [
-        settings.facebook && { label: "Facebook", href: settings.facebook },
-        settings.instagram && { label: "Instagram", href: settings.instagram },
-        settings.youtube && { label: "YouTube", href: settings.youtube },
-        whatsappUrl && { label: "WhatsApp", href: whatsappUrl },
+        settings.facebook && { label: t("Facebook"), href: settings.facebook },
+        settings.instagram && { label: t("Instagram"), href: settings.instagram },
+        settings.youtube && { label: t("YouTube"), href: settings.youtube },
+        whatsappUrl && { label: t("WhatsApp"), href: whatsappUrl },
     ].filter(Boolean);
 
     const fullAddress = [settings.address, settings.city, settings.country].filter(Boolean).join(", ");
@@ -53,22 +54,22 @@ export default function Footer() {
             <div className="border-b border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
                     <p className="max-w-2xl font-display text-3xl leading-tight text-white sm:text-4xl">
-                        Votre enfant mérite le choix de la{" "}
-                        <span className="italic text-sun-300">différence</span>.
+                        {t("Votre enfant mérite le choix de la")}{" "}
+                        <span className="italic text-sun-300">{t("différence")}</span>.
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <Link
-                            href="/preinscription"
+                            href={lp("/preinscription")}
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-semibold text-blue-950 transition-colors hover:bg-sun-300"
                         >
-                            Préinscription
+                            {t("Préinscription")}
                             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <Link
-                            href="/visite"
+                            href={lp("/visite")}
                             className="inline-flex items-center justify-center rounded-full px-6 py-3.5 font-semibold text-white ring-1 ring-inset ring-white/25 transition-colors hover:bg-white/10"
                         >
-                            Planifier une visite
+                            {t("Planifier une visite")}
                         </Link>
                     </div>
                 </div>
@@ -84,14 +85,16 @@ export default function Footer() {
                         <div>
                             <p className="font-display text-lg font-semibold leading-tight text-white">{schoolName}</p>
                             <p className="mt-1 text-xs tracking-wide text-blue-300">
-                                {settings.slogan || "Discipline · Travail · Réussite"}
+                                {settings.slogan || t("Discipline · Travail · Réussite")}
                             </p>
                         </div>
                     </div>
 
                     <p className="mt-6 max-w-sm text-sm leading-7 text-blue-200">
                         {settings.footer_description ||
-                            "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève."}
+                            t(
+                                "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève."
+                            )}
                     </p>
 
                     {socials.length > 0 && (
@@ -113,12 +116,12 @@ export default function Footer() {
                 </div>
 
                 {/* LIENS */}
-                <FooterColumn title="L'école" links={NAV} />
-                <FooterColumn title="Admissions" links={ADMISSIONS.filter((l) => !l.tourOnly || props.has_tour)} />
+                <FooterColumn title={t("L'école")} links={NAV} />
+                <FooterColumn title={t("Admissions")} links={ADMISSIONS.filter((l) => !l.tourOnly || props.has_tour)} />
 
                 {/* CONTACT */}
                 <div>
-                    <h2 className="font-sans text-sm font-semibold tracking-normal text-white">Nous trouver</h2>
+                    <h2 className="font-sans text-sm font-semibold tracking-normal text-white">{t("Nous trouver")}</h2>
                     <ul className="mt-5 space-y-4 text-sm">
                         {settings.address && (
                             <ContactItem icon={MapPin}>
@@ -167,10 +170,9 @@ export default function Footer() {
             {/* COPYRIGHT */}
             <div className="border-t border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-blue-300 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-                    <p>
-                        © {currentYear} {schoolName.replace(/\.$/, "")}. Tous droits réservés.
+                    <p>© {currentYear} {schoolName.replace(/\.$/, "")}{t(". Tous droits réservés.")}
                     </p>
-                    <p className="italic">Le choix de la différence</p>
+                    <p className="italic">{t("Le choix de la différence")}</p>
                 </div>
             </div>
         </footer>

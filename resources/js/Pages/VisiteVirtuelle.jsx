@@ -14,6 +14,7 @@ import { Link } from "@inertiajs/react";
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 import PageHero from "../Components/PageHero";
+import { t, lp } from "../lib/i18n";
 
 const Panorama360 = lazy(() => import("../Components/Panorama360"));
 
@@ -42,18 +43,20 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
     if (!stops.length) {
         return (
             <div className="bg-white">
-                <PageHero title="Visite virtuelle" description="La visite en ligne de l'établissement sera bientôt disponible." />
+                <PageHero title={t("Visite virtuelle")} description={t("La visite en ligne de l'établissement sera bientôt disponible.")} />
                 <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
                     <Images size={40} className="mx-auto text-blue-300" />
                     <p className="mt-4 text-lg text-slate-600">
-                        En attendant, venez découvrir l'école sur place : réservez un créneau de visite en quelques clics.
+                        {t(
+                            "En attendant, venez découvrir l'école sur place : réservez un créneau de visite en quelques clics."
+                        )}
                     </p>
                     <Link
-                        href="/visite"
+                        href={lp("/visite")}
                         className="mt-8 inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-800"
                     >
                         <CalendarDays size={18} />
-                        Planifier une visite
+                        {t("Planifier une visite")}
                     </Link>
                 </section>
             </div>
@@ -66,8 +69,10 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
     return (
         <div className="bg-white">
             <PageHero
-                title="Visite virtuelle"
-                description="Parcourez l'école espace par espace, comme si vous y étiez. Prenez le temps de regarder, puis venez nous rencontrer."
+                title={t("Visite virtuelle")}
+                description={t(
+                    "Parcourez l'école espace par espace, comme si vous y étiez. Prenez le temps de regarder, puis venez nous rencontrer."
+                )}
             />
 
             <section id="visite" className="scroll-mt-24 py-12 sm:py-16">
@@ -82,7 +87,7 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
 
                             <div className="flex flex-col">
                                 <p className="text-sm font-semibold text-blue-600">
-                                    Étape {step + 1} sur {stops.length}
+                                    {t("Étape {n} sur {total}", { n: step + 1, total: stops.length })}
                                     {stop.cycle && <span className="text-slate-400"> · {cycles[stop.cycle]}</span>}
                                 </p>
                                 <h2 className="mt-2 text-3xl leading-tight text-blue-950 sm:text-4xl">{stop.title}</h2>
@@ -99,14 +104,14 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
                                         className="inline-flex items-center gap-2 rounded-full px-5 py-3 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50 disabled:invisible"
                                     >
                                         <ArrowLeft size={18} />
-                                        Précédent
+                                        {t("Précédent")}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => (isLast ? setFinished(true) : goTo(step + 1))}
                                         className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800"
                                     >
-                                        {isLast ? "Terminer la visite" : stops[step + 1].title}
+                                        {isLast ? t("Terminer la visite") : stops[step + 1].title}
                                         <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
                                     </button>
                                 </div>
@@ -125,7 +130,7 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
 /* Liste des étapes, défilable sur mobile */
 function StepNav({ stops, current, onGo }) {
     return (
-        <nav aria-label="Étapes de la visite">
+        <nav aria-label={t("Étapes de la visite")}>
             <div className="h-1.5 overflow-hidden rounded-full bg-slate-100">
                 <div
                     className="h-full rounded-full bg-gradient-to-r from-blue-600 via-sun-400 to-green-500 transition-all duration-500"
@@ -219,7 +224,7 @@ function StopMedia({ stop }) {
                         <button
                             type="button"
                             onClick={() => setFullscreen(true)}
-                            aria-label="Afficher en plein écran"
+                            aria-label={t("Afficher en plein écran")}
                             className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white transition hover:bg-black/70"
                         >
                             <Expand size={18} />
@@ -231,8 +236,8 @@ function StopMedia({ stop }) {
             <div className="mt-4 flex min-w-0 items-center gap-3">
                 {stop.panorama && (
                     <div className="inline-flex shrink-0 rounded-full bg-slate-100 p-1">
-                        <ModeButton active={mode === "photos"} onClick={() => setMode("photos")} icon={Images} label="Photos" />
-                        <ModeButton active={mode === "360"} onClick={() => setMode("360")} icon={Orbit} label="Vue 360°" />
+                        <ModeButton active={mode === "photos"} onClick={() => setMode("photos")} icon={Images} label={t("Photos")} />
+                        <ModeButton active={mode === "360"} onClick={() => setMode("360")} icon={Orbit} label={t("Vue 360°")} />
                     </div>
                 )}
                 {mode === "photos" && many && (
@@ -242,7 +247,9 @@ function StopMedia({ stop }) {
                                 key={p.id}
                                 type="button"
                                 onClick={() => setIndex(i)}
-                                aria-label={`Photo ${i + 1}`}
+                                aria-label={t("Photo {v0}", {
+                                    v0: i + 1
+                                })}
                                 className={`h-14 w-20 shrink-0 overflow-hidden rounded-xl ring-2 ring-offset-2 transition ${
                                     i === index ? "ring-blue-600" : "ring-transparent opacity-70 hover:opacity-100"
                                 }`}
@@ -259,7 +266,7 @@ function StopMedia({ stop }) {
                     <button
                         type="button"
                         onClick={() => setFullscreen(false)}
-                        aria-label="Fermer"
+                        aria-label={t("Fermer")}
                         className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
                     >
                         <X size={22} />
@@ -284,7 +291,7 @@ function ArrowButton({ side, onClick }) {
         <button
             type="button"
             onClick={onClick}
-            aria-label={side === "left" ? "Photo précédente" : "Photo suivante"}
+            aria-label={side === "left" ? t("Photo précédente") : t("Photo suivante")}
             className={`absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-blue-950 shadow-lg transition hover:bg-white ${
                 side === "left" ? "left-4" : "right-4"
             }`}
@@ -315,29 +322,30 @@ function EndCard({ onRestart }) {
         <div className="relative mt-8 overflow-hidden rounded-3xl bg-blue-950 px-6 py-14 text-center text-white sm:px-12">
             <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
             <div className="relative mx-auto max-w-2xl">
-                <h2 className="text-3xl sm:text-4xl">Merci pour votre visite</h2>
+                <h2 className="text-3xl sm:text-4xl">{t("Merci pour votre visite")}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-blue-100">
-                    Rien ne remplace une rencontre. Venez voir l'école en vrai et poser vos questions à l'équipe, ou
-                    commencez dès maintenant la préinscription de votre enfant.
+                    {t(
+                        "Rien ne remplace une rencontre. Venez voir l'école en vrai et poser vos questions à l'équipe, ou commencez dès maintenant la préinscription de votre enfant."
+                    )}
                 </p>
                 <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                     <Link
-                        href="/visite"
+                        href={lp("/visite")}
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-semibold text-blue-950 transition hover:bg-sun-300"
                     >
                         <CalendarDays size={18} />
-                        Planifier une visite
+                        {t("Planifier une visite")}
                     </Link>
                     <Link
-                        href="/preinscription"
+                        href={lp("/preinscription")}
                         className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-semibold text-white ring-1 ring-inset ring-white/25 transition hover:bg-white/10"
                     >
                         <UserPlus size={18} />
-                        Préinscription
+                        {t("Préinscription")}
                     </Link>
                 </div>
                 <button type="button" onClick={onRestart} className="mt-6 text-sm font-semibold text-blue-200 hover:text-white">
-                    Recommencer la visite
+                    {t("Recommencer la visite")}
                 </button>
             </div>
         </div>

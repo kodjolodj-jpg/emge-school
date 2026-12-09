@@ -17,6 +17,7 @@ import AboutSection from "../Components/AboutSection";
 import NousTrouver from "../Components/NousTrouver";
 import Reveal from "../Components/Reveal";
 import { CYCLE_KEYS, formatAmount, scolarite, useTarifs } from "../lib/tarifs";
+import { t, lp } from "../lib/i18n";
 
 export default function Home({
     actualites = [],
@@ -30,25 +31,31 @@ export default function Home({
     const reasons = [
         {
             icon: GraduationCap,
-            title: "Excellence académique",
+            title: t("Excellence académique"),
             description:
-                "Une formation solide et un accompagnement pédagogique permettant à chaque élève de développer pleinement son potentiel.",
+                t(
+                    "Une formation solide et un accompagnement pédagogique permettant à chaque élève de développer pleinement son potentiel."
+                ),
             accent: "bg-blue-700",
             accentVar: "var(--color-blue-600)",
         },
         {
             icon: Users,
-            title: "Accompagnement personnalisé",
+            title: t("Accompagnement personnalisé"),
             description:
-                "Une attention particulière portée à chaque élève afin de favoriser son épanouissement, sa progression et sa réussite.",
+                t(
+                    "Une attention particulière portée à chaque élève afin de favoriser son épanouissement, sa progression et sa réussite."
+                ),
             accent: "bg-sun-400",
             accentVar: "var(--color-sun-400)",
         },
         {
             icon: Award,
-            title: "Une éducation complète",
+            title: t("Une éducation complète"),
             description:
-                "Une approche qui associe apprentissages scolaires, développement personnel, discipline, activités et ouverture sur le monde.",
+                t(
+                    "Une approche qui associe apprentissages scolaires, développement personnel, discipline, activités et ouverture sur le monde."
+                ),
             accent: "bg-green-500",
             accentVar: "var(--color-green-500)",
         },
@@ -57,18 +64,24 @@ export default function Home({
     const approach = [
         {
             icon: Award,
-            title: "Enseignants qualifiés",
-            description: "Une équipe pédagogique attentive et engagée dans la progression des élèves.",
+            title: t("Enseignants qualifiés"),
+            description: t(
+                "Une équipe pédagogique attentive et engagée dans la progression des élèves."
+            ),
         },
         {
             icon: BookOpen,
-            title: "Apprentissages structurés",
-            description: "Des programmes pensés pour construire des bases solides à chaque étape du parcours.",
+            title: t("Apprentissages structurés"),
+            description: t(
+                "Des programmes pensés pour construire des bases solides à chaque étape du parcours."
+            ),
         },
         {
             icon: Users,
-            title: "Suivi personnalisé",
-            description: "Une attention portée aux besoins, aux progrès et au développement de chaque élève.",
+            title: t("Suivi personnalisé"),
+            description: t(
+                "Une attention portée aux besoins, aux progrès et au développement de chaque élève."
+            ),
         },
     ];
 
@@ -83,24 +96,24 @@ export default function Home({
 
     const faqItems = [
         {
-            question: "Que veut dire E.M.G.E ?",
+            question: t("Que veut dire E.M.G.E ?"),
 
             answer: (
                 <div className="space-y-3">
                     <p>
-                        E.M.G.E se veut tout simplement authentique.
+                        {t("E.M.G.E se veut tout simplement authentique.")}
                     </p>
                 </div>
             ),
         },
 
         {
-            question: "Avez-vous un bus scolaire ?",
+            question: t("Avez-vous un bus scolaire ?"),
 
             answer: (
                 <div className="space-y-3">
                     <p>
-                        Non, nous ne disposons pas encore d'un bus scolaire.
+                        {t("Non, nous ne disposons pas encore d'un bus scolaire.")}
                     </p>
                 </div>
             ),
@@ -108,28 +121,29 @@ export default function Home({
 
         {
             question:
-                "Les frais de scolarité au CSB E.M.G.E. s'élèvent à combien ?",
+                t("Les frais de scolarité au CSB E.M.G.E. s'élèvent à combien ?"),
 
             answer: <FaqScolarite cycles={tarifs.cycles} />,
         },
 
         {
             question:
-                "Quelles sont les échéances de paiement ?",
+                t("Quelles sont les échéances de paiement ?"),
 
             answer: <FaqEcheances cycles={tarifs.cycles} />,
         },
 
         {
             question:
-                "Vous travaillez avec quel programme étant donné que vous êtes bilingue ?",
+                t("Vous travaillez avec quel programme étant donné que vous êtes bilingue ?"),
 
             answer: (
                 <div className="space-y-3">
 
                     <p className="leading-relaxed">
-                        Nous travaillons avec le programme togolais
-                        et nous avons ajouté l'anglais.
+                        {t(
+                            "Nous travaillons avec le programme togolais et nous avons ajouté l'anglais."
+                        )}
                     </p>
 
                 </div>
@@ -138,77 +152,81 @@ export default function Home({
 
         {
             question:
-                "Quelle tenue scolaire portent les élèves du CSB E.M.G.E. ?",
+                t("Quelle tenue scolaire portent les élèves du CSB E.M.G.E. ?"),
 
             answer: (
                 <div className="space-y-6">
 
                     <div>
                         <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Maternelle
+                            {t("Maternelle")}
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les garçons :
+                                {t("Pour les garçons :")}
                             </span>{" "}
-                            Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
-                            un Lacoste beige imprimé (du jeudi au  vendredi) sur une culotte/un pantalon violet ample. 
+                            {t(
+                                "Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi) sur une culotte/un pantalon violet ample."
+                            )}
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les filles :
+                                {t("Pour les filles :")}
                             </span>{" "}
-                            Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et
-                            un Lacoste beige imprimé (du jeudi au  vendredi) sur une jupe violet ample trois-quarts (jusqu'au-delà du genou).
+                            {t(
+                                "Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi) sur une jupe violet ample trois-quarts (jusqu'au-delà du genou)."
+                            )}
                         </p>
                     </div>
 
 
                     <div>
                         <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Primaire
+                            {t("Primaire")}
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les garçons :
+                                {t("Pour les garçons :")}
                             </span>{" "}
-                            Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
-                            un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une culotte/un pantalon bleu nuit ample.                        </p>
+                            {t(
+                                "Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une culotte/un pantalon bleu nuit ample."
+                            )}{" "}</p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les filles :
+                                {t("Pour les filles :")}
                             </span>{" "}
-                            Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et
-                            un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une jupe bleu nuit ample trois-quarts (jusqu'au-delà du genou).
+                            {t(
+                                "Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une jupe bleu nuit ample trois-quarts (jusqu'au-delà du genou)."
+                            )}
                         </p>
                     </div>
 
 
                     <div>
                         <p className="mb-2 text-base font-bold uppercase text-blue-950">
-                            Collège
+                            {t("Collège")}
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les garçons :
+                                {t("Pour les garçons :")}
                             </span>{" "}
-                            Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe
-                            sur un pantalon vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur le pantalon
-                            vert olive foncé (du jeudi au vendredi et/ou samedi).
+                            {t(
+                                "Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur un pantalon vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur le pantalon vert olive foncé (du jeudi au vendredi et/ou samedi)."
+                            )}
                         </p>
 
                         <p className="leading-relaxed">
                             <span className="font-semibold text-slate-800">
-                                Pour les filles :
+                                {t("Pour les filles :")}
                             </span>{" "}
-                            Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur
-                            une jupe vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur la jupe vert olive
-                            foncé ample trois-quarts jusqu'au genou (du jeudi au vendredi et/ou samedi).
+                            {t(
+                                "Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur une jupe vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur la jupe vert olive foncé ample trois-quarts jusqu'au genou (du jeudi au vendredi et/ou samedi)."
+                            )}
                         </p>
                     </div>
 
@@ -218,42 +236,42 @@ export default function Home({
 
         {
             question:
-                "Quels sont vos horaires ?",
+                t("Quels sont vos horaires ?"),
 
             answer: <FaqHoraires cycles={tarifs.cycles} />,
         },
 
         {
             question:
-                "Quelles sont les pièces à fournir pour l’inscription ?",
+                t("Quelles sont les pièces à fournir pour l’inscription ?"),
 
             answer: (
                 <div className="space-y-3">
 
                     <p className="leading-relaxed">
                         <span className="font-semibold text-slate-800">
-                            Maternelle :
+                            {t("Maternelle :")}
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/maternelle" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
-                            Admission en Maternelle
+                        {t("Cliquez ici :")}{" "}<Link href={lp("/admissions/maternelle")} className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
+                            {t("Admission en Maternelle")}
                         </Link>
                     </p>
 
                     <p className="leading-relaxed">
                         <span className="font-semibold text-slate-800">
-                            Primaire :
+                            {t("Primaire :")}
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/primaire" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
-                            Admission au Primaire
+                        {t("Cliquez ici :")}{" "}<Link href={lp("/admissions/primaire")} className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
+                            {t("Admission au Primaire")}
                         </Link>
                     </p>
 
                     <p className="leading-relaxed">
                         <span className="font-semibold text-slate-800">
-                            Collège :
+                            {t("Collège :")}
                         </span>{" "}
-                        Cliquez ici : <Link href="/admissions/college" className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
-                            Admission au Collège
+                        {t("Cliquez ici :")}{" "}<Link href={lp("/admissions/college")} className="font-semibold text-blue-700 underline decoration-sun-400 decoration-2 underline-offset-4 transition hover:text-blue-900">
+                            {t("Admission au Collège")}
                         </Link>
                     </p>
 
@@ -278,12 +296,12 @@ export default function Home({
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
                         <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
-                            Pourquoi choisir notre école ?
+                            {t("Pourquoi choisir notre école ?")}
                         </h2>
                         <p className="max-w-xl text-lg leading-relaxed text-slate-600 lg:justify-self-end">
-                            Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est offrir à son enfant
-                            un environnement éducatif conçu pour favoriser l'apprentissage,
-                            l'épanouissement et la réussite.
+                            {t(
+                                "Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est offrir à son enfant un environnement éducatif conçu pour favoriser l'apprentissage, l'épanouissement et la réussite."
+                            )}
                         </p>
                     </Reveal>
 
@@ -334,14 +352,14 @@ export default function Home({
                 <div className="relative mx-auto grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
                     <Reveal>
                         <h2 className="text-4xl leading-tight sm:text-5xl">
-                            Une pédagogie tournée vers{" "}
-                            <span className="italic text-sun-300">l'avenir</span>
+                            {t("Une pédagogie tournée vers")}{" "}
+                            <span className="italic text-sun-300">{t("l'avenir")}</span>
                         </h2>
 
                         <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100">
-                            Notre approche pédagogique vise à transmettre des connaissances solides tout en
-                            développant l'autonomie, la curiosité, le sens des responsabilités et la confiance
-                            en soi.
+                            {t(
+                                "Notre approche pédagogique vise à transmettre des connaissances solides tout en développant l'autonomie, la curiosité, le sens des responsabilités et la confiance en soi."
+                            )}
                         </p>
 
                         <ul className="mt-10 space-y-6">
@@ -360,9 +378,9 @@ export default function Home({
                     </Reveal>
 
                     <Reveal delay={150} from="right" className="grid grid-cols-2 gap-4">
-                        <StatCard value="3" label="Cycles d'enseignement" className="bg-white text-blue-950" />
-                        <StatCard value="FR · EN" label="Enseignement bilingue" className="bg-sun-400 text-blue-950" />
-                        <StatCard value="100%" label="Engagement pédagogique" className="col-span-2 bg-green-500 text-white" />
+                        <StatCard value="3" label={t("Cycles d'enseignement")} className="bg-white text-blue-950" />
+                        <StatCard value="FR · EN" label={t("Enseignement bilingue")} className="bg-sun-400 text-blue-950" />
+                        <StatCard value="100%" label={t("Engagement pédagogique")} className="col-span-2 bg-green-500 text-white" />
                     </Reveal>
                 </div>
             </section>
@@ -381,16 +399,18 @@ export default function Home({
                 <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
                     <Reveal className="lg:sticky lg:top-32 lg:self-start">
                         <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
-                            Vous avez une question ?
+                            {t("Vous avez une question ?")}
                         </h2>
                         <p className="mt-5 text-lg leading-relaxed text-slate-600">
-                            Retrouvez les réponses aux questions fréquemment posées par les familles.
+                            {t(
+                                "Retrouvez les réponses aux questions fréquemment posées par les familles."
+                            )}
                         </p>
                         <Link
-                            href="/contact"
+                            href={lp("/contact")}
                             className="group mt-8 inline-flex items-center gap-2 font-semibold text-blue-700"
                         >
-                            Poser une autre question
+                            {t("Poser une autre question")}
                             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                     </Reveal>
@@ -465,27 +485,28 @@ export default function Home({
 
                     <div className="relative mx-auto max-w-3xl">
                         <h2 className="text-4xl leading-tight sm:text-5xl">
-                            Préparons ensemble l'avenir de votre enfant
+                            {t("Préparons ensemble l'avenir de votre enfant")}
                         </h2>
                         <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-blue-100">
-                            Découvrez notre établissement, échangez avec notre équipe et commencez dès
-                            maintenant les démarches d'admission.
+                            {t(
+                                "Découvrez notre établissement, échangez avec notre équipe et commencez dès maintenant les démarches d'admission."
+                            )}
                         </p>
 
                         <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
                             <Link
-                                href="/preinscription"
+                                href={lp("/preinscription")}
                                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-4 font-semibold text-blue-950 transition-all hover:-translate-y-0.5 hover:bg-sun-300"
                             >
-                                Se préinscrire
+                                {t("Se préinscrire")}
                                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                             <Link
-                                href="/visite"
+                                href={lp("/visite")}
                                 className="inline-flex items-center justify-center gap-2 rounded-full px-7 py-4 font-semibold text-white ring-1 ring-inset ring-white/40 transition-colors hover:bg-white/10"
                             >
                                 <Calendar size={18} />
-                                Planifier une visite
+                                {t("Planifier une visite")}
                             </Link>
                         </div>
                     </div>
@@ -542,7 +563,7 @@ function FaqScolarite({ cycles }) {
         <ul className="grid gap-3 sm:grid-cols-3">
             {cycleList(cycles).map((cycle) => (
                 <li key={cycle.key} className="rounded-2xl bg-white p-4 ring-1 ring-inset ring-slate-200">
-                    <p className="text-sm font-semibold text-slate-500">{cycle.label}</p>
+                    <p className="text-sm font-semibold text-slate-500">{t(cycle.label)}</p>
                     <p className="mt-1 font-display text-xl font-semibold text-blue-800">
                         {formatAmount(scolarite(cycle.fees)?.amount)}
                     </p>
@@ -564,14 +585,14 @@ function FaqEcheances({ cycles }) {
                 return (
                     <div key={i}>
                         <p className="font-semibold text-blue-950">
-                            {ref?.label}
-                            {ref?.due && <span className="font-normal text-slate-500"> : {ref.due}</span>}
+                            {ref?.label && t(ref.label)}
+                            {ref?.due && <span className="font-normal text-slate-500"> : {t(ref.due)}</span>}
                         </p>
                         <ul className="mt-1 flex flex-wrap gap-x-6 gap-y-1">
                             {list.map((cycle) =>
                                 cycle.installments[i] ? (
                                     <li key={cycle.key}>
-                                        {cycle.label} :{" "}
+                                        {t(cycle.label)} :{" "}
                                         <strong className="text-blue-800">{formatAmount(cycle.installments[i].amount)}</strong>
                                     </li>
                                 ) : null
@@ -589,10 +610,10 @@ function FaqHoraires({ cycles }) {
         <div className="grid gap-4 sm:grid-cols-3">
             {cycleList(cycles).map((cycle) => (
                 <div key={cycle.key}>
-                    <p className="font-semibold text-blue-950">{cycle.label}</p>
+                    <p className="font-semibold text-blue-950">{t(cycle.label)}</p>
                     <ul className="mt-1 space-y-0.5">
                         {cycle.schedule.map((line) => (
-                            <li key={line}>{line}</li>
+                            <li key={line}>{t(line)}</li>
                         ))}
                     </ul>
                 </div>

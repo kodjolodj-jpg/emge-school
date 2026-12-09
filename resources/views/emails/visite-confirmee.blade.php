@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
 
-    <title>Confirmation de votre visite</title>
+    <title>{{ __('Confirmation de votre visite') }}</title>
 </head>
 
 <body style="
@@ -32,7 +32,7 @@
         ">
 
             <h1 style="margin: 0; font-size: 24px;">
-                Complexe Scolaire Bilingue EMGE
+                {{ __('Complexe Scolaire Bilingue EMGE') }}
             </h1>
 
             <p style="
@@ -40,7 +40,7 @@
                 margin-bottom: 0;
                 opacity: 0.9;
             ">
-                Discipline - Travail - Réussite
+                {{ __('Discipline - Travail - Réussite') }}
             </p>
 
         </div>
@@ -52,19 +52,18 @@
                 margin-top: 0;
                 color: #0f172a;
             ">
-                Votre rendez-vous est confirmé
+                {{ __('Votre rendez-vous est confirmé') }}
             </h2>
 
 
             <p>
-                Bonjour
+                {{ __('Bonjour') }}
                 <strong>{{ $visite->name }}</strong>,
             </p>
 
 
             <p style="line-height: 1.7;">
-                Nous avons le plaisir de vous confirmer votre rendez-vous
-                pour une visite du Complexe Scolaire Bilingue EMGE.
+                {{ __('Nous avons le plaisir de vous confirmer votre rendez-vous pour une visite du Complexe Scolaire Bilingue EMGE.') }}
             </p>
 
 
@@ -76,7 +75,7 @@
             ">
 
                 <p style="margin-top: 0;">
-                    <strong>Date :</strong>
+                    <strong>{{ __('Date :') }}</strong>
 
                     {{ \Carbon\Carbon::parse($visite->confirmed_date)->format('d/m/Y') }}
                 </p>
@@ -85,7 +84,7 @@
                 @if($visite->confirmed_time)
 
                     <p>
-                        <strong>Heure :</strong>
+                        <strong>{{ __('Heure :') }}</strong>
 
                         {{ substr($visite->confirmed_time, 0, 5) }}
                     </p>
@@ -94,16 +93,16 @@
 
 
                 <p>
-                    <strong>Cycle concerné :</strong>
+                    <strong>{{ __('Cycle concerné :') }}</strong>
 
-                    {{ ucfirst($visite->cycle) }}
+                    {{ __(ucfirst($visite->cycle)) }}
                 </p>
 
 
                 @if($visite->student_name)
 
                     <p style="margin-bottom: 0;">
-                        <strong>Élève :</strong>
+                        <strong>{{ __('Élève :') }}</strong>
 
                         {{ $visite->student_name }}
                     </p>
@@ -114,15 +113,12 @@
 
 
             <p style="line-height: 1.7;">
-                Nous vous invitons à vous présenter à l'établissement
-                quelques minutes avant l'heure prévue.
+                {{ __('Nous vous invitons à vous présenter à l\'établissement quelques minutes avant l\'heure prévue.') }}
             </p>
 
 
             <p style="line-height: 1.7;">
-                Si vous n'êtes finalement pas disponible pour ce créneau,
-                merci de contacter l'administration afin qu'un nouveau
-                rendez-vous puisse être fixé.
+                {{ __('Si vous n\'êtes finalement pas disponible pour ce créneau, merci de contacter l\'administration afin qu\'un nouveau rendez-vous puisse être fixé.') }}
             </p>
 
 
@@ -130,10 +126,10 @@
                 margin-top: 30px;
                 line-height: 1.7;
             ">
-                Cordialement,<br>
+                {{ __('Cordialement,') }}<br>
 
                 <strong>
-                    L'administration du Complexe Scolaire Bilingue EMGE
+                    {{ __('L\'administration du Complexe Scolaire Bilingue EMGE') }}
                 </strong>
             </p>
 
@@ -147,8 +143,7 @@
             color: #64748b;
         ">
 
-            Ce message vous a été envoyé automatiquement
-            à la suite de la confirmation de votre rendez-vous.
+            {{ __('Ce message vous a été envoyé automatiquement à la suite de la confirmation de votre rendez-vous.') }}
 
         </div>
 

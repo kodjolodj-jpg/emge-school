@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
 
     <title>
-        Confirmation de demande de visite
+        {{ __('Confirmation de demande de visite') }}
     </title>
 </head>
 
@@ -37,7 +37,7 @@
                 margin: 0;
                 font-size: 24px;
             ">
-                Complexe Scolaire Bilingue E.M.G.E.
+                {{ __('Complexe Scolaire Bilingue E.M.G.E.') }}
             </h1>
 
             <p style="
@@ -45,7 +45,7 @@
                 margin-bottom: 0;
                 opacity: 0.9;
             ">
-                Discipline - Travail - Réussite
+                {{ __('Discipline - Travail - Réussite') }}
             </p>
 
         </div>
@@ -57,12 +57,12 @@
                 margin-top: 0;
                 color: #0f172a;
             ">
-                Demande de visite reçue
+                {{ __('Demande de visite reçue') }}
             </h2>
 
 
             <p>
-                Bonjour
+                {{ __('Bonjour') }}
                 <strong>
                     {{ $visite->name }}
                 </strong>,
@@ -70,8 +70,7 @@
 
 
             <p style="line-height: 1.7;">
-                Nous avons bien reçu votre demande de visite
-                du Complexe Scolaire Bilingue E.M.G.E.
+                {{ __('Nous avons bien reçu votre demande de visite du Complexe Scolaire Bilingue E.M.G.E.') }}
             </p>
 
 
@@ -83,19 +82,19 @@
             ">
 
                 <p style="margin-top: 0;">
-                    <strong>Cycle :</strong>
-                    {{ ucfirst($visite->cycle) }}
+                    <strong>{{ __('Cycle :') }}</strong>
+                    {{ __(ucfirst($visite->cycle)) }}
                 </p>
 
                 <p>
-                    <strong>Date souhaitée :</strong>
+                    <strong>{{ __('Date souhaitée :') }}</strong>
                     {{ \Carbon\Carbon::parse($visite->preferred_date)->format('d/m/Y') }}
                 </p>
 
                 @if($visite->preferred_time)
 
                     <p style="margin-bottom: 0;">
-                        <strong>Heure souhaitée :</strong>
+                        <strong>{{ __('Heure souhaitée :') }}</strong>
                         {{ substr($visite->preferred_time, 0, 5) }}
                     </p>
 
@@ -105,9 +104,7 @@
 
 
             <p style="line-height: 1.7;">
-                La date et l'heure renseignées correspondent à votre
-                préférence. Notre équipe vous contactera pour confirmer
-                le rendez-vous définitif ou vous proposer un autre créneau.
+                {{ __('La date et l\'heure renseignées correspondent à votre préférence. Notre équipe vous contactera pour confirmer le rendez-vous définitif ou vous proposer un autre créneau.') }}
             </p>
 
 
@@ -115,10 +112,10 @@
                 margin-top: 30px;
                 line-height: 1.7;
             ">
-                Cordialement,<br>
+                {{ __('Cordialement,') }}<br>
 
                 <strong>
-                    L'administration du Complexe Scolaire Bilingue E.M.G.E.
+                    {{ __('L\'administration du Complexe Scolaire Bilingue E.M.G.E.') }}
                 </strong>
             </p>
 
@@ -132,8 +129,7 @@
             color: #64748b;
         ">
 
-            Ce message a été envoyé automatiquement à la suite
-            de votre demande de visite.
+            {{ __('Ce message a été envoyé automatiquement à la suite de votre demande de visite.') }}
 
         </div>
 

@@ -1,4 +1,5 @@
 import { usePage } from "@inertiajs/react";
+import { t, dateLocale } from "./i18n";
 import {
     Baby,
     BadgeCheck,
@@ -21,10 +22,10 @@ import {
 export const CYCLE_KEYS = ["maternelle", "primaire", "college"];
 
 const UNIT_LABELS = {
-    jour: "/ jour",
-    mois: "/ mois",
-    trimestre: "/ trimestre",
-    an: "/ an",
+    jour: t("/ jour"),
+    mois: t("/ mois"),
+    trimestre: t("/ trimestre"),
+    an: t("/ an"),
 };
 
 const FEE_ICONS = {
@@ -57,7 +58,7 @@ export function useCycleTarifs(cycle) {
 export function formatAmount(amount) {
     const n = Number(amount) || 0;
 
-    return `${new Intl.NumberFormat("fr-FR").format(n).replace(/\s/g, " ")} FCFA`;
+    return `${new Intl.NumberFormat(dateLocale).format(n).replace(/\s/g, " ")} FCFA`;
 }
 
 /** Montant avec son unité : "650 FCFA / jour". */

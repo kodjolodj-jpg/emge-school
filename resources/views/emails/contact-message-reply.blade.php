@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="fr">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
     <meta charset="UTF-8">
@@ -11,7 +11,7 @@
     >
 
     <title>
-        Réponse à votre message
+        {{ __('Réponse à votre message') }}
     </title>
 </head>
 
@@ -50,7 +50,7 @@
                     font-size: 24px;
                 "
             >
-                Complexe Scolaire Bilingue E.M.G.E.
+                {{ __('Complexe Scolaire Bilingue E.M.G.E.') }}
             </h1>
 
         </div>
@@ -62,23 +62,21 @@
         >
 
             <p>
-                Bonjour
+                {{ __('Bonjour') }}
                 <strong>
                     {{ $contactMessage->name }}
                 </strong>,
             </p>
 
             <p>
-                Nous faisons suite au message que vous
-                avez envoyé au Complexe Scolaire
-                Bilingue E.M.G.E.
+                {{ __('Nous faisons suite au message que vous avez envoyé au Complexe Scolaire Bilingue E.M.G.E.') }}
             </p>
 
             @if($contactMessage->subject)
 
                 <p>
                     <strong>
-                        Sujet :
+                        {{ __('Sujet :') }}
                     </strong>
 
                     {{ $contactMessage->subject }}
@@ -101,19 +99,16 @@
             </div>
 
             <p>
-                Si vous avez besoin d'informations
-                supplémentaires, n'hésitez pas à nous
-                contacter.
+                {{ __('Si vous avez besoin d\'informations supplémentaires, n\'hésitez pas à nous contacter.') }}
             </p>
 
             <p>
-                Cordialement,
+                {{ __('Cordialement,') }}
             </p>
 
             <p>
                 <strong>
-                    L'équipe du Complexe Scolaire
-                    Bilingue E.M.G.E.
+                    {{ __('L\'équipe du Complexe Scolaire Bilingue E.M.G.E.') }}
                 </strong>
             </p>
 

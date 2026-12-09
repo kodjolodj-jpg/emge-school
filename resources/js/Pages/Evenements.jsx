@@ -4,6 +4,7 @@ import PageHero from "../Components/PageHero";
 import { CalendarDays, History } from "lucide-react";
 
 import EventCard from "../Components/EventCard";
+import { t } from "../lib/i18n";
 
 export default function Evenements({
     evenementsAVenir = [],
@@ -19,13 +20,13 @@ export default function Evenements({
     const tabs = [
         {
             id: "upcoming",
-            label: "À venir",
+            label: t("À venir"),
             icon: CalendarDays,
             count: evenementsAVenir.length,
         },
         {
             id: "past",
-            label: "Passés",
+            label: t("Passés"),
             icon: History,
             count: evenementsPasses.length,
         },
@@ -37,8 +38,10 @@ export default function Evenements({
         <div className="bg-paper">
             {/* HERO */}
             <PageHero
-                title="Événements"
-                description="Fêtes, cérémonies, sorties et rencontres : retrouvez les prochains rendez-vous de l'établissement et revivez les moments forts passés."
+                title={t("Événements")}
+                description={t(
+                    "Fêtes, cérémonies, sorties et rencontres : retrouvez les prochains rendez-vous de l'établissement et revivez les moments forts passés."
+                )}
             />
 
             <section className="py-16">
@@ -46,7 +49,7 @@ export default function Evenements({
                     {/* ONGLETS */}
                     <div
                         role="tablist"
-                        aria-label="Filtrer les événements"
+                        aria-label={t("Filtrer les événements")}
                         className="mb-10 inline-flex rounded-2xl border border-slate-200 bg-white p-1.5 shadow-sm"
                     >
                         {tabs.map(({ id, label, icon: Icon, count }) => {
@@ -98,14 +101,14 @@ export default function Evenements({
 
                                 <h2 className="text-lg text-blue-950">
                                     {tab === "upcoming"
-                                        ? "Aucun événement programmé pour le moment"
-                                        : "Aucun événement passé à afficher"}
+                                        ? t("Aucun événement programmé pour le moment")
+                                        : t("Aucun événement passé à afficher")}
                                 </h2>
 
                                 <p className="mt-2 text-slate-500">
                                     {tab === "upcoming"
-                                        ? "Les prochains rendez-vous de l'établissement apparaîtront ici."
-                                        : "Les souvenirs des événements organisés apparaîtront ici."}
+                                        ? t("Les prochains rendez-vous de l'établissement apparaîtront ici.")
+                                        : t("Les souvenirs des événements organisés apparaîtront ici.")}
                                 </p>
                             </div>
                         ) : (

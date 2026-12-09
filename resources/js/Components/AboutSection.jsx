@@ -1,43 +1,44 @@
 import { Heart, Lightbulb, Target, Users } from "lucide-react";
 
 import Reveal from "./Reveal";
+import { t } from "../lib/i18n";
 
 export default function AboutSection() {
     const values = [
         {
             icon: Target,
-            title: 'Excellence Académique',
+            title: t("Excellence Académique"),
             description:
-                "Nous visons l'excellence dans tous les domaines de l'enseignement",
+                t("Nous visons l'excellence dans tous les domaines de l'enseignement"),
             color: 'bg-blue-800',
         },
         {
             icon: Heart,
-            title: 'Bienveillance',
+            title: t("Bienveillance"),
             description:
-                "Un environnement d'apprentissage chaleureux et respectueux",
+                t("Un environnement d'apprentissage chaleureux et respectueux"),
             color: 'bg-blue-400',
         },
         {
             icon: Lightbulb,
-            title: 'Innovation',
+            title: t("Innovation"),
             description:
-                'Des méthodes pédagogiques modernes et innovantes',
+                t("Des méthodes pédagogiques modernes et innovantes"),
             color: 'bg-blue-500',
         },
         {
             icon: Users,
-            title: 'Communauté',
+            title: t("Communauté"),
             description:
-                'Une communauté éducative unie et engagée',
+                t("Une communauté éducative unie et engagée"),
             color: 'bg-blue-500',
         },
     ];
 
     const stats = [
-        { value: '2017', label: 'Année de fondation' },
-        { value: '500+', label: 'Élèves' },
-        { value: '100%', label: 'Taux de réussite' },
+        { value: '2017', label: t("Année de fondation") },
+        { value: '500+', label: t("Élèves") },
+        { value: '100%', label: t("Taux de réussite") },
     ];
 
     const accents = ['bg-blue-700', 'bg-sun-400 text-blue-950', 'bg-green-500', 'bg-blue-950'];
@@ -52,42 +53,41 @@ export default function AboutSection() {
 
                     <Reveal>
                         <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
-                            Notre histoire
+                            {t("Notre histoire")}
                         </h2>
 
                         <p className="mt-4 text-lg text-slate-500">
-                            Découvrez notre histoire, nos valeurs et l'équipe qui fait la différence.
+                            {t(
+                                "Découvrez notre histoire, nos valeurs et l'équipe qui fait la différence."
+                            )}
                         </p>
 
                         <div className="mt-10 space-y-5 leading-relaxed text-slate-600 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-blue-700">
 <p>
-                            Fondé à Lomé en 2017, le <strong className="font-semibold text-blue-950">Complexe Scolaire Bilingue (CSB) E.M.G.E.</strong> sis au quartier Vakpossito,
-                            émane de la vision d'une Traductrice professionnelle assermentée, passionnée par les langues et l'éducation.
-                            Forte de son expérience et consciente des défis auxquels sont confrontés les parents dans leur quête d'un 
-                            établissement scolaire de qualité, elle a créé cette école qui allie excellence académique et épanouissement
-                            personnel en offrant un cadre d'apprentissage stimulant, sécurisé et adapté aux besoins de chaque enfant.
+    {t("Fondé à Lomé en 2017, le")}{" "}<strong className="font-semibold text-blue-950">{t("Complexe Scolaire Bilingue (CSB) E.M.G.E.")}</strong>{" "}{t(
+        "sis au quartier Vakpossito, émane de la vision d'une Traductrice professionnelle assermentée, passionnée par les langues et l'éducation. Forte de son expérience et consciente des défis auxquels sont confrontés les parents dans leur quête d'un établissement scolaire de qualité, elle a créé cette école qui allie excellence académique et épanouissement personnel en offrant un cadre d'apprentissage stimulant, sécurisé et adapté aux besoins de chaque enfant."
+    )}
+</p>
+
+                        <p>
+                            <strong className="font-semibold text-blue-950">{t("CSB E.M.G.E.")}</strong>{" "}{t(
+                                "est une institution privée, indépendante, à but non lucratif dédiée à l’éducation préscolaire, primaire et secondaire. Doté d’une bibliothèque moderne richement équipée,"
+                            )}{" "}
+                            <strong className="font-semibold text-blue-950">{t("CSB E.M.G.E.")}</strong>{" "}{t(
+                                "met également un accent particulier sur la maîtrise du français et de l'anglais, afin de former de véritables citoyens bilingues, capables d'évoluer avec aisance dans un monde de plus en plus ouvert et interconnecté."
+                            )}
                         </p>
 
                         <p>
-                            <strong className="font-semibold text-blue-950">CSB E.M.G.E.</strong> est une institution privée, indépendante,
-                            à but non lucratif dédiée à l’éducation préscolaire,
-                            primaire et secondaire. Doté d’une bibliothèque moderne richement équipée,{" "}
-                            <strong className="font-semibold text-blue-950">CSB E.M.G.E.</strong> met également un accent particulier sur la maîtrise du français et de l'anglais,
-                            afin de former de véritables citoyens bilingues, capables d'évoluer avec aisance dans un monde de plus 
-                            en plus ouvert et interconnecté.
+                            {t(
+                                "Grâce à l'approche pédagogique active, l'enfant devient le principal acteur de son apprentissage. Les leçons en classe sont enrichies par des activités extracurriculaires, des supports vidéo et des jeux éducatifs suscitant le développement personnel holistique chez l'enfant."
+                            )}
                         </p>
 
                         <p>
-                            Grâce à l'approche pédagogique active, l'enfant devient le principal acteur de son apprentissage.
-                            Les leçons en classe sont enrichies par des activités extracurriculaires, des supports vidéo et des 
-                            jeux éducatifs suscitant le développement personnel holistique chez l'enfant.
-                        </p>
-
-                        <p>
-                            CSB E.M.G.E. travaille avec tous les acteurs intéressés
-                            pour la réalisation de sa mission éducative.
-                            Tous les enfants bénéficient des mêmes droits
-                            et des mêmes privilèges sans discrimination aucune.
+                            {t(
+                                "CSB E.M.G.E. travaille avec tous les acteurs intéressés pour la réalisation de sa mission éducative. Tous les enfants bénéficient des mêmes droits et des mêmes privilèges sans discrimination aucune."
+                            )}
                         </p>
                         </div>
                     </Reveal>
@@ -111,7 +111,7 @@ export default function AboutSection() {
                 {/* Nos valeurs */}
                 <div className="mt-24">
                     <Reveal>
-                        <h2 className="text-center text-4xl text-blue-950 sm:text-5xl">Nos valeurs</h2>
+                        <h2 className="text-center text-4xl text-blue-950 sm:text-5xl">{t("Nos valeurs")}</h2>
                     </Reveal>
 
                     <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">

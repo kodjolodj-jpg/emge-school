@@ -1,5 +1,6 @@
 import { CalendarCheck, Clock } from "lucide-react";
 import { useMemo, useState } from "react";
+import { t, dateLocale } from "../lib/i18n";
 
 /*
 |--------------------------------------------------------------------------
@@ -7,7 +8,7 @@ import { useMemo, useState } from "react";
 |--------------------------------------------------------------------------
 */
 
-const day = (iso, options) => new Date(`${iso}T12:00:00`).toLocaleDateString("fr-FR", options);
+const day = (iso, options) => new Date(`${iso}T12:00:00`).toLocaleDateString(dateLocale, options);
 
 export default function SlotPicker({ slots, value, onChange, error }) {
     const days = useMemo(() => {
@@ -23,8 +24,8 @@ export default function SlotPicker({ slots, value, onChange, error }) {
     return (
         <div className="space-y-5">
             <div>
-                <p className="mb-3 text-sm font-bold text-slate-700">Jour</p>
-                <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="tablist" aria-label="Jours disponibles">
+                <p className="mb-3 text-sm font-bold text-slate-700">{t("Jour")}</p>
+                <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-2" role="tablist" aria-label={t("Jours disponibles")}>
                     {days.map(([date, list]) => {
                         const active = date === activeDay;
                         return (
@@ -47,7 +48,9 @@ export default function SlotPicker({ slots, value, onChange, error }) {
                                 <span className={`text-xs capitalize ${active ? "text-blue-100" : "text-slate-500"}`}>
                                     {day(date, { month: "short" })}
                                 </span>
-                                <span className={`mt-1 h-1.5 w-1.5 rounded-full ${active ? "bg-sun-400" : "bg-green-500"}`} title={`${list.length} horaire(s)`} />
+                                <span className={`mt-1 h-1.5 w-1.5 rounded-full ${active ? "bg-sun-400" : "bg-green-500"}`} title={t("{v0} horaire(s)", {
+                                    v0: list.length
+                                })} />
                             </button>
                         );
                     })}
@@ -83,8 +86,8 @@ export default function SlotPicker({ slots, value, onChange, error }) {
                 <p className="flex items-center gap-3 rounded-2xl border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-800">
                     <CalendarCheck size={19} className="shrink-0" />
                     <span>
-                        Visite le <strong>{day(selectedSlot.date, { weekday: "long", day: "numeric", month: "long" })}</strong> de{" "}
-                        {selectedSlot.start} à {selectedSlot.end}
+                        {t("Visite le")}{" "}<strong>{day(selectedSlot.date, { weekday: "long", day: "numeric", month: "long" })}</strong>{" "}
+                        {t("de {start} à {end}", { start: selectedSlot.start, end: selectedSlot.end })}
                     </span>
                 </p>
             )}
