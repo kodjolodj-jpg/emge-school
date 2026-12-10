@@ -156,7 +156,7 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
 
                     <SideCard title="Aperçu sur le site" icon={Eye}>
                         <p className="-mt-2 text-sm text-slate-500">La carte telle que les familles la verront.</p>
-                        <div className="pointer-events-none pt-2">
+                        <div className="pointer-events-none">
                             <EventCard
                                 preview
                                 event={{

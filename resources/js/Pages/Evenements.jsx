@@ -112,7 +112,7 @@ export default function Evenements({
                                 </p>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
                                 {events.map((event) => (
                                     <EventCard
                                         key={event.id}

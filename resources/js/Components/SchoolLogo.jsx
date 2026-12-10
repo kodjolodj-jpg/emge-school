@@ -1,11 +1,8 @@
-import { usePage } from "@inertiajs/react";
+import { useLogo } from "../lib/useLogo";
 
-import { logoUrl } from "../lib/logo";
-
-/** Logo de l'école (celui des Paramètres, sinon le logo officiel) dans un disque blanc. */
+/** Logo de l'école (celui des Paramètres, sinon le logo officiel), recentré dans un disque blanc. */
 export default function SchoolLogo({ className = "h-11 w-11" }) {
-    const { settings = {} } = usePage().props;
-    const src = logoUrl(settings);
+    const src = useLogo();
 
     return (
         <span className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-0.5 shadow-sm ring-1 ring-black/5 ${className}`}>

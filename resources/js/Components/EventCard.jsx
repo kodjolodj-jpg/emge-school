@@ -118,8 +118,8 @@ export function EventVisual({ event, past = false, className = "", eager = false
 }
 
 /*
- * Carte d'événement : le visuel flotte au-dessus de la carte, avec une ombre
- * colorée, puis viennent la date, le titre, le résumé et le bouton.
+ * Carte d'événement : le visuel occupe toute la largeur de la carte, puis
+ * viennent la date, le titre, le résumé et le bouton.
  */
 export default function EventCard({ event, preview = false }) {
     const date = parseDate(event.event_date);
@@ -129,9 +129,9 @@ export default function EventCard({ event, preview = false }) {
     const CategoryIcon = style.icon;
 
     return (
-        <article className="group relative mt-10 flex h-full flex-col rounded-[1.75rem] bg-white px-5 pb-6 shadow-[0_18px_60px_-24px_rgba(16,53,134,0.35)] ring-1 ring-slate-200/70 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_70px_-24px_rgba(16,53,134,0.45)]">
-            {/* VISUEL FLOTTANT */}
-            <div className="relative -mt-10 aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-blue-950 shadow-[0_16px_40px_-14px_rgba(16,53,134,0.55)] transition-transform duration-500 group-hover:-translate-y-1">
+        <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white pb-6 shadow-[0_18px_60px_-24px_rgba(16,53,134,0.35)] ring-1 ring-slate-200/70 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_70px_-24px_rgba(16,53,134,0.45)]">
+            {/* VISUEL SUR TOUTE LA LARGEUR */}
+            <div className="relative aspect-[4/3] overflow-hidden bg-blue-950">
                 <EventVisual event={event} past={past} className="group-hover:scale-105" />
 
                 <div className="absolute inset-0 bg-gradient-to-br from-blue-700/25 via-transparent to-green-600/20" />
@@ -151,7 +151,7 @@ export default function EventCard({ event, preview = false }) {
             </div>
 
             {/* CONTENU */}
-            <div className="flex flex-1 flex-col px-1 pt-6">
+            <div className="flex flex-1 flex-col px-6 pt-5">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
                     {date && <span className="first-letter:uppercase">{longDate(date)}</span>}
                     {event.category && (
