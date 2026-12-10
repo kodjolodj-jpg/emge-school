@@ -16,6 +16,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useRef, useState } from "react";
 import LanguageSwitch from "./LanguageSwitch";
 import { t, lp } from "../lib/i18n";
+import { logoUrl } from "../lib/logo";
 
 /* =========================================================
    STRUCTURE DE LA NAVIGATION
@@ -125,7 +126,7 @@ export default function Navbar() {
     };
     const admissionsActive = path.startsWith("/admissions");
 
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
+    const logo = logoUrl(settings);
     const shortName = settings.school_short_name || "E.M.G.E.";
 
     return (
@@ -186,10 +187,10 @@ export default function Navbar() {
                     <img
                         src={logo}
                         alt=""
-                        width="80"
-                        height="80"
-                        className={`w-auto shrink-0 object-contain transition-all duration-300 ${
-                            scrolled ? "h-12" : "h-16"
+                        width="64"
+                        height="64"
+                        className={`aspect-square shrink-0 object-contain transition-all duration-300 ${
+                            scrolled ? "h-11 w-11" : "h-14 w-14"
                         }`}
                     />
 
