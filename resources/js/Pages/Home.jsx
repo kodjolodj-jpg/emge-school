@@ -1,5 +1,4 @@
 import {
-    ArrowRight,
     Award,
     BookOpen,
     Calendar,
@@ -14,13 +13,16 @@ import { Link } from "@inertiajs/react";
 import Hero from "../Components/Hero";
 import FounderMessage from "../Components/FounderMessage";
 import AboutSection from "../Components/AboutSection";
-import NousTrouver from "../Components/NousTrouver";
+import ContactSection from "../Components/ContactSection";
+import EventSlider from "../Components/EventSlider";
 import Reveal from "../Components/Reveal";
 import { CYCLE_KEYS, formatAmount, scolarite, useTarifs } from "../lib/tarifs";
 import { t, lp } from "../lib/i18n";
 
 export default function Home({
     actualites = [],
+    evenements = [],
+    evenementsAVenir = false,
 }) {
     /*
     |--------------------------------------------------------------------------
@@ -38,6 +40,7 @@ export default function Home({
                 ),
             accent: "bg-blue-700",
             accentVar: "var(--color-blue-600)",
+            iconClass: "bg-blue-50 text-blue-700 group-hover:bg-blue-700 group-hover:text-white",
         },
         {
             icon: Users,
@@ -48,6 +51,7 @@ export default function Home({
                 ),
             accent: "bg-sun-400",
             accentVar: "var(--color-sun-400)",
+            iconClass: "bg-sun-100 text-sun-600 group-hover:bg-sun-400 group-hover:text-blue-950",
         },
         {
             icon: Award,
@@ -58,6 +62,7 @@ export default function Home({
                 ),
             accent: "bg-green-500",
             accentVar: "var(--color-green-500)",
+            iconClass: "bg-green-50 text-green-600 group-hover:bg-green-500 group-hover:text-white",
         },
     ];
 
@@ -158,7 +163,7 @@ export default function Home({
                 <div className="space-y-6">
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-900">
                             {t("Maternelle")}
                         </p>
 
@@ -183,7 +188,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-900">
                             {t("Primaire")}
                         </p>
 
@@ -207,7 +212,7 @@ export default function Home({
 
 
                     <div>
-                        <p className="mb-2 text-base font-bold uppercase text-blue-950">
+                        <p className="mb-2 text-base font-bold uppercase text-blue-900">
                             {t("Collège")}
                         </p>
 
@@ -284,7 +289,7 @@ export default function Home({
 
     return (
         <div className="bg-white">
-            <Hero actualites={actualites} />
+            <Hero actualites={actualites} evenements={evenementsAVenir ? evenements.slice(0, 3) : []} />
 
             <FounderMessage />
 
@@ -295,7 +300,7 @@ export default function Home({
             <section className="bg-white py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end">
-                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
+                        <h2 className="text-4xl leading-tight text-blue-900 sm:text-5xl">
                             {t("Pourquoi choisir notre école ?")}
                         </h2>
                         <p className="max-w-xl text-lg leading-relaxed text-slate-600 lg:justify-self-end">
@@ -318,7 +323,7 @@ export default function Home({
                                     <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${reason.accent}`} />
 
                                     <div className="flex items-center justify-between">
-                                        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-700 transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-blue-700 group-hover:text-white">
+                                        <span className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500 group-hover:-rotate-6 group-hover:scale-110 ${reason.iconClass}`}>
                                             <Icon size={26} />
                                         </span>
                                         <span className="font-display text-5xl font-semibold text-slate-100 transition-colors group-hover:text-blue-100">
@@ -326,7 +331,7 @@ export default function Home({
                                         </span>
                                     </div>
 
-                                    <h3 className="mt-8 text-xl font-bold text-blue-950">{reason.title}</h3>
+                                    <h3 className="mt-8 text-xl font-bold text-blue-900">{reason.title}</h3>
                                     <p className="mt-3 leading-relaxed text-slate-600">{reason.description}</p>
                                 </article>
                                 </Reveal>
@@ -335,6 +340,35 @@ export default function Home({
                     </div>
                 </div>
             </section>
+
+            {/* =========================================================
+                ÉVÉNEMENTS
+            ========================================================== */}
+
+            {evenements.length > 0 && (
+                <section className="overflow-hidden bg-paper py-16 sm:py-24">
+                    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+                            <div>
+                                <h2 className="text-4xl leading-tight text-blue-900 sm:text-5xl">
+                                    {evenementsAVenir ? t("Nos prochains événements") : t("Nos derniers événements")}
+                                </h2>
+                                <p className="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
+                                    {t("Fêtes, sorties, cérémonies et rencontres : la vie de l'école au fil de l'année.")}
+                                </p>
+                            </div>
+                            <Link
+                                href={lp("/evenements")}
+                                className="inline-flex items-center self-start rounded-full px-6 py-3 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition hover:bg-white lg:self-auto"
+                            >
+                                {t("Tous les événements")}
+                            </Link>
+                        </Reveal>
+
+                        <EventSlider events={evenements} />
+                    </div>
+                </section>
+            )}
 
             {/* =========================================================
                 APPROCHE PÉDAGOGIQUE
@@ -378,7 +412,7 @@ export default function Home({
                     </Reveal>
 
                     <Reveal delay={150} from="right" className="grid grid-cols-2 gap-4">
-                        <StatCard value="3" label={t("Cycles d'enseignement")} className="bg-white text-blue-950" />
+                        <StatCard value="3" label={t("Cycles d'enseignement")} className="bg-white text-blue-900" />
                         <StatCard value="FR · EN" label={t("Enseignement bilingue")} className="bg-sun-400 text-blue-950" />
                         <StatCard value="100%" label={t("Engagement pédagogique")} className="col-span-2 bg-green-500 text-white" />
                     </Reveal>
@@ -398,7 +432,7 @@ export default function Home({
             <section className="bg-paper py-16 sm:py-24">
                 <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.6fr] lg:px-8">
                     <Reveal className="lg:sticky lg:top-32 lg:self-start">
-                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
+                        <h2 className="text-4xl leading-tight text-blue-900 sm:text-5xl">
                             {t("Vous avez une question ?")}
                         </h2>
                         <p className="mt-5 text-lg leading-relaxed text-slate-600">
@@ -406,13 +440,12 @@ export default function Home({
                                 "Retrouvez les réponses aux questions fréquemment posées par les familles."
                             )}
                         </p>
-                        <Link
-                            href={lp("/contact")}
-                            className="group mt-8 inline-flex items-center gap-2 font-semibold text-blue-700"
+                        <a
+                            href="#contact"
+                            className="mt-8 inline-flex items-center font-semibold text-blue-700 underline decoration-blue-200 decoration-2 underline-offset-4 transition hover:text-blue-900 hover:decoration-blue-500"
                         >
                             {t("Poser une autre question")}
-                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                        </Link>
+                        </a>
                     </Reveal>
 
                     <div className="divide-y divide-slate-200 border-y border-slate-200">
@@ -432,7 +465,7 @@ export default function Home({
                                         >
                                             <span
                                                 className={`text-lg font-semibold transition-colors ${
-                                                    isOpen ? "text-blue-700" : "text-blue-950"
+                                                    isOpen ? "text-blue-700" : "text-blue-900"
                                                 }`}
                                             >
                                                 {item.question}
@@ -467,7 +500,7 @@ export default function Home({
                 </div>
             </section>
 
-            <NousTrouver />
+            <ContactSection id="contact" />
 
             {/* =========================================================
                 CTA FINAL
@@ -499,7 +532,6 @@ export default function Home({
                                 className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-7 py-4 font-semibold text-blue-950 transition-all hover:-translate-y-0.5 hover:bg-sun-300"
                             >
                                 {t("Se préinscrire")}
-                                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                             <Link
                                 href={lp("/visite")}
@@ -584,7 +616,7 @@ function FaqEcheances({ cycles }) {
 
                 return (
                     <div key={i}>
-                        <p className="font-semibold text-blue-950">
+                        <p className="font-semibold text-blue-900">
                             {ref?.label && t(ref.label)}
                             {ref?.due && <span className="font-normal text-slate-500"> : {t(ref.due)}</span>}
                         </p>
@@ -610,7 +642,7 @@ function FaqHoraires({ cycles }) {
         <div className="grid gap-4 sm:grid-cols-3">
             {cycleList(cycles).map((cycle) => (
                 <div key={cycle.key}>
-                    <p className="font-semibold text-blue-950">{t(cycle.label)}</p>
+                    <p className="font-semibold text-blue-900">{t(cycle.label)}</p>
                     <ul className="mt-1 space-y-0.5">
                         {cycle.schedule.map((line) => (
                             <li key={line}>{t(line)}</li>

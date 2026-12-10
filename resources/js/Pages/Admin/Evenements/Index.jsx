@@ -312,7 +312,7 @@ function EventCard({
 }) {
     const eventDate =
         new Date(
-            `${event.event_date}T00:00:00`
+            `${String(event.event_date).slice(0, 10)}T00:00:00`
         );
 
     const today = new Date();

@@ -1,7 +1,6 @@
 import {
     Languages,
     ArrowLeft,
-    ArrowRight,
     Calendar,
     Newspaper,
     Share2,
@@ -257,7 +256,7 @@ export default function ActualiteShow({
                             <div>
 
 
-                                <h2 className="text-3xl text-blue-950 sm:text-4xl">
+                                <h2 className="text-3xl text-blue-900 sm:text-4xl">
                                     {t("Autres actualités")}
                                 </h2>
 
@@ -276,9 +275,6 @@ export default function ActualiteShow({
                             >
                                 {t("Toutes les actualités")}
 
-                                <ArrowRight
-                                    size={18}
-                                />
                             </Link>
 
                         </div>
@@ -455,9 +451,6 @@ function ActualiteCard({ actualite }) {
                 >
                     {t("Lire la suite")}
 
-                    <ArrowRight
-                        size={18}
-                    />
                 </Link>
 
             </div>

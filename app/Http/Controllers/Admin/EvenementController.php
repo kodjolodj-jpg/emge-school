@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Support\Translations;
 use App\Models\Evenement;
@@ -159,12 +160,7 @@ class EvenementController extends Controller
         $imagePath = null;
 
         if ($request->hasFile('image')) {
-            $imagePath = $request
-                ->file('image')
-                ->store(
-                    'evenements',
-                    'public'
-                );
+            $imagePath = ImageOptimizer::store($request->file('image'), 'evenements');
         }
 
 
@@ -428,12 +424,7 @@ class EvenementController extends Controller
                     );
             }
 
-            $imagePath = $request
-                ->file('image')
-                ->store(
-                    'evenements',
-                    'public'
-                );
+            $imagePath = ImageOptimizer::store($request->file('image'), 'evenements');
         }
 
 
@@ -603,10 +594,7 @@ class EvenementController extends Controller
             $request->file('images')
             as $index => $image
         ) {
-            $path = $image->store(
-                'evenements/galerie',
-                'public'
-            );
+            $path = ImageOptimizer::store($image, 'evenements/galerie');
 
             $evenement
                 ->images()

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Support\Translations;
 use App\Models\Actualite;
@@ -210,12 +211,7 @@ class ActualiteController extends Controller
         $imagePath = null;
 
         if ($request->hasFile('image')) {
-            $imagePath = $request
-                ->file('image')
-                ->store(
-                    'actualites',
-                    'public'
-                );
+            $imagePath = ImageOptimizer::store($request->file('image'), 'actualites');
         }
 
 
@@ -421,12 +417,7 @@ class ActualiteController extends Controller
             }
 
 
-            $imagePath = $request
-                ->file('image')
-                ->store(
-                    'actualites',
-                    'public'
-                );
+            $imagePath = ImageOptimizer::store($request->file('image'), 'actualites');
         }
 
 

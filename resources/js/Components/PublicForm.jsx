@@ -1,8 +1,10 @@
+import { useEffect, useRef, useState } from "react";
+import { Link } from "@inertiajs/react";
 import { Check, CheckCircle2, FileCheck2, Mail, Paperclip, Phone, Send, Upload, User, X } from "lucide-react";
 
 import FormGuard from "./FormGuard";
 import PageHero from "./PageHero";
-import { t } from "../lib/i18n";
+import { lp, t } from "../lib/i18n";
 
 /*
 |--------------------------------------------------------------------------
@@ -24,37 +26,72 @@ export const CYCLE_OPTIONS = [
 
 export function PublicFormPage({ title, description, form, onSubmit, success, submitLabel, aside, footer, children }) {
     const { data, setData, errors, processing, recentlySuccessful } = form;
+    const [sent, setSent] = useState(false);
+    const top = useRef(null);
+
+    // Le message de confirmation remplace le formulaire et reste affiché.
+    useEffect(() => {
+        if (recentlySuccessful && success) {
+            setSent(true);
+        }
+    }, [recentlySuccessful]);
+
+    useEffect(() => {
+        if (sent) {
+            top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }, [sent]);
 
     return (
         <div className="bg-white">
             <PageHero title={title} description={description} />
 
-            <section className="py-16 sm:py-24">
+            <section ref={top} className="scroll-mt-28 py-16 sm:py-24">
                 <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-                    <form onSubmit={onSubmit} className="space-y-6 lg:col-span-2">
-                        <FormGuard data={data} setData={setData} errors={errors} />
+                    {sent ? (
+                        <SentCard success={success} onAgain={() => setSent(false)} />
+                    ) : (
+                        <form onSubmit={onSubmit} className="space-y-6 lg:col-span-2">
+                            <FormGuard data={data} setData={setData} errors={errors} />
 
-                        {recentlySuccessful && (
-                            <div
-                                role="status"
-                                className="flex items-start gap-3 rounded-2xl border border-green-200 bg-green-50 p-5 text-green-800 shadow-sm"
-                            >
-                                <CheckCircle2 size={22} className="mt-0.5 shrink-0" />
-                                <div>
-                                    <p className="font-bold">{success.title}</p>
-                                    <p className="mt-1 text-sm leading-relaxed">{success.text}</p>
-                                </div>
-                            </div>
-                        )}
+                            {children}
 
-                        {children}
-
-                        {footer ?? <SubmitButton processing={processing} label={submitLabel} />}
-                    </form>
+                            {footer ?? <SubmitButton processing={processing} label={submitLabel} />}
+                        </form>
+                    )}
 
                     <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">{aside}</aside>
                 </div>
             </section>
+        </div>
+    );
+}
+
+function SentCard({ success, onAgain }) {
+    return (
+        <div role="status" aria-live="polite" className="lg:col-span-2">
+            <div className="rounded-3xl border border-green-200 bg-green-50/60 p-8 text-center shadow-sm sm:p-12">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-600 text-white shadow-lg shadow-green-600/25">
+                    <CheckCircle2 size={32} />
+                </div>
+                <h2 className="mt-6 text-2xl text-blue-900 sm:text-3xl">{success.title}</h2>
+                <p className="mx-auto mt-3 max-w-xl leading-relaxed text-slate-600">{success.text}</p>
+                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                    <Link
+                        href={lp("/")}
+                        className="inline-flex items-center justify-center rounded-full bg-blue-700 px-7 py-3.5 font-bold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-800"
+                    >
+                        {t("Retour à l'accueil")}
+                    </Link>
+                    <button
+                        type="button"
+                        onClick={onAgain}
+                        className="inline-flex items-center justify-center rounded-full px-7 py-3.5 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50"
+                    >
+                        {t("Faire une autre demande")}
+                    </button>
+                </div>
+            </div>
         </div>
     );
 }
@@ -67,7 +104,7 @@ export function FormSection({ title, description, icon: Icon, children }) {
                     <Icon size={22} className="text-blue-600" />
                 </div>
                 <div>
-                    <h2 className="text-lg text-blue-950 sm:text-xl">{title}</h2>
+                    <h2 className="text-lg text-blue-900 sm:text-xl">{title}</h2>
                     {description && <p className="mt-1 text-sm leading-relaxed text-slate-500">{description}</p>}
                 </div>
             </div>
@@ -202,7 +239,7 @@ export function SideCard({ icon: Icon, title, text }) {
 export function IntroCard({ title, text }) {
     return (
         <div className="rounded-3xl border border-blue-100 bg-blue-50 p-6">
-            <h2 className="text-xl text-blue-950">{title}</h2>
+            <h2 className="text-xl text-blue-900">{title}</h2>
             {text && <p className="mt-3 text-sm leading-relaxed text-slate-600">{text}</p>}
         </div>
     );

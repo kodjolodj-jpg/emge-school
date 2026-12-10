@@ -3,11 +3,12 @@ import {
     Mail,
     Eye,
     EyeOff,
-    ShieldCheck,
 } from "lucide-react";
 
 import { useState } from "react";
 import { useForm } from "@inertiajs/react";
+
+import SchoolLogo from "../../Components/SchoolLogo";
 
 export default function Login() {
     const [showPassword, setShowPassword] = useState(false);
@@ -42,12 +43,7 @@ export default function Login() {
                             <div>
                                 <div className="mb-8 inline-flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 backdrop-blur-sm">
 
-                                    <div className="rounded-xl bg-white p-2">
-                                        <ShieldCheck
-                                            className="text-blue-700"
-                                            size={30}
-                                        />
-                                    </div>
+                                    <SchoolLogo className="h-14 w-14" />
 
                                     <div>
                                         <p className="font-bold">
@@ -96,12 +92,7 @@ export default function Login() {
 
                                 <div className="inline-flex items-center gap-3">
 
-                                    <div className="rounded-xl bg-blue-100 p-2">
-                                        <ShieldCheck
-                                            className="text-blue-700"
-                                            size={28}
-                                        />
-                                    </div>
+                                    <SchoolLogo className="h-12 w-12" />
 
                                     <div>
                                         <p className="font-bold text-gray-900">

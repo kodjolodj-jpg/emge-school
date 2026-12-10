@@ -1,6 +1,5 @@
 import {
     ArrowLeft,
-    ArrowRight,
     Baby,
     BookOpen,
     CheckCircle2,
@@ -158,7 +157,6 @@ export default function Preinscription({ documentTypes = DEFAULT_DOCUMENT_TYPES 
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-8 py-4 font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-[0.98]"
                         >
                             {t("Continuer")}
-                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </button>
                     ) : (
                         <SubmitButton processing={form.processing} label={t("Envoyer la demande")} className="sm:px-10" />
@@ -232,9 +230,9 @@ export default function Preinscription({ documentTypes = DEFAULT_DOCUMENT_TYPES 
                     <ContactFields
                         form={form}
                         nameField="parent_name"
-                        nameLabel="Nom complet du responsable *"
-                        namePlaceholder="Nom et prénom du responsable"
-                        emailLabel="E-mail"
+                        nameLabel={t("Nom complet du responsable *")}
+                        namePlaceholder={t("Nom et prénom du responsable")}
+                        emailLabel={t("E-mail")}
                     />
                     <p className="text-sm leading-relaxed text-slate-500">
                         {t(
@@ -314,7 +312,7 @@ function Summary({ title, rows, onEdit }) {
     return (
         <div className="rounded-2xl bg-slate-50 p-5">
             <div className="mb-3 flex items-center justify-between gap-3">
-                <h3 className="font-bold text-blue-950">{title}</h3>
+                <h3 className="font-bold text-blue-900">{title}</h3>
                 <button type="button" onClick={onEdit} className="text-sm font-semibold text-blue-700 hover:text-blue-900">
                     {t("Modifier")}
                 </button>
@@ -351,7 +349,7 @@ function Confirmation({ reference }) {
                 <span className="mx-auto flex h-20 w-20 animate-rise items-center justify-center rounded-full bg-green-500 text-white shadow-xl shadow-green-500/30">
                     <CheckCircle2 size={40} />
                 </span>
-                <h1 className="mt-8 text-4xl text-blue-950 sm:text-5xl">{t("Demande envoyée")}</h1>
+                <h1 className="mt-8 text-4xl text-blue-900 sm:text-5xl">{t("Demande envoyée")}</h1>
                 <p className="mt-5 text-lg leading-relaxed text-slate-600">
                     {t(
                         "Votre demande de préinscription a bien été transmise. Notez votre numéro de dossier : il vous permet de suivre son avancement et d'ajouter des pièces."

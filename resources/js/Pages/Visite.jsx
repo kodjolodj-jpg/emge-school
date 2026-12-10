@@ -133,9 +133,9 @@ export default function Visite({ slots = [] }) {
                 <ContactFields
                     form={form}
                     nameField="name"
-                    nameLabel="Nom complet *"
+                    nameLabel={t("Nom complet *")}
                     namePlaceholder={t("Nom et prénom")}
-                    emailLabel="Adresse e-mail *"
+                    emailLabel={t("Adresse e-mail *")}
                     emailRequired
                 />
             </FormSection>

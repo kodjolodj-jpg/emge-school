@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { Link, usePage } from "@inertiajs/react";
 import { t, lp } from "../lib/i18n";
@@ -63,7 +63,6 @@ export default function Footer() {
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-6 py-3.5 font-semibold text-blue-950 transition-colors hover:bg-sun-300"
                         >
                             {t("Préinscription")}
-                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <Link
                             href={lp("/visite")}
@@ -105,7 +104,7 @@ export default function Footer() {
                                     href={s.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white hover:text-blue-950"
+                                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold text-white ring-1 ring-inset ring-white/20 transition-colors hover:bg-white hover:text-blue-900"
                                 >
                                     {s.label === "WhatsApp" ? <MessageCircle size={14} /> : <ArrowUpRight size={14} />}
                                     {s.label}

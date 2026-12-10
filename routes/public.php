@@ -88,8 +88,31 @@ Route::get('/', function () {
     }
 
 
+    /*
+    |--------------------------------------------------------------------------
+    | Événements : à venir en priorité, sinon les derniers passés
+    |--------------------------------------------------------------------------
+    */
+
+    $events = fn () => Evenement::query()
+        ->with('coverVideo')
+        ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
+        ->where('is_published', true);
+
+    $aVenir = $events()
+        ->whereDate('event_date', '>=', today())
+        ->orderBy('event_date')
+        ->limit(5)
+        ->get();
+
+    $evenements = $aVenir->isNotEmpty()
+        ? $aVenir
+        : $events()->whereDate('event_date', '<', today())->orderByDesc('event_date')->limit(5)->get();
+
     return Inertia::render('Home', [
         'actualites' => $actualites,
+        'evenements' => $evenements->map(fn (Evenement $evenement) => $evenement->cardData())->values(),
+        'evenementsAVenir' => $aVenir->isNotEmpty(),
     ]);
 
 })->name('home');

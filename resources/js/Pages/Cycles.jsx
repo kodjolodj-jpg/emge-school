@@ -11,7 +11,6 @@ import {
     Laptop,
     FlaskConical,
     GraduationCap,
-    ArrowRight,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
@@ -205,7 +204,7 @@ export default function Cycles() {
                                             {cycle.age}
                                         </div>
 
-                                        <h2 className="mb-6 text-4xl text-blue-950">
+                                        <h2 className="mb-6 text-4xl text-blue-900">
                                             {t("Cycle")}{" "}{cycle.title}
                                         </h2>
 
@@ -260,7 +259,6 @@ export default function Cycles() {
                                             className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-semibold text-white shadow-md shadow-blue-700/20 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-95"
                                         >
                                             {t("Préinscrire mon enfant")}
-                                            <ArrowRight size={18} />
                                         </Link>
                                     </div>
 

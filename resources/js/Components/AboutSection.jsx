@@ -1,9 +1,11 @@
-import { Heart, Lightbulb, Target, Users } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, Heart, Lightbulb, Target, Users } from "lucide-react";
 
 import Reveal from "./Reveal";
 import { t } from "../lib/i18n";
 
 export default function AboutSection() {
+    const [storyOpen, setStoryOpen] = useState(false);
     const values = [
         {
             icon: Target,
@@ -52,7 +54,7 @@ export default function AboutSection() {
                 <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
 
                     <Reveal>
-                        <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">
+                        <h2 className="text-4xl leading-tight text-blue-900 sm:text-5xl">
                             {t("Notre histoire")}
                         </h2>
 
@@ -64,16 +66,24 @@ export default function AboutSection() {
 
                         <div className="mt-10 space-y-5 leading-relaxed text-slate-600 first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-blue-700">
 <p>
-    {t("Fondé à Lomé en 2017, le")}{" "}<strong className="font-semibold text-blue-950">{t("Complexe Scolaire Bilingue (CSB) E.M.G.E.")}</strong>{" "}{t(
+    {t("Fondé à Lomé en 2017, le")}{" "}<strong className="font-semibold text-blue-900">{t("Complexe Scolaire Bilingue (CSB) E.M.G.E.")}</strong>{" "}{t(
         "sis au quartier Vakpossito, émane de la vision d'une Traductrice professionnelle assermentée, passionnée par les langues et l'éducation. Forte de son expérience et consciente des défis auxquels sont confrontés les parents dans leur quête d'un établissement scolaire de qualité, elle a créé cette école qui allie excellence académique et épanouissement personnel en offrant un cadre d'apprentissage stimulant, sécurisé et adapté aux besoins de chaque enfant."
     )}
 </p>
 
+                            <div
+                                id="histoire-suite"
+                                className={`grid transition-all duration-500 ease-out ${
+                                    storyOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                                }`}
+                            >
+                                <div className="space-y-5 overflow-hidden">
+
                         <p>
-                            <strong className="font-semibold text-blue-950">{t("CSB E.M.G.E.")}</strong>{" "}{t(
+                            <strong className="font-semibold text-blue-900">{t("CSB E.M.G.E.")}</strong>{" "}{t(
                                 "est une institution privée, indépendante, à but non lucratif dédiée à l’éducation préscolaire, primaire et secondaire. Doté d’une bibliothèque moderne richement équipée,"
                             )}{" "}
-                            <strong className="font-semibold text-blue-950">{t("CSB E.M.G.E.")}</strong>{" "}{t(
+                            <strong className="font-semibold text-blue-900">{t("CSB E.M.G.E.")}</strong>{" "}{t(
                                 "met également un accent particulier sur la maîtrise du français et de l'anglais, afin de former de véritables citoyens bilingues, capables d'évoluer avec aisance dans un monde de plus en plus ouvert et interconnecté."
                             )}
                         </p>
@@ -90,6 +100,19 @@ export default function AboutSection() {
                             )}
                         </p>
                         </div>
+                            </div>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => setStoryOpen((v) => !v)}
+                            aria-expanded={storyOpen}
+                            aria-controls="histoire-suite"
+                            className="mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition hover:bg-blue-50"
+                        >
+                            {storyOpen ? t("Réduire l'histoire") : t("Lire toute l'histoire")}
+                            <ChevronDown size={18} className={`transition-transform duration-300 ${storyOpen ? "rotate-180" : ""}`} />
+                        </button>
                     </Reveal>
 
                     {/* Chiffres clés */}
@@ -98,7 +121,7 @@ export default function AboutSection() {
                             <div
                                 key={stat.label}
                                 className={`flex items-baseline justify-between gap-4 rounded-3xl p-7 ${
-                                    i === 0 ? 'bg-blue-700 text-white' : i === 1 ? 'bg-paper text-blue-950' : 'bg-green-50 text-green-800'
+                                    i === 0 ? 'bg-blue-700 text-white' : i === 1 ? 'bg-paper text-blue-900' : 'bg-green-50 text-green-800'
                                 }`}
                             >
                                 <p className="font-display text-5xl font-semibold">{stat.value}</p>
@@ -111,7 +134,7 @@ export default function AboutSection() {
                 {/* Nos valeurs */}
                 <div className="mt-24">
                     <Reveal>
-                        <h2 className="text-center text-4xl text-blue-950 sm:text-5xl">{t("Nos valeurs")}</h2>
+                        <h2 className="text-center text-4xl text-blue-900 sm:text-5xl">{t("Nos valeurs")}</h2>
                     </Reveal>
 
                     <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -128,7 +151,7 @@ export default function AboutSection() {
                                         <Icon size={22} />
                                     </span>
 
-                                    <h3 className="mt-6 text-lg font-bold text-blue-950">
+                                    <h3 className="mt-6 text-lg font-bold text-blue-900">
                                         {value.title}
                                     </h3>
 

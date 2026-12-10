@@ -10,7 +10,6 @@ import {
     LogOut,
     Menu,
     X,
-    School,
     Bell,
     MessageSquare,
     Trash2,
@@ -27,6 +26,7 @@ import {
 } from "@inertiajs/react";
 
 import FlashMessages from "../Components/FlashMessages";
+import SchoolLogo from "../Components/SchoolLogo";
 
 
 export default function AdminLayout({ children }) {
@@ -275,11 +275,7 @@ export default function AdminLayout({ children }) {
 
                 <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
 
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600">
-
-                        <School size={24} />
-
-                    </div>
+                    <SchoolLogo className="h-12 w-12" />
 
 
                     <div>
@@ -497,15 +493,7 @@ export default function AdminLayout({ children }) {
 
                             <div className="flex items-center gap-3">
 
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600">
-
-                                    <School
-                                        size={
-                                            22
-                                        }
-                                    />
-
-                                </div>
+                                <SchoolLogo className="h-11 w-11" />
 
 
                                 <div>

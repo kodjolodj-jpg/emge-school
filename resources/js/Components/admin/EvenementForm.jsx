@@ -1,5 +1,8 @@
-import { CalendarDays, Clock, Image, Info, MapPin, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CalendarDays, Clock, Eye, Image, Info, MapPin, Sparkles } from "lucide-react";
 import { useForm } from "@inertiajs/react";
+
+import EventCard from "../EventCard";
 
 import EvenementGallery from "./EvenementGallery";
 import VideoManager from "./VideoManager";
@@ -37,11 +40,6 @@ const CATEGORIES = [
 const toDateInput = (value) => (value ? String(value).slice(0, 10) : "");
 const toTimeInput = (value) => (value ? String(value).slice(0, 5) : "");
 
-const displayDate = (value) =>
-    value
-        ? new Date(`${value}T00:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })
-        : "";
-
 /**
  * Formulaire d'événement, commun à la création et à la modification.
  * En modification, la galerie photo s'affiche sous l'image principale.
@@ -66,6 +64,18 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
     });
 
     const { data } = form;
+
+    // Aperçu de la nouvelle image avant l'envoi
+    const [imageUrl, setImageUrl] = useState(null);
+    useEffect(() => {
+        if (!data.image) {
+            setImageUrl(null);
+            return;
+        }
+        const url = URL.createObjectURL(data.image);
+        setImageUrl(url);
+        return () => URL.revokeObjectURL(url);
+    }, [data.image]);
 
     return (
         <AdminFormLayout
@@ -144,27 +154,23 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
                         </SideCard>
                     )}
 
-                    <SideCard title="Aperçu rapide">
-                        <h3 className="text-lg font-bold text-slate-900">{data.title || "Titre de l'événement"}</h3>
-                        {data.event_date && (
-                            <p className="mt-4 flex items-center gap-2 text-sm text-slate-600">
-                                <CalendarDays size={17} className="text-blue-500" />
-                                {displayDate(data.event_date)}
-                            </p>
-                        )}
-                        {data.start_time && (
-                            <p className="mt-2 flex items-center gap-2 text-sm text-slate-600">
-                                <Clock size={17} className="text-blue-500" />
-                                {data.start_time}
-                                {data.end_time && ` à ${data.end_time}`}
-                            </p>
-                        )}
-                        {data.location && (
-                            <p className="mt-2 flex items-start gap-2 text-sm text-slate-600">
-                                <MapPin size={17} className="mt-0.5 shrink-0 text-blue-500" />
-                                {data.location}
-                            </p>
-                        )}
+                    <SideCard title="Aperçu sur le site" icon={Eye}>
+                        <p className="-mt-2 text-sm text-slate-500">La carte telle que les familles la verront.</p>
+                        <div className="pointer-events-none pt-2">
+                            <EventCard
+                                preview
+                                event={{
+                                    title: data.title,
+                                    category: data.category,
+                                    excerpt: data.excerpt,
+                                    event_date: data.event_date,
+                                    start_time: data.start_time,
+                                    end_time: data.end_time,
+                                    location: data.location,
+                                    image: imageUrl ?? evenement?.image ?? null,
+                                }}
+                            />
+                        </div>
                     </SideCard>
                 </>
             }

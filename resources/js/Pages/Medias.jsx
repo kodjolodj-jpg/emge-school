@@ -368,7 +368,7 @@ export default function Medias({
                             </div>
 
 
-                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
+                            <h2 className="text-3xl text-blue-900 sm:text-4xl">
 
                                 {t("La vie de l'école en images")}
 
@@ -607,7 +607,7 @@ export default function Medias({
                 <section className="border-t border-slate-200 bg-white py-16 sm:py-24">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="mb-10">
-                            <h2 className="flex items-center gap-3 text-3xl text-blue-950 sm:text-4xl">
+                            <h2 className="flex items-center gap-3 text-3xl text-blue-900 sm:text-4xl">
                                 <Clapperboard size={30} className="text-blue-600" />
                                 {t("La vie de l'école en vidéos")}
                             </h2>
@@ -983,7 +983,7 @@ function formatDate(
 
 
     return new Date(
-        `${date}T00:00:00`
+        `${String(date).slice(0, 10)}T00:00:00`
     ).toLocaleDateString(
         dateLocale,
         {

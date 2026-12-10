@@ -1,6 +1,5 @@
 import {
     CalendarDays,
-    ArrowRight,
     Newspaper,
 } from "lucide-react";
 
@@ -37,7 +36,7 @@ export default function Actualites({
                             {t("À la une")}
                         </p>
 
-                        <h2 className="mt-2 text-3xl text-blue-950">
+                        <h2 className="mt-2 text-3xl text-blue-900">
                             {t("Dernières actualités")}
                         </h2>
 
@@ -98,7 +97,7 @@ export default function Actualites({
                                 {t("Prochainement")}
                             </p>
 
-                            <h2 className="mt-2 text-3xl text-blue-950">
+                            <h2 className="mt-2 text-3xl text-blue-900">
                                 {t("Événements à venir")}
                             </h2>
 
@@ -138,7 +137,7 @@ export default function Actualites({
                                 {t("Nos souvenirs")}
                             </p>
 
-                            <h2 className="mt-2 text-3xl text-blue-950">
+                            <h2 className="mt-2 text-3xl text-blue-900">
                                 {t("Événements passés")}
                             </h2>
 
@@ -246,10 +245,6 @@ function ActualiteCard({ actualite }) {
 
                     {t("Lire la suite")}
 
-                    <ArrowRight
-                        size={17}
-                        className="transition-transform group-hover:translate-x-1"
-                    />
 
                 </div>
 

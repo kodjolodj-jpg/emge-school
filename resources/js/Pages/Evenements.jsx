@@ -99,7 +99,7 @@ export default function Evenements({
                                     className="mx-auto mb-4 text-slate-300"
                                 />
 
-                                <h2 className="text-lg text-blue-950">
+                                <h2 className="text-lg text-blue-900">
                                     {tab === "upcoming"
                                         ? t("Aucun événement programmé pour le moment")
                                         : t("Aucun événement passé à afficher")}
@@ -112,7 +112,7 @@ export default function Evenements({
                                 </p>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-3">
                                 {events.map((event) => (
                                     <EventCard
                                         key={event.id}

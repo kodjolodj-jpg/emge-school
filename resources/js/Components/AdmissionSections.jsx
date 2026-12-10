@@ -1,4 +1,4 @@
-import { ArrowRight, CalendarDays, CheckCircle } from "lucide-react";
+import { CalendarDays, CheckCircle } from "lucide-react";
 import { Link } from "@inertiajs/react";
 
 import Reveal from "./Reveal";
@@ -17,7 +17,7 @@ import { t, lp } from "../lib/i18n";
 function SectionHeading({ title, intro }) {
     return (
         <Reveal className="mb-12 text-center">
-            <h2 className="mb-4 text-4xl text-blue-950">{title}</h2>
+            <h2 className="mb-4 text-4xl text-blue-900">{title}</h2>
             {intro && <p className="mx-auto max-w-2xl text-lg text-slate-600">{intro}</p>}
         </Reveal>
     );
@@ -39,7 +39,7 @@ export function StepsSection({ title, intro, steps, theme }) {
                                 className="card-lift h-full overflow-hidden rounded-3xl border border-slate-200 bg-white p-6"
                             >
                                 <p className={`mb-5 font-display text-5xl font-semibold text-(--c-200)`}>{step.number}</p>
-                                <h3 className="mb-3 text-xl font-bold text-blue-950">{step.title}</h3>
+                                <h3 className="mb-3 text-xl font-bold text-blue-900">{step.title}</h3>
                                 <p className="text-sm leading-relaxed text-slate-600">{step.description}</p>
                             </article>
                             {index < steps.length - 1 && (
@@ -60,7 +60,7 @@ export function DocumentsSection({ documents, extrasTitle, extras, theme }) {
         <section style={themeStyle(theme)} className="bg-white py-16 sm:py-24">
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
                 <Reveal from="left">
-                    <h2 className="mb-6 text-3xl text-blue-950">{t("Documents requis")}</h2>
+                    <h2 className="mb-6 text-3xl text-blue-900">{t("Documents requis")}</h2>
                     <ul className={`space-y-4 rounded-3xl p-8 bg-(--c-50)`}>
                         {documents.map((document) => (
                             <li key={document} className="flex items-start gap-3">
@@ -72,7 +72,7 @@ export function DocumentsSection({ documents, extrasTitle, extras, theme }) {
                 </Reveal>
 
                 <Reveal from="right">
-                    <h2 className="mb-6 text-3xl text-blue-950">{extrasTitle}</h2>
+                    <h2 className="mb-6 text-3xl text-blue-900">{extrasTitle}</h2>
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         {extras.map(({ icon: Icon, title, text }) => (
                             <article
@@ -85,7 +85,7 @@ export function DocumentsSection({ documents, extrasTitle, extras, theme }) {
                                 >
                                     <Icon size={22} />
                                 </span>
-                                <h3 className="mb-2 font-bold text-blue-950">{title}</h3>
+                                <h3 className="mb-2 font-bold text-blue-900">{title}</h3>
                                 <p className="text-sm leading-relaxed text-slate-600">{text}</p>
                             </article>
                         ))}
@@ -133,14 +133,14 @@ export function ImportantNote({ items, theme }) {
         <section style={themeStyle(theme)} className="bg-white py-16 sm:py-24">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <Reveal className={`rounded-3xl border-l-4 bg-paper p-6 sm:p-8 border-(--c-600)`}>
-                    <h3 className="mb-5 text-xl font-bold text-blue-950">{t("Information importante")}</h3>
+                    <h3 className="mb-5 text-xl font-bold text-blue-900">{t("Information importante")}</h3>
                     <ul className="space-y-4">
                         {items.map((item) => (
                             <li key={item.text} className="flex items-start gap-4">
                                 <span className={`mt-2 h-3 w-3 shrink-0 rounded-full bg-(--c-600)`} />
                                 <p
                                     className={`text-base leading-relaxed md:text-lg ${
-                                        item.strong ? "font-bold text-blue-950" : "text-slate-700"
+                                        item.strong ? "font-bold text-blue-900" : "text-slate-700"
                                     }`}
                                 >
                                     {item.text}
@@ -178,7 +178,6 @@ export function AdmissionCta({ icon: Icon, title, text, theme }) {
                                 className={`group inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold transition-all hover:-translate-y-0.5 active:scale-95 text-(--c-800) hover:bg-(--c-50)`}
                             >
                                 {t("Se préinscrire")}
-                                <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                             </Link>
                             <Link
                                 href={lp("/visite")}
