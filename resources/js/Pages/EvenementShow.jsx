@@ -203,7 +203,7 @@ export default function EvenementShow({
                                 alt={
                                     evenement.title
                                 }
-                                className="max-h-[min(60vh,520px)] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
+                                className="h-auto w-full rounded-2xl object-cover shadow-2xl"
                             />
 
                         </div>
