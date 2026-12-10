@@ -1,10 +1,11 @@
 import {
-    ArrowLeft,
-    ArrowRight,
-    ArrowUpRight,
     Calendar,
+    CalendarDays,
+    ChevronLeft,
+    ChevronRight,
     Languages,
     Layers,
+    MapPin,
     Star,
 } from "lucide-react";
 
@@ -14,25 +15,42 @@ import { t, lp, dateLocale } from "../lib/i18n";
 
 const formatDate = (value) =>
     value
-        ? new Date(value).toLocaleDateString(dateLocale, {
+        ? new Date(String(value).length === 10 ? `${value}T00:00:00` : value).toLocaleDateString(dateLocale, {
               day: "numeric",
               month: "long",
               year: "numeric",
           })
         : "";
 
-export default function Hero({ actualites = [] }) {
-    /* La première diapositive présente l'école, les suivantes les actualités */
+/* Durée d'affichage : le logo reste 5 secondes, les autres diapositives 7 secondes. */
+const BRAND_DELAY = 5000;
+const SLIDE_DELAY = 7000;
+
+export default function Hero({ actualites = [], evenements = [] }) {
+    /* Le logo d'abord, puis les événements à venir, puis les actualités */
     const slides = [
         { id: "ecole", type: "brand", title: t("Le Complexe Scolaire Bilingue E.M.G.E.") },
+        ...evenements.map((e) => ({
+            id: `evenement-${e.id}`,
+            type: "event",
+            title: e.title,
+            excerpt: e.excerpt,
+            label: "Événement",
+            image: e.image ? `/storage/${e.image}` : e.video?.thumbnail || null,
+            href: lp(`/evenements/${e.slug}`),
+            cta: t("Voir l'événement"),
+            date: formatDate(e.event_date),
+            location: e.location,
+        })),
         ...actualites.map((a) => ({
-            id: a.id,
+            id: `actualite-${a.id}`,
             type: "news",
             title: a.title,
             excerpt: a.excerpt,
-            category: a.category || t("Actualité"),
+            label: a.category || "Actualité",
             image: a.image ? `/storage/${a.image}` : null,
-            slug: a.slug,
+            href: lp(`/actualites/${a.slug}`),
+            cta: t("Lire l'actualité"),
             date: formatDate(a.published_at),
         })),
     ];
@@ -40,7 +58,7 @@ export default function Hero({ actualites = [] }) {
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
 
-    useEffect(() => setCurrent(0), [actualites]);
+    useEffect(() => setCurrent(0), [actualites, evenements]);
 
     useEffect(() => {
         const reduce =
@@ -51,9 +69,10 @@ export default function Hero({ actualites = [] }) {
             return;
         }
 
-        const id = setInterval(() => setCurrent((i) => (i + 1) % slides.length), 7000);
-        return () => clearInterval(id);
-    }, [slides.length, paused]);
+        const delay = slides[current]?.type === "brand" ? BRAND_DELAY : SLIDE_DELAY;
+        const id = setTimeout(() => setCurrent((i) => (i + 1) % slides.length), delay);
+        return () => clearTimeout(id);
+    }, [current, slides.length, paused]);
 
     const go = (step) => setCurrent((i) => (i + step + slides.length) % slides.length);
     const onBrand = slides[current]?.type === "brand";
@@ -73,22 +92,27 @@ export default function Hero({ actualites = [] }) {
             <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-16 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pb-24 lg:pt-20">
                 {/* TEXTE */}
                 <div className="animate-rise">
-                    <h1 className="text-[2.6rem] leading-[1.05] text-blue-950 sm:text-6xl lg:text-[4.25rem]">
+                    <h1 className="text-[2.6rem] leading-[1.05] text-blue-900 sm:text-6xl lg:text-[4.25rem]">
                         {t("Le choix de la")}{" "}
                         <span className="relative inline-block italic text-green-600">
                             {t("différence")}
                             <svg
                                 aria-hidden="true"
-                                viewBox="0 0 300 16"
+                                viewBox="0 0 300 26"
                                 preserveAspectRatio="none"
-                                className="absolute -bottom-2 left-0 h-3 w-full text-sun-400"
+                                className="absolute -bottom-3 left-[-2%] h-4 w-[104%] animate-brush text-sun-400 sm:h-5"
                             >
                                 <path
-                                    d="M2 11 C 70 3, 150 3, 298 9"
+                                    d="M5 13 C 70 5, 170 3, 295 8 C 299 10, 298 14, 293 14 C 190 12, 100 14, 10 20 C 3 20, 1 15, 5 13 Z"
+                                    fill="currentColor"
+                                />
+                                <path
+                                    d="M40 23 C 120 18, 205 17, 262 20"
                                     fill="none"
                                     stroke="currentColor"
-                                    strokeWidth="5"
+                                    strokeWidth="2.5"
                                     strokeLinecap="round"
+                                    opacity="0.7"
                                 />
                             </svg>
                         </span>
@@ -106,7 +130,6 @@ export default function Hero({ actualites = [] }) {
                             className="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-7 py-4 font-semibold text-white shadow-lg shadow-blue-700/25 transition-all hover:-translate-y-0.5 hover:bg-blue-800 active:scale-95"
                         >
                             {t("Préinscrire mon enfant")}
-                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <Link
                             href={lp("/visite")}
@@ -137,7 +160,7 @@ export default function Hero({ actualites = [] }) {
 
                     <div
                         aria-roledescription="carrousel"
-                        aria-label={t("L'école et ses actualités")}
+                        aria-label={t("L'école, ses événements et ses actualités")}
                         className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-blue-950 shadow-2xl sm:aspect-[5/4] lg:aspect-[4/5]"
                     >
                         {slides.map((slide, index) => (
@@ -157,7 +180,7 @@ export default function Hero({ actualites = [] }) {
                                 {slide.type === "brand" ? (
                                     <BrandSlide active={index === current} />
                                 ) : (
-                                    <NewsSlide slide={slide} active={index === current} eager={index === 1} />
+                                    <StorySlide slide={slide} active={index === current} eager={index === 1} />
                                 )}
                             </article>
                         ))}
@@ -187,10 +210,10 @@ export default function Hero({ actualites = [] }) {
 
                                 <div className="absolute right-5 top-5 z-10 flex items-center gap-2">
                                     <CarouselButton label={t("Diapositive précédente")} onClick={() => go(-1)} light={onBrand}>
-                                        <ArrowLeft size={18} />
+                                        <ChevronLeft size={20} />
                                     </CarouselButton>
                                     <CarouselButton label={t("Diapositive suivante")} onClick={() => go(1)} light={onBrand}>
-                                        <ArrowRight size={18} />
+                                        <ChevronRight size={20} />
                                     </CarouselButton>
                                 </div>
                             </>
@@ -219,10 +242,8 @@ function BrandSlide({ active }) {
                     className="absolute inset-0 rounded-full border-2 border-sun-400/70 animate-pulse-ring [animation-delay:1.6s]"
                 />
 
-                {/* Halo tricolore en rotation */}
-                <div className="relative rounded-full p-[6px] shadow-[0_30px_70px_-25px_rgba(15,22,70,0.55)]">
-                    <div aria-hidden="true" className="brand-halo absolute inset-0 animate-spin-slow rounded-full" />
-
+                {/* Anneau vert */}
+                <div className="relative rounded-full bg-green-600 p-[7px] shadow-[0_30px_70px_-25px_rgba(15,22,70,0.55)]">
                     {/* Disque blanc, logo et reflet lumineux */}
                     <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white sm:h-72 sm:w-72">
                         <img
@@ -252,10 +273,12 @@ function BrandSlide({ active }) {
 }
 
 /* =========================================================
-   DIAPOSITIVE ACTUALITÉ
+   DIAPOSITIVE ÉVÉNEMENT OU ACTUALITÉ
    ========================================================= */
 
-function NewsSlide({ slide, active, eager }) {
+function StorySlide({ slide, active, eager }) {
+    const isEvent = slide.type === "event";
+
     return (
         <>
             {slide.image ? (
@@ -275,22 +298,29 @@ function NewsSlide({ slide, active, eager }) {
 
             <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
-                    <span className="font-semibold text-sun-300">{t(slide.category)}</span>
-                    {slide.date && <span>{slide.date}</span>}
+                    <span className={`font-semibold ${isEvent ? "text-green-300" : "text-sun-300"}`}>{t(slide.label)}</span>
+                    {slide.date && (
+                        <span className="inline-flex items-center gap-1.5">
+                            {isEvent && <CalendarDays size={14} />}
+                            {slide.date}
+                        </span>
+                    )}
+                    {slide.location && (
+                        <span className="inline-flex items-center gap-1.5">
+                            <MapPin size={14} />
+                            {slide.location}
+                        </span>
+                    )}
                 </p>
                 <h2 className="mt-3 line-clamp-3 text-2xl leading-tight sm:text-3xl">{slide.title}</h2>
                 {slide.excerpt && (
                     <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-white/80 sm:text-base">{slide.excerpt}</p>
                 )}
                 <Link
-                    href={lp(`/actualites/${slide.slug}`)}
-                    className="group mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-900"
+                    href={slide.href}
+                    className="mt-5 inline-flex items-center rounded-full bg-white/10 px-5 py-2 font-semibold text-white ring-1 ring-inset ring-white/25 backdrop-blur-sm transition-colors hover:bg-white hover:text-blue-900"
                 >
-                    {t("Lire l'actualité")}
-                    <ArrowUpRight
-                        size={18}
-                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
+                    {slide.cta}
                 </Link>
             </div>
         </>
@@ -303,7 +333,7 @@ function KeyFact({ icon: Icon, value, label }) {
             <dt className="sr-only">{label}</dt>
             <dd>
                 <Icon size={18} className="text-green-600" />
-                <p className="mt-2 font-display text-xl font-semibold text-blue-950 sm:text-2xl">{value}</p>
+                <p className="mt-2 font-display text-xl font-semibold text-blue-900 sm:text-2xl">{value}</p>
                 <p className="mt-1 text-xs leading-snug text-slate-500 sm:text-sm">{label}</p>
             </dd>
         </div>

@@ -1,6 +1,5 @@
 import {
     ArrowLeft,
-    ArrowRight,
     CalendarDays,
     ChevronLeft,
     ChevronRight,
@@ -90,7 +89,7 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
                                     {t("Étape {n} sur {total}", { n: step + 1, total: stops.length })}
                                     {stop.cycle && <span className="text-slate-400"> · {cycles[stop.cycle]}</span>}
                                 </p>
-                                <h2 className="mt-2 text-3xl leading-tight text-blue-950 sm:text-4xl">{stop.title}</h2>
+                                <h2 className="mt-2 text-3xl leading-tight text-blue-900 sm:text-4xl">{stop.title}</h2>
                                 {stop.summary && <p className="mt-4 text-lg leading-relaxed text-slate-700">{stop.summary}</p>}
                                 {stop.description && (
                                     <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-600">{stop.description}</p>
@@ -112,7 +111,6 @@ export default function VisiteVirtuelle({ stops = [], cycles = {} }) {
                                         className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-700/20 transition hover:bg-blue-800"
                                     >
                                         {isLast ? t("Terminer la visite") : stops[step + 1].title}
-                                        <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
                                     </button>
                                 </div>
                             </div>
@@ -292,7 +290,7 @@ function ArrowButton({ side, onClick }) {
             type="button"
             onClick={onClick}
             aria-label={side === "left" ? t("Photo précédente") : t("Photo suivante")}
-            className={`absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-blue-950 shadow-lg transition hover:bg-white ${
+            className={`absolute top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-blue-900 shadow-lg transition hover:bg-white ${
                 side === "left" ? "left-4" : "right-4"
             }`}
         >

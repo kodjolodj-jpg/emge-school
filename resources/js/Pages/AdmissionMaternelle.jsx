@@ -1,5 +1,4 @@
 import {
-    ArrowRight,
     CalendarDays,
     ShieldCheck,
     BadgeCheck,
@@ -45,7 +44,6 @@ export default function AdmissionsMaternelle() {
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-blue-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-blue-50"
                                 >
                                     {t("Se préinscrire")}
-                                    <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
@@ -95,7 +93,7 @@ export default function AdmissionsMaternelle() {
 
                     <div className="mb-12 text-center">
 
-                        <h2 className="mb-4 text-4xl text-blue-950">
+                        <h2 className="mb-4 text-4xl text-blue-900">
                             {t("Frais et services")}
                         </h2>
                     </div>

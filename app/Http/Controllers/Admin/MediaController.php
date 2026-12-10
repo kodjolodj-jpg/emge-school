@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\Video;
@@ -82,10 +83,7 @@ class MediaController extends Controller
             as $index => $image
         ) {
             $path =
-                $image->store(
-                    'medias',
-                    'public'
-                );
+                ImageOptimizer::store($image, 'medias');
 
 
             Media::create([

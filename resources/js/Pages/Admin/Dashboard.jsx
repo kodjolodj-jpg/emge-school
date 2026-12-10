@@ -460,7 +460,7 @@ function formatDate(date) {
     }
 
     return new Date(
-        `${date}T00:00:00`
+        `${String(date).slice(0, 10)}T00:00:00`
     ).toLocaleDateString(
         "fr-FR",
         {

@@ -1,5 +1,4 @@
 import {
-    ArrowRight,
     CalendarDays,
     ShieldCheck,
     GraduationCap,
@@ -54,7 +53,6 @@ export default function AdmissionsPrimaire() {
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-green-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-green-50"
                                 >
                                     {t("Se préinscrire")}
-                                    <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
@@ -158,7 +156,7 @@ export default function AdmissionsPrimaire() {
                     <div className="mb-12 text-center">
 
 
-                        <h2 className="mb-4 text-4xl text-blue-950">
+                        <h2 className="mb-4 text-4xl text-blue-900">
                             {t("Frais et services")}
                         </h2>
 

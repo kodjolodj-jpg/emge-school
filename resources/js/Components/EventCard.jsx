@@ -1,5 +1,4 @@
 import {
-    ArrowRight,
     Award,
     Bus,
     CalendarDays,
@@ -35,12 +34,12 @@ const CATEGORY_STYLES = [
 
 const DEFAULT_STYLE = { icon: CalendarDays, chip: "bg-blue-700 text-white", glow: "from-blue-500/40" };
 
-function categoryStyle(category = "") {
+export function categoryStyle(category = "") {
     const value = category.toLowerCase();
     return CATEGORY_STYLES.find((s) => s.match.some((m) => value.includes(m))) ?? DEFAULT_STYLE;
 }
 
-function parseDate(value) {
+export function parseDate(value) {
     if (!value) return null;
     const d = new Date(`${String(value).slice(0, 10)}T00:00:00`);
     return Number.isNaN(d.getTime()) ? null : d;
@@ -52,7 +51,7 @@ function daysFromToday(date) {
     return Math.round((date - today) / 86400000);
 }
 
-function statusOf(date) {
+export function statusOf(date) {
     if (!date) return null;
     const diff = daysFromToday(date);
 
@@ -66,128 +65,120 @@ function statusOf(date) {
 }
 
 // 14h30 en français, 14:30 en anglais
-const formatTime = (time) => (time ? String(time).slice(0, 5).replace(":", isEnglish ? ":" : "h") : "");
+export const formatTime = (time) => (time ? String(time).slice(0, 5).replace(":", isEnglish ? ":" : "h") : "");
 
-export default function EventCard({ event }) {
+/** Horaire : « 09h00 à 12h00 », ou l'heure de début seule. */
+export const eventTime = (event) =>
+    event.end_time
+        ? t("{start} à {end}", { start: formatTime(event.start_time), end: formatTime(event.end_time) })
+        : formatTime(event.start_time);
+
+/** Date complète : « samedi 12 décembre 2026 ». */
+export const longDate = (date) =>
+    date
+        ? date.toLocaleDateString(dateLocale, { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+        : "";
+
+/** Visuel d'un événement : photo, sinon image de sa vidéo, sinon pictogramme de la catégorie. */
+export function EventVisual({ event, past = false, className = "", eager = false }) {
+    const style = categoryStyle(event.category);
+    const CategoryIcon = style.icon;
+    const media = `h-full w-full object-cover transition-all duration-700 ${className}`;
+
+    if (event.image) {
+        return (
+            <img
+                src={event.image.startsWith("blob:") ? event.image : `/storage/${event.image}`}
+                alt=""
+                loading={eager ? "eager" : "lazy"}
+                decoding="async"
+                className={`${media} ${past ? "grayscale-[60%] group-hover:grayscale-0" : ""}`}
+            />
+        );
+    }
+
+    if (event.video?.thumbnail) {
+        return <img src={event.video.thumbnail} alt="" loading="lazy" className={media} />;
+    }
+
+    if (event.video?.source === "file") {
+        return <video src={`${event.video.src}#t=0.5`} preload="metadata" muted playsInline className={media} />;
+    }
+
+    return (
+        <div className="dot-grid relative flex h-full items-center justify-center bg-blue-900">
+            <div className={`absolute inset-0 bg-gradient-to-br ${style.glow} to-transparent`} />
+            <CategoryIcon
+                size={64}
+                strokeWidth={1.25}
+                className="relative text-white/80 transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110"
+            />
+        </div>
+    );
+}
+
+/*
+ * Carte d'événement : le visuel flotte au-dessus de la carte, avec une ombre
+ * colorée, puis viennent la date, le titre, le résumé et le bouton.
+ */
+export default function EventCard({ event, preview = false }) {
     const date = parseDate(event.event_date);
     const status = statusOf(date);
-    const past = status?.label === "Passé";
+    const past = status?.label === t("Passé");
     const style = categoryStyle(event.category);
     const CategoryIcon = style.icon;
 
     return (
-        <article
-            className={`card-lift group relative flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white ${
-                past ? "[--accent:var(--color-slate-400)]" : "[--accent:var(--color-green-500)]"
-            }`}
-        >
-            {/* VISUEL */}
-            <div className="relative aspect-[4/3] overflow-hidden bg-blue-950">
-                {event.image ? (
-                    <img
-                        src={`/storage/${event.image}`}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className={`h-full w-full object-cover transition-all duration-700 group-hover:scale-110 ${
-                            past ? "grayscale-[60%] group-hover:grayscale-0" : ""
-                        }`}
-                    />
-                ) : event.video?.thumbnail || event.video?.source === "file" ? (
-                    // Pas de photo : l'image de la première vidéo sert de couverture.
-                    event.video.thumbnail ? (
-                        <img
-                            src={event.video.thumbnail}
-                            alt=""
-                            loading="lazy"
-                            className="h-full w-full object-cover transition-all duration-700 group-hover:scale-110"
-                        />
-                    ) : (
-                        <video
-                            src={`${event.video.src}#t=0.5`}
-                            preload="metadata"
-                            muted
-                            playsInline
-                            className="h-full w-full object-cover transition-all duration-700 group-hover:scale-110"
-                        />
-                    )
-                ) : (
-                    <div className="dot-grid relative flex h-full items-center justify-center bg-blue-900">
-                        <div className={`absolute inset-0 bg-gradient-to-br ${style.glow} to-transparent`} />
-                        <CategoryIcon
-                            size={72}
-                            strokeWidth={1.25}
-                            className="relative text-white/80 transition-transform duration-700 group-hover:-rotate-6 group-hover:scale-110"
-                        />
-                    </div>
-                )}
+        <article className="group relative mt-10 flex h-full flex-col rounded-[1.75rem] bg-white px-5 pb-6 shadow-[0_18px_60px_-24px_rgba(16,53,134,0.35)] ring-1 ring-slate-200/70 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_28px_70px_-24px_rgba(16,53,134,0.45)]">
+            {/* VISUEL FLOTTANT */}
+            <div className="relative -mt-10 aspect-[16/10] overflow-hidden rounded-[1.25rem] bg-blue-950 shadow-[0_16px_40px_-14px_rgba(16,53,134,0.55)] transition-transform duration-500 group-hover:-translate-y-1">
+                <EventVisual event={event} past={past} className="group-hover:scale-105" />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-blue-950/80 via-blue-950/10 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-700/25 via-transparent to-green-600/20" />
 
-                {/* Date */}
-                {date && (
-                    <div className="absolute left-4 top-4 flex min-w-[4.25rem] flex-col items-center rounded-2xl bg-white px-3 py-2 text-center shadow-xl transition-transform duration-500 group-hover:-translate-y-1">
-                        <span className="text-[0.7rem] font-semibold uppercase tracking-wide text-green-600">
-                            {date.toLocaleDateString(dateLocale, { weekday: "short" }).replace(".", "")}
-                        </span>
-                        <span className="font-display text-3xl font-semibold leading-none text-blue-950">
-                            {date.toLocaleDateString(dateLocale, { day: "2-digit" })}
-                        </span>
-                        <span className="mt-0.5 text-xs font-semibold uppercase text-slate-500">
-                            {date.toLocaleDateString(dateLocale, { month: "short" }).replace(".", "")}
-                        </span>
-                    </div>
-                )}
-
-                {/* Statut */}
                 {status && (
-                    <span
-                        className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-bold shadow backdrop-blur-sm ${status.className}`}
-                    >
+                    <span className={`absolute right-3 top-3 rounded-full px-3 py-1 text-xs font-bold shadow backdrop-blur-sm ${status.className}`}>
                         {status.label}
                     </span>
                 )}
 
-                {/* Vidéos */}
                 {event.video && (
-                    <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
+                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm">
                         <Play size={12} fill="currentColor" />
-                        {event.video.count > 1 ? t("{v0} vidéos", {
-                            v0: event.video.count
-                        }) : t("Vidéo")}
-                    </span>
-                )}
-
-                {/* Catégorie */}
-                {event.category && (
-                    <span
-                        className={`absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold shadow-lg ${style.chip}`}
-                    >
-                        <CategoryIcon size={14} />
-                        {t(event.category)}
+                        {event.video.count > 1 ? t("{v0} vidéos", { v0: event.video.count }) : t("Vidéo")}
                     </span>
                 )}
             </div>
 
             {/* CONTENU */}
-            <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-bold leading-snug text-blue-950 transition-colors group-hover:text-blue-700">
-                    <Link href={lp(`/evenements/${event.slug}`)} className="after:absolute after:inset-0 after:z-[1]">
-                        {event.title}
-                    </Link>
+            <div className="flex flex-1 flex-col px-1 pt-6">
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-slate-500">
+                    {date && <span className="first-letter:uppercase">{longDate(date)}</span>}
+                    {event.category && (
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-blue-700">
+                            <CategoryIcon size={14} />
+                            {t(event.category)}
+                        </span>
+                    )}
+                </p>
+
+                <h3 className="mt-2 text-xl font-bold leading-snug text-blue-900 transition-colors group-hover:text-blue-700">
+                    {preview ? (
+                        event.title || t("Titre de l'événement")
+                    ) : (
+                        <Link href={lp(`/evenements/${event.slug}`)} className="after:absolute after:inset-0 after:z-[1]">
+                            {event.title}
+                        </Link>
+                    )}
                 </h3>
 
-                {event.excerpt && (
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{event.excerpt}</p>
-                )}
+                {event.excerpt && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600">{event.excerpt}</p>}
 
                 <div className="mt-4 flex flex-wrap gap-2 text-xs font-medium text-slate-600">
                     {event.start_time && (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1.5">
                             <Clock size={13} className="text-blue-600" />
-                            {event.end_time
-                                ? t("{start} à {end}", { start: formatTime(event.start_time), end: formatTime(event.end_time) })
-                                : formatTime(event.start_time)}
+                            {eventTime(event)}
                         </span>
                     )}
                     {event.location && (
@@ -199,19 +190,16 @@ export default function EventCard({ event }) {
                 </div>
 
                 <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-                    <span className="inline-flex items-center gap-2 font-semibold text-blue-700">
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-blue-600 to-blue-800 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.6)] transition-transform duration-300 group-hover:-translate-y-0.5">
                         {past ? t("Revoir l'événement") : t("Voir l'événement")}
-                        <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                     </span>
 
-                    {!past && date && (
+                    {!past && date && !preview && (
                         <button
                             type="button"
                             onClick={() => downloadIcs(event, date)}
                             className="relative z-[2] inline-flex items-center gap-1.5 rounded-full bg-green-50 px-3 py-2 text-xs font-semibold text-green-700 transition hover:bg-green-600 hover:text-white active:scale-95"
-                            aria-label={t("Ajouter « {v0} » à mon agenda", {
-                                v0: event.title
-                            })}
+                            aria-label={t("Ajouter « {v0} » à mon agenda", { v0: event.title })}
                         >
                             <CalendarPlus size={15} />
                             {t("Agenda")}
@@ -229,7 +217,7 @@ export default function EventCard({ event }) {
 |--------------------------------------------------------------------------
 */
 
-function downloadIcs(event, date) {
+export function downloadIcs(event, date) {
     const pad = (n) => String(n).padStart(2, "0");
     const ymd = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
     const hm = (t) => String(t).slice(0, 5).replace(":", "") + "00";

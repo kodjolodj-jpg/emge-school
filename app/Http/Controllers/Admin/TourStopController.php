@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Models\TourStop;
 use App\Models\TourStopPhoto;
@@ -135,7 +136,7 @@ class TourStopController extends Controller
 
         foreach ($request->file('photos') as $file) {
             $stop->photos()->create([
-                'path' => $file->store('visite-virtuelle', 'public'),
+                'path' => ImageOptimizer::store($file, 'visite-virtuelle'),
                 'position' => ++$position,
             ]);
         }

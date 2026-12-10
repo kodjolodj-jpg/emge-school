@@ -21,7 +21,7 @@ export default function EvenementShow({
 }) {
     const eventDate = evenement.event_date
         ? new Date(
-            `${evenement.event_date}T00:00:00`
+            `${String(evenement.event_date).slice(0, 10)}T00:00:00`
         )
         : null;
 
@@ -194,16 +194,16 @@ export default function EvenementShow({
 
                         {/* IMAGE PRINCIPALE */}
 
-                        <div className="relative mx-auto flex min-h-115 max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:min-h-600px lg:px-8">
+                        <div className="relative mx-auto flex max-w-7xl items-center justify-center px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
 
                             <img
- loading="lazy"
  decoding="async"
+                                fetchPriority="high"
                                 src={`/storage/${evenement.image}`}
                                 alt={
                                     evenement.title
                                 }
-                                className="max-h-650px max-w-full rounded-xl object-contain shadow-2xl"
+                                className="max-h-[min(60vh,520px)] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
                             />
 
                         </div>
@@ -311,7 +311,7 @@ export default function EvenementShow({
                                         {t("Cette page n'est disponible qu'en français.")}
                                     </p>
                                 )}
-                                <h1 className="text-3xl leading-tight text-blue-950 sm:text-4xl lg:text-5xl">
+                                <h1 className="text-3xl leading-tight text-blue-900 sm:text-4xl lg:text-5xl">
                                     {evenement.title}
                                 </h1>
 
@@ -391,7 +391,7 @@ export default function EvenementShow({
                                             {t("Événement")}
                                         </p>
 
-                                        <h2 className="text-blue-950">
+                                        <h2 className="text-blue-900">
                                             {t("Informations pratiques")}
                                         </h2>
 
@@ -499,7 +499,7 @@ export default function EvenementShow({
                             </div>
 
 
-                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
+                            <h2 className="text-3xl text-blue-900 sm:text-4xl">
 
                                 {isPast
                                     ? t("Retour en images")
@@ -614,7 +614,7 @@ export default function EvenementShow({
                 <section className="border-t border-slate-200 bg-slate-50 py-16 sm:py-24">
                     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="mb-10 max-w-2xl">
-                            <h2 className="text-3xl text-blue-950 sm:text-4xl">
+                            <h2 className="text-3xl text-blue-900 sm:text-4xl">
                                 {otherVideos === videos
                                     ? videos.length > 1
                                         ? t("Les vidéos de l'événement")

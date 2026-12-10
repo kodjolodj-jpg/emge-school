@@ -1,7 +1,6 @@
 import {
     GraduationCap,
     CheckCircle,
-    ArrowRight,
     CalendarDays,
     ShieldCheck,
     Trophy,
@@ -61,7 +60,6 @@ export default function AdmissionsCollege() {
                                     className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-bold text-indigo-700 shadow-lg transition-all hover:-translate-y-1 hover:bg-indigo-50"
                                 >
                                     {t("Se préinscrire")}
-                                    <ArrowRight size={18} />
                                 </Link>
 
                                 <Link
@@ -184,7 +182,7 @@ export default function AdmissionsCollege() {
                         <div>
 
 
-                            <h2 className="mb-6 text-4xl text-blue-950">
+                            <h2 className="mb-6 text-4xl text-blue-900">
                                 {t("Une étape importante dans le parcours scolaire")}
                             </h2>
 
@@ -255,7 +253,7 @@ export default function AdmissionsCollege() {
                     <div className="mb-12 text-center">
 
 
-                        <h2 className="mb-4 text-4xl text-blue-950">
+                        <h2 className="mb-4 text-4xl text-blue-900">
                             {t("Frais et services")}
                         </h2>
 

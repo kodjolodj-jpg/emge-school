@@ -2,7 +2,6 @@ import {
     Baby,
     BookOpen,
     GraduationCap,
-    ArrowRight,
 } from "lucide-react";
 
 import { Link } from "@inertiajs/react";
@@ -56,7 +55,7 @@ export default function Admissions() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
                     <div className="mb-12 text-center">
-                        <h2 className="mb-4 text-4xl text-blue-950">
+                        <h2 className="mb-4 text-4xl text-blue-900">
                             {t("Choisissez un cycle")}
                         </h2>
 
@@ -98,7 +97,6 @@ export default function Admissions() {
                                         className="inline-flex items-center gap-2 font-semibold text-blue-600 transition-all hover:gap-3"
                                     >
                                         {t("Voir les admissions")}
-                                        <ArrowRight size={18} />
                                     </Link>
                                 </div>
                             );

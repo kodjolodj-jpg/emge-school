@@ -1938,7 +1938,7 @@ function formatDate(
 
 
     return new Date(
-        `${date}T00:00:00`
+        `${String(date).slice(0, 10)}T00:00:00`
     ).toLocaleDateString(
         "fr-FR",
         {
@@ -1967,7 +1967,7 @@ function formatDay(
 
 
     return new Date(
-        `${date}T00:00:00`
+        `${String(date).slice(0, 10)}T00:00:00`
     ).toLocaleDateString(
         "fr-FR",
         {
@@ -1994,7 +1994,7 @@ function formatMonth(
 
 
     return new Date(
-        `${date}T00:00:00`
+        `${String(date).slice(0, 10)}T00:00:00`
     )
         .toLocaleDateString(
             "fr-FR",

@@ -95,7 +95,7 @@ function Lookup({ reference }) {
             </form>
 
             <div className="space-y-5">
-                <h2 className="text-3xl leading-tight text-blue-950">{t("Où trouver mon numéro de dossier ?")}</h2>
+                <h2 className="text-3xl leading-tight text-blue-900">{t("Où trouver mon numéro de dossier ?")}</h2>
                 <p className="leading-relaxed text-slate-600">
                     {t(
                         "Il s'affiche à la fin de la préinscription en ligne et figure dans l'e-mail de confirmation. Il ressemble à"
@@ -166,7 +166,7 @@ function Dossier({ dossier, documentTypes }) {
                             dossier.status === "incomplete" ? "border-amber-500 bg-amber-50" : "border-blue-600 bg-blue-50"
                         }`}
                     >
-                        <h3 className="flex items-center gap-2 font-bold text-blue-950">
+                        <h3 className="flex items-center gap-2 font-bold text-blue-900">
                             {dossier.status === "incomplete" ? (
                                 <AlertTriangle size={19} className="text-amber-600" />
                             ) : (
@@ -183,7 +183,7 @@ function Dossier({ dossier, documentTypes }) {
 
             <aside className="space-y-6">
                 <div className="rounded-3xl border border-slate-200 bg-white p-6">
-                    <h3 className="font-bold text-blue-950">{t("Pièces reçues")}</h3>
+                    <h3 className="font-bold text-blue-900">{t("Pièces reçues")}</h3>
                     {dossier.documents.length ? (
                         <ul className="mt-4 space-y-3">
                             {dossier.documents.map((doc) => (
@@ -200,7 +200,7 @@ function Dossier({ dossier, documentTypes }) {
                 </div>
 
                 <div className="rounded-3xl border border-slate-200 bg-white p-6">
-                    <h3 className="font-bold text-blue-950">{t("Historique")}</h3>
+                    <h3 className="font-bold text-blue-900">{t("Historique")}</h3>
                     <ol className="relative mt-5 space-y-5 border-l-2 border-slate-100 pl-6">
                         {dossier.events.map((event, i) => (
                             <li key={i} className="relative">
@@ -241,7 +241,7 @@ function StatusBadge({ status, label }) {
     const tone = {
         pending: "bg-white/15 text-white",
         contacted: "bg-sun-400 text-blue-950",
-        incomplete: "bg-amber-400 text-blue-950",
+        incomplete: "bg-amber-400 text-blue-900",
         accepted: "bg-green-500 text-white",
         rejected: "bg-white text-slate-700",
     }[status];
@@ -286,7 +286,7 @@ function UploadForm({ dossier, documentTypes }) {
 
     return (
         <form onSubmit={submit} className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8">
-            <h3 className="flex items-center gap-2 text-lg font-bold text-blue-950">
+            <h3 className="flex items-center gap-2 text-lg font-bold text-blue-900">
                 <Upload size={20} className="text-blue-600" />
                 {t("Envoyer des pièces")}
             </h3>

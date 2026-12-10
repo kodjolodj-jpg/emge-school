@@ -46,7 +46,7 @@ export default function PageHero({ title, description, crumbs = [], children }) 
                 </nav>
 
                 <div className="mt-8 max-w-3xl animate-rise">
-                    <h1 className="text-4xl leading-[1.08] text-blue-950 sm:text-5xl lg:text-6xl">{title}</h1>
+                    <h1 className="text-4xl leading-[1.08] text-blue-900 sm:text-5xl lg:text-6xl">{title}</h1>
 
                     {description && (
                         <p className="mt-6 text-lg leading-relaxed text-slate-600 sm:text-xl">{description}</p>

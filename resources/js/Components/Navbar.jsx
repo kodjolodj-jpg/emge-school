@@ -1,5 +1,4 @@
 import {
-    ArrowRight,
     Baby,
     BookOpen,
     Calendar,
@@ -57,7 +56,6 @@ const LINKS = [
     { label: t("Actualités"), href: lp("/actualites") },
     { label: t("Événements"), href: lp("/evenements") },
     { label: t("Médias"), href: lp("/medias") },
-    { label: t("Contact"), href: lp("/contact") },
 ];
 
 export default function Navbar() {
@@ -179,7 +177,7 @@ export default function Navbar() {
             </div>
 
             <div
-                className={`mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+                className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
                     scrolled ? "py-2" : "py-3"
                 }`}
             >
@@ -188,10 +186,10 @@ export default function Navbar() {
                     <img
                         src={logo}
                         alt=""
-                        width="64"
-                        height="64"
+                        width="80"
+                        height="80"
                         className={`w-auto shrink-0 object-contain transition-all duration-300 ${
-                            scrolled ? "h-11" : "h-14"
+                            scrolled ? "h-12" : "h-16"
                         }`}
                     />
 
@@ -206,7 +204,7 @@ export default function Navbar() {
                 </Link>
 
                 {/* NAVIGATION GRAND ÉCRAN */}
-                <nav aria-label={t("Navigation principale")} className="hidden items-center gap-1 xl:flex">
+                <nav aria-label={t("Navigation principale")} className="hidden min-w-0 items-center gap-0.5 xl:flex">
                     {links.map((item) =>
                         item.children ? (
                             <div key={item.label} className="relative" ref={dropdownRef}>
@@ -215,7 +213,7 @@ export default function Navbar() {
                                     aria-expanded={isAdmissionsOpen}
                                     aria-haspopup="true"
                                     onClick={() => setIsAdmissionsOpen((v) => !v)}
-                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
                                         admissionsActive
                                             ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                             : isAdmissionsOpen
@@ -269,7 +267,7 @@ export default function Navbar() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive(item.href) ? "page" : undefined}
-                                className={`whitespace-nowrap rounded-full px-3.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
                                     isActive(item.href)
                                         ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                         : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
@@ -286,7 +284,7 @@ export default function Navbar() {
                     <LanguageSwitch />
                     <Link
                         href={lp("/visite")}
-                        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
+                        className="hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 2xl:inline-flex ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
                     >
                         <Calendar size={16} />
                         {t("Prendre RDV")}
@@ -296,7 +294,6 @@ export default function Navbar() {
                         className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-800"
                     >
                         {t("Préinscription")}
-                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
                     </Link>
                 </div>
 

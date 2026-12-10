@@ -12,7 +12,7 @@ export default function FounderMessage() {
                     <div className="rounded-[2rem] bg-paper p-8 sm:p-12 lg:sticky lg:top-32">
                         <Quote size={44} className="text-sun-400" fill="currentColor" strokeWidth={0} />
 
-                        <p className="mt-6 font-display text-3xl font-medium leading-snug text-blue-950 sm:text-4xl">
+                        <p className="mt-6 font-display text-3xl font-medium leading-snug text-blue-900 sm:text-4xl">
                             {t("Éduquer un enfant, c'est bâtir l'avenir d'une nation.")}
                         </p>
 
@@ -26,12 +26,12 @@ export default function FounderMessage() {
 
                 {/* LETTRE */}
                 <Reveal delay={120}>
-                    <h2 className="text-4xl leading-tight text-blue-950 sm:text-5xl">{t("Mot de la Fondatrice")}</h2>
+                    <h2 className="text-4xl leading-tight text-blue-900 sm:text-5xl">{t("Mot de la Fondatrice")}</h2>
 
                     <div className="mt-8 space-y-6 text-lg leading-relaxed text-slate-600">
                         <p>
                             {t("Bienvenue au")}{" "}
-                            <strong className="font-semibold text-blue-950">{t("Complexe Scolaire Bilingue E.M.G.E.")}</strong>{" "}
+                            <strong className="font-semibold text-blue-900">{t("Complexe Scolaire Bilingue E.M.G.E.")}</strong>{" "}
                             {t(
                                 "Depuis sa création, notre mission est de former des citoyens responsables, instruits et épanouis, capables de relever les défis de demain."
                             )}
@@ -55,7 +55,7 @@ export default function FounderMessage() {
                             AD
                         </span>
                         <div>
-                            <p className="font-display text-xl font-semibold text-blue-950">{t("Mme Ama DJIWONOU")}</p>
+                            <p className="font-display text-xl font-semibold text-blue-900">{t("Mme Ama DJIWONOU")}</p>
                             <p className="text-sm text-slate-500">
                                 {t("Fondatrice et Directrice Générale, Complexe Scolaire Bilingue E.M.G.E.")}
                             </p>
