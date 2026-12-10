@@ -9,9 +9,10 @@ import {
     Star,
 } from "lucide-react";
 
-import { Link } from "@inertiajs/react";
+import { Link, usePage } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import { t, lp, dateLocale } from "../lib/i18n";
+import { logoUrl } from "../lib/logo";
 
 const formatDate = (value) =>
     value
@@ -58,6 +59,10 @@ export default function Hero({ actualites = [], evenements = [] }) {
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
 
+    /* Après le logo, les diapositives tournent entre elles sans revenir au logo. */
+    const stories = slides.length - 1;
+    const next = (i, step) => (i === 0 ? (step > 0 ? 1 : stories) : ((i - 1 + step + stories) % stories) + 1);
+
     useEffect(() => setCurrent(0), [actualites, evenements]);
 
     useEffect(() => {
@@ -70,11 +75,11 @@ export default function Hero({ actualites = [], evenements = [] }) {
         }
 
         const delay = slides[current]?.type === "brand" ? BRAND_DELAY : SLIDE_DELAY;
-        const id = setTimeout(() => setCurrent((i) => (i + 1) % slides.length), delay);
+        const id = setTimeout(() => setCurrent((i) => next(i, 1)), delay);
         return () => clearTimeout(id);
     }, [current, slides.length, paused]);
 
-    const go = (step) => setCurrent((i) => (i + step + slides.length) % slides.length);
+    const go = (step) => setCurrent((i) => next(i, step));
     const onBrand = slides[current]?.type === "brand";
 
     return (
@@ -188,7 +193,7 @@ export default function Hero({ actualites = [], evenements = [] }) {
                         {slides.length > 1 && (
                             <>
                                 <div className="absolute left-6 top-7 z-10 flex gap-1.5 sm:left-8">
-                                    {slides.map((slide, index) => (
+                                    {slides.map((slide, index) => index > 0 && (
                                         <button
                                             key={slide.id}
                                             type="button"
@@ -230,6 +235,7 @@ export default function Hero({ actualites = [], evenements = [] }) {
    ========================================================= */
 
 function BrandSlide({ active }) {
+    const { settings = {} } = usePage().props;
     return (
         <div className="relative flex h-full flex-col items-center justify-center overflow-hidden bg-white px-8 text-center">
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,var(--color-blue-50),transparent_65%)]" />
@@ -243,11 +249,11 @@ function BrandSlide({ active }) {
                 />
 
                 {/* Anneau vert */}
-                <div className="relative rounded-full bg-green-600 p-[7px] shadow-[0_30px_70px_-25px_rgba(15,22,70,0.55)]">
+                <div className="relative rounded-full bg-green-600 p-[3px] shadow-[0_30px_70px_-25px_rgba(15,22,70,0.55)]">
                     {/* Disque blanc, logo et reflet lumineux */}
                     <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white sm:h-72 sm:w-72">
                         <img
-                            src="/images/logo-emge.svg"
+                            src={logoUrl(settings)}
                             alt={t("Logo du Complexe Scolaire Bilingue E.M.G.E.")}
                             width="640"
                             height="640"

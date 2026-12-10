@@ -2,6 +2,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-
 
 import { Link, usePage } from "@inertiajs/react";
 import { t, lp } from "../lib/i18n";
+import { logoUrl } from "../lib/logo";
 
 const NAV = [
     { label: t("Accueil"), href: lp("/") },
@@ -34,7 +35,7 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
     const schoolName = settings.school_name || t("Complexe Scolaire Bilingue E.M.G.E.");
     const whatsappUrl = buildWhatsappUrl(settings.whatsapp);
-    const logo = settings.logo ? `/storage/${settings.logo}` : "/images/logo-emge.svg";
+    const logo = logoUrl(settings);
 
     const socials = [
         settings.facebook && { label: t("Facebook"), href: settings.facebook },

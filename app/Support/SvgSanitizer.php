@@ -84,7 +84,44 @@ class SvgSanitizer
             $pi->parentNode?->removeChild($pi);
         }
 
+        self::normalizeSize($root);
+
         return $dom->saveXML($root);
+    }
+
+    /**
+     * Donne au logo une taille et un cadrage lisibles partout (barre de navigation,
+     * pied de page, admin) : un SVG sans viewBox ou sans largeur/hauteur s'affiche
+     * sinon trop petit, déformé ou rogné.
+     */
+    private static function normalizeSize(DOMElement $root): void
+    {
+        $number = fn (string $value): ?float => preg_match('/^\s*([\d.]+)\s*(px)?\s*$/i', $value, $m) && (float) $m[1] > 0
+            ? (float) $m[1]
+            : null;
+
+        $width = $number($root->getAttribute('width'));
+        $height = $number($root->getAttribute('height'));
+        $viewBox = preg_split('/[\s,]+/', trim($root->getAttribute('viewBox')));
+
+        if (count($viewBox) !== 4 || (float) $viewBox[2] <= 0 || (float) $viewBox[3] <= 0) {
+            if ($width === null || $height === null) {
+                return;
+            }
+
+            $root->setAttribute('viewBox', "0 0 {$width} {$height}");
+            $viewBox = [0, 0, $width, $height];
+        }
+
+        // Largeur et hauteur en pixels, d'après le viewBox, à la place des pourcentages ou valeurs absentes.
+        if ($width === null || $height === null) {
+            $root->setAttribute('width', (string) (float) $viewBox[2]);
+            $root->setAttribute('height', (string) (float) $viewBox[3]);
+        }
+
+        if (! $root->hasAttribute('preserveAspectRatio')) {
+            $root->setAttribute('preserveAspectRatio', 'xMidYMid meet');
+        }
     }
 
     /** Seules les références internes (#id) et les images intégrées sont permises. */

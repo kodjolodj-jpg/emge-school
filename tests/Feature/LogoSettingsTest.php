@@ -58,6 +58,18 @@ class LogoSettingsTest extends TestCase
         $this->assertStringNotContainsString('onload', $stored);
     }
 
+    public function test_svg_logo_gets_a_usable_size(): void
+    {
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190"/></svg>';
+
+        $this->sendLogo(UploadedFile::fake()->createWithContent('logo.svg', $svg))->assertSessionHasNoErrors();
+
+        $stored = Storage::disk('public')->get(Setting::current()->logo);
+        $this->assertStringContainsString('width="400"', $stored);
+        $this->assertStringContainsString('height="400"', $stored);
+        $this->assertStringContainsString('viewBox="0 0 400 400"', $stored);
+    }
+
     public function test_fake_svg_and_non_images_are_refused(): void
     {
         $this->sendLogo(UploadedFile::fake()->createWithContent('logo.svg', '<html><script>x</script></html>'))

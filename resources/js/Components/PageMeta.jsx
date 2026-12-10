@@ -1,5 +1,6 @@
 import { Head, usePage } from "@inertiajs/react";
 import { alternateUrl, isEnglish, t } from "../lib/i18n";
+import { shareLogoUrl } from "../lib/logo";
 
 const PAGES = {
     Home: ["Accueil", "Découvrez l'école : cycles, admissions, actualités et vie de l'établissement."],
@@ -46,9 +47,7 @@ export default function PageMeta() {
     const fullTitle = component === "Home" ? school : `${title} - ${school}`;
     const imageUrl = image
         ? image.startsWith("http") ? image : `/storage/${image.replace(/^\/?(storage\/)?/, "")}`
-        : settings.logo
-            ? `/storage/${String(settings.logo).replace(/^\/?(storage\/)?/, "")}`
-            : "/images/logo-emge.png";
+        : shareLogoUrl(settings);
     const absolute = (url) =>
         typeof window !== "undefined" && url && url.startsWith("/")
             ? window.location.origin + url
