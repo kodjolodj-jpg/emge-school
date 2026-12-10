@@ -9,10 +9,10 @@ import {
     Star,
 } from "lucide-react";
 
-import { Link, usePage } from "@inertiajs/react";
+import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import { t, lp, dateLocale } from "../lib/i18n";
-import { logoUrl } from "../lib/logo";
+import { useLogo } from "../lib/useLogo";
 
 const formatDate = (value) =>
     value
@@ -235,7 +235,7 @@ export default function Hero({ actualites = [], evenements = [] }) {
    ========================================================= */
 
 function BrandSlide({ active }) {
-    const { settings = {} } = usePage().props;
+    const logo = useLogo();
     return (
         <div className="relative flex h-full flex-col items-center justify-center overflow-hidden bg-white px-8 text-center">
             <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,var(--color-blue-50),transparent_65%)]" />
@@ -253,7 +253,7 @@ function BrandSlide({ active }) {
                     {/* Disque blanc, logo et reflet lumineux */}
                     <div className="relative h-56 w-56 overflow-hidden rounded-full bg-white sm:h-72 sm:w-72">
                         <img
-                            src={logoUrl(settings)}
+                            src={logo}
                             alt={t("Logo du Complexe Scolaire Bilingue E.M.G.E.")}
                             width="640"
                             height="640"

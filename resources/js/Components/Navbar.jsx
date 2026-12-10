@@ -16,7 +16,7 @@ import { Link, router, usePage } from "@inertiajs/react";
 import { useEffect, useRef, useState } from "react";
 import LanguageSwitch from "./LanguageSwitch";
 import { t, lp } from "../lib/i18n";
-import { logoUrl } from "../lib/logo";
+import SchoolLogo from "./SchoolLogo";
 
 /* =========================================================
    STRUCTURE DE LA NAVIGATION
@@ -126,7 +126,6 @@ export default function Navbar() {
     };
     const admissionsActive = path.startsWith("/admissions");
 
-    const logo = logoUrl(settings);
     const shortName = settings.school_short_name || "E.M.G.E.";
 
     return (
@@ -183,16 +182,8 @@ export default function Navbar() {
                 }`}
             >
                 {/* LOGO */}
-                <Link href={lp("/")} onClick={closeMenus} aria-label={t("Accueil")} className="group flex min-w-0 items-center gap-3 xl:shrink-0">
-                    <img
-                        src={logo}
-                        alt=""
-                        width="64"
-                        height="64"
-                        className={`aspect-square shrink-0 object-contain transition-all duration-300 ${
-                            scrolled ? "h-11 w-11" : "h-14 w-14"
-                        }`}
-                    />
+                <Link href={lp("/")} onClick={closeMenus} aria-label={t("Accueil")} className="group flex min-w-0 items-center gap-3">
+                    <SchoolLogo className={`transition-all duration-300 ${scrolled ? "h-11 w-11" : "h-14 w-14"}`} />
 
                     <span className="min-w-0 leading-tight">
                         <span className="block truncate font-display text-lg font-semibold text-blue-900 sm:text-xl">
@@ -214,7 +205,7 @@ export default function Navbar() {
                                     aria-expanded={isAdmissionsOpen}
                                     aria-haspopup="true"
                                     onClick={() => setIsAdmissionsOpen((v) => !v)}
-                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
                                         admissionsActive
                                             ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                             : isAdmissionsOpen
@@ -268,7 +259,7 @@ export default function Navbar() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive(item.href) ? "page" : undefined}
-                                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
                                     isActive(item.href)
                                         ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                         : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
@@ -285,7 +276,7 @@ export default function Navbar() {
                     <LanguageSwitch />
                     <Link
                         href={lp("/visite")}
-                        className="hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 2xl:inline-flex ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
+                        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
                     >
                         <Calendar size={16} />
                         {t("Prendre RDV")}
