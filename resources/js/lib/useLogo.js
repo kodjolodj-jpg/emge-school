@@ -31,10 +31,12 @@ export function useLogo() {
         let active = true;
         const pending = cache.get(src) ?? centerSvg(src).catch(() => src);
 
-        Promise.resolve(pending).then((centered) => {
-            cache.set(src, centered);
-            if (active) setUrl(centered);
-        });
+        Promise.resolve(pending)
+            .then((centered) => {
+                cache.set(src, centered);
+                if (active) setUrl(centered);
+            })
+            .catch(() => setUrl(src));
 
         return () => {
             active = false;
