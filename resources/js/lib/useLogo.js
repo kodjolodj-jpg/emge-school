@@ -128,7 +128,7 @@ function drawingBox(svg) {
 /** Forme blanche sans contour qui couvre la moitié du dessin ou plus : c'est un fond. */
 function isBackground(shape, rect, area) {
     const style = getComputedStyle(shape);
-    const white = /^rgb\(255, 255, 255\)$|^#fff(fff)?$|^white$/i.test(style.fill);
+    const white = /^(rgb\(255, 255, 255\)|#fff(fff)?|white)$/i.test(style.fill);
     const noStroke = style.stroke === "none" || style.strokeWidth === "0px";
 
     return white && noStroke && rect.width * rect.height >= area.width * area.height * 0.5;
