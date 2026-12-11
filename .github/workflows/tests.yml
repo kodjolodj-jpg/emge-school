@@ -60,3 +60,67 @@ jobs:
 
       - name: Tests PHP
         run: php artisan test
+
+  navigateur:
+    name: Tests navigateur (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # Mot de passe des comptes de test, propre à cette base jetable
+      SEED_ADMIN_PASSWORD: Ci-Navigateur-2026
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, intl, gd, pdo_sqlite, sqlite3, zip, fileinfo
+          coverage: none
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache des dépendances Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Dépendances PHP
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Dépendances JavaScript et navigateur
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Compiler le front
+        run: npm run build
+
+      - name: Préparer l'application et la base
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          touch database/database.sqlite
+          php artisan migrate --seed --force
+          php artisan storage:link
+
+      - name: Tests navigateur
+        run: npm run test:e2e
+
+      - name: Rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-playwright
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
