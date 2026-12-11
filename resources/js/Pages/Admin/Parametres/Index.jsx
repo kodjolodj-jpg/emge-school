@@ -2,6 +2,7 @@ import {
     Building2,
     CheckCircle2,
     Clock,
+    Crop,
     Globe2,
     Image as ImageIcon,
     Mail,
@@ -22,6 +23,8 @@ import {
     useEffect,
     useState,
 } from "react";
+
+import LogoCropper from "../../../Components/admin/LogoCropper";
 
 /* Logo par défaut du site, affiché tant qu'aucun autre n'est envoyé */
 const OFFICIAL_LOGO = "/images/logo-emge.svg";
@@ -96,9 +99,43 @@ export default function Index({
             : OFFICIAL_LOGO
     );
 
+    /* Image d'origine à recadrer (fichier validé, sinon logo actuel) et fichier en cours de recadrage */
+    const [logoSource, setLogoSource] = useState(null);
+    const [pendingSource, setPendingSource] = useState(null);
+
+    /* Les adresses temporaires (blob:) sont libérées dès qu'elles ne servent plus */
+    const release = (url) => url?.startsWith("blob:") && URL.revokeObjectURL(url);
+
     useEffect(() => {
         setLogoPreview(settings?.logo ? `/storage/${settings.logo}` : OFFICIAL_LOGO);
+        setLogoSource((previous) => {
+            release(previous);
+            return null;
+        });
     }, [settings?.logo]);
+
+    const savedLogo = settings?.logo ? `/storage/${settings.logo}` : OFFICIAL_LOGO;
+
+    const [cropping, setCropping] = useState(false);
+
+    const cancelCrop = () => {
+        release(pendingSource);
+        setPendingSource(null);
+        setCropping(false);
+    };
+
+    const confirmCrop = (file) => {
+        /* Le fichier recadré devient l'original de référence pour un nouveau recadrage */
+        if (pendingSource) {
+            release(logoSource);
+            setLogoSource(pendingSource);
+            setPendingSource(null);
+        }
+
+        setData("logo", file);
+        setLogoPreview(URL.createObjectURL(file));
+        setCropping(false);
+    };
 
     const resetLogo = () => {
         if (window.confirm("Remplacer le logo envoyé par le logo officiel de l'école ?")) {
@@ -133,41 +170,18 @@ export default function Index({
     }, [logoPreview]);
 
 
-    const selectLogo = (
-        event
-    ) => {
-        const file =
-            event.target.files?.[0];
-
+    const selectLogo = (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
 
         if (!file) {
             return;
         }
 
-
-        if (
-            logoPreview &&
-            logoPreview.startsWith(
-                "blob:"
-            )
-        ) {
-            URL.revokeObjectURL(
-                logoPreview
-            );
-        }
-
-
-        setData(
-            "logo",
-            file
-        );
-
-
-        setLogoPreview(
-            URL.createObjectURL(
-                file
-            )
-        );
+        /* Le fichier choisi s'ouvre directement dans l'outil de recadrage */
+        release(pendingSource);
+        setPendingSource(URL.createObjectURL(file));
+        setCropping(true);
     };
 
 
@@ -330,7 +344,7 @@ export default function Index({
 
                         <div className="flex flex-col gap-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:flex-row sm:items-center">
 
-                            <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white">
+                            <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-full border border-slate-200 bg-white shadow-sm">
 
                                 {logoPreview ? (
 
@@ -339,7 +353,7 @@ export default function Index({
                                             logoPreview
                                         }
                                         alt="Logo de l'établissement"
-                                        className="h-full w-full object-contain p-2"
+                                        className="h-full w-full rounded-full object-contain"
                                     />
 
                                 ) : (
@@ -373,11 +387,26 @@ export default function Index({
 
                                 </label>
 
+                                <button
+                                    type="button"
+                                    onClick={() => setCropping(true)}
+                                    className="ml-0 mt-3 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 sm:ml-3 sm:mt-0"
+                                >
+                                    <Crop size={17} />
+                                    Recadrer le logo
+                                </button>
+
 
                                 <p className="mt-3 text-xs text-slate-500">
-                                    SVG (recommandé), PNG, JPG ou WebP.
-                                    Maximum 5 Mo.
+                                    PNG, JPG, WebP ou SVG. Maximum 5 Mo.
+                                    Le logo est recadré dans un cercle avant l'envoi.
                                 </p>
+
+                                {data.logo && (
+                                    <p className="mt-2 text-xs font-medium text-amber-700">
+                                        Recadrage prêt : cliquez sur Enregistrer pour l'appliquer au site.
+                                    </p>
+                                )}
 
                                 {settings?.logo ? (
                                     <button
@@ -412,6 +441,14 @@ export default function Index({
                     </div>
 
                 </Section>
+
+                {cropping && (
+                    <LogoCropper
+                        src={pendingSource ?? logoSource ?? savedLogo}
+                        onCancel={cancelCrop}
+                        onConfirm={confirmCrop}
+                    />
+                )}
 
 
                 {/* CONTACT */}
