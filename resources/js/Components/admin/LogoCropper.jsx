@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 | Le logo s'affiche partout dans un disque blanc. Ici, l'administrateur voit
 | ce disque, déplace le logo à la souris (ou au doigt, ou avec les flèches du
 | clavier) et règle le zoom. À l'ouverture, le logo est déjà centré sur son
-| dessin réel (sans les marges transparentes ou blanches).
+| dessin réel (sans les marges transparentes ni le fond uni).
 | La validation produit une image PNG carrée de 1024 px, prête à l'envoi.
 */
 
@@ -298,7 +298,7 @@ export default function LogoCropper({ src, onCancel, onConfirm }) {
 }
 
 /**
- * Cherche le dessin réel du logo (pixels ni transparents ni blancs) et renvoie
+ * Cherche le dessin réel du logo (sans marges transparentes ni fond uni) et renvoie
  * le zoom et le décalage qui le placent au centre du cercle, en le remplissant.
  */
 function autoFit({ img, width, height }) {
@@ -316,6 +316,18 @@ function autoFit({ img, width, height }) {
         ctx.drawImage(img, 0, 0, cw, ch);
         const { data } = ctx.getImageData(0, 0, cw, ch);
 
+        /*
+         * Fond à ignorer : la couleur des quatre coins, s'ils sont opaques (logo
+         * posé sur un carré blanc, par exemple). Si les coins sont transparents,
+         * tout ce qui est visible compte, y compris un disque blanc qui fait
+         * partie du badge.
+         */
+        const pixel = (x, y) => data.slice((y * cw + x) * 4, (y * cw + x) * 4 + 4);
+        const corners = [pixel(0, 0), pixel(cw - 1, 0), pixel(0, ch - 1), pixel(cw - 1, ch - 1)];
+        const background = corners.every((c) => c[3] > 24)
+            ? [0, 1, 2].map((k) => corners.reduce((sum, c) => sum + c[k], 0) / 4)
+            : null;
+
         let minX = cw;
         let minY = ch;
         let maxX = -1;
@@ -325,9 +337,11 @@ function autoFit({ img, width, height }) {
             for (let x = 0; x < cw; x++) {
                 const i = (y * cw + x) * 4;
                 const visible = data[i + 3] > 24;
-                const white = data[i] > 242 && data[i + 1] > 242 && data[i + 2] > 242;
+                const isBackground =
+                    background &&
+                    Math.abs(data[i] - background[0]) + Math.abs(data[i + 1] - background[1]) + Math.abs(data[i + 2] - background[2]) < 40;
 
-                if (visible && !white) {
+                if (visible && !isBackground) {
                     if (x < minX) minX = x;
                     if (x > maxX) maxX = x;
                     if (y < minY) minY = y;

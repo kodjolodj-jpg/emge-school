@@ -9,7 +9,7 @@ import { logoUrl } from "./logo";
 |--------------------------------------------------------------------------
 | Un SVG envoyé dans les Paramètres a souvent des marges inégales : le dessin
 | paraît alors décalé dans les cadres ronds. On mesure le dessin réel (sans
-| le fond blanc éventuel) et on recadre le SVG en carré centré sur lui.
+| le rectangle de fond blanc éventuel) et on recadre le SVG en carré centré sur lui.
 | Le résultat est gardé en mémoire pour toute la visite.
 */
 
@@ -127,8 +127,16 @@ function drawingBox(svg) {
     return Number.isFinite(minX) ? { x: minX, y: minY, width: maxX - minX, height: maxY - minY } : null;
 }
 
-/** Forme blanche sans contour qui couvre la moitié du dessin ou plus : c'est un fond. */
+/**
+ * Rectangle blanc sans contour qui couvre la moitié du dessin ou plus : c'est un fond.
+ * Un disque ou une ellipse blanche, lui, fait partie d'un logo en forme de badge
+ * et sert justement de repère pour le centrage : on le garde.
+ */
 function isBackground(shape, rect, area) {
+    if (shape.localName !== "rect") {
+        return false;
+    }
+
     const style = getComputedStyle(shape);
     const white = /^(rgb\(255, 255, 255\)|#fff(fff)?|white)$/i.test(style.fill);
     const noStroke = style.stroke === "none" || style.strokeWidth === "0px";
