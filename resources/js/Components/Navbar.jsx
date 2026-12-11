@@ -292,13 +292,16 @@ export default function Navbar() {
                 </button>
             </div>
 
-            {/* MENU MOBILE */}
+            {/* MENU MOBILE
+                Hauteur donnée explicitement : le flou de l'en-tête (backdrop-blur)
+                rend le menu "fixed" relatif à l'en-tête et non à l'écran, donc
+                bottom-0 lui donnait une hauteur nulle. */}
             <div
                 id="menu-mobile"
-                className={`fixed inset-x-0 bottom-0 top-[var(--header-h,4.75rem)] z-40 overflow-y-auto bg-white transition-all duration-300 xl:hidden ${
+                className={`fixed inset-x-0 top-[var(--header-h,4.75rem)] z-40 h-[calc(100dvh-var(--header-h,4.75rem))] overflow-y-auto bg-white transition-all duration-300 xl:hidden ${
                     isMenuOpen ? "visible opacity-100" : "invisible opacity-0"
                 }`}
-                style={{ "--header-h": scrolled ? "4.25rem" : "5.25rem" }}
+                style={{ "--header-h": scrolled ? "4rem" : "5.25rem" }}
             >
                 <nav aria-label={t("Navigation mobile")} className="mx-auto max-w-7xl px-4 pb-10 pt-4 sm:px-6">
                     <ul>
