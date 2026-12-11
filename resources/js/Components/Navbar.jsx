@@ -50,6 +50,21 @@ const ADMISSIONS = [
     },
 ];
 
+const PREINSCRIPTION = [
+    {
+        label: t("Préinscription"),
+        href: lp("/preinscription"),
+        description: t("Déposer la demande d'inscription de votre enfant"),
+        icon: UserPlus,
+    },
+    {
+        label: t("Suivre mon dossier"),
+        href: lp("/suivi"),
+        description: t("Consulter l'avancement d'une demande déjà envoyée"),
+        icon: FileSearch,
+    },
+];
+
 const LINKS = [
     { label: t("Accueil"), href: lp("/") },
     { label: t("Nos cycles"), href: lp("/cycles") },
@@ -67,14 +82,18 @@ export default function Navbar() {
     );
 
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isAdmissionsOpen, setIsAdmissionsOpen] = useState(false);
+    const [openMenu, setOpenMenu] = useState(null);
+    const isAdmissionsOpen = openMenu === "admissions";
+    const isPreinscriptionOpen = openMenu === "preinscription";
+    const toggleMenu = (name) => setOpenMenu((current) => (current === name ? null : name));
     const [scrolled, setScrolled] = useState(false);
     const [progress, setProgress] = useState(0);
     const dropdownRef = useRef(null);
+    const preinscriptionRef = useRef(null);
 
     const closeMenus = () => {
         setIsMenuOpen(false);
-        setIsAdmissionsOpen(false);
+        setOpenMenu(null);
     };
 
     /* Ombre et header compact après défilement */
@@ -93,8 +112,9 @@ export default function Navbar() {
     useEffect(() => {
         const onKeyDown = (e) => e.key === "Escape" && closeMenus();
         const onClick = (e) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-                setIsAdmissionsOpen(false);
+            const inside = [dropdownRef, preinscriptionRef].some((ref) => ref.current?.contains(e.target));
+            if (!inside) {
+                setOpenMenu(null);
             }
         };
         const off = router.on("navigate", closeMenus);
@@ -125,6 +145,7 @@ export default function Navbar() {
         return target === "/" ? path === "/" : path.startsWith(target);
     };
     const admissionsActive = path.startsWith("/admissions");
+    const preinscriptionActive = PREINSCRIPTION.some((item) => isActive(item.href));
 
     const shortName = settings.school_short_name || "E.M.G.E.";
 
@@ -142,37 +163,6 @@ export default function Navbar() {
                     style={{ width: `${progress * 100}%` }}
                 >
                     <div className="brand-stripe h-full w-screen" />
-                </div>
-            </div>
-
-            {/* BANDEAU D'INFORMATIONS (grand écran) */}
-            <div
-                className={`hidden overflow-hidden border-b border-slate-100 bg-paper text-xs text-slate-600 transition-all duration-300 lg:block ${
-                    scrolled ? "max-h-0 border-transparent" : "max-h-10"
-                }`}
-            >
-                <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-8">
-                    <p className="font-medium italic text-green-700">{t("Le choix de la différence")}</p>
-
-                    <div className="flex items-center gap-6">
-                        {settings.phone && (
-                            <a
-                                href={`tel:${String(settings.phone).replace(/[^\d+]/g, "")}`}
-                                className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700"
-                            >
-                                <Phone size={13} />
-                                {settings.phone}
-                            </a>
-                        )}
-                        <Link href={lp("/visite")} className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
-                            <Calendar size={13} />
-                            {t("Visiter l'établissement")}
-                        </Link>
-                        <Link href={lp("/suivi")} className="inline-flex items-center gap-1.5 transition-colors hover:text-blue-700">
-                            <FileSearch size={13} />
-                            {t("Suivre mon dossier")}
-                        </Link>
-                    </div>
                 </div>
             </div>
 
@@ -204,7 +194,7 @@ export default function Navbar() {
                                     type="button"
                                     aria-expanded={isAdmissionsOpen}
                                     aria-haspopup="true"
-                                    onClick={() => setIsAdmissionsOpen((v) => !v)}
+                                    onClick={() => toggleMenu("admissions")}
                                     className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
                                         admissionsActive
                                             ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
@@ -227,31 +217,9 @@ export default function Navbar() {
                                             : "invisible -translate-y-1 opacity-0"
                                     }`}
                                 >
-                                    {item.children.map((child) => {
-                                        const Icon = child.icon;
-                                        return (
-                                            <Link
-                                                key={child.href}
-                                                href={child.href}
-                                                onClick={closeMenus}
-                                                className={`group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-blue-50 ${
-                                                    isActive(child.href) ? "bg-blue-50 ring-1 ring-inset ring-blue-200" : ""
-                                                }`}
-                                            >
-                                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white transition-colors group-hover/item:bg-green-600">
-                                                    <Icon size={18} />
-                                                </span>
-                                                <span>
-                                                    <span className="block text-sm font-semibold text-slate-900">
-                                                        {child.label}
-                                                    </span>
-                                                    <span className="mt-0.5 block text-xs leading-snug text-slate-500">
-                                                        {child.description}
-                                                    </span>
-                                                </span>
-                                            </Link>
-                                        );
-                                    })}
+                                    {item.children.map((child) => (
+                                        <MenuItem key={child.href} item={child} active={isActive(child.href)} onClick={closeMenus} />
+                                    ))}
                                 </div>
                             </div>
                         ) : (
@@ -281,12 +249,33 @@ export default function Navbar() {
                         <Calendar size={16} />
                         {t("Prendre RDV")}
                     </Link>
-                    <Link
-                        href={lp("/preinscription")}
-                        className="group inline-flex items-center gap-2 rounded-full bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-800"
-                    >
-                        {t("Préinscription")}
-                    </Link>
+                    <div className="relative" ref={preinscriptionRef}>
+                        <button
+                            type="button"
+                            aria-expanded={isPreinscriptionOpen}
+                            aria-haspopup="true"
+                            onClick={() => toggleMenu("preinscription")}
+                            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all active:scale-95 ${
+                                isPreinscriptionOpen || preinscriptionActive ? "bg-blue-800" : "bg-blue-700 hover:bg-blue-800"
+                            }`}
+                        >
+                            {t("Préinscription")}
+                            <ChevronDown
+                                size={15}
+                                className={`transition-transform duration-200 ${isPreinscriptionOpen ? "rotate-180" : ""}`}
+                            />
+                        </button>
+
+                        <div
+                            className={`absolute right-0 top-full z-50 mt-3 w-80 rounded-2xl border border-slate-100 bg-white p-2 shadow-[0_24px_60px_-20px_rgba(18,23,58,0.35)] transition-all duration-200 ${
+                                isPreinscriptionOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                            }`}
+                        >
+                            {PREINSCRIPTION.map((child) => (
+                                <MenuItem key={child.href} item={child} active={isActive(child.href)} onClick={closeMenus} />
+                            ))}
+                        </div>
+                    </div>
                 </div>
 
                 {/* LANGUE ET MENU MOBILE */}
@@ -318,7 +307,7 @@ export default function Navbar() {
                                 <li key={item.label}>
                                     <button
                                         type="button"
-                                        onClick={() => setIsAdmissionsOpen((v) => !v)}
+                                        onClick={() => toggleMenu("admissions")}
                                         aria-expanded={isAdmissionsOpen}
                                         className={`my-1 flex w-full items-center justify-between rounded-2xl px-4 py-3 font-display text-2xl transition-colors ${
                                             admissionsActive ? "bg-blue-700 text-white" : "text-slate-900 hover:bg-blue-50"
@@ -414,5 +403,28 @@ export default function Navbar() {
                 </nav>
             </div>
         </header>
+    );
+}
+
+/* Option d'un menu déroulant : icône, titre et courte description */
+function MenuItem({ item, active, onClick }) {
+    const Icon = item.icon;
+
+    return (
+        <Link
+            href={item.href}
+            onClick={onClick}
+            className={`group/item flex items-start gap-3 rounded-xl p-3 transition-colors hover:bg-blue-50 ${
+                active ? "bg-blue-50 ring-1 ring-inset ring-blue-200" : ""
+            }`}
+        >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-white transition-colors group-hover/item:bg-green-600">
+                <Icon size={18} />
+            </span>
+            <span>
+                <span className="block text-sm font-semibold text-slate-900">{item.label}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-slate-500">{item.description}</span>
+            </span>
+        </Link>
     );
 }
