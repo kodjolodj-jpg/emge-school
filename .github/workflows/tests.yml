@@ -1,0 +1,62 @@
+# Tests automatiques : à chaque pull request et à chaque envoi sur main,
+# on compile le front puis on lance toute la suite de tests PHP.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Front et tests PHP
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: mbstring, intl, gd, pdo_sqlite, sqlite3, zip, fileinfo
+          coverage: none
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache des dépendances Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache/files
+          key: composer-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-
+
+      - name: Dépendances PHP
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Dépendances JavaScript
+        run: npm ci
+
+      - name: Compiler le front
+        run: npm run build
+
+      - name: Préparer l'application
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Tests PHP
+        run: php artisan test
