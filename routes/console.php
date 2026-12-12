@@ -5,10 +5,10 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('visites:send-reminders')
-    ->everyFifteenMinutes();;
-    
+    ->everyFifteenMinutes();
+
 Schedule::command('visites:complete-past')
-    ->everyFifteenMinutes();;
+    ->everyFifteenMinutes();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

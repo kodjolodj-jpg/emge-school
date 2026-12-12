@@ -10,12 +10,9 @@ class VisiteReminderNotification extends Notification
 {
     use Queueable;
 
-
     public function __construct(
         public Visite $visite
-    ) {
-    }
-
+    ) {}
 
     /**
      * On stocke la notification en base de données.
@@ -28,7 +25,6 @@ class VisiteReminderNotification extends Notification
             'database',
         ];
     }
-
 
     /**
      * Données enregistrées dans la table notifications.
@@ -52,62 +48,51 @@ class VisiteReminderNotification extends Notification
                 );
         }
 
-
         return [
 
-            'type' =>
-                'visite_reminder',
+            'type' => 'visite_reminder',
 
-            'title' =>
-                'Rappel de visite',
+            'title' => 'Rappel de visite',
 
-            'message' =>
-                'Une visite de '
-                . $this
+            'message' => 'Une visite de '
+                .$this
                     ->visite
                     ->name
-                . ' est prévue aujourd\'hui à '
-                . (
+                .' est prévue aujourd\'hui à '
+                .(
                     $time
                     ?? 'l\'heure prévue'
                 )
-                . '.',
+                .'.',
 
-            'visite_id' =>
-                $this
-                    ->visite
-                    ->id,
+            'visite_id' => $this
+                ->visite
+                ->id,
 
-            'parent_name' =>
-                $this
-                    ->visite
-                    ->name,
+            'parent_name' => $this
+                ->visite
+                ->name,
 
-            'student_name' =>
-                $this
-                    ->visite
-                    ->student_name,
+            'student_name' => $this
+                ->visite
+                ->student_name,
 
-            'cycle' =>
-                $this
-                    ->visite
-                    ->cycle,
+            'cycle' => $this
+                ->visite
+                ->cycle,
 
-            'confirmed_date' =>
-                $this
-                    ->visite
-                    ->confirmed_date
-                    ?->format(
-                        'Y-m-d'
-                    ),
+            'confirmed_date' => $this
+                ->visite
+                ->confirmed_date
+                ?->format(
+                    'Y-m-d'
+                ),
 
-            'confirmed_time' =>
-                $this
-                    ->visite
-                    ->confirmed_time,
+            'confirmed_time' => $this
+                ->visite
+                ->confirmed_time,
 
-            'url' =>
-                '/admin/visites',
+            'url' => '/admin/visites',
         ];
     }
 }

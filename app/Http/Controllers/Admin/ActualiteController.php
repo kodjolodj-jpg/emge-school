@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
-use App\Support\Translations;
 use App\Models\Actualite;
+use App\Support\ImageOptimizer;
+use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -32,7 +32,6 @@ class ActualiteController extends Controller
         ];
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Liste des actualités
@@ -44,7 +43,6 @@ class ActualiteController extends Controller
         $query = Actualite::query()
             ->with('author')
             ->latest();
-
 
         /*
         |--------------------------------------------------------------------------
@@ -64,7 +62,6 @@ class ActualiteController extends Controller
             });
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Filtre publication
@@ -73,19 +70,15 @@ class ActualiteController extends Controller
 
         if ($request->filled('status')) {
             match ($request->status) {
-                'published' =>
-                    $query->where('is_published', true),
+                'published' => $query->where('is_published', true),
 
-                'draft' =>
-                    $query->where('is_published', false),
+                'draft' => $query->where('is_published', false),
 
-                'featured' =>
-                    $query->where('is_featured', true),
+                'featured' => $query->where('is_featured', true),
 
                 default => null,
             };
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -100,7 +93,6 @@ class ActualiteController extends Controller
             );
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Pagination
@@ -110,7 +102,6 @@ class ActualiteController extends Controller
         $actualites = $query
             ->paginate(10)
             ->withQueryString();
-
 
         return Inertia::render(
             'Admin/Actualites/Index',
@@ -128,7 +119,6 @@ class ActualiteController extends Controller
         );
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Formulaire de création
@@ -144,7 +134,6 @@ class ActualiteController extends Controller
             ]
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -166,7 +155,7 @@ class ActualiteController extends Controller
                 'required',
                 'string',
                 'max:100',
-                'in:' . implode(
+                'in:'.implode(
                     ',',
                     $this->categories()
                 ),
@@ -201,7 +190,6 @@ class ActualiteController extends Controller
             ],
         ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | Image
@@ -214,7 +202,6 @@ class ActualiteController extends Controller
             $imagePath = ImageOptimizer::store($request->file('image'), 'actualites');
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Création
@@ -222,50 +209,38 @@ class ActualiteController extends Controller
         */
 
         Actualite::create([
-            'translations' =>
-                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+            'translations' => Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
 
-            'title' =>
-                $validated['title'],
+            'title' => $validated['title'],
 
-            'slug' =>
-                $this->generateUniqueSlug(
-                    $validated['title']
-                ),
+            'slug' => $this->generateUniqueSlug(
+                $validated['title']
+            ),
 
-            'category' =>
-                $validated['category'],
+            'category' => $validated['category'],
 
-            'excerpt' =>
-                $validated['excerpt'] ?? null,
+            'excerpt' => $validated['excerpt'] ?? null,
 
-            'content' =>
-                $validated['content'],
+            'content' => $validated['content'],
 
-            'image' =>
-                $imagePath,
+            'image' => $imagePath,
 
-            'is_published' =>
-                $request->boolean(
-                    'is_published'
-                ),
+            'is_published' => $request->boolean(
+                'is_published'
+            ),
 
-            'is_featured' =>
-                $request->boolean(
-                    'is_featured'
-                ),
+            'is_featured' => $request->boolean(
+                'is_featured'
+            ),
 
-            'published_at' =>
-                $request->boolean(
-                    'is_published'
-                )
+            'published_at' => $request->boolean(
+                'is_published'
+            )
                     ? now()
                     : null,
 
-            'user_id' =>
-                $request->user()->id,
+            'user_id' => $request->user()->id,
         ]);
-
 
         return redirect()
             ->route(
@@ -276,7 +251,6 @@ class ActualiteController extends Controller
                 'Actualité créée avec succès.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -290,15 +264,12 @@ class ActualiteController extends Controller
         return Inertia::render(
             'Admin/Actualites/Edit',
             [
-                'actualite' =>
-                    $actualite,
+                'actualite' => $actualite,
 
-                'categories' =>
-                    $this->categories(),
+                'categories' => $this->categories(),
             ]
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -322,7 +293,7 @@ class ActualiteController extends Controller
                 'required',
                 'string',
                 'max:100',
-                'in:' . implode(
+                'in:'.implode(
                     ',',
                     $this->categories()
                 ),
@@ -362,7 +333,6 @@ class ActualiteController extends Controller
             ],
         ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | Image actuelle
@@ -370,7 +340,6 @@ class ActualiteController extends Controller
         */
 
         $imagePath = $actualite->image;
-
 
         /*
         |--------------------------------------------------------------------------
@@ -392,7 +361,6 @@ class ActualiteController extends Controller
 
             $imagePath = null;
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -416,10 +384,8 @@ class ActualiteController extends Controller
                     );
             }
 
-
             $imagePath = ImageOptimizer::store($request->file('image'), 'actualites');
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -428,43 +394,33 @@ class ActualiteController extends Controller
         */
 
         $actualite->update([
-            'translations' =>
-                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+            'translations' => Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
 
-            'title' =>
-                $validated['title'],
+            'title' => $validated['title'],
 
             // L'adresse (slug) ne change plus au renommage :
             // les liens déjà partagés restent valides.
-            'slug' =>
-                $actualite->slug,
+            'slug' => $actualite->slug,
 
-            'category' =>
-                $validated['category'],
+            'category' => $validated['category'],
 
-            'excerpt' =>
-                $validated['excerpt'] ?? null,
+            'excerpt' => $validated['excerpt'] ?? null,
 
-            'content' =>
-                $validated['content'],
+            'content' => $validated['content'],
 
-            'image' =>
-                $imagePath,
+            'image' => $imagePath,
 
-            'is_published' =>
-                $request->boolean(
-                    'is_published'
-                ),
+            'is_published' => $request->boolean(
+                'is_published'
+            ),
 
-            'is_featured' =>
-                $request->boolean(
-                    'is_featured'
-                ),
+            'is_featured' => $request->boolean(
+                'is_featured'
+            ),
 
-            'published_at' =>
-                $request->boolean(
-                    'is_published'
-                )
+            'published_at' => $request->boolean(
+                'is_published'
+            )
                     ? (
                         $actualite
                             ->published_at
@@ -472,7 +428,6 @@ class ActualiteController extends Controller
                     )
                     : null,
         ]);
-
 
         return redirect()
             ->route(
@@ -483,7 +438,6 @@ class ActualiteController extends Controller
                 'Actualité mise à jour.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -501,9 +455,7 @@ class ActualiteController extends Controller
                 );
         }
 
-
         $actualite->delete();
-
 
         return redirect()
             ->route(
@@ -514,7 +466,6 @@ class ActualiteController extends Controller
                 'Actualité supprimée.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -529,16 +480,13 @@ class ActualiteController extends Controller
         $baseSlug =
             Str::slug($title) ?: 'actualite';
 
-
-        if (!$baseSlug) {
+        if (! $baseSlug) {
             $baseSlug = 'actualite';
         }
-
 
         $slug = $baseSlug;
 
         $counter = 1;
-
 
         while (
             Actualite::where(
@@ -547,8 +495,7 @@ class ActualiteController extends Controller
             )
                 ->when(
                     $ignoreId,
-                    function ($query)
-                    use ($ignoreId) {
+                    function ($query) use ($ignoreId) {
                         $query->where(
                             'id',
                             '!=',
@@ -560,12 +507,11 @@ class ActualiteController extends Controller
         ) {
             $slug =
                 $baseSlug
-                . '-'
-                . $counter;
+                .'-'
+                .$counter;
 
             $counter++;
         }
-
 
         return $slug;
     }

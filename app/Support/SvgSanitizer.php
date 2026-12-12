@@ -37,7 +37,7 @@ class SvgSanitizer
         }
 
         $previous = libxml_use_internal_errors(true);
-        $dom = new DOMDocument();
+        $dom = new DOMDocument;
         $loaded = $dom->loadXML($content, LIBXML_NONET | LIBXML_COMPACT);
         libxml_clear_errors();
         libxml_use_internal_errors($previous);
@@ -57,11 +57,13 @@ class SvgSanitizer
 
             if (in_array(strtolower($node->localName), self::FORBIDDEN_ELEMENTS, true)) {
                 $node->parentNode->removeChild($node);
+
                 continue;
             }
 
             if (strtolower($node->localName) === 'style' && self::isDangerousCss($node->textContent)) {
                 $node->parentNode->removeChild($node);
+
                 continue;
             }
 

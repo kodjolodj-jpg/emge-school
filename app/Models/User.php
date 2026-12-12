@@ -21,7 +21,6 @@ class User extends Authenticatable
         'is_active',
     ];
 
-
     /**
      * Champs masqués lors de la sérialisation.
      */
@@ -29,7 +28,6 @@ class User extends Authenticatable
         'password',
         'remember_token',
     ];
-
 
     /**
      * Conversions automatiques.

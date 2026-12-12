@@ -1,26 +1,23 @@
 <?php
 
 use App\Http\Controllers\Admin\ActualiteController as AdminActualiteController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EvenementController;
+use App\Http\Controllers\Admin\FeeScheduleController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PreinscriptionController as AdminPreinscriptionController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TourStopController;
+use App\Http\Controllers\Admin\TranslationController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\VideoController;
 use App\Http\Controllers\Admin\VisiteController as AdminVisiteController;
 use App\Http\Controllers\Admin\VisitSlotController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\Admin\SettingController;
-use App\Http\Controllers\Admin\FeeScheduleController;
-use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
-
-
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
 use Inertia\Inertia;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -37,7 +34,6 @@ Route::prefix('en')
     ->name('en.')
     ->middleware('locale:en')
     ->group(base_path('routes/public.php'));
-
 
 /*
 |--------------------------------------------------------------------------
@@ -58,9 +54,8 @@ Route::middleware(
             );
         }
     )->name(
-            'admin.login'
-        );
-
+        'admin.login'
+    );
 
     Route::post(
         '/admin/login',
@@ -79,18 +74,14 @@ Route::middleware(
                     ],
                 ]);
 
-
             if (
                 Auth::attempt(
                     [
-                        'email' =>
-                            $credentials['email'],
+                        'email' => $credentials['email'],
 
-                        'password' =>
-                            $credentials['password'],
+                        'password' => $credentials['password'],
 
-                        'is_active' =>
-                            true,
+                        'is_active' => true,
                     ],
                     $request->boolean('remember')
                 )
@@ -106,19 +97,16 @@ Route::middleware(
                     ->session()
                     ->regenerate();
 
-
                 return redirect()
                     ->intended(
                         '/admin'
                     );
             }
 
-
             return back()
 
                 ->withErrors([
-                    'email' =>
-                        'Adresse e-mail ou mot de passe incorrect.',
+                    'email' => 'Adresse e-mail ou mot de passe incorrect.',
                 ])
 
                 ->onlyInput(
@@ -130,7 +118,6 @@ Route::middleware(
             'admin.login.submit'
         );
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -144,16 +131,13 @@ Route::post(
 
         Auth::logout();
 
-
         $request
             ->session()
             ->invalidate();
 
-
         $request
             ->session()
             ->regenerateToken();
-
 
         return redirect(
             '/admin/login'
@@ -165,7 +149,6 @@ Route::post(
         'admin.logout'
     );
 
-
 Route::middleware(['auth', 'active'])
     ->prefix(
         'admin'
@@ -174,7 +157,6 @@ Route::middleware(['auth', 'active'])
         'admin.'
     )
     ->group(function () {
-
 
         /*
         |--------------------------------------------------------------------------
@@ -189,8 +171,8 @@ Route::middleware(['auth', 'active'])
                 'index',
             ]
         )->name(
-                'dashboard'
-            );
+            'dashboard'
+        );
 
         /*
 |--------------------------------------------------------------------------
@@ -229,9 +211,8 @@ Route::middleware(['auth', 'active'])
                 return back();
             }
         )->name(
-                'notifications.read-all'
-            );
-
+            'notifications.read-all'
+        );
 
         /*
         |--------------------------------------------------------------------------
@@ -257,9 +238,8 @@ Route::middleware(['auth', 'active'])
                 return back();
             }
         )->name(
-                'notifications.read'
-            );
-
+            'notifications.read'
+        );
 
         Route::delete(
             'notifications/{notification}',
@@ -281,8 +261,8 @@ Route::middleware(['auth', 'active'])
                 );
             }
         )->name(
-                'admin.notifications.destroy'
-            );
+            'admin.notifications.destroy'
+        );
 
         /*
         |--------------------------------------------------------------------------
@@ -294,7 +274,6 @@ Route::middleware(['auth', 'active'])
             'role:super_admin,secretary'
         )->group(function () {
 
-
             /*
             |--------------------------------------------------------------------------
             | ACTUALITÉS
@@ -305,9 +284,8 @@ Route::middleware(['auth', 'active'])
                 'actualites',
                 AdminActualiteController::class
             )->except([
-                        'show',
-                    ]);
-
+                'show',
+            ]);
 
             /*
             |--------------------------------------------------------------------------
@@ -322,9 +300,8 @@ Route::middleware(['auth', 'active'])
                     'storeImages',
                 ]
             )->name(
-                    'evenements.images.store'
-                );
-
+                'evenements.images.store'
+            );
 
             Route::patch(
                 'evenements/{evenement}/images/reorder',
@@ -333,9 +310,8 @@ Route::middleware(['auth', 'active'])
                     'reorderImages',
                 ]
             )->name(
-                    'evenements.images.reorder'
-                );
-
+                'evenements.images.reorder'
+            );
 
             Route::patch(
                 'evenements/{evenement}/images/{image}/caption',
@@ -344,9 +320,8 @@ Route::middleware(['auth', 'active'])
                     'updateImageCaption',
                 ]
             )->name(
-                    'evenements.images.caption'
-                );
-
+                'evenements.images.caption'
+            );
 
             Route::delete(
                 'evenements/{evenement}/images/{image}',
@@ -355,9 +330,8 @@ Route::middleware(['auth', 'active'])
                     'destroyImage',
                 ]
             )->name(
-                    'evenements.images.destroy'
-                );
-
+                'evenements.images.destroy'
+            );
 
             /*
             |--------------------------------------------------------------------------
@@ -369,9 +343,8 @@ Route::middleware(['auth', 'active'])
                 'evenements',
                 EvenementController::class
             )->except([
-                        'show',
-                    ]);
-
+                'show',
+            ]);
 
             /*
             |--------------------------------------------------------------------------
@@ -386,12 +359,11 @@ Route::middleware(['auth', 'active'])
                     'index',
                 ]
             )->name(
-                    'galerie.index'
-                );
-
+                'galerie.index'
+            );
 
             // Traduction automatique des contenus (bouton dans les formulaires)
-            Route::post('traduction', \App\Http\Controllers\Admin\TranslationController::class)
+            Route::post('traduction', TranslationController::class)
                 ->middleware('throttle:30,1')
                 ->name('translate');
 
@@ -401,7 +373,6 @@ Route::middleware(['auth', 'active'])
             Route::post('videos/{video}/deplacer', [VideoController::class, 'move'])->name('videos.move');
             Route::delete('videos/{video}', [VideoController::class, 'destroy'])->name('videos.destroy');
 
-
             Route::post(
                 'galerie',
                 [
@@ -409,8 +380,8 @@ Route::middleware(['auth', 'active'])
                     'store',
                 ]
             )->name(
-                    'galerie.store'
-                );
+                'galerie.store'
+            );
 
             Route::patch(
                 'galerie/reorder',
@@ -419,9 +390,8 @@ Route::middleware(['auth', 'active'])
                     'reorder',
                 ]
             )->name(
-                    'galerie.reorder'
-                );
-
+                'galerie.reorder'
+            );
 
             Route::patch(
                 'galerie/{media}',
@@ -430,9 +400,8 @@ Route::middleware(['auth', 'active'])
                     'update',
                 ]
             )->name(
-                    'galerie.update'
-                );
-
+                'galerie.update'
+            );
 
             Route::delete(
                 'galerie/{media}',
@@ -441,9 +410,8 @@ Route::middleware(['auth', 'active'])
                     'destroy',
                 ]
             )->name(
-                    'galerie.destroy'
-                );
-
+                'galerie.destroy'
+            );
 
             /*
             |--------------------------------------------------------------------------
@@ -458,7 +426,6 @@ Route::middleware(['auth', 'active'])
                     'index',
                 ]
             )->name('visites.index');
-
 
             // Créneaux de visite ouverts aux familles
             Route::get('visites/creneaux', [VisitSlotController::class, 'index'])->name('visites.slots.index');
@@ -479,7 +446,6 @@ Route::middleware(['auth', 'active'])
             Route::post('visite-virtuelle/{stop}/panorama', [TourStopController::class, 'storePanorama'])->name('tour.panorama.store');
             Route::delete('visite-virtuelle/{stop}/panorama', [TourStopController::class, 'destroyPanorama'])->name('tour.panorama.destroy');
 
-
             Route::patch(
                 'visites/{visite}',
                 [
@@ -488,7 +454,6 @@ Route::middleware(['auth', 'active'])
                 ]
             )->name('visites.update');
 
-
             Route::delete(
                 'visites/{visite}',
                 [
@@ -496,7 +461,6 @@ Route::middleware(['auth', 'active'])
                     'destroy',
                 ]
             )->name('visites.destroy');
-
 
             /*
             |--------------------------------------------------------------------------
@@ -514,8 +478,8 @@ Route::middleware(['auth', 'active'])
                     'index',
                 ]
             )->name(
-                    'preinscriptions.index'
-                );
+                'preinscriptions.index'
+            );
 
             Route::patch(
                 'preinscriptions/{preinscription}/status',
@@ -524,15 +488,14 @@ Route::middleware(['auth', 'active'])
                     'updateStatus',
                 ]
             )->name(
-                    'preinscriptions.status'
-                );
+                'preinscriptions.status'
+            );
 
             // Pièce jointe d'un dossier (fichier privé, réservé à l'administration)
             Route::get(
                 'preinscriptions/{preinscription}/documents/{document}',
                 [AdminPreinscriptionController::class, 'document']
             )->name('preinscriptions.document');
-
 
             Route::delete(
                 'preinscriptions/{preinscription}',
@@ -541,8 +504,8 @@ Route::middleware(['auth', 'active'])
                     'destroy',
                 ]
             )->name(
-                    'preinscriptions.destroy'
-                );
+                'preinscriptions.destroy'
+            );
 
             Route::get(
                 'messages',
@@ -577,9 +540,8 @@ Route::middleware(['auth', 'active'])
                     'edit',
                 ]
             )->name(
-                    'parametres.index'
-                );
-
+                'parametres.index'
+            );
 
             Route::post(
                 'parametres',
@@ -588,12 +550,10 @@ Route::middleware(['auth', 'active'])
                     'update',
                 ]
             )->name(
-                    'parametres.update'
-                );
-
+                'parametres.update'
+            );
 
             Route::delete('parametres/logo', [SettingController::class, 'resetLogo'])->name('parametres.logo.reset');
-
 
             /*
             |--------------------------------------------------------------------------
@@ -616,9 +576,7 @@ Route::middleware(['auth', 'active'])
             Route::delete('tarifs/{tarif}', [FeeScheduleController::class, 'destroy'])
                 ->name('tarifs.destroy');
 
-
         });
-
 
         /*
         |--------------------------------------------------------------------------
@@ -629,7 +587,6 @@ Route::middleware(['auth', 'active'])
         Route::middleware(
             'role:super_admin'
         )->group(function () {
-
 
             /*
             |--------------------------------------------------------------------------
@@ -644,9 +601,8 @@ Route::middleware(['auth', 'active'])
                     'index',
                 ]
             )->name(
-                    'utilisateurs.index'
-                );
-
+                'utilisateurs.index'
+            );
 
             Route::post(
                 'utilisateurs',
@@ -655,9 +611,8 @@ Route::middleware(['auth', 'active'])
                     'store',
                 ]
             )->name(
-                    'utilisateurs.store'
-                );
-
+                'utilisateurs.store'
+            );
 
             Route::patch(
                 'utilisateurs/{user}',
@@ -666,9 +621,8 @@ Route::middleware(['auth', 'active'])
                     'update',
                 ]
             )->name(
-                    'utilisateurs.update'
-                );
-
+                'utilisateurs.update'
+            );
 
             Route::delete(
                 'utilisateurs/{user}',
@@ -677,8 +631,8 @@ Route::middleware(['auth', 'active'])
                     'destroy',
                 ]
             )->name(
-                    'utilisateurs.destroy'
-                );
+                'utilisateurs.destroy'
+            );
         });
 
     });

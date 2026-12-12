@@ -13,10 +13,8 @@ class SendVisitReminders extends Command
     protected $signature =
         'visites:send-reminders';
 
-
     protected $description =
         'Envoie un rappel aux administrateurs quelques heures avant une visite';
-
 
     public function handle(): int
     {
@@ -40,12 +38,12 @@ class SendVisitReminders extends Command
             )
             ->get();
 
-
         if ($recipients->isEmpty()) {
 
             $this->info(
                 'Aucun utilisateur disponible pour recevoir les rappels.'
             );
+
             return self::SUCCESS;
         }
 
@@ -66,7 +64,6 @@ class SendVisitReminders extends Command
             ->get();
         $sent = 0;
 
-
         foreach (
             $visites as $visite
         ) {
@@ -77,8 +74,8 @@ class SendVisitReminders extends Command
                         ->format(
                             'Y-m-d'
                         )
-                    . ' '
-                    . $visite
+                    .' '
+                    .$visite
                         ->confirmed_time
                 );
 
@@ -100,8 +97,7 @@ class SendVisitReminders extends Command
             ) {
 
                 foreach (
-                    $recipients
-                    as $recipient
+                    $recipients as $recipient
                 ) {
 
                     $recipient
@@ -113,19 +109,17 @@ class SendVisitReminders extends Command
                 }
 
                 $visite->update([
-                    'reminder_sent_at' =>
-                        now(),
+                    'reminder_sent_at' => now(),
                 ]);
-
 
                 $sent++;
             }
         }
 
-
         $this->info(
             "{$sent} rappel(s) de visite envoyé(s)."
         );
+
         return self::SUCCESS;
     }
 }

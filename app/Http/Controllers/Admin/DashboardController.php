@@ -21,52 +21,42 @@ class DashboardController extends Controller
         */
 
         $stats = [
-            'actualites' =>
-                Actualite::count(),
+            'actualites' => Actualite::count(),
 
-            'actualites_publiees' =>
-                Actualite::where(
-                    'is_published',
-                    true
-                )->count(),
+            'actualites_publiees' => Actualite::where(
+                'is_published',
+                true
+            )->count(),
 
-            'evenements' =>
-                Evenement::count(),
+            'evenements' => Evenement::count(),
 
-            'evenements_a_venir' =>
-                Evenement::where(
-                    'is_published',
-                    true
+            'evenements_a_venir' => Evenement::where(
+                'is_published',
+                true
+            )
+                ->whereDate(
+                    'event_date',
+                    '>=',
+                    today()
                 )
-                    ->whereDate(
-                        'event_date',
-                        '>=',
-                        today()
-                    )
-                    ->count(),
+                ->count(),
 
-            'medias' =>
-                Media::count(),
+            'medias' => Media::count(),
 
-            'preinscriptions' =>
-                Preinscription::count(),
+            'preinscriptions' => Preinscription::count(),
 
-            'preinscriptions_pending' =>
-                Preinscription::where(
-                    'status',
-                    'pending'
-                )->count(),
+            'preinscriptions_pending' => Preinscription::where(
+                'status',
+                'pending'
+            )->count(),
 
-            'visites' =>
-                Visite::count(),
+            'visites' => Visite::count(),
 
-            'visites_pending' =>
-                Visite::where(
-                    'status',
-                    'pending'
-                )->count(),
+            'visites_pending' => Visite::where(
+                'status',
+                'pending'
+            )->count(),
         ];
-
 
         /*
         |--------------------------------------------------------------------------
@@ -84,35 +74,28 @@ class DashboardController extends Controller
                         $preinscription
                     ) {
                         return [
-                            'id' =>
-                                $preinscription->id,
+                            'id' => $preinscription->id,
 
-                            'student_name' =>
-                                trim(
-                                    $preinscription->student_first_name
-                                    . ' '
-                                    . $preinscription->student_last_name
+                            'student_name' => trim(
+                                $preinscription->student_first_name
+                                .' '
+                                .$preinscription->student_last_name
+                            ),
+
+                            'parent_name' => $preinscription->parent_name,
+
+                            'cycle' => $preinscription->cycle,
+
+                            'status' => $preinscription->status,
+
+                            'created_at' => $preinscription
+                                ->created_at
+                                ?->format(
+                                    'Y-m-d H:i'
                                 ),
-
-                            'parent_name' =>
-                                $preinscription->parent_name,
-
-                            'cycle' =>
-                                $preinscription->cycle,
-
-                            'status' =>
-                                $preinscription->status,
-
-                            'created_at' =>
-                                $preinscription
-                                    ->created_at
-                                    ?->format(
-                                        'Y-m-d H:i'
-                                    ),
                         ];
                     }
                 );
-
 
         /*
         |--------------------------------------------------------------------------
@@ -130,47 +113,37 @@ class DashboardController extends Controller
                         $visite
                     ) {
                         return [
-                            'id' =>
-                                $visite->id,
+                            'id' => $visite->id,
 
-                            'name' =>
-                                $visite->name,
+                            'name' => $visite->name,
 
-                            'cycle' =>
-                                $visite->cycle,
+                            'cycle' => $visite->cycle,
 
-                            'preferred_date' =>
-                                $visite
-                                    ->preferred_date
-                                    ?->format(
-                                        'Y-m-d'
-                                    ),
+                            'preferred_date' => $visite
+                                ->preferred_date
+                                ?->format(
+                                    'Y-m-d'
+                                ),
 
-                            'status' =>
-                                $visite->status,
+                            'status' => $visite->status,
 
-                            'created_at' =>
-                                $visite
-                                    ->created_at
-                                    ?->format(
-                                        'Y-m-d H:i'
-                                    ),
+                            'created_at' => $visite
+                                ->created_at
+                                ?->format(
+                                    'Y-m-d H:i'
+                                ),
                         ];
                     }
                 );
 
-
         return Inertia::render(
             'Admin/Dashboard',
             [
-                'stats' =>
-                    $stats,
+                'stats' => $stats,
 
-                'latestPreinscriptions' =>
-                    $latestPreinscriptions,
+                'latestPreinscriptions' => $latestPreinscriptions,
 
-                'latestVisites' =>
-                    $latestVisites,
+                'latestVisites' => $latestVisites,
             ]
         );
     }

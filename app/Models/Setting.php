@@ -34,14 +34,11 @@ class Setting extends Model
         return static::firstOrCreate(
             [],
             [
-                'school_name' =>
-                    'Complexe Scolaire Bilingue E.M.G.E',
+                'school_name' => 'Complexe Scolaire Bilingue E.M.G.E',
 
-                'school_short_name' =>
-                    'E.M.G.E',
+                'school_short_name' => 'E.M.G.E',
 
-                'country' =>
-                    'Togo',
+                'country' => 'Togo',
             ]
         );
     }

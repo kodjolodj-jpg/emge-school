@@ -12,8 +12,7 @@ class NewVisiteNotification extends Notification
 
     public function __construct(
         public Visite $visite
-    ) {
-    }
+    ) {}
 
     public function via(
         object $notifiable
@@ -27,30 +26,22 @@ class NewVisiteNotification extends Notification
         object $notifiable
     ): array {
         return [
-            'type' =>
-                'new_visite',
+            'type' => 'new_visite',
 
-            'title' =>
-                'Nouvelle demande de visite',
+            'title' => 'Nouvelle demande de visite',
 
-            'message' =>
-                $this->visite->name
-                . ' vient d\'envoyer une demande de visite.',
+            'message' => $this->visite->name
+                .' vient d\'envoyer une demande de visite.',
 
-            'visite_id' =>
-                $this->visite->id,
+            'visite_id' => $this->visite->id,
 
-            'parent_name' =>
-                $this->visite->name,
+            'parent_name' => $this->visite->name,
 
-            'student_name' =>
-                $this->visite->student_name,
+            'student_name' => $this->visite->student_name,
 
-            'cycle' =>
-                $this->visite->cycle,
+            'cycle' => $this->visite->cycle,
 
-            'url' =>
-                '/admin/visites',
+            'url' => '/admin/visites',
         ];
     }
 }

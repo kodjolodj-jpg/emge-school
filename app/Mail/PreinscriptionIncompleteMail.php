@@ -16,9 +16,7 @@ class PreinscriptionIncompleteMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Preinscription $preinscription)
-    {
-    }
+    public function __construct(public Preinscription $preinscription) {}
 
     public function envelope(): Envelope
     {

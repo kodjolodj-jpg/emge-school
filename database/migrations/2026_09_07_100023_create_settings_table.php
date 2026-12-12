@@ -29,7 +29,6 @@ return new class extends Migration
             $table->string('logo')
                 ->nullable();
 
-
             /*
             |--------------------------------------------------------------------------
             | CONTACT
@@ -54,7 +53,6 @@ return new class extends Migration
             $table->string('country')
                 ->default('Togo');
 
-
             /*
             |--------------------------------------------------------------------------
             | HORAIRES
@@ -63,7 +61,6 @@ return new class extends Migration
 
             $table->string('opening_hours')
                 ->nullable();
-
 
             /*
             |--------------------------------------------------------------------------
@@ -83,7 +80,6 @@ return new class extends Migration
             $table->string('whatsapp')
                 ->nullable();
 
-
             /*
             |--------------------------------------------------------------------------
             | INFORMATIONS DU SITE
@@ -96,7 +92,6 @@ return new class extends Migration
             $table->timestamps();
         });
     }
-
 
     public function down(): void
     {

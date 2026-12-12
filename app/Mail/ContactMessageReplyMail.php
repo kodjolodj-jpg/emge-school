@@ -16,15 +16,13 @@ class ContactMessageReplyMail extends Mailable
     public function __construct(
         public ContactMessage $contactMessage,
         public string $reply
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject:
-            $this->contactMessage->subject
-            ? 'Re: ' . $this->contactMessage->subject
+            subject: $this->contactMessage->subject
+            ? 'Re: '.$this->contactMessage->subject
             : __('Réponse à votre message - EMGE')
         );
     }
@@ -32,8 +30,7 @@ class ContactMessageReplyMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view:
-            'emails.contact-message-reply'
+            view: 'emails.contact-message-reply'
         );
     }
 

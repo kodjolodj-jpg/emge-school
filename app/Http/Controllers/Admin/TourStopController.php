@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Models\TourStop;
 use App\Models\TourStopPhoto;
+use App\Support\ImageOptimizer;
 use App\Support\Translations;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;

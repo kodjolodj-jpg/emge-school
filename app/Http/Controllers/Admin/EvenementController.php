@@ -2,12 +2,12 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
-use App\Support\Translations;
 use App\Models\Evenement;
 use App\Models\EvenementImage;
 use App\Models\Video;
+use App\Support\ImageOptimizer;
+use App\Support\Translations;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -70,7 +70,6 @@ class EvenementController extends Controller
         );
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | Création
@@ -83,7 +82,6 @@ class EvenementController extends Controller
             'Admin/Evenements/Create'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -156,75 +154,57 @@ class EvenementController extends Controller
             ],
         ]);
 
-
         $imagePath = null;
 
         if ($request->hasFile('image')) {
             $imagePath = ImageOptimizer::store($request->file('image'), 'evenements');
         }
 
-
         Evenement::create([
-            'translations' =>
-                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+            'translations' => Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
 
-            'title' =>
-                $validated['title'],
+            'title' => $validated['title'],
 
-            'slug' =>
-                $this->generateUniqueSlug(
-                    $validated['title']
-                ),
+            'slug' => $this->generateUniqueSlug(
+                $validated['title']
+            ),
 
-            'category' =>
-                $validated['category'],
+            'category' => $validated['category'],
 
-            'excerpt' =>
-                $validated['excerpt']
+            'excerpt' => $validated['excerpt']
                 ?? null,
 
-            'description' =>
-                $validated['description'],
+            'description' => $validated['description'],
 
-            'event_date' =>
-                $validated['event_date'],
+            'event_date' => $validated['event_date'],
 
-            'start_time' =>
-                $validated['start_time']
+            'start_time' => $validated['start_time']
                 ?? null,
 
-            'end_time' =>
-                $validated['end_time']
+            'end_time' => $validated['end_time']
                 ?? null,
 
-            'location' =>
-                $validated['location']
+            'location' => $validated['location']
                 ?? null,
 
-            'image' =>
-                $imagePath,
+            'image' => $imagePath,
 
-            'is_published' =>
-                $request->boolean(
-                    'is_published'
-                ),
+            'is_published' => $request->boolean(
+                'is_published'
+            ),
 
-            'is_featured' =>
-                $request->boolean(
-                    'is_featured'
-                ),
+            'is_featured' => $request->boolean(
+                'is_featured'
+            ),
 
-            'published_at' =>
-                $request->boolean(
-                    'is_published'
-                )
+            'published_at' => $request->boolean(
+                'is_published'
+            )
                 ? now()
                 : null,
 
-            'user_id' =>
-                $request->user()?->id,
+            'user_id' => $request->user()?->id,
         ]);
-
 
         return redirect()
             ->route(
@@ -235,7 +215,6 @@ class EvenementController extends Controller
                 'Événement créé avec succès.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -252,90 +231,68 @@ class EvenementController extends Controller
             'Admin/Evenements/Edit',
             [
                 'evenement' => [
-                    'id' =>
-                        $evenement->id,
+                    'id' => $evenement->id,
 
-                    'title' =>
-                        $evenement->title,
+                    'title' => $evenement->title,
 
-                    'slug' =>
-                        $evenement->slug,
+                    'slug' => $evenement->slug,
 
-                    'category' =>
-                        $evenement->category,
+                    'category' => $evenement->category,
 
-                    'excerpt' =>
-                        $evenement->excerpt,
+                    'excerpt' => $evenement->excerpt,
 
-                    'description' =>
-                        $evenement->description,
+                    'description' => $evenement->description,
 
-                    'translations' =>
-                        $evenement->translations,
+                    'translations' => $evenement->translations,
 
-                    'event_date' =>
-                        $evenement->event_date
+                    'event_date' => $evenement->event_date
                         ? $evenement
                             ->event_date
                             ->format('Y-m-d')
                         : null,
 
-                    'start_time' =>
-                        $evenement->start_time,
+                    'start_time' => $evenement->start_time,
 
-                    'end_time' =>
-                        $evenement->end_time,
+                    'end_time' => $evenement->end_time,
 
-                    'location' =>
-                        $evenement->location,
+                    'location' => $evenement->location,
 
-                    'image' =>
-                        $evenement->image,
+                    'image' => $evenement->image,
 
-                    'is_published' =>
-                        $evenement->is_published,
+                    'is_published' => $evenement->is_published,
 
-                    'is_featured' =>
-                        $evenement->is_featured,
+                    'is_featured' => $evenement->is_featured,
 
-                    'published_at' =>
-                        $evenement->published_at,
+                    'published_at' => $evenement->published_at,
 
-                    'images' =>
-                        $evenement
-                            ->images
-                            ->map(
-                                function ($image) {
-                                    return [
-                                        'id' =>
-                                            $image->id,
+                    'images' => $evenement
+                        ->images
+                        ->map(
+                            function ($image) {
+                                return [
+                                    'id' => $image->id,
 
-                                        'image' =>
-                                            $image->image,
+                                    'image' => $image->image,
 
-                                        'caption' =>
-                                            $image->caption,
+                                    'caption' => $image->caption,
 
-                                        'sort_order' =>
-                                            $image->sort_order,
-                                    ];
-                                }
-                            )
-                            ->values(),
+                                    'sort_order' => $image->sort_order,
+                                ];
+                            }
+                        )
+                        ->values(),
 
-                    'videos' =>
-                        $evenement
-                            ->videos()
-                            ->get()
-                            ->map(fn (Video $video) => $video->present())
-                            ->values(),
+                    'videos' => $evenement
+                        ->videos()
+                        ->get()
+                        ->map(fn (Video $video) => $video->present())
+                        ->values(),
                 ],
 
                 'maxVideoMb' => VideoController::maxUploadMb(),
             ]
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -410,10 +367,8 @@ class EvenementController extends Controller
             ],
         ]);
 
-
         $imagePath =
             $evenement->image;
-
 
         if ($request->hasFile('image')) {
 
@@ -427,7 +382,6 @@ class EvenementController extends Controller
             $imagePath = ImageOptimizer::store($request->file('image'), 'evenements');
         }
 
-
         $wasPublished =
             $evenement->is_published;
 
@@ -436,57 +390,42 @@ class EvenementController extends Controller
                 'is_published'
             );
 
-
         $evenement->update([
-            'translations' =>
-                Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
+            'translations' => Translations::clean($validated['translations'] ?? null, self::TRANSLATABLE),
 
-            'title' =>
-                $validated['title'],
+            'title' => $validated['title'],
 
             // L'adresse (slug) ne change plus au renommage :
             // les liens déjà partagés restent valides.
-            'slug' =>
-                $evenement->slug,
+            'slug' => $evenement->slug,
 
-            'category' =>
-                $validated['category'],
+            'category' => $validated['category'],
 
-            'excerpt' =>
-                $validated['excerpt']
+            'excerpt' => $validated['excerpt']
                 ?? null,
 
-            'description' =>
-                $validated['description'],
+            'description' => $validated['description'],
 
-            'event_date' =>
-                $validated['event_date'],
+            'event_date' => $validated['event_date'],
 
-            'start_time' =>
-                $validated['start_time']
+            'start_time' => $validated['start_time']
                 ?? null,
 
-            'end_time' =>
-                $validated['end_time']
+            'end_time' => $validated['end_time']
                 ?? null,
 
-            'location' =>
-                $validated['location']
+            'location' => $validated['location']
                 ?? null,
 
-            'image' =>
-                $imagePath,
+            'image' => $imagePath,
 
-            'is_published' =>
-                $willBePublished,
+            'is_published' => $willBePublished,
 
-            'is_featured' =>
-                $request->boolean(
-                    'is_featured'
-                ),
+            'is_featured' => $request->boolean(
+                'is_featured'
+            ),
 
-            'published_at' =>
-                $willBePublished
+            'published_at' => $willBePublished
                 ? (
                     $wasPublished
                     ? $evenement
@@ -495,7 +434,6 @@ class EvenementController extends Controller
                 )
                 : null,
         ]);
-
 
         return redirect()
             ->route(
@@ -506,7 +444,6 @@ class EvenementController extends Controller
                 'Événement mis à jour avec succès.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -522,7 +459,6 @@ class EvenementController extends Controller
         // Supprime aussi les fichiers vidéo envoyés pour cet événement.
         $evenement->videos()->get()->each->delete();
 
-
         if ($evenement->image) {
             Storage::disk('public')
                 ->delete(
@@ -530,10 +466,8 @@ class EvenementController extends Controller
                 );
         }
 
-
         foreach (
-            $evenement->images
-            as $galleryImage
+            $evenement->images as $galleryImage
         ) {
             Storage::disk('public')
                 ->delete(
@@ -541,9 +475,7 @@ class EvenementController extends Controller
                 );
         }
 
-
         $evenement->delete();
-
 
         return redirect()
             ->route(
@@ -554,7 +486,6 @@ class EvenementController extends Controller
                 'Événement supprimé avec succès.'
             );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -582,17 +513,14 @@ class EvenementController extends Controller
             ],
         ]);
 
-
         $currentMaxOrder =
             $evenement
                 ->images()
                 ->max('sort_order')
             ?? 0;
 
-
         foreach (
-            $request->file('images')
-            as $index => $image
+            $request->file('images') as $index => $image
         ) {
             $path = ImageOptimizer::store($image, 'evenements/galerie');
 
@@ -601,13 +529,11 @@ class EvenementController extends Controller
                 ->create([
                     'image' => $path,
 
-                    'sort_order' =>
-                        $currentMaxOrder
+                    'sort_order' => $currentMaxOrder
                         + $index
                         + 1,
                 ]);
         }
-
 
         return back()->with(
             'success',
@@ -634,8 +560,7 @@ class EvenementController extends Controller
         ]);
 
         $image->update([
-            'caption' =>
-                $validated['caption']
+            'caption' => $validated['caption']
                 ?? null,
         ]);
 
@@ -669,16 +594,13 @@ class EvenementController extends Controller
             ],
         ]);
 
-
         foreach (
-            $validated['images']
-            as $item
+            $validated['images'] as $item
         ) {
             $image =
                 EvenementImage::find(
                     $item['id']
                 );
-
 
             /*
             | Empêche la modification
@@ -693,20 +615,16 @@ class EvenementController extends Controller
                 404
             );
 
-
             $image->update([
-                'sort_order' =>
-                    $item['sort_order'],
+                'sort_order' => $item['sort_order'],
             ]);
         }
-
 
         return back()->with(
             'success',
             'Ordre des photos mis à jour.'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -724,22 +642,18 @@ class EvenementController extends Controller
             404
         );
 
-
         Storage::disk('public')
             ->delete(
                 $image->image
             );
 
-
         $image->delete();
-
 
         return back()->with(
             'success',
             'Photo supprimée de la galerie.'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -757,7 +671,6 @@ class EvenementController extends Controller
         $slug = $baseSlug;
 
         $counter = 1;
-
 
         while (
             Evenement::query()
@@ -779,12 +692,11 @@ class EvenementController extends Controller
         ) {
             $slug =
                 $baseSlug
-                . '-'
-                . $counter;
+                .'-'
+                .$counter;
 
             $counter++;
         }
-
 
         return $slug;
     }

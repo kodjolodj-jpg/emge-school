@@ -5,11 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Preinscription;
 use App\Models\User;
 use App\Notifications\PreinscriptionDocumentsNotification;
+use App\Support\LocalizedRoute;
 use App\Support\PreinscriptionFiles;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
-use App\Support\LocalizedRoute;
 use Inertia\Inertia;
 use Inertia\Response;
 

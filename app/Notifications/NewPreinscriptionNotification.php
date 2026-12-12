@@ -16,7 +16,6 @@ class NewPreinscriptionNotification extends Notification
         //
     }
 
-
     /*
     |--------------------------------------------------------------------------
     | CANAUX
@@ -30,7 +29,6 @@ class NewPreinscriptionNotification extends Notification
             'database',
         ];
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -51,24 +49,18 @@ class NewPreinscriptionNotification extends Notification
                 ->student_last_name
         );
 
-
         return [
-            'title' =>
-                'Nouvelle préinscription',
+            'title' => 'Nouvelle préinscription',
 
-            'message' =>
-                "Une nouvelle demande de préinscription a été envoyée pour {$studentName}.",
+            'message' => "Une nouvelle demande de préinscription a été envoyée pour {$studentName}.",
 
-            'url' =>
-                '/admin/preinscriptions?open='
+            'url' => '/admin/preinscriptions?open='
                 .
                 $this->preinscription->id,
 
-            'preinscription_id' =>
-                $this->preinscription->id,
+            'preinscription_id' => $this->preinscription->id,
         ];
     }
-
 
     /*
     |--------------------------------------------------------------------------
