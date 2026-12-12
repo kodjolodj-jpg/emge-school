@@ -8,7 +8,7 @@ Schedule::command('visites:send-reminders')
     ->everyFifteenMinutes();
 
 Schedule::command('visites:complete-past')
-        ->everyFifteenMinutes();
+    ->everyFifteenMinutes();
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());

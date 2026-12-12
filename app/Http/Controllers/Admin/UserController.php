@@ -110,8 +110,8 @@ class UserController extends Controller
             'role' => [
                 'required',
                 Rule::in([
-                'super_admin',
-                'secretary',
+                    'super_admin',
+                    'secretary',
                 ]),
             ],
 
