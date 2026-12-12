@@ -36,7 +36,6 @@ class UserController extends Controller
         );
     }
 
-
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -69,7 +68,6 @@ class UserController extends Controller
             ],
         ]);
 
-
         User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -80,13 +78,11 @@ class UserController extends Controller
             'is_active' => true,
         ]);
 
-
         return back()->with(
             'success',
             'Utilisateur créé avec succès.'
         );
     }
-
 
     public function update(
         Request $request,
@@ -107,15 +103,15 @@ class UserController extends Controller
                     'users',
                     'email'
                 )->ignore(
-                        $user->id
-                    ),
+                    $user->id
+                ),
             ],
 
             'role' => [
                 'required',
                 Rule::in([
-                    'super_admin',
-                    'secretary',
+                'super_admin',
+                'secretary',
                 ]),
             ],
 
@@ -132,18 +128,15 @@ class UserController extends Controller
             ],
         ]);
 
-
         if (
             $request->user()->id === $user->id
             &&
-            !$validated['is_active']
+            ! $validated['is_active']
         ) {
             return back()->withErrors([
-                'user' =>
-                    'Vous ne pouvez pas désactiver votre propre compte.',
+                'user' => 'Vous ne pouvez pas désactiver votre propre compte.',
             ]);
         }
-
 
         if (
             $request->user()->id === $user->id
@@ -151,31 +144,24 @@ class UserController extends Controller
             $validated['role'] !== $user->role
         ) {
             return back()->withErrors([
-                'user' =>
-                    'Vous ne pouvez pas modifier votre propre rôle.',
+                'user' => 'Vous ne pouvez pas modifier votre propre rôle.',
             ]);
         }
 
-
         $data = [
-            'name' =>
-                $validated['name'],
+            'name' => $validated['name'],
 
-            'email' =>
-                $validated['email'],
+            'email' => $validated['email'],
 
-            'role' =>
-                $validated['role'],
+            'role' => $validated['role'],
 
-            'is_active' =>
-                $validated['is_active'],
+            'is_active' => $validated['is_active'],
         ];
 
-
         if (
-            !empty(
-            $validated['password']
-        )
+            ! empty(
+                $validated['password']
+            )
         ) {
             $data['password'] =
                 Hash::make(
@@ -183,14 +169,13 @@ class UserController extends Controller
                 );
         }
 
-
         if (
             $user->role === 'super_admin'
             &&
             (
                 $validated['role'] !== 'super_admin'
                 ||
-                !$validated['is_active']
+                ! $validated['is_active']
             )
         ) {
             $activeSuperAdmins =
@@ -207,17 +192,14 @@ class UserController extends Controller
 
             if ($activeSuperAdmins <= 1) {
                 return back()->withErrors([
-                    'user' =>
-                        'Le dernier super administrateur actif ne peut pas être désactivé ou rétrogradé.',
+                    'user' => 'Le dernier super administrateur actif ne peut pas être désactivé ou rétrogradé.',
                 ]);
             }
         }
 
-
         $user->update(
             $data
         );
-
 
         return back()->with(
             'success',
@@ -225,18 +207,15 @@ class UserController extends Controller
         );
     }
 
-
     public function destroy(
         Request $request,
         User $user
     ) {
         if ($request->user()->id === $user->id) {
             return back()->withErrors([
-                'user' =>
-                    'Vous ne pouvez pas supprimer votre propre compte.',
+                'user' => 'Vous ne pouvez pas supprimer votre propre compte.',
             ]);
         }
-
 
         if (
             $user->role === 'super_admin'
@@ -257,15 +236,12 @@ class UserController extends Controller
 
             if ($activeSuperAdmins <= 1) {
                 return back()->withErrors([
-                    'user' =>
-                        'Le dernier super administrateur actif ne peut pas être supprimé.',
+                    'user' => 'Le dernier super administrateur actif ne peut pas être supprimé.',
                 ]);
             }
         }
 
-
         $user->delete();
-
 
         return back()->with(
             'success',

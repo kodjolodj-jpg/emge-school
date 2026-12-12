@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\ContactMessageReplyMail;
 use App\Models\ContactMessage;
-use Illuminate\Http\Request;
 use App\Support\SafeMailer;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ContactMessageController extends Controller
@@ -52,21 +52,21 @@ class ContactMessageController extends Controller
                     'like',
                     "%{$search}%"
                 )
-                ->orWhere(
-                    'email',
-                    'like',
-                    "%{$search}%"
-                )
-                ->orWhere(
-                    'subject',
-                    'like',
-                    "%{$search}%"
-                )
-                ->orWhere(
-                    'message',
-                    'like',
-                    "%{$search}%"
-                );
+                    ->orWhere(
+                        'email',
+                        'like',
+                        "%{$search}%"
+                    )
+                    ->orWhere(
+                        'subject',
+                        'like',
+                        "%{$search}%"
+                    )
+                    ->orWhere(
+                        'message',
+                        'like',
+                        "%{$search}%"
+                    );
             });
         }
 
@@ -101,35 +101,28 @@ class ContactMessageController extends Controller
         return Inertia::render(
             'Admin/Message/Index',
             [
-                'messages' =>
-                    $messages,
+                'messages' => $messages,
 
-                'selectedMessage' =>
-                    $selectedMessage,
+                'selectedMessage' => $selectedMessage,
 
                 'filters' => [
-                    'status' =>
-                        $request->status,
+                    'status' => $request->status,
 
-                    'search' =>
-                        $request->search,
+                    'search' => $request->search,
                 ],
 
                 'stats' => [
-                    'total' =>
-                        ContactMessage::count(),
+                    'total' => ContactMessage::count(),
 
-                    'new' =>
-                        ContactMessage::where(
-                            'status',
-                            'new'
-                        )->count(),
+                    'new' => ContactMessage::where(
+                        'status',
+                        'new'
+                    )->count(),
 
-                    'replied' =>
-                        ContactMessage::where(
-                            'status',
-                            'replied'
-                        )->count(),
+                    'replied' => ContactMessage::where(
+                        'status',
+                        'replied'
+                    )->count(),
                 ],
             ]
         );
@@ -202,14 +195,11 @@ class ContactMessageController extends Controller
         */
 
         $contactMessage->update([
-            'admin_reply' =>
-                $validated['reply'],
+            'admin_reply' => $validated['reply'],
 
-            'status' =>
-                'replied',
+            'status' => 'replied',
 
-            'replied_at' =>
-                now(),
+            'replied_at' => now(),
         ]);
 
         return back()->with(
@@ -245,41 +235,31 @@ class ContactMessageController extends Controller
         ContactMessage $message
     ): array {
         return [
-            'id' =>
-                $message->id,
+            'id' => $message->id,
 
-            'name' =>
-                $message->name,
+            'name' => $message->name,
 
-            'email' =>
-                $message->email,
+            'email' => $message->email,
 
-            'phone' =>
-                $message->phone,
+            'phone' => $message->phone,
 
-            'subject' =>
-                $message->subject,
+            'subject' => $message->subject,
 
-            'message' =>
-                $message->message,
+            'message' => $message->message,
 
-            'status' =>
-                $message->status,
+            'status' => $message->status,
 
-            'admin_reply' =>
-                $message->admin_reply,
+            'admin_reply' => $message->admin_reply,
 
-            'replied_at' =>
-                $message->replied_at
-                    ?->format(
-                        'd/m/Y H:i'
-                    ),
+            'replied_at' => $message->replied_at
+                ?->format(
+                    'd/m/Y H:i'
+                ),
 
-            'created_at' =>
-                $message->created_at
-                    ?->format(
-                        'd/m/Y H:i'
-                    ),
+            'created_at' => $message->created_at
+                ?->format(
+                    'd/m/Y H:i'
+                ),
         ];
     }
 }

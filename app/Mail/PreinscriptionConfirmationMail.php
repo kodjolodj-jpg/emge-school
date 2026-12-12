@@ -15,8 +15,7 @@ class PreinscriptionConfirmationMail extends Mailable
 
     public function __construct(
         public Preinscription $preinscription
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {

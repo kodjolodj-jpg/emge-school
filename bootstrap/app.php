@@ -1,15 +1,18 @@
 <?php
 
+use App\Http\Middleware\EnsureUserIsActive;
+use App\Http\Middleware\HandleInertiaRequests;
+use App\Http\Middleware\Honeypot;
 use App\Http\Middleware\RoleMiddleware;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
-use App\Http\Middleware\HandleInertiaRequests;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
-        web: __DIR__ . '/../routes/web.php',
-        commands: __DIR__ . '/../routes/console.php',
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
@@ -21,9 +24,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->alias([
             'role' => RoleMiddleware::class,
-            'active' => \App\Http\Middleware\EnsureUserIsActive::class,
-            'honeypot' => \App\Http\Middleware\Honeypot::class,
-            'locale' => \App\Http\Middleware\SetLocale::class,
+            'active' => EnsureUserIsActive::class,
+            'honeypot' => Honeypot::class,
+            'locale' => SetLocale::class,
         ]);
 
         // Le choix de langue est écrit par le navigateur (bouton FR / EN) : cookie non chiffré.

@@ -11,11 +11,11 @@
 */
 
 use App\Http\Controllers\ActualiteController;
-use App\Http\Controllers\VisiteController;
-use App\Http\Controllers\VisiteVirtuelleController;
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\PreinscriptionController;
 use App\Http\Controllers\SuiviController;
+use App\Http\Controllers\VisiteController;
+use App\Http\Controllers\VisiteVirtuelleController;
 use App\Models\Actualite;
 use App\Models\Evenement;
 use App\Models\EvenementImage;
@@ -58,7 +58,6 @@ Route::get('/', function () {
             'published_at',
         ]);
 
-
     /*
     |--------------------------------------------------------------------------
     | Fallback : dernières actualités
@@ -86,7 +85,6 @@ Route::get('/', function () {
                 'published_at',
             ]);
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -117,7 +115,6 @@ Route::get('/', function () {
 
 })->name('home');
 
-
 /*
 |--------------------------------------------------------------------------
 | CYCLES
@@ -129,7 +126,6 @@ Route::get('/cycles', function () {
     return Inertia::render('Cycles');
 
 })->name('cycles');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -147,7 +143,6 @@ Route::get(
     }
 )->name('admissions.maternelle');
 
-
 Route::get(
     '/admissions/primaire',
     function () {
@@ -158,7 +153,6 @@ Route::get(
     }
 )->name('admissions.primaire');
 
-
 Route::get(
     '/admissions/college',
     function () {
@@ -168,7 +162,6 @@ Route::get(
         );
     }
 )->name('admissions.college');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -205,39 +198,29 @@ Route::get('/medias', function () {
             function ($media) {
 
                 return [
-                    'id' =>
-                        'media-' .
+                    'id' => 'media-'.
                         $media->id,
 
-                    'image' =>
-                        $media->image,
+                    'image' => $media->image,
 
-                    'title' =>
-                        $media->title,
+                    'title' => $media->title,
 
-                    'caption' =>
-                        $media->caption,
+                    'caption' => $media->caption,
 
-                    'category' =>
-                        $media->category,
+                    'category' => $media->category,
 
-                    'sort_order' =>
-                        $media->sort_order,
+                    'sort_order' => $media->sort_order,
 
-                    'source' =>
-                        'general',
+                    'source' => 'general',
 
-                    'created_at' =>
-                        $media
-                            ->created_at
-                                ?->toISOString(),
+                    'created_at' => $media
+                        ->created_at
+                        ?->toISOString(),
 
-                    'evenement' =>
-                        null,
+                    'evenement' => null,
                 ];
             }
         );
-
 
     /*
     |--------------------------------------------------------------------------
@@ -269,69 +252,55 @@ Route::get('/medias', function () {
                 function ($photo) {
 
                     return [
-                        'id' =>
-                            'event-' .
+                        'id' => 'event-'.
                             $photo->id,
 
-                        'image' =>
-                            $photo->image,
+                        'image' => $photo->image,
 
-                        'title' =>
-                            null,
+                        'title' => null,
 
-                        'caption' =>
-                            $photo->caption,
+                        'caption' => $photo->caption,
 
-                        'category' =>
-                            $photo
-                                ->evenement
-                                ->category,
+                        'category' => $photo
+                            ->evenement
+                            ->category,
 
-                        'sort_order' =>
-                            $photo->sort_order,
+                        'sort_order' => $photo->sort_order,
 
-                        'source' =>
-                            'event',
+                        'source' => 'event',
 
-                        'created_at' =>
-                            $photo
-                                ->created_at
-                                    ?->toISOString(),
+                        'created_at' => $photo
+                            ->created_at
+                            ?->toISOString(),
 
                         'evenement' => [
 
-                            'id' =>
-                                $photo
-                                    ->evenement
-                                    ->id,
+                            'id' => $photo
+                                ->evenement
+                                ->id,
 
-                            'title' =>
-                                $photo
-                                    ->evenement
-                                    ->title,
+                            'title' => $photo
+                                ->evenement
+                                ->title,
 
-                            'slug' =>
-                                $photo
-                                    ->evenement
-                                    ->slug,
+                            'slug' => $photo
+                                ->evenement
+                                ->slug,
 
-                            'category' =>
-                                $photo
-                                    ->evenement
-                                    ->category,
+                            'category' => $photo
+                                ->evenement
+                                ->category,
 
-                            'event_date' =>
-                                $photo
-                                    ->evenement
-                                    ->event_date
-                                        ?->format(
-                                        'Y-m-d'
-                                    ),
+                            'event_date' => $photo
+                                ->evenement
+                                ->event_date
+                                ?->format(
+                                    'Y-m-d'
+                                ),
                         ],
                     ];
                 }
             );
-
 
     /*
     |--------------------------------------------------------------------------
@@ -350,7 +319,6 @@ Route::get('/medias', function () {
             )
 
             ->values();
-
 
     /*
     |--------------------------------------------------------------------------
@@ -376,20 +344,16 @@ Route::get('/medias', function () {
         ])
         ->values();
 
-
     return Inertia::render(
         'Medias',
         [
-            'photos' =>
-                $photos,
+            'photos' => $photos,
 
-            'videos' =>
-                $videos,
+            'videos' => $videos,
         ]
     );
 
 })->name('medias');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -409,9 +373,7 @@ Route::get(
     ]
 )->name('visite');
 
-
 Route::get('/visite-virtuelle', [VisiteVirtuelleController::class, 'show'])->name('visite-virtuelle');
-
 
 Route::post(
     '/visite',
@@ -435,9 +397,8 @@ Route::get(
         'create',
     ]
 )->name(
-        'preinscription'
-    );
-
+    'preinscription'
+);
 
 Route::post(
     '/preinscription',
@@ -484,7 +445,6 @@ Route::get(
     [ActualiteController::class, 'show']
 )->name('actualites.show');
 
-
 /*
 |--------------------------------------------------------------------------
 | ÉVÉNEMENTS - LISTE PUBLIQUE
@@ -515,7 +475,6 @@ Route::get('/evenements', function () {
     ]);
 })->name('evenements.index');
 
-
 /*
 |--------------------------------------------------------------------------
 | ÉVÉNEMENT - PAGE DÉTAILLÉE
@@ -537,7 +496,6 @@ Route::get(
             404
         );
 
-
         /*
         |--------------------------------------------------------------------------
         | Galerie
@@ -548,99 +506,80 @@ Route::get(
             'images'
         );
 
-
         return Inertia::render(
             'EvenementShow',
             [
                 'evenement' => [
 
-                    'id' =>
-                        $evenement->id,
+                    'id' => $evenement->id,
 
-                    'translation_missing' =>
-                        ! $evenement->isTranslated(),
+                    'translation_missing' => ! $evenement->isTranslated(),
 
-                    'title' =>
-                        $evenement->title,
+                    'title' => $evenement->title,
 
-                    'slug' =>
-                        $evenement->slug,
+                    'slug' => $evenement->slug,
 
-                    'category' =>
-                        $evenement
-                            ->category,
+                    'category' => $evenement
+                        ->category,
 
-                    'excerpt' =>
-                        $evenement
-                            ->excerpt,
+                    'excerpt' => $evenement
+                        ->excerpt,
 
-                    'description' =>
-                        $evenement
-                            ->description,
+                    'description' => $evenement
+                        ->description,
 
-                    'event_date' =>
-                        $evenement
-                            ->event_date
-                                ?->format(
-                                'Y-m-d'
-                            ),
+                    'event_date' => $evenement
+                        ->event_date
+                        ?->format(
+                            'Y-m-d'
+                        ),
 
-                    'start_time' =>
-                        $evenement
-                            ->start_time,
+                    'start_time' => $evenement
+                        ->start_time,
 
-                    'end_time' =>
-                        $evenement
-                            ->end_time,
+                    'end_time' => $evenement
+                        ->end_time,
 
-                    'location' =>
-                        $evenement
-                            ->location,
+                    'location' => $evenement
+                        ->location,
 
-                    'image' =>
-                        $evenement
-                            ->image,
+                    'image' => $evenement
+                        ->image,
 
-                    'images' =>
-                        $evenement
-                            ->images
-                            ->map(
-                                function ($image) {
+                    'images' => $evenement
+                        ->images
+                        ->map(
+                            function ($image) {
 
-                                    return [
-                                        'id' =>
-                                            $image->id,
+                                return [
+                                    'id' => $image->id,
 
-                                        'image' =>
-                                            $image
-                                                ->image,
+                                    'image' => $image
+                                        ->image,
 
-                                        'caption' =>
-                                            $image
-                                                ->caption,
+                                    'caption' => $image
+                                        ->caption,
 
-                                        'sort_order' =>
-                                            $image
-                                                ->sort_order,
-                                    ];
-                                }
-                            )
-                            ->values(),
+                                    'sort_order' => $image
+                                        ->sort_order,
+                                ];
+                            }
+                        )
+                        ->values(),
 
-                    'videos' =>
-                        $evenement
-                            ->videos()
-                            ->where('is_published', true)
-                            ->get()
-                            ->map(fn (Video $video) => $video->present())
-                            ->values(),
+                    'videos' => $evenement
+                        ->videos()
+                        ->where('is_published', true)
+                        ->get()
+                        ->map(fn (Video $video) => $video->present())
+                        ->values(),
                 ],
             ]
         );
     }
 )->name(
-        'evenements.show'
-    );
+    'evenements.show'
+);
 
 Route::get('/contact', fn () => Inertia::render('Contact'))
     ->name('contact');

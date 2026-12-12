@@ -25,7 +25,6 @@ return new class extends Migration
             $table->string('cycle');
             $table->string('class_level');
 
-
             /*
             |--------------------------------------------------------------------------
             | Parent / Responsable
@@ -38,7 +37,6 @@ return new class extends Migration
 
             $table->string('phone');
 
-
             /*
             |--------------------------------------------------------------------------
             | Informations complémentaires
@@ -46,7 +44,6 @@ return new class extends Migration
             */
 
             $table->text('message')->nullable();
-
 
             /*
             |--------------------------------------------------------------------------
@@ -59,7 +56,6 @@ return new class extends Migration
 
             $table->text('admin_note')
                 ->nullable();
-
 
             $table->timestamps();
         });

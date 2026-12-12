@@ -15,7 +15,7 @@ class EnsureUserIsActive
     ): Response {
         $user = $request->user();
 
-        if ($user && !$user->is_active) {
+        if ($user && ! $user->is_active) {
             Auth::logout();
 
             $request
@@ -29,8 +29,7 @@ class EnsureUserIsActive
             return redirect()
                 ->route('admin.login')
                 ->withErrors([
-                    'email' =>
-                        'Votre compte administrateur a été désactivé.',
+                    'email' => 'Votre compte administrateur a été désactivé.',
                 ]);
         }
 

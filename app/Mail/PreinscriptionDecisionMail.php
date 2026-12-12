@@ -15,22 +15,18 @@ class PreinscriptionDecisionMail extends Mailable
 
     public function __construct(
         public Preinscription $preinscription
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {
         $subject = match (
             $this->preinscription->status
         ) {
-            'accepted' =>
-                __('Préinscription acceptée - EMGE'),
+            'accepted' => __('Préinscription acceptée - EMGE'),
 
-            'rejected' =>
-                __('Décision concernant votre préinscription - EMGE'),
+            'rejected' => __('Décision concernant votre préinscription - EMGE'),
 
-            default =>
-                __('Mise à jour de votre préinscription - EMGE'),
+            default => __('Mise à jour de votre préinscription - EMGE'),
         };
 
         return new Envelope(
@@ -41,8 +37,7 @@ class PreinscriptionDecisionMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view:
-            'emails.preinscription-decision'
+            view: 'emails.preinscription-decision'
         );
     }
 

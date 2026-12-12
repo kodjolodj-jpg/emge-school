@@ -15,8 +15,7 @@ class VisiteConfirmationMail extends Mailable
 
     public function __construct(
         public Visite $visite
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {

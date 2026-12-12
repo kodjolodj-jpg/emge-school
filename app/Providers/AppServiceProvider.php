@@ -69,10 +69,10 @@ class AppServiceProvider extends ServiceProvider
 
             return [
                 Limit::perMinute(5)
-                    ->by($email . '|' . $request->ip())
+                    ->by($email.'|'.$request->ip())
                     ->response($response),
                 Limit::perMinute(20)
-                    ->by('login-ip|' . $request->ip())
+                    ->by('login-ip|'.$request->ip())
                     ->response($response),
             ];
         });
@@ -88,10 +88,10 @@ class AppServiceProvider extends ServiceProvider
 
             return [
                 Limit::perMinute(3)
-                    ->by('forms-min|' . $request->ip())
+                    ->by('forms-min|'.$request->ip())
                     ->response($response),
                 Limit::perDay(15)
-                    ->by('forms-day|' . $request->ip())
+                    ->by('forms-day|'.$request->ip())
                     ->response($response),
             ];
         });

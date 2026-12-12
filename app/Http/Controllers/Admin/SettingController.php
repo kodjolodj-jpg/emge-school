@@ -7,8 +7,8 @@ use App\Models\Setting;
 use App\Support\SvgSanitizer;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class SettingController extends Controller
@@ -23,63 +23,45 @@ class SettingController extends Controller
     {
         $settings = Setting::current();
 
-
         return Inertia::render(
             'Admin/Parametres/Index',
             [
                 'settings' => [
-                    'school_name' =>
-                        $settings->school_name,
+                    'school_name' => $settings->school_name,
 
-                    'school_short_name' =>
-                        $settings->school_short_name,
+                    'school_short_name' => $settings->school_short_name,
 
-                    'slogan' =>
-                        $settings->slogan,
+                    'slogan' => $settings->slogan,
 
-                    'logo' =>
-                        $settings->logo,
+                    'logo' => $settings->logo,
 
-                    'email' =>
-                        $settings->email,
+                    'email' => $settings->email,
 
-                    'phone' =>
-                        $settings->phone,
+                    'phone' => $settings->phone,
 
-                    'phone_secondary' =>
-                        $settings->phone_secondary,
+                    'phone_secondary' => $settings->phone_secondary,
 
-                    'address' =>
-                        $settings->address,
+                    'address' => $settings->address,
 
-                    'city' =>
-                        $settings->city,
+                    'city' => $settings->city,
 
-                    'country' =>
-                        $settings->country,
+                    'country' => $settings->country,
 
-                    'opening_hours' =>
-                        $settings->opening_hours,
+                    'opening_hours' => $settings->opening_hours,
 
-                    'facebook' =>
-                        $settings->facebook,
+                    'facebook' => $settings->facebook,
 
-                    'instagram' =>
-                        $settings->instagram,
+                    'instagram' => $settings->instagram,
 
-                    'youtube' =>
-                        $settings->youtube,
+                    'youtube' => $settings->youtube,
 
-                    'whatsapp' =>
-                        $settings->whatsapp,
+                    'whatsapp' => $settings->whatsapp,
 
-                    'footer_description' =>
-                        $settings->footer_description,
+                    'footer_description' => $settings->footer_description,
                 ],
             ]
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -92,7 +74,6 @@ class SettingController extends Controller
     ) {
         $settings =
             Setting::current();
-
 
         $validated =
             $request->validate([
@@ -205,7 +186,6 @@ class SettingController extends Controller
                 ],
             ]);
 
-
         /*
         |--------------------------------------------------------------------------
         | LOGO
@@ -214,7 +194,6 @@ class SettingController extends Controller
 
         $logoPath =
             $settings->logo;
-
 
         if (
             $request->hasFile('logo')
@@ -226,12 +205,10 @@ class SettingController extends Controller
                     );
             }
 
-
             $logoPath = $this->storeLogo(
                 $request->file('logo')
             );
         }
-
 
         /*
         |--------------------------------------------------------------------------
@@ -243,20 +220,16 @@ class SettingController extends Controller
             $validated['logo']
         );
 
-
         $settings->update([
             ...$validated,
-            'logo' =>
-                $logoPath,
+            'logo' => $logoPath,
         ]);
-
 
         return back()->with(
             'success',
             'Les paramètres de l’établissement ont été mis à jour.'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------

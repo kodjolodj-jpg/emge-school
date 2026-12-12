@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Support\ImageOptimizer;
 use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\Video;
+use App\Support\ImageOptimizer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
@@ -45,7 +45,6 @@ class MediaController extends Controller
         );
     }
 
-
     public function store(
         Request $request
     ) {
@@ -71,50 +70,39 @@ class MediaController extends Controller
             ],
         ]);
 
-
         $currentOrder =
             Media::max(
                 'sort_order'
             ) ?? 0;
 
-
         foreach (
-            $request->file('images')
-            as $index => $image
+            $request->file('images') as $index => $image
         ) {
             $path =
                 ImageOptimizer::store($image, 'medias');
 
-
             Media::create([
-                'category' =>
-                    $validated['category'],
+                'category' => $validated['category'],
 
-                'image' =>
-                    $path,
+                'image' => $path,
 
-                'sort_order' =>
-                    $currentOrder +
+                'sort_order' => $currentOrder +
                     $index +
                     1,
 
-                'is_published' =>
-                    true,
+                'is_published' => true,
 
-                'user_id' =>
-                    $request
-                        ->user()
-                        ?->id,
+                'user_id' => $request
+                    ->user()
+                    ?->id,
             ]);
         }
-
 
         return back()->with(
             'success',
             'Photos ajoutées à la galerie.'
         );
     }
-
 
     public function update(
         Request $request,
@@ -145,32 +133,25 @@ class MediaController extends Controller
                 ],
             ]);
 
-
         $media->update([
-            'title' =>
-                $validated['title']
+            'title' => $validated['title']
                 ?? null,
 
-            'caption' =>
-                $validated['caption']
+            'caption' => $validated['caption']
                 ?? null,
 
-            'category' =>
-                $validated['category'],
+            'category' => $validated['category'],
 
-            'is_published' =>
-                $request->boolean(
-                    'is_published'
-                ),
+            'is_published' => $request->boolean(
+                'is_published'
+            ),
         ]);
-
 
         return back()->with(
             'success',
             'Photo mise à jour.'
         );
     }
-
 
     public function reorder(
         Request $request
@@ -196,29 +177,24 @@ class MediaController extends Controller
                 ],
             ]);
 
-
         foreach (
-            $validated['medias']
-            as $item
+            $validated['medias'] as $item
         ) {
             Media::where(
                 'id',
                 $item['id']
             )->update([
-                'sort_order' =>
-                    $item[
+                'sort_order' => $item[
                         'sort_order'
                     ],
             ]);
         }
-
 
         return back()->with(
             'success',
             'Ordre mis à jour.'
         );
     }
-
 
     public function destroy(
         Media $media
@@ -229,9 +205,7 @@ class MediaController extends Controller
             $media->image
         );
 
-
         $media->delete();
-
 
         return back()->with(
             'success',

@@ -5,8 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\VisiteConfirmeeMail;
 use App\Models\Visite;
-use Illuminate\Http\Request;
 use App\Support\SafeMailer;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class VisiteController extends Controller
@@ -28,7 +28,6 @@ class VisiteController extends Controller
         $query = Visite::query()
             ->latest();
 
-
         /*
         |--------------------------------------------------------------------------
         | Filtre par statut
@@ -43,7 +42,6 @@ class VisiteController extends Controller
             );
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Recherche
@@ -53,7 +51,6 @@ class VisiteController extends Controller
         if ($request->filled('search')) {
 
             $search = $request->search;
-
 
             $query->where(
                 function ($query) use ($search) {
@@ -86,7 +83,6 @@ class VisiteController extends Controller
             );
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Pagination de la liste générale
@@ -105,7 +101,6 @@ class VisiteController extends Controller
                         );
                 }
             );
-
 
         /*
         |--------------------------------------------------------------------------
@@ -147,7 +142,6 @@ class VisiteController extends Controller
                         '>',
                         today()
                     );
-
 
                     /*
                      * OU rendez-vous aujourd'hui
@@ -194,7 +188,6 @@ class VisiteController extends Controller
                         );
                 }
             );
-
 
         /*
         |--------------------------------------------------------------------------
@@ -265,7 +258,6 @@ class VisiteController extends Controller
             }
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | NOMBRE GLOBAL DE DEMANDES EN ATTENTE
@@ -280,7 +272,6 @@ class VisiteController extends Controller
                 )
                 ->count();
 
-
         /*
         |--------------------------------------------------------------------------
         | Données envoyées à React / Inertia
@@ -293,53 +284,40 @@ class VisiteController extends Controller
                 /*
                  * Toutes les demandes
                  */
-                'visites' =>
-                    $visites,
-
+                'visites' => $visites,
 
                 /*
                  * Rendez-vous à venir
                  */
-                'agenda' =>
-                    $agenda,
-
+                'agenda' => $agenda,
 
                 /*
                  * Rendez-vous terminés / annulés
                  */
-                'historique' =>
-                    $historique,
-
+                'historique' => $historique,
 
                 /*
                  * Filtres actuels
                  */
                 'filters' => [
 
-                    'status' =>
-                        $request->status,
+                    'status' => $request->status,
 
-                    'search' =>
-                        $request->search,
+                    'search' => $request->search,
                 ],
-
 
                 /*
                  * Visite à ouvrir directement
                  */
-                'selectedVisite' =>
-                    $selectedVisite,
-
+                'selectedVisite' => $selectedVisite,
 
                 /*
                  * Nombre global de demandes en attente
                  */
-                'pendingCount' =>
-                    $pendingCount,
+                'pendingCount' => $pendingCount,
             ]
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -366,13 +344,11 @@ class VisiteController extends Controller
                     'in:pending,confirmed,completed,cancelled',
                 ],
 
-
                 'confirmed_date' => [
                     'required_if:status,confirmed',
                     'nullable',
                     'date',
                 ],
-
 
                 'confirmed_time' => [
                     'required_if:status,confirmed',
@@ -380,14 +356,12 @@ class VisiteController extends Controller
                     'date_format:H:i',
                 ],
 
-
                 'admin_note' => [
                     'nullable',
                     'string',
                     'max:2000',
                 ],
             ]);
-
 
         /*
         |--------------------------------------------------------------------------
@@ -398,19 +372,16 @@ class VisiteController extends Controller
         $oldStatus =
             $visite->status;
 
-
         $oldDate =
             $visite
                 ->confirmed_date
-                    ?->format(
+                ?->format(
                     'Y-m-d'
                 );
-
 
         $oldTime =
             $visite
                 ->confirmed_time;
-
 
         /*
         |--------------------------------------------------------------------------
@@ -422,11 +393,9 @@ class VisiteController extends Controller
             $validated['confirmed_date']
             ?? null;
 
-
         $requestedTime =
             $validated['confirmed_time']
             ?? null;
-
 
         /*
         |--------------------------------------------------------------------------
@@ -439,7 +408,6 @@ class VisiteController extends Controller
             &&
             $validated['status']
             === 'confirmed';
-
 
         $appointmentChanged =
             $oldStatus === 'confirmed'
@@ -462,7 +430,6 @@ class VisiteController extends Controller
                 $requestedTime
             );
 
-
         /*
         |--------------------------------------------------------------------------
         | Mise à jour
@@ -471,32 +438,22 @@ class VisiteController extends Controller
 
         $visite->update([
 
-            'status' =>
-                $validated['status'],
+            'status' => $validated['status'],
 
+            'confirmed_date' => $requestedDate,
 
-            'confirmed_date' =>
-                $requestedDate,
+            'confirmed_time' => $requestedTime,
 
-
-            'confirmed_time' =>
-                $requestedTime,
-
-
-            'admin_note' =>
-                $validated['admin_note']
+            'admin_note' => $validated['admin_note']
                 ?? null,
-
 
             /*
              * Un rendez-vous déplacé hors de son créneau libère la place.
              */
 
-            'visit_slot_id' =>
-                $appointmentChanged
+            'visit_slot_id' => $appointmentChanged
                 ? null
                 : $visite->visit_slot_id,
-
 
             /*
              * Si un rendez-vous vient d'être confirmé
@@ -504,17 +461,15 @@ class VisiteController extends Controller
              * un nouveau rappel.
              */
 
-            'reminder_sent_at' =>
-                (
-                    $becameConfirmed
-                    ||
-                    $appointmentChanged
-                )
+            'reminder_sent_at' => (
+                $becameConfirmed
+                ||
+                $appointmentChanged
+            )
                 ? null
                 : $visite
                     ->reminder_sent_at,
         ]);
-
 
         /*
         |--------------------------------------------------------------------------
@@ -523,7 +478,6 @@ class VisiteController extends Controller
         */
 
         $visite->refresh();
-
 
         /*
         |--------------------------------------------------------------------------
@@ -561,7 +515,6 @@ class VisiteController extends Controller
             }
         }
 
-
         /*
         |--------------------------------------------------------------------------
         | Message de succès
@@ -576,7 +529,6 @@ class VisiteController extends Controller
             );
         }
 
-
         if ($appointmentChanged) {
 
             return back()->with(
@@ -585,13 +537,11 @@ class VisiteController extends Controller
             );
         }
 
-
         return back()->with(
             'success',
             'La demande de visite a été mise à jour.'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -605,13 +555,11 @@ class VisiteController extends Controller
 
         $visite->delete();
 
-
         return back()->with(
             'success',
             'Demande de visite supprimée.'
         );
     }
-
 
     /*
     |--------------------------------------------------------------------------
@@ -629,85 +577,56 @@ class VisiteController extends Controller
 
         return [
 
-            'id' =>
-                $visite->id,
+            'id' => $visite->id,
 
+            'name' => $visite->name,
 
-            'name' =>
-                $visite->name,
+            'email' => $visite->email,
 
+            'phone' => $visite->phone,
 
-            'email' =>
-                $visite->email,
+            'student_name' => $visite->student_name,
 
+            'cycle' => $visite->cycle,
 
-            'phone' =>
-                $visite->phone,
+            'preferred_date' => $visite
+                ->preferred_date
+                ?->format(
+                    'Y-m-d'
+                ),
 
+            'preferred_time' => $visite
+                ->preferred_time,
 
-            'student_name' =>
-                $visite->student_name,
+            'message' => $visite
+                ->message,
 
+            'status' => $visite
+                ->status,
 
-            'cycle' =>
-                $visite->cycle,
+            'admin_note' => $visite
+                ->admin_note,
 
+            'confirmed_date' => $visite
+                ->confirmed_date
+                ?->format(
+                    'Y-m-d'
+                ),
 
-            'preferred_date' =>
-                $visite
-                    ->preferred_date
-                        ?->format(
-                        'Y-m-d'
-                    ),
+            'confirmed_time' => $visite
+                ->confirmed_time,
 
+            'reminder_sent_at' => $visite
+                ->reminder_sent_at
+                ?->format(
+                    'Y-m-d H:i:s'
+                ),
 
-            'preferred_time' =>
-                $visite
-                    ->preferred_time,
-
-
-            'message' =>
-                $visite
-                    ->message,
-
-
-            'status' =>
-                $visite
-                    ->status,
-
-
-            'admin_note' =>
-                $visite
-                    ->admin_note,
-
-
-            'confirmed_date' =>
-                $visite
-                    ->confirmed_date
-                        ?->format(
-                        'Y-m-d'
-                    ),
-
-
-            'confirmed_time' =>
-                $visite
-                    ->confirmed_time,
-
-
-            'reminder_sent_at' =>
-                $visite
-                    ->reminder_sent_at
-                        ?->format(
-                        'Y-m-d H:i:s'
-                    ),
-
-
-            'created_at' =>
-                $visite
-                    ->created_at
-                        ?->format(
-                        'Y-m-d H:i'
-                    ),
+            'created_at' => $visite
+                ->created_at
+                ?->format(
+                    'Y-m-d H:i'
+                ),
         ];
     }
 }

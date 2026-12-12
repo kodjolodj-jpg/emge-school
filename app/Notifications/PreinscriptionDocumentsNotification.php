@@ -16,8 +16,7 @@ class PreinscriptionDocumentsNotification extends Notification
     public function __construct(
         public Preinscription $preinscription,
         public array $documents = []
-    ) {
-    }
+    ) {}
 
     public function via(object $notifiable): array
     {

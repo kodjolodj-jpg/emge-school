@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use App\Models\FeeSchedule;
 use App\Models\Setting;
 use App\Models\TourStop;
+use App\Support\AutoTranslator;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -47,53 +48,37 @@ class HandleInertiaRequests extends Middleware
                 $settings = Setting::current();
 
                 return [
-                    'school_name' =>
-                        $settings->school_name,
+                    'school_name' => $settings->school_name,
 
-                    'school_short_name' =>
-                        $settings->school_short_name,
+                    'school_short_name' => $settings->school_short_name,
 
-                    'slogan' =>
-                        $settings->slogan,
+                    'slogan' => $settings->slogan,
 
-                    'logo' =>
-                        $settings->logo,
+                    'logo' => $settings->logo,
 
-                    'email' =>
-                        $settings->email,
+                    'email' => $settings->email,
 
-                    'phone' =>
-                        $settings->phone,
+                    'phone' => $settings->phone,
 
-                    'phone_secondary' =>
-                        $settings->phone_secondary,
+                    'phone_secondary' => $settings->phone_secondary,
 
-                    'address' =>
-                        $settings->address,
+                    'address' => $settings->address,
 
-                    'city' =>
-                        $settings->city,
+                    'city' => $settings->city,
 
-                    'country' =>
-                        $settings->country,
+                    'country' => $settings->country,
 
-                    'opening_hours' =>
-                        $settings->opening_hours,
+                    'opening_hours' => $settings->opening_hours,
 
-                    'facebook' =>
-                        $settings->facebook,
+                    'facebook' => $settings->facebook,
 
-                    'instagram' =>
-                        $settings->instagram,
+                    'instagram' => $settings->instagram,
 
-                    'youtube' =>
-                        $settings->youtube,
+                    'youtube' => $settings->youtube,
 
-                    'whatsapp' =>
-                        $settings->whatsapp,
+                    'whatsapp' => $settings->whatsapp,
 
-                    'footer_description' =>
-                        $settings->footer_description,
+                    'footer_description' => $settings->footer_description,
                 ];
             },
 
@@ -110,7 +95,7 @@ class HandleInertiaRequests extends Middleware
             'locale' => fn () => app()->getLocale(),
 
             // Le bouton « Traduire automatiquement » n'apparaît que si DeepL est configuré.
-            'autoTranslate' => fn () => $request->user() !== null && \App\Support\AutoTranslator::available(),
+            'autoTranslate' => fn () => $request->user() !== null && AutoTranslator::available(),
 
             'has_tour' => fn () => TourStop::query()->where('is_published', true)->exists(),
 
@@ -121,24 +106,18 @@ class HandleInertiaRequests extends Middleware
             */
 
             'flash' => [
-                'success' =>
-                    fn () =>
-                    $request
-                        ->session()
-                        ->get('success'),
+                'success' => fn () => $request
+                    ->session()
+                    ->get('success'),
 
-                'error' =>
-                    fn () =>
-                    $request
-                        ->session()
-                        ->get('error'),
+                'error' => fn () => $request
+                    ->session()
+                    ->get('error'),
 
                 // Numéro de dossier affiché après une préinscription
-                'reference' =>
-                    fn () =>
-                    $request
-                        ->session()
-                        ->get('reference'),
+                'reference' => fn () => $request
+                    ->session()
+                    ->get('reference'),
             ],
 
             /*
@@ -149,13 +128,12 @@ class HandleInertiaRequests extends Middleware
 
             'notifications' => function () use ($user) {
 
-                if (!$user) {
+                if (! $user) {
                     return [
                         'items' => [],
                         'unread_count' => 0,
                     ];
                 }
-
 
                 $items = $user
                     ->notifications()
@@ -166,46 +144,38 @@ class HandleInertiaRequests extends Middleware
                         function ($notification) {
 
                             return [
-                                'id' =>
-                                    $notification->id,
+                                'id' => $notification->id,
 
-                                'title' =>
-                                    $notification
-                                        ->data['title']
+                                'title' => $notification
+                                    ->data['title']
                                     ?? 'Notification',
 
-                                'message' =>
-                                    $notification
-                                        ->data['message']
+                                'message' => $notification
+                                    ->data['message']
                                     ?? '',
 
-                                'url' =>
-                                    $notification
-                                        ->data['url']
+                                'url' => $notification
+                                    ->data['url']
                                     ?? null,
 
-                                'read_at' =>
-                                    $notification
-                                        ->read_at
-                                        ?->toDateTimeString(),
+                                'read_at' => $notification
+                                    ->read_at
+                                    ?->toDateTimeString(),
 
-                                'created_at' =>
-                                    $notification
-                                        ->created_at
-                                        ?->diffForHumans(),
+                                'created_at' => $notification
+                                    ->created_at
+                                    ?->diffForHumans(),
                             ];
                         }
                     )
                     ->values();
 
-
                 return [
                     'items' => $items,
 
-                    'unread_count' =>
-                        $user
-                            ->unreadNotifications()
-                            ->count(),
+                    'unread_count' => $user
+                        ->unreadNotifications()
+                        ->count(),
                 ];
             },
         ];

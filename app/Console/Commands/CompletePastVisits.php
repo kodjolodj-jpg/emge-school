@@ -14,7 +14,6 @@ class CompletePastVisits extends Command
     protected $description =
         'Marque automatiquement comme terminées les visites dont le rendez-vous est passé';
 
-
     public function handle(): int
     {
         $visites = Visite::query()
@@ -30,9 +29,7 @@ class CompletePastVisits extends Command
             )
             ->get();
 
-
         $completed = 0;
-
 
         foreach ($visites as $visite) {
 
@@ -41,30 +38,26 @@ class CompletePastVisits extends Command
                     $visite
                         ->confirmed_date
                         ->format('Y-m-d')
-                    . ' '
-                    . $visite
+                    .' '
+                    .$visite
                         ->confirmed_time
                 );
-
 
             if (
                 $appointment->isPast()
             ) {
 
                 $visite->update([
-                    'status' =>
-                        'completed',
+                    'status' => 'completed',
                 ]);
 
                 $completed++;
             }
         }
 
-
         $this->info(
             "{$completed} visite(s) marquée(s) comme terminée(s)."
         );
-
 
         return self::SUCCESS;
     }

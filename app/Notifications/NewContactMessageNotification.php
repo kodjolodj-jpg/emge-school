@@ -12,8 +12,7 @@ class NewContactMessageNotification extends Notification
 
     public function __construct(
         public ContactMessage $contactMessage
-    ) {
-    }
+    ) {}
 
     public function via(
         object $notifiable
@@ -27,28 +26,21 @@ class NewContactMessageNotification extends Notification
         object $notifiable
     ): array {
         return [
-            'type' =>
-                'new_contact_message',
+            'type' => 'new_contact_message',
 
-            'title' =>
-                'Nouveau message',
+            'title' => 'Nouveau message',
 
-            'message' =>
-                $this->contactMessage->name
-                . ' vient d\'envoyer un message.',
+            'message' => $this->contactMessage->name
+                .' vient d\'envoyer un message.',
 
-            'contact_message_id' =>
-                $this->contactMessage->id,
+            'contact_message_id' => $this->contactMessage->id,
 
-            'sender_name' =>
-                $this->contactMessage->name,
+            'sender_name' => $this->contactMessage->name,
 
-            'subject' =>
-                $this->contactMessage->subject,
+            'subject' => $this->contactMessage->subject,
 
-            'url' =>
-                '/admin/messages?message='
-                . $this->contactMessage->id,
+            'url' => '/admin/messages?message='
+                .$this->contactMessage->id,
         ];
     }
 }
