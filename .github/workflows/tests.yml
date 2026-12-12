@@ -1,5 +1,6 @@
 # Tests automatiques : à chaque pull request et à chaque envoi sur main,
-# on compile le front puis on lance toute la suite de tests PHP.
+# on vérifie le style du code PHP, on compile le front puis on lance toute
+# la suite de tests PHP ; un second job lance les tests navigateur.
 name: Tests
 
 on:
@@ -46,6 +47,9 @@ jobs:
 
       - name: Dépendances PHP
         run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Style du code PHP (Pint)
+        run: vendor/bin/pint --test
 
       - name: Dépendances JavaScript
         run: npm ci
