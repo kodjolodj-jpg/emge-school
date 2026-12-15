@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@inertiajs/react";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, MapPin, Pause, Play } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, MapPin } from "lucide-react";
 
 import { EventVisual, eventTime, longDate, parseDate, statusOf } from "./EventCard";
 import { t, lp } from "../lib/i18n";
 
-const DELAY = 6000;
+const DELAY = 3000;
 
 const arrowClass =
     "flex h-9 w-9 items-center justify-center rounded-full bg-white text-blue-700 shadow ring-1 ring-slate-200 transition-colors hover:bg-blue-600 hover:text-white";
@@ -16,26 +16,25 @@ const arrowClass =
 |--------------------------------------------------------------------------
 | Le visuel flotte à moitié hors de la carte (au-dessus sur téléphone),
 | les textes apparaissent l'un après l'autre. Les événements défilent seuls
-| (pause au survol ou avec le bouton dédié) ; des flèches et des points
+| toutes les 3 secondes (pause au survol) ; des flèches et des points
 | permettent de passer d'un événement à l'autre (verticaux sur grand écran).
 */
 export default function EventSlider({ events = [] }) {
     const [current, setCurrent] = useState(0);
     const [hovered, setHovered] = useState(false);
-    const [stopped, setStopped] = useState(false);
     const touchX = useRef(null);
     const count = events.length;
 
     useEffect(() => setCurrent(0), [events]);
 
     useEffect(() => {
-        if (count <= 1 || hovered || stopped) {
+        if (count <= 1 || hovered) {
             return;
         }
 
         const id = setTimeout(() => setCurrent((i) => (i + 1) % count), DELAY);
         return () => clearTimeout(id);
-    }, [current, count, hovered, stopped]);
+    }, [current, count, hovered]);
 
     if (!count) {
         return null;
@@ -80,7 +79,7 @@ export default function EventSlider({ events = [] }) {
                     )}
                 </div>
 
-                {/* FLÈCHES, POINTS ET PAUSE */}
+                {/* FLÈCHES ET POINTS */}
                 {count > 1 && (
                     <div className="mt-6 flex items-center justify-center gap-3 lg:absolute lg:right-5 lg:top-1/2 lg:mt-0 lg:-translate-y-1/2 lg:flex-col">
                         <button
@@ -120,15 +119,6 @@ export default function EventSlider({ events = [] }) {
                             <ChevronDown size={20} className="hidden lg:block" />
                         </button>
 
-                        <button
-                            type="button"
-                            onClick={() => setStopped((value) => !value)}
-                            aria-label={stopped ? t("Reprendre le défilement") : t("Mettre le défilement en pause")}
-                            aria-pressed={stopped}
-                            className="ml-1 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-blue-700 lg:ml-0 lg:mt-1"
-                        >
-                            {stopped ? <Play size={15} /> : <Pause size={15} />}
-                        </button>
                     </div>
                 )}
 
