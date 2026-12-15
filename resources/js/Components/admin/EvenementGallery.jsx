@@ -6,6 +6,7 @@ import {
     MessageSquareText,
     Trash2,
     Upload,
+    X,
 } from "lucide-react";
 
 import { router } from "@inertiajs/react";
