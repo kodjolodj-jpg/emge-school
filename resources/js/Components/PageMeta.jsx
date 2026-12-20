@@ -14,6 +14,7 @@ const PAGES = {
     Visite: ["Planifier une visite", "Réservez une visite de l'établissement."],
     VisiteVirtuelle: ["Visite virtuelle", "Découvrez les espaces de l'école en photos, étape par étape."],
     Preinscription: ["Préinscription", "Préinscrivez votre enfant en ligne."],
+    Confidentialite: ["Politique de confidentialité", "Comment l'école recueille, utilise et protège vos données personnelles et les documents de votre enfant."],
     Suivi: ["Suivre mon dossier", "Consultez l'avancement de votre préinscription et envoyez les pièces demandées."],
     Contact: ["Contact", "Contactez le secrétariat de l'école : adresse, téléphone et formulaire."],
 };

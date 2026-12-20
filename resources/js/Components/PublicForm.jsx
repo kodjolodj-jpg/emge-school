@@ -56,7 +56,12 @@ export function PublicFormPage({ title, description, form, onSubmit, success, su
 
                             {children}
 
-                            {footer ?? <SubmitButton processing={processing} label={submitLabel} />}
+                            {footer ?? (
+                                <>
+                                    <SubmitButton processing={processing} label={submitLabel} />
+                                    <PrivacyNotice />
+                                </>
+                            )}
                         </form>
                     )}
 
@@ -254,6 +259,53 @@ export function NextStepCard({ icon: Icon, title, text }) {
             <h3 className="mt-5 text-lg font-bold">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-blue-100">{text}</p>
         </div>
+    );
+}
+
+/* Lien vers la politique de confidentialité, ouvert dans un nouvel onglet pour ne pas perdre le formulaire */
+function PrivacyLink() {
+    return (
+        <a
+            href={lp("/confidentialite")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900"
+        >
+            {t("politique de confidentialité")}
+        </a>
+    );
+}
+
+/* Case obligatoire : accord sur le traitement des données et des documents envoyés */
+export function PrivacyConsent({ form, name = "privacy_consent" }) {
+    return (
+        <div>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+                <input
+                    type="checkbox"
+                    required
+                    checked={!!form.data[name]}
+                    onChange={(e) => form.setData(name, e.target.checked)}
+                    className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                />
+                <span>
+                    {t("J'ai lu la")} <PrivacyLink />{" "}
+                    {t(
+                        "et j'accepte que les informations et les documents transmis soient utilisés par l'école uniquement pour étudier cette demande."
+                    )}
+                </span>
+            </label>
+            {form.errors[name] && <p className="mt-2 text-sm font-medium text-red-600">{form.errors[name]}</p>}
+        </div>
+    );
+}
+
+/* Mention courte sous les formulaires sans pièce jointe (contact, visite) */
+export function PrivacyNotice() {
+    return (
+        <p className="text-xs leading-5 text-slate-500">
+            {t("Vos informations servent uniquement à répondre à votre demande. En savoir plus :")} <PrivacyLink />.
+        </p>
     );
 }
 

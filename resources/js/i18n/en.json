@@ -695,5 +695,17 @@
     "Titre de l'événement": "Event title",
     "Événements de l'école": "School events",
     "Événement précédent": "Previous event",
-    "Événement suivant": "Next event"
+    "Événement suivant": "Next event",
+    "Politique de confidentialité": "Privacy policy",
+    "Comment l'école recueille, utilise et protège vos données personnelles et les documents de votre enfant.": "How the school collects, uses and protects your personal data and your child's documents.",
+    "Dernière mise à jour : {v0}": "Last updated: {v0}",
+    "politique de confidentialité": "privacy policy",
+    "J'ai lu la": "I have read the",
+    "et j'accepte que les informations et les documents transmis soient utilisés par l'école uniquement pour étudier cette demande.": "and I agree that the information and documents sent will be used by the school only to study this request.",
+    "Vos informations servent uniquement à répondre à votre demande. En savoir plus :": "Your information is only used to answer your request. Learn more:",
+    "Écrire avec Gmail": "Write with Gmail",
+    "Écrire avec Outlook": "Write with Outlook",
+    "Application de messagerie": "E-mail app",
+    "Écrire sur WhatsApp": "Message on WhatsApp",
+    "Copier l'adresse e-mail": "Copy e-mail address"
 }

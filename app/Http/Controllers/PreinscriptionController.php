@@ -46,10 +46,15 @@ class PreinscriptionController extends Controller
             'email' => ['nullable', 'email', 'max:255'],
             'phone' => ['required', 'string', 'max:50'],
             'message' => ['nullable', 'string', 'max:2000'],
+            'privacy_consent' => ['accepted'],
             ...PreinscriptionFiles::rules(),
-        ], PreinscriptionFiles::messages());
+        ], [
+            ...PreinscriptionFiles::messages(),
+            'privacy_consent.accepted' => __('Veuillez accepter la politique de confidentialité pour envoyer la demande.'),
+        ]);
 
-        unset($validated['documents']);
+        unset($validated['documents'], $validated['privacy_consent']);
+        $validated['privacy_accepted_at'] = now();
 
         $preinscription = DB::transaction(function () use ($validated, $request) {
             $preinscription = Preinscription::create([...$validated, 'status' => 'pending', 'locale' => app()->getLocale()]);

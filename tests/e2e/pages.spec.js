@@ -13,6 +13,7 @@ const PUBLIC_PAGES = [
     "/evenements",
     "/medias",
     "/contact",
+    "/confidentialite",
     "/visite",
     "/visite-virtuelle",
     "/preinscription",

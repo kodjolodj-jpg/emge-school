@@ -584,6 +584,9 @@ Route::get(
 Route::get('/contact', fn () => Inertia::render('Contact'))
     ->name('contact');
 
+Route::get('/confidentialite', fn () => Inertia::render('Confidentialite'))
+    ->name('confidentialite');
+
 Route::post(
     '/contact',
     [ContactMessageController::class, 'store']

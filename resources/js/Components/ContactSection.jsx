@@ -2,7 +2,9 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useForm, usePage } from "@inertiajs/react";
 
+import ContactAction, { mapsUrl } from "./ContactAction";
 import FormGuard from "./FormGuard";
+import { PrivacyNotice } from "./PublicForm";
 import { t, lp } from "../lib/i18n";
 
 /**
@@ -61,26 +63,31 @@ export default function ContactSection({ id }) {
                         <div className="mt-10 space-y-5">
                             {settings.address && (
                                 <ContactCard icon={MapPin} title={t("Adresse")}>
-                                    <p>{settings.address}</p>
-                                    {cityLine && <p className="mt-1">{cityLine}</p>}
+                                    <a
+                                        href={mapsUrl([settings.address, cityLine].filter(Boolean).join(", "))}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={linkClass}
+                                    >
+                                        {settings.address}
+                                        {cityLine && <span className="mt-1 block">{cityLine}</span>}
+                                    </a>
                                 </ContactCard>
                             )}
 
                             {settings.phone && (
                                 <ContactCard icon={Phone} title={t("Téléphone")}>
                                     {[settings.phone, settings.phone_secondary].filter(Boolean).map((phone) => (
-                                        <a key={phone} href={`tel:${normalizePhone(phone)}`} className={`block ${linkClass}`}>
-                                            {phone}
-                                        </a>
+                                        <div key={phone}>
+                                            <ContactAction type="phone" value={phone} className={linkClass} />
+                                        </div>
                                     ))}
                                 </ContactCard>
                             )}
 
                             {settings.email && (
                                 <ContactCard icon={Mail} title={t("Adresse e-mail")}>
-                                    <a href={`mailto:${settings.email}`} className={`break-all ${linkClass}`}>
-                                        {settings.email}
-                                    </a>
+                                    <ContactAction type="email" value={settings.email} className={`break-all ${linkClass}`} />
                                 </ContactCard>
                             )}
 
@@ -147,6 +154,8 @@ export default function ContactSection({ id }) {
                                 <Send size={18} />
                                 {form.processing ? t("Envoi en cours...") : t("Envoyer le message")}
                             </button>
+
+                            <PrivacyNotice />
                         </form>
                     </div>
                 </div>
@@ -195,10 +204,6 @@ function ContactCard({ icon: Icon, title, children }) {
             </div>
         </div>
     );
-}
-
-function normalizePhone(phone) {
-    return phone ? String(phone).replace(/[^\d+]/g, "") : "";
 }
 
 function buildWhatsappUrl(phone) {
