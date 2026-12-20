@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-
 import { Link, usePage } from "@inertiajs/react";
 import { t, lp } from "../lib/i18n";
 import { useLogo } from "../lib/useLogo";
+import ContactAction, { mapsUrl } from "./ContactAction";
 
 const NAV = [
     { label: t("Accueil"), href: lp("/") },
@@ -126,7 +127,7 @@ export default function Footer() {
                         {settings.address && (
                             <ContactItem icon={MapPin}>
                                 <a
-                                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
+                                    href={mapsUrl(fullAddress)}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="transition-colors hover:text-white"
@@ -144,17 +145,13 @@ export default function Footer() {
 
                         {[settings.phone, settings.phone_secondary].filter(Boolean).map((phone) => (
                             <ContactItem key={phone} icon={Phone}>
-                                <a href={`tel:${normalizePhone(phone)}`} className="transition-colors hover:text-white">
-                                    {phone}
-                                </a>
+                                <ContactAction type="phone" value={phone} className="transition-colors hover:text-white" />
                             </ContactItem>
                         ))}
 
                         {settings.email && (
                             <ContactItem icon={Mail}>
-                                <a href={`mailto:${settings.email}`} className="break-all transition-colors hover:text-white">
-                                    {settings.email}
-                                </a>
+                                <ContactAction type="email" value={settings.email} className="break-all transition-colors hover:text-white" />
                             </ContactItem>
                         )}
 
@@ -172,6 +169,9 @@ export default function Footer() {
                 <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-blue-300 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
                     <p>© {currentYear} {schoolName.replace(/\.$/, "")}{t(". Tous droits réservés.")}
                     </p>
+                    <Link href={lp("/confidentialite")} className="transition-colors hover:text-white md:order-last">
+                        {t("Politique de confidentialité")}
+                    </Link>
                     <p className="italic">{t("Le choix de la différence")}</p>
                 </div>
             </div>
@@ -208,9 +208,6 @@ function ContactItem({ icon: Icon, children }) {
     );
 }
 
-function normalizePhone(phone) {
-    return phone ? phone.replace(/[^\d+]/g, "") : "";
-}
 
 function buildWhatsappUrl(phone) {
     if (!phone) {

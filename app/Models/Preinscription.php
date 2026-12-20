@@ -48,10 +48,12 @@ class Preinscription extends Model
         'status',
         'admin_note',
         'parent_message',
+        'privacy_accepted_at',
     ];
 
     protected $casts = [
         'birth_date' => 'date',
+        'privacy_accepted_at' => 'datetime',
     ];
 
     public function documents(): HasMany

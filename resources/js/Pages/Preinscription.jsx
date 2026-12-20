@@ -23,6 +23,7 @@ import {
     Input,
     IntroCard,
     NextStepCard,
+    PrivacyConsent,
     PublicFormPage,
     Select,
     SideCard,
@@ -46,7 +47,7 @@ const STEP_FIELDS = [
     ["student_first_name", "student_last_name", "cycle", "class_level", "birth_date"],
     ["parent_name", "phone", "email"],
     ["documents"],
-    ["message"],
+    ["message", "privacy_consent"],
 ];
 const REQUIRED = [["student_first_name", "student_last_name", "cycle", "class_level"], ["parent_name", "phone"], [], []];
 
@@ -73,6 +74,7 @@ export default function Preinscription({ documentTypes = DEFAULT_DOCUMENT_TYPES 
         email: "",
         phone: "",
         message: "",
+        privacy_consent: false,
         documents: Object.fromEntries(Object.keys(documentTypes).map((key) => [key, null])),
     });
 
@@ -302,6 +304,8 @@ export default function Preinscription({ documentTypes = DEFAULT_DOCUMENT_TYPES 
                             placeholder={t("Vous pouvez ajouter toute information utile concernant la demande...")}
                         />
                     </FormSection>
+
+                    <PrivacyConsent form={form} />
                 </>
             )}
         </PublicFormPage>

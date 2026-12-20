@@ -109,6 +109,7 @@ class DecemberFeedbackTest extends TestCase
             'class_level' => 'CE1',
             'parent_name' => 'Ama Mensah',
             'phone' => '+228 90 12 34 56',
+            'privacy_consent' => '1',
             'documents' => ['photo' => UploadedFile::fake()->image('photo.jpg')],
         ])->assertSessionHasNoErrors();
 
@@ -130,6 +131,7 @@ class DecemberFeedbackTest extends TestCase
             'class_level' => 'CP',
             'parent_name' => 'Afi Amah',
             'phone' => '+228 91 00 00 00',
+            'privacy_consent' => '1',
         ])->assertSessionHasNoErrors();
 
         $this->assertStringEndsWith('-00001', Preinscription::firstOrFail()->reference);

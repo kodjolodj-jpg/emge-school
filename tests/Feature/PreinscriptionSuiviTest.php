@@ -49,6 +49,7 @@ class PreinscriptionSuiviTest extends TestCase
             'parent_name' => 'Ama Mensah',
             'phone' => '+228 90 12 34 56',
             'email' => 'ama@example.com',
+            'privacy_consent' => '1',
             ...$overrides,
         ])->assertSessionHasNoErrors();
 
@@ -68,6 +69,39 @@ class PreinscriptionSuiviTest extends TestCase
         $this->assertCount(1, $dossier->documents);
         Storage::disk('local')->assertExists($dossier->documents->first()->path);
         $this->assertSame('created', $dossier->events()->oldest('id')->first()->type);
+    }
+
+    public function test_submission_requires_privacy_consent_and_records_it(): void
+    {
+        $this->post('/preinscription', [
+            'student_first_name' => 'Lina',
+            'student_last_name' => 'Mensah',
+            'cycle' => 'primaire',
+            'class_level' => 'CE1',
+            'parent_name' => 'Ama',
+            'phone' => '90123456',
+        ])->assertSessionHasErrors('privacy_consent');
+
+        $this->assertSame(0, Preinscription::count());
+
+        $this->assertNotNull($this->submit()->privacy_accepted_at);
+    }
+
+    public function test_private_documents_cannot_be_opened_without_an_admin_session(): void
+    {
+        $dossier = $this->submit([
+            'documents' => ['birth_certificate' => UploadedFile::fake()->image('acte.jpg')],
+        ]);
+        $document = $dossier->documents()->firstOrFail();
+
+        $this->get('/storage/'.$document->path)->assertForbidden();
+        $this->get("/admin/preinscriptions/{$dossier->id}/documents/{$document->id}")->assertRedirect();
+    }
+
+    public function test_privacy_policy_page_is_public_in_both_languages(): void
+    {
+        $this->get('/confidentialite')->assertOk()->assertInertia(fn ($page) => $page->component('Confidentialite'));
+        $this->get('/en/confidentialite')->assertOk()->assertInertia(fn ($page) => $page->component('Confidentialite'));
     }
 
     public function test_document_with_wrong_format_is_rejected(): void
