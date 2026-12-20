@@ -1,0 +1,4212 @@
+{
+  "S-0001": {
+    "source": "site",
+    "key": "Premiers apprentissages et éveil",
+    "en": "First learning and early development"
+  },
+  "S-0002": {
+    "source": "site",
+    "key": "Les fondamentaux, en français et en anglais",
+    "en": "The fundamentals, in French and in English"
+  },
+  "S-0003": {
+    "source": "site",
+    "key": "Vers le BEPC avec méthode et rigueur",
+    "en": "Towards the BEPC with method and rigour"
+  },
+  "S-0004": {
+    "source": "site",
+    "key": "Découvrez l'école espace par espace",
+    "en": "Discover the school, one space at a time"
+  },
+  "S-0005": {
+    "source": "site",
+    "key": "Déposer la demande d'inscription de votre enfant",
+    "en": "Submit your child's application"
+  },
+  "S-0006": {
+    "source": "site",
+    "key": "Consulter l'avancement d'une demande déjà envoyée",
+    "en": "Check the progress of an application already sent"
+  },
+  "S-0007": {
+    "source": "site",
+    "key": "Complexe Scolaire Bilingue",
+    "en": "Bilingual School Complex"
+  },
+  "S-0008": {
+    "source": "site",
+    "key": "Navigation principale",
+    "en": "Main navigation"
+  },
+  "S-0009": {
+    "source": "site",
+    "key": "Prendre RDV",
+    "en": "Book a visit"
+  },
+  "S-0010": {
+    "source": "site",
+    "key": "Fermer le menu",
+    "en": "Close the menu"
+  },
+  "S-0011": {
+    "source": "site",
+    "key": "Ouvrir le menu",
+    "en": "Open the menu"
+  },
+  "S-0012": {
+    "source": "site",
+    "key": "Navigation mobile",
+    "en": "Mobile navigation"
+  },
+  "S-0013": {
+    "source": "site",
+    "key": "Aller au contenu",
+    "en": "Skip to content"
+  },
+  "S-0014": {
+    "source": "site",
+    "key": "Prendre rendez-vous",
+    "en": "Book a visit"
+  },
+  "S-0015": {
+    "source": "site",
+    "key": "Votre enfant mérite le choix de la",
+    "en": "Your child deserves the choice that makes the"
+  },
+  "S-0016": {
+    "source": "site",
+    "key": "Discipline · Travail · Réussite",
+    "en": "Discipline · Work · Success"
+  },
+  "S-0017": {
+    "source": "site",
+    "key": "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève.",
+    "en": "A bilingual learning environment devoted to the growth and success of every pupil."
+  },
+  "S-0018": {
+    "source": "site",
+    "key": "L'école",
+    "en": "The school"
+  },
+  "S-0019": {
+    "source": "site",
+    "key": "Nous trouver",
+    "en": "Find us"
+  },
+  "S-0020": {
+    "source": "site",
+    "key": ". Tous droits réservés.",
+    "en": ". All rights reserved."
+  },
+  "S-0021": {
+    "source": "site",
+    "key": "Une formation solide et un accompagnement pédagogique permettant à chaque élève de développer pleinement son potentiel.",
+    "en": "Solid teaching and academic support that help every pupil reach their full potential."
+  },
+  "S-0022": {
+    "source": "site",
+    "key": "Accompagnement personnalisé",
+    "en": "Personalised support"
+  },
+  "S-0023": {
+    "source": "site",
+    "key": "Une attention particulière portée à chaque élève afin de favoriser son épanouissement, sa progression et sa réussite.",
+    "en": "Special attention given to every pupil to support their growth, progress and success."
+  },
+  "S-0024": {
+    "source": "site",
+    "key": "Une éducation complète",
+    "en": "A well-rounded education"
+  },
+  "S-0025": {
+    "source": "site",
+    "key": "Une approche qui associe apprentissages scolaires, développement personnel, discipline, activités et ouverture sur le monde.",
+    "en": "An approach that combines academic learning, personal development, discipline, activities and openness to the world."
+  },
+  "S-0026": {
+    "source": "site",
+    "key": "Enseignants qualifiés",
+    "en": "Qualified teachers"
+  },
+  "S-0027": {
+    "source": "site",
+    "key": "Une équipe pédagogique attentive et engagée dans la progression des élèves.",
+    "en": "An attentive teaching team committed to every pupil's progress."
+  },
+  "S-0028": {
+    "source": "site",
+    "key": "Apprentissages structurés",
+    "en": "Structured learning"
+  },
+  "S-0029": {
+    "source": "site",
+    "key": "Des programmes pensés pour construire des bases solides à chaque étape du parcours.",
+    "en": "Programmes designed to build solid foundations at every stage."
+  },
+  "S-0030": {
+    "source": "site",
+    "key": "Une attention portée aux besoins, aux progrès et au développement de chaque élève.",
+    "en": "Attention to each pupil's needs, progress and development."
+  },
+  "S-0031": {
+    "source": "site",
+    "key": "Que veut dire E.M.G.E ?",
+    "en": "What does E.M.G.E stand for?"
+  },
+  "S-0032": {
+    "source": "site",
+    "key": "E.M.G.E se veut tout simplement authentique.",
+    "en": "E.M.G.E simply aims to be authentic."
+  },
+  "S-0033": {
+    "source": "site",
+    "key": "Avez-vous un bus scolaire ?",
+    "en": "Do you have a school bus?"
+  },
+  "S-0034": {
+    "source": "site",
+    "key": "Non, nous ne disposons pas encore d'un bus scolaire.",
+    "en": "No, we do not have a school bus yet."
+  },
+  "S-0035": {
+    "source": "site",
+    "key": "Les frais de scolarité au CSB E.M.G.E. s'élèvent à combien ?",
+    "en": "How much are the tuition fees at CSB E.M.G.E.?"
+  },
+  "S-0036": {
+    "source": "site",
+    "key": "Quelles sont les échéances de paiement ?",
+    "en": "What are the payment deadlines?"
+  },
+  "S-0037": {
+    "source": "site",
+    "key": "Vous travaillez avec quel programme étant donné que vous êtes bilingue ?",
+    "en": "Which curriculum do you follow, given that you are bilingual?"
+  },
+  "S-0038": {
+    "source": "site",
+    "key": "Nous travaillons avec le programme togolais et nous avons ajouté l'anglais.",
+    "en": "We follow the Togolese national curriculum, with English added."
+  },
+  "S-0039": {
+    "source": "site",
+    "key": "Quelle tenue scolaire portent les élèves du CSB E.M.G.E. ?",
+    "en": "What uniform do CSB E.M.G.E. pupils wear?"
+  },
+  "S-0040": {
+    "source": "site",
+    "key": "Pour les garçons :",
+    "en": "Boys:"
+  },
+  "S-0041": {
+    "source": "site",
+    "key": "Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi) sur une culotte/un pantalon violet ample.",
+    "en": "A short-sleeved purple checked shirt with the school logo (Monday to Wednesday) and a printed beige polo shirt (Thursday to Friday), with loose purple shorts or trousers."
+  },
+  "S-0042": {
+    "source": "site",
+    "key": "Pour les filles :",
+    "en": "Girls:"
+  },
+  "S-0043": {
+    "source": "site",
+    "key": "Une chemise carreau et violet manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi) sur une jupe violet ample trois-quarts (jusqu'au-delà du genou).",
+    "en": "A short-sleeved purple checked shirt with the school logo (Monday to Wednesday) and a printed beige polo shirt (Thursday to Friday), with a loose purple three-quarter-length skirt (below the knee)."
+  },
+  "S-0044": {
+    "source": "site",
+    "key": "Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une culotte/un pantalon bleu nuit ample.",
+    "en": "A short-sleeved sky-blue shirt with the school logo (Monday to Wednesday) and a printed beige polo shirt (Thursday to Friday and/or Saturday), with loose navy-blue shorts or trousers."
+  },
+  "S-0045": {
+    "source": "site",
+    "key": "Une chemise bleu ciel manches courtes avec le logo du complexe (de lundi au mercredi) et un Lacoste beige imprimé (du jeudi au  vendredi et/ou samedi) sur une jupe bleu nuit ample trois-quarts (jusqu'au-delà du genou).",
+    "en": "A short-sleeved sky-blue shirt with the school logo (Monday to Wednesday) and a printed beige polo shirt (Thursday to Friday and/or Saturday), with a loose navy-blue three-quarter-length skirt (below the knee)."
+  },
+  "S-0046": {
+    "source": "site",
+    "key": "Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur un pantalon vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur le pantalon vert olive foncé (du jeudi au vendredi et/ou samedi).",
+    "en": "A short-sleeved white shirt with a dark olive-green tie printed with the school logo, and dark olive-green trousers (Monday to Wednesday). The school's beige polo shirt with the dark olive-green trousers (Thursday to Friday and/or Saturday)."
+  },
+  "S-0047": {
+    "source": "site",
+    "key": "Une chemise blanche manches courtes avec une cravate vert olive foncé imprimée du logo du complexe sur une jupe vert olive foncé (du lundi au mercredi). Un Lacoste beige de l’école sur la jupe vert olive foncé ample trois-quarts jusqu'au genou (du jeudi au vendredi et/ou samedi).",
+    "en": "A short-sleeved white shirt with a dark olive-green tie printed with the school logo, and a dark olive-green skirt (Monday to Wednesday). The school's beige polo shirt with the loose dark olive-green three-quarter-length skirt, down to the knee (Thursday to Friday and/or Saturday)."
+  },
+  "S-0048": {
+    "source": "site",
+    "key": "Quels sont vos horaires ?",
+    "en": "What are your opening hours?"
+  },
+  "S-0049": {
+    "source": "site",
+    "key": "Quelles sont les pièces à fournir pour l’inscription ?",
+    "en": "Which documents are required for registration?"
+  },
+  "S-0050": {
+    "source": "site",
+    "key": "Maternelle :",
+    "en": "Nursery:"
+  },
+  "S-0051": {
+    "source": "site",
+    "key": "Cliquez ici :",
+    "en": "Click here:"
+  },
+  "S-0052": {
+    "source": "site",
+    "key": "Admission en Maternelle",
+    "en": "Nursery admission"
+  },
+  "S-0053": {
+    "source": "site",
+    "key": "Primaire :",
+    "en": "Primary:"
+  },
+  "S-0054": {
+    "source": "site",
+    "key": "Admission au Primaire",
+    "en": "Primary admission"
+  },
+  "S-0055": {
+    "source": "site",
+    "key": "Collège :",
+    "en": "Middle school:"
+  },
+  "S-0056": {
+    "source": "site",
+    "key": "Admission au Collège",
+    "en": "Middle school admission"
+  },
+  "S-0057": {
+    "source": "site",
+    "key": "Pourquoi choisir notre école ?",
+    "en": "Why choose our school?"
+  },
+  "S-0058": {
+    "source": "site",
+    "key": "Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est offrir à son enfant un environnement éducatif conçu pour favoriser l'apprentissage, l'épanouissement et la réussite.",
+    "en": "Choosing the Complexe Scolaire Bilingue E.M.G.E. means giving your child a learning environment designed for learning, personal growth and success."
+  },
+  "S-0059": {
+    "source": "site",
+    "key": "Nos prochains événements",
+    "en": "Our upcoming events"
+  },
+  "S-0060": {
+    "source": "site",
+    "key": "Nos derniers événements",
+    "en": "Our latest events"
+  },
+  "S-0061": {
+    "source": "site",
+    "key": "Fêtes, sorties, cérémonies et rencontres : la vie de l'école au fil de l'année.",
+    "en": "Celebrations, outings, ceremonies and meetings: school life throughout the year."
+  },
+  "S-0062": {
+    "source": "site",
+    "key": "Une pédagogie tournée vers",
+    "en": "Teaching that looks to"
+  },
+  "S-0063": {
+    "source": "site",
+    "key": "l'avenir",
+    "en": "the future"
+  },
+  "S-0064": {
+    "source": "site",
+    "key": "Notre approche pédagogique vise à transmettre des connaissances solides tout en développant l'autonomie, la curiosité, le sens des responsabilités et la confiance en soi.",
+    "en": "Our teaching approach aims to pass on solid knowledge while developing independence, curiosity, a sense of responsibility and self-confidence."
+  },
+  "S-0065": {
+    "source": "site",
+    "key": "Cycles d'enseignement",
+    "en": "School levels"
+  },
+  "S-0066": {
+    "source": "site",
+    "key": "Engagement pédagogique",
+    "en": "Teaching commitment"
+  },
+  "S-0067": {
+    "source": "site",
+    "key": "Vous avez une question ?",
+    "en": "Have a question?"
+  },
+  "S-0068": {
+    "source": "site",
+    "key": "Retrouvez les réponses aux questions fréquemment posées par les familles.",
+    "en": "Find answers to the questions families ask most often."
+  },
+  "S-0069": {
+    "source": "site",
+    "key": "Poser une autre question",
+    "en": "Ask another question"
+  },
+  "S-0070": {
+    "source": "site",
+    "key": "Préparons ensemble l'avenir de votre enfant",
+    "en": "Let's prepare your child's future together"
+  },
+  "S-0071": {
+    "source": "site",
+    "key": "Découvrez notre établissement, échangez avec notre équipe et commencez dès maintenant les démarches d'admission.",
+    "en": "Discover our school, talk with our team and start the admission process today."
+  },
+  "S-0072": {
+    "source": "site",
+    "key": "Le Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "The Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0073": {
+    "source": "site",
+    "key": "Lire l'actualité",
+    "en": "Read the article"
+  },
+  "S-0074": {
+    "source": "site",
+    "key": "Le choix de la",
+    "en": "The choice that makes the"
+  },
+  "S-0075": {
+    "source": "site",
+    "key": "Le Complexe Scolaire Bilingue E.M.G.E. accompagne chaque enfant de la maternelle au collège, en français et en anglais, dans un cadre où la discipline et le travail mènent à la réussite.",
+    "en": "The Complexe Scolaire Bilingue E.M.G.E. supports every child from nursery to middle school, in French and in English, in a setting where discipline and hard work lead to success."
+  },
+  "S-0076": {
+    "source": "site",
+    "key": "Visiter l'école",
+    "en": "Visit the school"
+  },
+  "S-0077": {
+    "source": "site",
+    "key": "3 cycles",
+    "en": "3 levels"
+  },
+  "S-0078": {
+    "source": "site",
+    "key": "Maternelle à collège",
+    "en": "Nursery to middle school"
+  },
+  "S-0079": {
+    "source": "site",
+    "key": "3 valeurs",
+    "en": "3 values"
+  },
+  "S-0080": {
+    "source": "site",
+    "key": "Discipline, travail, réussite",
+    "en": "Discipline, work, success"
+  },
+  "S-0081": {
+    "source": "site",
+    "key": "L'école, ses événements et ses actualités",
+    "en": "The school, its events and its news"
+  },
+  "S-0082": {
+    "source": "site",
+    "key": "{v0} sur {v1}",
+    "en": "{v0} of {v1}"
+  },
+  "S-0083": {
+    "source": "site",
+    "key": "Afficher : {v0}",
+    "en": "Show: {v0}"
+  },
+  "S-0084": {
+    "source": "site",
+    "key": "Diapositive précédente",
+    "en": "Previous slide"
+  },
+  "S-0085": {
+    "source": "site",
+    "key": "Diapositive suivante",
+    "en": "Next slide"
+  },
+  "S-0086": {
+    "source": "site",
+    "key": "Logo du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Logo of the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0087": {
+    "source": "site",
+    "key": "DISCIPLINE · TRAVAIL · RÉUSSITE",
+    "en": "DISCIPLINE · WORK · SUCCESS"
+  },
+  "S-0088": {
+    "source": "site",
+    "key": "Excellence Académique",
+    "en": "Academic Excellence"
+  },
+  "S-0089": {
+    "source": "site",
+    "key": "Nous visons l'excellence dans tous les domaines de l'enseignement",
+    "en": "We aim for excellence in every area of teaching"
+  },
+  "S-0090": {
+    "source": "site",
+    "key": "Bienveillance",
+    "en": "Kindness"
+  },
+  "S-0091": {
+    "source": "site",
+    "key": "Un environnement d'apprentissage chaleureux et respectueux",
+    "en": "A warm and respectful learning environment"
+  },
+  "S-0092": {
+    "source": "site",
+    "key": "Innovation",
+    "en": "Innovation"
+  },
+  "S-0093": {
+    "source": "site",
+    "key": "Des méthodes pédagogiques modernes et innovantes",
+    "en": "Modern and innovative teaching methods"
+  },
+  "S-0094": {
+    "source": "site",
+    "key": "Communauté",
+    "en": "Community"
+  },
+  "S-0095": {
+    "source": "site",
+    "key": "Une communauté éducative unie et engagée",
+    "en": "A united and committed school community"
+  },
+  "S-0096": {
+    "source": "site",
+    "key": "Année de fondation",
+    "en": "Year founded"
+  },
+  "S-0097": {
+    "source": "site",
+    "key": "Élèves",
+    "en": "Pupils"
+  },
+  "S-0098": {
+    "source": "site",
+    "key": "Taux de réussite",
+    "en": "Success rate"
+  },
+  "S-0099": {
+    "source": "site",
+    "key": "Notre histoire",
+    "en": "Our story"
+  },
+  "S-0100": {
+    "source": "site",
+    "key": "Découvrez notre histoire, nos valeurs et l'équipe qui fait la différence.",
+    "en": "Discover our story, our values and the team that makes the difference."
+  },
+  "S-0101": {
+    "source": "site",
+    "key": "Fondé à Lomé en 2017, le",
+    "en": "Founded in Lomé in 2017, the"
+  },
+  "S-0102": {
+    "source": "site",
+    "key": "Complexe Scolaire Bilingue (CSB) E.M.G.E.",
+    "en": "Complexe Scolaire Bilingue (CSB) E.M.G.E."
+  },
+  "S-0103": {
+    "source": "site",
+    "key": "sis au quartier Vakpossito, émane de la vision d'une Traductrice professionnelle assermentée, passionnée par les langues et l'éducation. Forte de son expérience et consciente des défis auxquels sont confrontés les parents dans leur quête d'un établissement scolaire de qualité, elle a créé cette école qui allie excellence académique et épanouissement personnel en offrant un cadre d'apprentissage stimulant, sécurisé et adapté aux besoins de chaque enfant.",
+    "en": "located in the Vakpossito neighbourhood, grew out of the vision of a sworn professional translator with a passion for languages and education. Drawing on her experience and aware of the challenges parents face in finding a quality school, she created this school to combine academic excellence and personal growth, offering a stimulating, safe learning environment suited to the needs of every child."
+  },
+  "S-0104": {
+    "source": "site",
+    "key": "est une institution privée, indépendante, à but non lucratif dédiée à l’éducation préscolaire, primaire et secondaire. Doté d’une bibliothèque moderne richement équipée,",
+    "en": "is a private, independent, non-profit institution dedicated to pre-school, primary and secondary education. Equipped with a modern, well-stocked library,"
+  },
+  "S-0105": {
+    "source": "site",
+    "key": "met également un accent particulier sur la maîtrise du français et de l'anglais, afin de former de véritables citoyens bilingues, capables d'évoluer avec aisance dans un monde de plus en plus ouvert et interconnecté.",
+    "en": "also places particular emphasis on mastering French and English, in order to train truly bilingual citizens who can move with ease in an increasingly open and connected world."
+  },
+  "S-0106": {
+    "source": "site",
+    "key": "Grâce à l'approche pédagogique active, l'enfant devient le principal acteur de son apprentissage. Les leçons en classe sont enrichies par des activités extracurriculaires, des supports vidéo et des jeux éducatifs suscitant le développement personnel holistique chez l'enfant.",
+    "en": "Thanks to an active teaching approach, children become the main actors in their own learning. Classroom lessons are enriched with extracurricular activities, video resources and educational games that support each child's all-round personal development."
+  },
+  "S-0107": {
+    "source": "site",
+    "key": "CSB E.M.G.E. travaille avec tous les acteurs intéressés pour la réalisation de sa mission éducative. Tous les enfants bénéficient des mêmes droits et des mêmes privilèges sans discrimination aucune.",
+    "en": "CSB E.M.G.E. works with all interested partners to carry out its educational mission. Every child enjoys the same rights and privileges, without any discrimination."
+  },
+  "S-0108": {
+    "source": "site",
+    "key": "Réduire l'histoire",
+    "en": "Show less"
+  },
+  "S-0109": {
+    "source": "site",
+    "key": "Lire toute l'histoire",
+    "en": "Read the full story"
+  },
+  "S-0110": {
+    "source": "site",
+    "key": "Nos valeurs",
+    "en": "Our values"
+  },
+  "S-0111": {
+    "source": "site",
+    "key": "Éduquer un enfant, c'est bâtir l'avenir d'une nation.",
+    "en": "Educating a child is building the future of a nation."
+  },
+  "S-0112": {
+    "source": "site",
+    "key": "Un engagement durable pour l'excellence éducative",
+    "en": "A lasting commitment to educational excellence"
+  },
+  "S-0113": {
+    "source": "site",
+    "key": "Mot de la Fondatrice",
+    "en": "A word from the Founder"
+  },
+  "S-0114": {
+    "source": "site",
+    "key": "Bienvenue au",
+    "en": "Welcome to the"
+  },
+  "S-0115": {
+    "source": "site",
+    "key": "Depuis sa création, notre mission est de former des citoyens responsables, instruits et épanouis, capables de relever les défis de demain.",
+    "en": "Since it was founded, our mission has been to shape responsible, well-educated and fulfilled citizens, ready to meet the challenges of tomorrow."
+  },
+  "S-0116": {
+    "source": "site",
+    "key": "Notre vision repose sur trois piliers fondamentaux : la",
+    "en": "Our vision rests on three core pillars:"
+  },
+  "S-0117": {
+    "source": "site",
+    "key": "Discipline",
+    "en": "Discipline"
+  },
+  "S-0118": {
+    "source": "site",
+    "key": "qui forge le caractère, le",
+    "en": "which builds character;"
+  },
+  "S-0119": {
+    "source": "site",
+    "key": "Travail",
+    "en": "Work"
+  },
+  "S-0120": {
+    "source": "site",
+    "key": "qui développe l'excellence, et la",
+    "en": "which develops excellence; and"
+  },
+  "S-0121": {
+    "source": "site",
+    "key": "Réussite",
+    "en": "Success"
+  },
+  "S-0122": {
+    "source": "site",
+    "key": "qui couronne les efforts.",
+    "en": "which crowns every effort."
+  },
+  "S-0123": {
+    "source": "site",
+    "key": "Nous offrons un environnement d'apprentissage bilingue de qualité où chaque enfant est valorisé et accompagné dans son parcours éducatif. Notre équipe pédagogique dévouée s'engage à cultiver non seulement l'excellence académique, mais aussi les valeurs humaines essentielles.",
+    "en": "We offer a quality bilingual learning environment where every child is valued and supported throughout their school journey. Our dedicated teaching team is committed to nurturing not only academic excellence but also essential human values."
+  },
+  "S-0124": {
+    "source": "site",
+    "key": "Mme Ama DJIWONOU",
+    "en": "Mrs Ama DJIWONOU"
+  },
+  "S-0125": {
+    "source": "site",
+    "key": "Fondatrice et Directrice Générale, Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Founder and Director General, Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0126": {
+    "source": "site",
+    "key": "Événements de l'école",
+    "en": "School events"
+  },
+  "S-0127": {
+    "source": "site",
+    "key": "Événement précédent",
+    "en": "Previous event"
+  },
+  "S-0128": {
+    "source": "site",
+    "key": "Événement suivant",
+    "en": "Next event"
+  },
+  "S-0129": {
+    "source": "site",
+    "key": "La maternelle constitue la première étape du parcours scolaire. Elle favorise l'éveil, la socialisation, l'autonomie et les premiers apprentissages.",
+    "en": "Nursery school is the first stage of the school journey. It encourages early development, social skills, independence and first learning."
+  },
+  "S-0130": {
+    "source": "site",
+    "key": "Éveil et apprentissage progressif",
+    "en": "Early development and step-by-step learning"
+  },
+  "S-0131": {
+    "source": "site",
+    "key": "Développement du langage",
+    "en": "Language development"
+  },
+  "S-0132": {
+    "source": "site",
+    "key": "Activités artistiques et musicales",
+    "en": "Art and music activities"
+  },
+  "S-0133": {
+    "source": "site",
+    "key": "Apprentissage du vivre-ensemble",
+    "en": "Learning to live together"
+  },
+  "S-0134": {
+    "source": "site",
+    "key": "Éveil artistique",
+    "en": "Art discovery"
+  },
+  "S-0135": {
+    "source": "site",
+    "key": "Dessin, peinture, activités manuelles et créativité.",
+    "en": "Drawing, painting, crafts and creativity."
+  },
+  "S-0136": {
+    "source": "site",
+    "key": "Musique et expression",
+    "en": "Music and expression"
+  },
+  "S-0137": {
+    "source": "site",
+    "key": "Chants, rythmes, mouvements et expression corporelle.",
+    "en": "Songs, rhythm, movement and body expression."
+  },
+  "S-0138": {
+    "source": "site",
+    "key": "Pré-apprentissages",
+    "en": "Early learning skills"
+  },
+  "S-0139": {
+    "source": "site",
+    "key": "Premières notions de lecture, écriture et logique.",
+    "en": "First notions of reading, writing and logic."
+  },
+  "S-0140": {
+    "source": "site",
+    "key": "Socialisation",
+    "en": "Socialisation"
+  },
+  "S-0141": {
+    "source": "site",
+    "key": "Apprendre à communiquer, partager et vivre ensemble.",
+    "en": "Learning to communicate, share and live together."
+  },
+  "S-0142": {
+    "source": "site",
+    "key": "Le cycle primaire permet de consolider les apprentissages fondamentaux et de développer progressivement l'autonomie, la curiosité et le raisonnement.",
+    "en": "Primary school consolidates the fundamentals and gradually develops independence, curiosity and reasoning."
+  },
+  "S-0143": {
+    "source": "site",
+    "key": "Maîtrise de la lecture et de l'écriture",
+    "en": "Mastering reading and writing"
+  },
+  "S-0144": {
+    "source": "site",
+    "key": "Consolidation des mathématiques",
+    "en": "Consolidating mathematics"
+  },
+  "S-0145": {
+    "source": "site",
+    "key": "Développement de l'anglais",
+    "en": "Developing English"
+  },
+  "S-0146": {
+    "source": "site",
+    "key": "Initiation aux sciences et au numérique",
+    "en": "Introduction to science and digital skills"
+  },
+  "S-0147": {
+    "source": "site",
+    "key": "Développement de l'esprit critique",
+    "en": "Developing critical thinking"
+  },
+  "S-0148": {
+    "source": "site",
+    "key": "Français",
+    "en": "French"
+  },
+  "S-0149": {
+    "source": "site",
+    "key": "Lecture, écriture, compréhension et expression orale.",
+    "en": "Reading, writing, comprehension and speaking."
+  },
+  "S-0150": {
+    "source": "site",
+    "key": "Langues",
+    "en": "Languages"
+  },
+  "S-0151": {
+    "source": "site",
+    "key": "Apprentissage progressif du français et de l'anglais.",
+    "en": "Step-by-step learning of French and English."
+  },
+  "S-0152": {
+    "source": "site",
+    "key": "Numérique",
+    "en": "Digital skills"
+  },
+  "S-0153": {
+    "source": "site",
+    "key": "Initiation à l'informatique et aux outils numériques.",
+    "en": "Introduction to computing and digital tools."
+  },
+  "S-0154": {
+    "source": "site",
+    "key": "Sciences",
+    "en": "Science"
+  },
+  "S-0155": {
+    "source": "site",
+    "key": "Observation, expérimentation et découverte du monde.",
+    "en": "Observation, experiments and discovering the world."
+  },
+  "S-0156": {
+    "source": "site",
+    "key": "Le collège accompagne les élèves dans une étape essentielle de leur formation en développant leurs connaissances, leur autonomie et leur préparation à la poursuite de leurs études",
+    "en": "Middle school supports pupils through an essential stage of their education by developing their knowledge, their independence and their readiness for further studies"
+  },
+  "S-0157": {
+    "source": "site",
+    "key": "Approfondissement des connaissances",
+    "en": "Deepening knowledge"
+  },
+  "S-0158": {
+    "source": "site",
+    "key": "Préparation aux examens",
+    "en": "Exam preparation"
+  },
+  "S-0159": {
+    "source": "site",
+    "key": "Renforcement des langues",
+    "en": "Strengthening languages"
+  },
+  "S-0160": {
+    "source": "site",
+    "key": "Orientation progressive",
+    "en": "Step-by-step guidance"
+  },
+  "S-0161": {
+    "source": "site",
+    "key": "Mathématiques, sciences physiques et sciences de la vie.",
+    "en": "Mathematics, physical sciences and life sciences."
+  },
+  "S-0162": {
+    "source": "site",
+    "key": "Renforcement du français et de l'anglais.",
+    "en": "Strengthening French and English."
+  },
+  "S-0163": {
+    "source": "site",
+    "key": "Humanités",
+    "en": "Humanities"
+  },
+  "S-0164": {
+    "source": "site",
+    "key": "Histoire, géographie, littérature et culture générale.",
+    "en": "History, geography, literature and general knowledge."
+  },
+  "S-0165": {
+    "source": "site",
+    "key": "Accompagnement",
+    "en": "Support"
+  },
+  "S-0166": {
+    "source": "site",
+    "key": "Suivi pédagogique et préparation aux échéances scolaires.",
+    "en": "Academic follow-up and preparation for key school deadlines."
+  },
+  "S-0167": {
+    "source": "site",
+    "key": "Nos cycles d'enseignement",
+    "en": "Our school levels"
+  },
+  "S-0168": {
+    "source": "site",
+    "key": "Un parcours éducatif cohérent, de la maternelle au collège, conçu pour accompagner chaque élève à chaque étape de son développement.",
+    "en": "A coherent educational path, from nursery to middle school, designed to support every pupil at each stage of their development."
+  },
+  "S-0169": {
+    "source": "site",
+    "key": "Plage horaire",
+    "en": "Time slot"
+  },
+  "S-0170": {
+    "source": "site",
+    "key": "Programme et activités",
+    "en": "Programme and activities"
+  },
+  "S-0171": {
+    "source": "site",
+    "key": "Quel cycle correspond à votre enfant ?",
+    "en": "Which level is right for your child?"
+  },
+  "S-0172": {
+    "source": "site",
+    "key": "Notre équipe est disponible pour vous renseigner sur les programmes, les niveaux et les modalités d'inscription.",
+    "en": "Our team is available to tell you about programmes, levels and how to register."
+  },
+  "S-0173": {
+    "source": "site",
+    "key": "Découvrez les frais, les documents requis et les modalités d'admission pour la maternelle.",
+    "en": "Find the fees, required documents and admission procedure for nursery school."
+  },
+  "S-0174": {
+    "source": "site",
+    "key": "Retrouvez toutes les informations nécessaires pour une admission au primaire.",
+    "en": "Find all the information you need for admission to primary school."
+  },
+  "S-0175": {
+    "source": "site",
+    "key": "Consultez les conditions d'admission, les frais et les pièces à fournir pour le collège.",
+    "en": "See the admission requirements, fees and documents to provide for middle school."
+  },
+  "S-0176": {
+    "source": "site",
+    "key": "Sélectionnez le cycle concerné pour consulter les modalités d'admission, les frais et les documents requis.",
+    "en": "Select the level that concerns you to see the admission procedure, fees and required documents."
+  },
+  "S-0177": {
+    "source": "site",
+    "key": "Choisissez un cycle",
+    "en": "Choose a level"
+  },
+  "S-0178": {
+    "source": "site",
+    "key": "Chaque cycle dispose de ses propres conditions et informations.",
+    "en": "Each level has its own requirements and information."
+  },
+  "S-0179": {
+    "source": "site",
+    "key": "Voir les admissions",
+    "en": "See admissions"
+  },
+  "S-0180": {
+    "source": "site",
+    "key": "Offrez à votre enfant",
+    "en": "Give your child"
+  },
+  "S-0181": {
+    "source": "site",
+    "key": "un excellent départ",
+    "en": "an excellent start"
+  },
+  "S-0182": {
+    "source": "site",
+    "key": "Découvrez toutes les informations utiles pour préparer l'entrée de votre enfant en maternelle : frais, documents, services et étapes d'admission.",
+    "en": "Find all the information you need to prepare your child's start in nursery school: fees, documents, services and admission steps."
+  },
+  "S-0183": {
+    "source": "site",
+    "key": "S1 : Au moins 3 ans",
+    "en": "S1: at least 3 years old"
+  },
+  "S-0184": {
+    "source": "site",
+    "key": "S2 : 4 ans",
+    "en": "S2: 4 years old"
+  },
+  "S-0185": {
+    "source": "site",
+    "key": "Âge d'accueil",
+    "en": "Admission age"
+  },
+  "S-0186": {
+    "source": "site",
+    "key": "Sections de la maternelle",
+    "en": "Nursery sections"
+  },
+  "S-0187": {
+    "source": "site",
+    "key": "Cadre sécurisé",
+    "en": "Safe setting"
+  },
+  "S-0188": {
+    "source": "site",
+    "key": "Frais et services",
+    "en": "Fees and services"
+  },
+  "S-0189": {
+    "source": "site",
+    "key": "Construire aujourd'hui",
+    "en": "Building today"
+  },
+  "S-0190": {
+    "source": "site",
+    "key": "les bases de demain",
+    "en": "the foundations of tomorrow"
+  },
+  "S-0191": {
+    "source": "site",
+    "key": "Découvrez toutes les informations nécessaires pour préparer l'admission de votre enfant au cycle primaire du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Find all the information you need to prepare your child's admission to primary school at the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0192": {
+    "source": "site",
+    "key": "Âge indicatif",
+    "en": "Typical age"
+  },
+  "S-0193": {
+    "source": "site",
+    "key": "Niveaux du primaire",
+    "en": "Primary years"
+  },
+  "S-0194": {
+    "source": "site",
+    "key": "Cadre structuré",
+    "en": "Structured setting"
+  },
+  "S-0195": {
+    "source": "site",
+    "key": "Suivi pédagogique",
+    "en": "Academic follow-up"
+  },
+  "S-0196": {
+    "source": "site",
+    "key": "Une présentation claire des principaux frais liés à la scolarisation au cycle primaire.",
+    "en": "A clear overview of the main fees for primary school."
+  },
+  "S-0197": {
+    "source": "site",
+    "key": "Grandir, apprendre",
+    "en": "Growing, learning"
+  },
+  "S-0198": {
+    "source": "site",
+    "key": "et préparer son avenir",
+    "en": "and preparing for the future"
+  },
+  "S-0199": {
+    "source": "site",
+    "key": "Découvrez les conditions d'admission, les frais, les documents requis et toutes les informations nécessaires pour intégrer le cycle collège du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Find out about admission requirements, fees, required documents and everything you need to know to join the middle school at the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0200": {
+    "source": "site",
+    "key": "Niveaux du collège",
+    "en": "Middle school years"
+  },
+  "S-0201": {
+    "source": "site",
+    "key": "Une étape importante dans le parcours scolaire",
+    "en": "An important stage in the school journey"
+  },
+  "S-0202": {
+    "source": "site",
+    "key": "Le collège accompagne progressivement l'élève vers davantage d'autonomie, de responsabilité et de rigueur dans son travail.",
+    "en": "Middle school gradually guides pupils towards greater independence, responsibility and rigour in their work."
+  },
+  "S-0203": {
+    "source": "site",
+    "key": "Notre objectif est de permettre à chaque élève de consolider ses acquis, développer de nouvelles compétences et construire progressivement son projet académique.",
+    "en": "Our goal is to help every pupil consolidate what they have learned, develop new skills and gradually build their academic plans."
+  },
+  "S-0204": {
+    "source": "site",
+    "key": "Vers la réussite",
+    "en": "Towards success"
+  },
+  "S-0205": {
+    "source": "site",
+    "key": "L'accompagnement pédagogique ne se limite pas aux résultats scolaires. Nous encourageons également l'autonomie, la curiosité, la responsabilité et l'esprit d'initiative.",
+    "en": "Our support goes beyond academic results. We also encourage independence, curiosity, responsibility and initiative."
+  },
+  "S-0206": {
+    "source": "site",
+    "key": "Accompagnement académique et personnel",
+    "en": "Academic and personal support"
+  },
+  "S-0207": {
+    "source": "site",
+    "key": "Retrouvez les principaux frais associés à l'inscription et à la scolarité au collège.",
+    "en": "Here are the main fees for registration and schooling in middle school."
+  },
+  "S-0208": {
+    "source": "site",
+    "key": "Documents requis",
+    "en": "Required documents"
+  },
+  "S-0209": {
+    "source": "site",
+    "key": "Information importante",
+    "en": "Important information"
+  },
+  "S-0210": {
+    "source": "site",
+    "key": "Comment se déroule l'admission ?",
+    "en": "How does admission work?"
+  },
+  "S-0211": {
+    "source": "site",
+    "key": "Un parcours simple pour vous accompagner du premier contact jusqu'à l'inscription définitive.",
+    "en": "A simple process to guide you from first contact to final registration."
+  },
+  "S-0212": {
+    "source": "site",
+    "key": "Pré-inscription",
+    "en": "Pre-registration"
+  },
+  "S-0213": {
+    "source": "site",
+    "key": "Remplissez le formulaire en ligne avec les premières informations concernant l'enfant.",
+    "en": "Fill in the online form with the first details about your child."
+  },
+  "S-0214": {
+    "source": "site",
+    "key": "Étude du dossier",
+    "en": "Application review"
+  },
+  "S-0215": {
+    "source": "site",
+    "key": "L'administration examine les informations transmises et les pièces nécessaires à l'inscription.",
+    "en": "The school reviews the information provided and the documents required for registration."
+  },
+  "S-0216": {
+    "source": "site",
+    "key": "Entretien ou visite",
+    "en": "Interview or visit"
+  },
+  "S-0217": {
+    "source": "site",
+    "key": "Une rencontre peut être proposée afin de présenter l'école et répondre à vos questions.",
+    "en": "A meeting may be offered to introduce the school and answer your questions."
+  },
+  "S-0218": {
+    "source": "site",
+    "key": "Confirmation",
+    "en": "Confirmation"
+  },
+  "S-0219": {
+    "source": "site",
+    "key": "L'inscription devient définitive après validation du dossier et règlement des frais requis.",
+    "en": "Registration becomes final once the application is approved and the required fees are paid."
+  },
+  "S-0220": {
+    "source": "site",
+    "key": "Une (1) copie légalisée de l'acte de naissance ou un Jugement Supplétif légalisé (Dossier scolaire) pour tout le cycle",
+    "en": "One (1) certified copy of the birth certificate or a certified supplementary judgment (school file) for the whole level"
+  },
+  "S-0221": {
+    "source": "site",
+    "key": "Un (01) certificat de scolarité",
+    "en": "One (1) school attendance certificate"
+  },
+  "S-0222": {
+    "source": "site",
+    "key": "Les bulletins de notes de l'année écoulée (sauf pour enfant entrant en Maternelle 1)",
+    "en": "Report cards from the past school year (except for children entering Nursery 1)"
+  },
+  "S-0223": {
+    "source": "site",
+    "key": "Un carnet de correspondance (à payer à l'inscription)",
+    "en": "A home-school liaison book (paid at registration)"
+  },
+  "S-0224": {
+    "source": "site",
+    "key": "Une (1) chemise dossier à rabat",
+    "en": "One (1) flap folder"
+  },
+  "S-0225": {
+    "source": "site",
+    "key": "Un (1) carnet de santé",
+    "en": "One (1) health record book"
+  },
+  "S-0226": {
+    "source": "site",
+    "key": "Deux (2) photos d'identité récentes",
+    "en": "Two (2) recent passport photos"
+  },
+  "S-0227": {
+    "source": "site",
+    "key": "Ce que comprend l'accompagnement",
+    "en": "What the support includes"
+  },
+  "S-0228": {
+    "source": "site",
+    "key": "Accompagnement pédagogique",
+    "en": "Teaching support"
+  },
+  "S-0229": {
+    "source": "site",
+    "key": "Un suivi adapté à l'âge et au rythme de chaque enfant.",
+    "en": "Follow-up suited to each child's age and pace."
+  },
+  "S-0230": {
+    "source": "site",
+    "key": "Activités d'éveil",
+    "en": "Early learning activities"
+  },
+  "S-0231": {
+    "source": "site",
+    "key": "Jeux éducatifs, activités créatives et expression artistique.",
+    "en": "Educational games, creative activities and artistic expression."
+  },
+  "S-0232": {
+    "source": "site",
+    "key": "Vie en communauté",
+    "en": "Community life"
+  },
+  "S-0233": {
+    "source": "site",
+    "key": "Apprentissage du vivre-ensemble, de l'autonomie et du respect.",
+    "en": "Learning to live together, independence and respect."
+  },
+  "S-0234": {
+    "source": "site",
+    "key": "Cadre bienveillant",
+    "en": "A caring setting"
+  },
+  "S-0235": {
+    "source": "site",
+    "key": "Un environnement rassurant et pensé pour le bien-être des enfants.",
+    "en": "A reassuring environment designed for children's well-being."
+  },
+  "S-0236": {
+    "source": "site",
+    "key": "Pourquoi choisir notre maternelle ?",
+    "en": "Why choose our nursery school?"
+  },
+  "S-0237": {
+    "source": "site",
+    "key": "Un environnement pensé pour accompagner l'enfant dans ses premières années de scolarité.",
+    "en": "An environment designed to support children through their first years at school."
+  },
+  "S-0238": {
+    "source": "site",
+    "key": "Classes adaptées à la petite enfance",
+    "en": "Classrooms suited to young children"
+  },
+  "S-0239": {
+    "source": "site",
+    "key": "Encadrement attentif et personnalisé",
+    "en": "Attentive, personalised supervision"
+  },
+  "S-0240": {
+    "source": "site",
+    "key": "Apprentissage progressif du français et de l'anglais",
+    "en": "Step-by-step learning of French and English"
+  },
+  "S-0241": {
+    "source": "site",
+    "key": "Activités éducatives et ludiques",
+    "en": "Fun educational activities"
+  },
+  "S-0242": {
+    "source": "site",
+    "key": "Communication régulière avec les parents",
+    "en": "Regular communication with parents"
+  },
+  "S-0243": {
+    "source": "site",
+    "key": "Tout paiement donne droit à un reçu exigible.",
+    "en": "Every payment entitles you to a receipt."
+  },
+  "S-0244": {
+    "source": "site",
+    "key": "Une note de rappel sera envoyée aux parents en cas de non-respect des échéances et passé ce délai, l'élève sera purement et simplement renvoyé et ne pourra reprendre les cours qu'après règlement intégral des sommes dues.",
+    "en": "A reminder will be sent to parents if payment deadlines are missed. After that, the pupil will be excluded and may only return to class once all amounts due have been paid in full."
+  },
+  "S-0245": {
+    "source": "site",
+    "key": "Toute somme versée reste définitivement acquise au Complexe. Les frais d'inscription ne sont pas remboursables en cas d'annulation d'inscription ou de départ anticipé.",
+    "en": "All sums paid remain with the school. Registration fees are not refundable if the registration is cancelled or the pupil leaves early."
+  },
+  "S-0246": {
+    "source": "site",
+    "key": "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au plus tard le 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.",
+    "en": "The first thirty (30) parents who pay all fees in one go by 30 October 2026 at the latest will receive a free uniform or sports kit for their child."
+  },
+  "S-0247": {
+    "source": "site",
+    "key": "Seul le Secrétariat est habilité à encaisser les frais de scolarité.",
+    "en": "Only the School Office is authorised to collect tuition fees."
+  },
+  "S-0248": {
+    "source": "site",
+    "key": "Prêt à commencer l'inscription ?",
+    "en": "Ready to start registration?"
+  },
+  "S-0249": {
+    "source": "site",
+    "key": "Effectuez une pré-inscription ou venez découvrir notre établissement lors d'une visite.",
+    "en": "Complete a pre-registration or come and discover our school during a visit."
+  },
+  "S-0250": {
+    "source": "site",
+    "key": "Les étapes de l'admission",
+    "en": "Admission steps"
+  },
+  "S-0251": {
+    "source": "site",
+    "key": "Un processus simple et progressif pour préparer sereinement l'arrivée de votre enfant.",
+    "en": "A simple, step-by-step process to prepare calmly for your child's arrival."
+  },
+  "S-0252": {
+    "source": "site",
+    "key": "Renseignez les informations concernant l'élève, son niveau souhaité et son parcours scolaire.",
+    "en": "Enter the pupil's details, the desired level and their school history."
+  },
+  "S-0253": {
+    "source": "site",
+    "key": "L'administration vérifie les documents fournis et le parcours scolaire de l'élève.",
+    "en": "The school checks the documents provided and the pupil's school history."
+  },
+  "S-0254": {
+    "source": "site",
+    "key": "Évaluation si nécessaire",
+    "en": "Assessment if needed"
+  },
+  "S-0255": {
+    "source": "site",
+    "key": "Selon le niveau demandé, une courte évaluation peut être proposée afin de mieux connaître les acquis de l'élève.",
+    "en": "Depending on the level requested, a short assessment may be offered to better understand what the pupil has already learned."
+  },
+  "S-0256": {
+    "source": "site",
+    "key": "Admission définitive",
+    "en": "Final admission"
+  },
+  "S-0257": {
+    "source": "site",
+    "key": "Après validation du dossier, l'inscription est finalisée selon les modalités communiquées par l'établissement.",
+    "en": "Once the application is approved, registration is finalised according to the terms provided by the school."
+  },
+  "S-0258": {
+    "source": "site",
+    "key": "Une (1) copie légalisée de l'acte de naissance",
+    "en": "One (1) certified copy of the birth certificate"
+  },
+  "S-0259": {
+    "source": "site",
+    "key": "Une (01) copie du dernier bulletin trimestriel ou toute autre pièce justifiant le passage dans la classe demandée",
+    "en": "One (1) copy of the latest term report or any other document showing promotion to the requested class"
+  },
+  "S-0260": {
+    "source": "site",
+    "key": "Un (1) certificat de scolarité",
+    "en": "One (1) school attendance certificate"
+  },
+  "S-0261": {
+    "source": "site",
+    "key": "Une (1) attestation de succès en fin de cycle Maternelle pour la classe de CP1",
+    "en": "One (1) certificate of completion of Nursery school for entry into CP1"
+  },
+  "S-0262": {
+    "source": "site",
+    "key": "Les bulletins de notes de l'année écoulée",
+    "en": "Report cards from the past school year"
+  },
+  "S-0263": {
+    "source": "site",
+    "key": "Un (1) certificat médical en cas de dispense",
+    "en": "One (1) medical certificate in case of exemption"
+  },
+  "S-0264": {
+    "source": "site",
+    "key": "Un parcours scolaire complet",
+    "en": "A complete school journey"
+  },
+  "S-0265": {
+    "source": "site",
+    "key": "Un accompagnement régulier pour consolider les apprentissages fondamentaux.",
+    "en": "Regular support to consolidate the fundamentals."
+  },
+  "S-0266": {
+    "source": "site",
+    "key": "Une pratique progressive du français et de l'anglais adaptée au niveau des élèves.",
+    "en": "Step-by-step practice of French and English suited to the pupils' level."
+  },
+  "S-0267": {
+    "source": "site",
+    "key": "Activités sportives",
+    "en": "Sports activities"
+  },
+  "S-0268": {
+    "source": "site",
+    "key": "Des activités favorisant la santé, l'esprit d'équipe et le dépassement de soi.",
+    "en": "Activities that promote health, team spirit and pushing oneself."
+  },
+  "S-0269": {
+    "source": "site",
+    "key": "Développement personnel",
+    "en": "Personal development"
+  },
+  "S-0270": {
+    "source": "site",
+    "key": "Autonomie, responsabilité, coopération et confiance en soi sont encouragées.",
+    "en": "Independence, responsibility, cooperation and self-confidence are encouraged."
+  },
+  "S-0271": {
+    "source": "site",
+    "key": "Pourquoi choisir notre cycle primaire ?",
+    "en": "Why choose our primary school?"
+  },
+  "S-0272": {
+    "source": "site",
+    "key": "Une formation qui associe apprentissages fondamentaux, autonomie, ouverture et épanouissement.",
+    "en": "An education that combines the fundamentals, independence, openness and personal growth."
+  },
+  "S-0273": {
+    "source": "site",
+    "key": "Suivi pédagogique régulier et personnalisé",
+    "en": "Regular, personalised academic follow-up"
+  },
+  "S-0274": {
+    "source": "site",
+    "key": "Enseignement bilingue français-anglais",
+    "en": "Bilingual French-English teaching"
+  },
+  "S-0275": {
+    "source": "site",
+    "key": "Développement de l'autonomie et de la responsabilité",
+    "en": "Developing independence and responsibility"
+  },
+  "S-0276": {
+    "source": "site",
+    "key": "Activités sportives, culturelles et artistiques",
+    "en": "Sports, cultural and artistic activities"
+  },
+  "S-0277": {
+    "source": "site",
+    "key": "Environnement scolaire structuré et sécurisé",
+    "en": "A structured and safe school environment"
+  },
+  "S-0278": {
+    "source": "site",
+    "key": "Préparation progressive à l'entrée au collège",
+    "en": "Step-by-step preparation for middle school"
+  },
+  "S-0279": {
+    "source": "site",
+    "key": "Les candidats à l'examen du CEPD devront solder leur scolarité avant l'envoi de leur dossier. Ils devront également fournir les enveloppes timbrées et toute autre pièce exigée dans la constitution des dossiers d'examen.",
+    "en": "Pupils sitting the CEPD exam must settle their tuition before their application is sent. They must also provide stamped envelopes and any other document required for the exam application."
+  },
+  "S-0280": {
+    "source": "site",
+    "key": "Préparez la prochaine étape du parcours de votre enfant",
+    "en": "Prepare the next step in your child's school journey"
+  },
+  "S-0281": {
+    "source": "site",
+    "key": "Commencez votre demande de pré-inscription ou venez découvrir notre environnement scolaire lors d'une visite.",
+    "en": "Start your pre-registration request or come and discover our school environment during a visit."
+  },
+  "S-0282": {
+    "source": "site",
+    "key": "Quatre étapes pour accompagner les familles jusqu'à l'inscription définitive.",
+    "en": "Four steps to guide families through to final registration."
+  },
+  "S-0283": {
+    "source": "site",
+    "key": "Renseignez les informations concernant l'élève, son niveau et son parcours scolaire.",
+    "en": "Enter the pupil's details, level and school history."
+  },
+  "S-0284": {
+    "source": "site",
+    "key": "L'administration examine le parcours académique et les documents fournis.",
+    "en": "The school reviews the pupil's academic record and the documents provided."
+  },
+  "S-0285": {
+    "source": "site",
+    "key": "Évaluation",
+    "en": "Assessment"
+  },
+  "S-0286": {
+    "source": "site",
+    "key": "Une évaluation peut être organisée afin de déterminer le niveau et les acquis de l'élève.",
+    "en": "An assessment may be organised to determine the pupil's level and what they have already learned."
+  },
+  "S-0287": {
+    "source": "site",
+    "key": "Après validation, l'inscription est finalisée selon les modalités de l'établissement.",
+    "en": "Once approved, registration is finalised according to the school's terms."
+  },
+  "S-0288": {
+    "source": "site",
+    "key": "Une (1) copie légalisée du relevé du CEPD",
+    "en": "One (1) certified copy of the CEPD results"
+  },
+  "S-0289": {
+    "source": "site",
+    "key": "Une (01) copie légalisée des bulletins de notes de l'année précédente (5e à 4e)",
+    "en": "One (1) certified copy of last year's report cards (5e to 4e)"
+  },
+  "S-0290": {
+    "source": "site",
+    "key": "Plus qu'un enseignement",
+    "en": "More than teaching"
+  },
+  "S-0291": {
+    "source": "site",
+    "key": "Un enseignement structuré permettant de consolider les connaissances et les méthodes de travail.",
+    "en": "Structured teaching that consolidates knowledge and study methods."
+  },
+  "S-0292": {
+    "source": "site",
+    "key": "Ouverture linguistique",
+    "en": "Language openness"
+  },
+  "S-0293": {
+    "source": "site",
+    "key": "Le français et l'anglais occupent une place importante dans le parcours des élèves.",
+    "en": "French and English play an important part in the pupils' journey."
+  },
+  "S-0294": {
+    "source": "site",
+    "key": "Orientation",
+    "en": "Guidance"
+  },
+  "S-0295": {
+    "source": "site",
+    "key": "Un accompagnement progressif pour aider chaque élève à réfléchir à son parcours futur.",
+    "en": "Step-by-step support to help each pupil think about their future path."
+  },
+  "S-0296": {
+    "source": "site",
+    "key": "Esprit critique",
+    "en": "Critical thinking"
+  },
+  "S-0297": {
+    "source": "site",
+    "key": "Les élèves sont encouragés à analyser, argumenter, expérimenter et développer leur curiosité.",
+    "en": "Pupils are encouraged to analyse, argue, experiment and develop their curiosity."
+  },
+  "S-0298": {
+    "source": "site",
+    "key": "Pourquoi choisir notre collège ?",
+    "en": "Why choose our middle school?"
+  },
+  "S-0299": {
+    "source": "site",
+    "key": "Un environnement conçu pour accompagner les élèves dans une période essentielle de leur parcours.",
+    "en": "An environment designed to support pupils through an essential period of their schooling."
+  },
+  "S-0300": {
+    "source": "site",
+    "key": "Encadrement pédagogique rigoureux",
+    "en": "Rigorous academic supervision"
+  },
+  "S-0301": {
+    "source": "site",
+    "key": "Suivi régulier des résultats scolaires",
+    "en": "Regular monitoring of school results"
+  },
+  "S-0302": {
+    "source": "site",
+    "key": "Activités sportives, scientifiques et culturelles",
+    "en": "Sports, science and cultural activities"
+  },
+  "S-0303": {
+    "source": "site",
+    "key": "Préparation à la poursuite des études",
+    "en": "Preparation for further studies"
+  },
+  "S-0304": {
+    "source": "site",
+    "key": "Les trente (30) premiers parents qui s'acquitteront de l'intégralité des frais en une seule fois au 30 octobre 2026, recevront gratuitement un uniforme ou une tenue de sport pour leur enfant.",
+    "en": "The first thirty (30) parents who pay all fees in one go by 30 October 2026 will receive a free uniform or sports kit for their child."
+  },
+  "S-0305": {
+    "source": "site",
+    "key": "Préparons ensemble la prochaine étape",
+    "en": "Let's prepare the next step together"
+  },
+  "S-0306": {
+    "source": "site",
+    "key": "Commencez la pré-inscription de votre enfant ou venez découvrir notre collège et rencontrer notre équipe pédagogique.",
+    "en": "Start your child's pre-registration or come and discover our middle school and meet our teaching team."
+  },
+  "S-0307": {
+    "source": "site",
+    "key": "Échéancier de la scolarité",
+    "en": "Tuition payment schedule"
+  },
+  "S-0308": {
+    "source": "site",
+    "key": "Année scolaire",
+    "en": "School year"
+  },
+  "S-0309": {
+    "source": "site",
+    "key": "/ jour",
+    "en": "/ day"
+  },
+  "S-0310": {
+    "source": "site",
+    "key": "/ mois",
+    "en": "/ month"
+  },
+  "S-0311": {
+    "source": "site",
+    "key": "/ trimestre",
+    "en": "/ term"
+  },
+  "S-0312": {
+    "source": "site",
+    "key": "/ an",
+    "en": "/ year"
+  },
+  "S-0313": {
+    "source": "site",
+    "key": "Retrouvez les dernières informations, annonces, événements et moments forts du Complexe Scolaire Bilingue EMGE.",
+    "en": "Find the latest information, announcements, events and highlights from the Complexe Scolaire Bilingue EMGE."
+  },
+  "S-0314": {
+    "source": "site",
+    "key": "À la une",
+    "en": "Featured"
+  },
+  "S-0315": {
+    "source": "site",
+    "key": "Dernières actualités",
+    "en": "Latest news"
+  },
+  "S-0316": {
+    "source": "site",
+    "key": "Les dernières nouvelles et informations de l'établissement.",
+    "en": "The latest news and information from the school."
+  },
+  "S-0317": {
+    "source": "site",
+    "key": "Aucune actualité publiée pour le moment",
+    "en": "No news published yet"
+  },
+  "S-0318": {
+    "source": "site",
+    "key": "Les nouvelles de l'établissement apparaîtront ici.",
+    "en": "School news will appear here."
+  },
+  "S-0319": {
+    "source": "site",
+    "key": "Prochainement",
+    "en": "Coming soon"
+  },
+  "S-0320": {
+    "source": "site",
+    "key": "Événements à venir",
+    "en": "Upcoming events"
+  },
+  "S-0321": {
+    "source": "site",
+    "key": "Les prochains rendez-vous de l'établissement.",
+    "en": "The school's next events."
+  },
+  "S-0322": {
+    "source": "site",
+    "key": "Nos souvenirs",
+    "en": "Our memories"
+  },
+  "S-0323": {
+    "source": "site",
+    "key": "Événements passés",
+    "en": "Past events"
+  },
+  "S-0324": {
+    "source": "site",
+    "key": "Retrouvez quelques-uns des événements déjà organisés par l'établissement.",
+    "en": "Look back at some of the events the school has already held."
+  },
+  "S-0325": {
+    "source": "site",
+    "key": "Lire la suite",
+    "en": "Read more"
+  },
+  "S-0326": {
+    "source": "site",
+    "key": "Découvrez cette actualité du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Read this news item from the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0327": {
+    "source": "site",
+    "key": "Lien copié dans le presse-papiers.",
+    "en": "Link copied to the clipboard."
+  },
+  "S-0328": {
+    "source": "site",
+    "key": "Impossible de copier automatiquement le lien.",
+    "en": "The link could not be copied automatically."
+  },
+  "S-0329": {
+    "source": "site",
+    "key": "Retour aux actualités",
+    "en": "Back to news"
+  },
+  "S-0330": {
+    "source": "site",
+    "key": "Cet article n'est disponible qu'en français.",
+    "en": "This article is only available in French."
+  },
+  "S-0331": {
+    "source": "site",
+    "key": "Publié le",
+    "en": "Published on"
+  },
+  "S-0332": {
+    "source": "site",
+    "key": "Partager",
+    "en": "Share"
+  },
+  "S-0333": {
+    "source": "site",
+    "key": "Autres actualités",
+    "en": "More news"
+  },
+  "S-0334": {
+    "source": "site",
+    "key": "Retrouvez les dernières nouvelles et informations du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Read the latest news and information from the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0335": {
+    "source": "site",
+    "key": "Toutes les actualités",
+    "en": "All news"
+  },
+  "S-0336": {
+    "source": "site",
+    "key": "Découvrez notre établissement",
+    "en": "Discover our school"
+  },
+  "S-0337": {
+    "source": "site",
+    "key": "Vous souhaitez en savoir davantage sur le Complexe Scolaire Bilingue E.M.G.E. ? Venez découvrir notre environnement scolaire.",
+    "en": "Would you like to know more about the Complexe Scolaire Bilingue E.M.G.E.? Come and discover our school environment."
+  },
+  "S-0338": {
+    "source": "site",
+    "key": "À venir",
+    "en": "Upcoming"
+  },
+  "S-0339": {
+    "source": "site",
+    "key": "Passés",
+    "en": "Past"
+  },
+  "S-0340": {
+    "source": "site",
+    "key": "Fêtes, cérémonies, sorties et rencontres : retrouvez les prochains rendez-vous de l'établissement et revivez les moments forts passés.",
+    "en": "Celebrations, ceremonies, outings and gatherings: see the school's upcoming events and relive the highlights of past ones."
+  },
+  "S-0341": {
+    "source": "site",
+    "key": "Filtrer les événements",
+    "en": "Filter events"
+  },
+  "S-0342": {
+    "source": "site",
+    "key": "Aucun événement programmé pour le moment",
+    "en": "No events scheduled yet"
+  },
+  "S-0343": {
+    "source": "site",
+    "key": "Aucun événement passé à afficher",
+    "en": "No past events to show"
+  },
+  "S-0344": {
+    "source": "site",
+    "key": "Les prochains rendez-vous de l'établissement apparaîtront ici.",
+    "en": "The school's upcoming events will appear here."
+  },
+  "S-0345": {
+    "source": "site",
+    "key": "Les souvenirs des événements organisés apparaîtront ici.",
+    "en": "Memories of past events will appear here."
+  },
+  "S-0346": {
+    "source": "site",
+    "key": "Événement passé",
+    "en": "Past event"
+  },
+  "S-0347": {
+    "source": "site",
+    "key": "Événement à venir",
+    "en": "Upcoming event"
+  },
+  "S-0348": {
+    "source": "site",
+    "key": "Cette page n'est disponible qu'en français.",
+    "en": "This page is only available in French."
+  },
+  "S-0349": {
+    "source": "site",
+    "key": "Informations pratiques",
+    "en": "Practical information"
+  },
+  "S-0350": {
+    "source": "site",
+    "key": "Date",
+    "en": "Date"
+  },
+  "S-0351": {
+    "source": "site",
+    "key": "Horaire",
+    "en": "Time"
+  },
+  "S-0352": {
+    "source": "site",
+    "key": "Lieu",
+    "en": "Venue"
+  },
+  "S-0353": {
+    "source": "site",
+    "key": "Galerie",
+    "en": "Gallery"
+  },
+  "S-0354": {
+    "source": "site",
+    "key": "Retour en images",
+    "en": "Looking back in pictures"
+  },
+  "S-0355": {
+    "source": "site",
+    "key": "Photos de l'événement",
+    "en": "Event photos"
+  },
+  "S-0356": {
+    "source": "site",
+    "key": "Revivez quelques moments de cet événement à travers notre sélection de photos.",
+    "en": "Relive some moments of this event through our selection of photos."
+  },
+  "S-0357": {
+    "source": "site",
+    "key": "Découvrez les images associées à cet événement.",
+    "en": "Discover the pictures from this event."
+  },
+  "S-0358": {
+    "source": "site",
+    "key": "Les vidéos de l'événement",
+    "en": "Videos of the event"
+  },
+  "S-0359": {
+    "source": "site",
+    "key": "La vidéo de l'événement",
+    "en": "Video of the event"
+  },
+  "S-0360": {
+    "source": "site",
+    "key": "Les autres vidéos de l'événement",
+    "en": "More videos of the event"
+  },
+  "S-0361": {
+    "source": "site",
+    "key": "L'autre vidéo de l'événement",
+    "en": "Another video of the event"
+  },
+  "S-0362": {
+    "source": "site",
+    "key": "Revivez l'événement en vidéo.",
+    "en": "Relive the event on video."
+  },
+  "S-0363": {
+    "source": "site",
+    "key": "Découvrez l'événement en vidéo.",
+    "en": "Discover the event on video."
+  },
+  "S-0364": {
+    "source": "site",
+    "key": "Passé",
+    "en": "Past"
+  },
+  "S-0365": {
+    "source": "site",
+    "key": "Aujourd'hui",
+    "en": "Today"
+  },
+  "S-0366": {
+    "source": "site",
+    "key": "Demain",
+    "en": "Tomorrow"
+  },
+  "S-0367": {
+    "source": "site",
+    "key": "Dans {diff} jours",
+    "en": "In {diff} days"
+  },
+  "S-0368": {
+    "source": "site",
+    "key": "{start} à {end}",
+    "en": "{start} to {end}"
+  },
+  "S-0369": {
+    "source": "site",
+    "key": "{v0} vidéos",
+    "en": "{v0} videos"
+  },
+  "S-0370": {
+    "source": "site",
+    "key": "Titre de l'événement",
+    "en": "Event title"
+  },
+  "S-0371": {
+    "source": "site",
+    "key": "Revoir l'événement",
+    "en": "Look back at the event"
+  },
+  "S-0372": {
+    "source": "site",
+    "key": "Ajouter « {v0} » à mon agenda",
+    "en": "Add “{v0}” to my calendar"
+  },
+  "S-0373": {
+    "source": "site",
+    "key": "Agenda",
+    "en": "Calendar"
+  },
+  "S-0374": {
+    "source": "site",
+    "key": "Tous",
+    "en": "All"
+  },
+  "S-0375": {
+    "source": "site",
+    "key": "Nos médias",
+    "en": "Our media"
+  },
+  "S-0376": {
+    "source": "site",
+    "key": "Découvrez en images et en vidéos les activités, célébrations, sorties et moments qui rythment la vie de notre établissement.",
+    "en": "Discover in pictures and videos the activities, celebrations, outings and moments that shape life at our school."
+  },
+  "S-0377": {
+    "source": "site",
+    "key": "Découvrez en images les activités, célébrations, sorties et moments qui rythment la vie de notre établissement.",
+    "en": "Discover in pictures the activities, celebrations, outings and moments that shape life at our school."
+  },
+  "S-0378": {
+    "source": "site",
+    "key": "Galerie photos",
+    "en": "Photo gallery"
+  },
+  "S-0379": {
+    "source": "site",
+    "key": "La vie de l'école en images",
+    "en": "School life in pictures"
+  },
+  "S-0380": {
+    "source": "site",
+    "key": "1 photo disponible",
+    "en": "1 photo available"
+  },
+  "S-0381": {
+    "source": "site",
+    "key": "{n} photos disponibles",
+    "en": "{n} photos available"
+  },
+  "S-0382": {
+    "source": "site",
+    "key": "Rechercher une photo...",
+    "en": "Search for a photo..."
+  },
+  "S-0383": {
+    "source": "site",
+    "key": "La galerie sera bientôt disponible",
+    "en": "The gallery will be available soon"
+  },
+  "S-0384": {
+    "source": "site",
+    "key": "Les photos publiées apparaîtront automatiquement ici.",
+    "en": "Published photos will appear here automatically."
+  },
+  "S-0385": {
+    "source": "site",
+    "key": "Aucun résultat",
+    "en": "No results"
+  },
+  "S-0386": {
+    "source": "site",
+    "key": "Aucune photo ne correspond à votre recherche.",
+    "en": "No photo matches your search."
+  },
+  "S-0387": {
+    "source": "site",
+    "key": "Réinitialiser les filtres",
+    "en": "Reset filters"
+  },
+  "S-0388": {
+    "source": "site",
+    "key": "La vie de l'école en vidéos",
+    "en": "School life on video"
+  },
+  "S-0389": {
+    "source": "site",
+    "key": "{n} vidéos disponibles",
+    "en": "{n} videos available"
+  },
+  "S-0390": {
+    "source": "site",
+    "key": "1 vidéo disponible",
+    "en": "1 video available"
+  },
+  "S-0391": {
+    "source": "site",
+    "key": "Photo du Complexe Scolaire Bilingue EMGE",
+    "en": "Photo of the Complexe Scolaire Bilingue EMGE"
+  },
+  "S-0392": {
+    "source": "site",
+    "key": "Photo EMGE",
+    "en": "EMGE photo"
+  },
+  "S-0393": {
+    "source": "site",
+    "key": "Toutes",
+    "en": "All"
+  },
+  "S-0394": {
+    "source": "site",
+    "key": "Lire : {label}",
+    "en": "Play: {label}"
+  },
+  "S-0395": {
+    "source": "site",
+    "key": "Fermer la vidéo",
+    "en": "Close the video"
+  },
+  "S-0396": {
+    "source": "site",
+    "key": "Votre navigateur ne peut pas lire cette vidéo.",
+    "en": "Your browser cannot play this video."
+  },
+  "S-0397": {
+    "source": "site",
+    "key": "La visite en ligne de l'établissement sera bientôt disponible.",
+    "en": "The online tour of the school will be available soon."
+  },
+  "S-0398": {
+    "source": "site",
+    "key": "En attendant, venez découvrir l'école sur place : réservez un créneau de visite en quelques clics.",
+    "en": "In the meantime, come and see the school in person: book a visit in just a few clicks."
+  },
+  "S-0399": {
+    "source": "site",
+    "key": "Parcourez l'école espace par espace, comme si vous y étiez. Prenez le temps de regarder, puis venez nous rencontrer.",
+    "en": "Walk through the school one space at a time, as if you were there. Take your time, then come and meet us."
+  },
+  "S-0400": {
+    "source": "site",
+    "key": "Terminer la visite",
+    "en": "Finish the tour"
+  },
+  "S-0401": {
+    "source": "site",
+    "key": "Étapes de la visite",
+    "en": "Tour steps"
+  },
+  "S-0402": {
+    "source": "site",
+    "key": "Afficher en plein écran",
+    "en": "Show full screen"
+  },
+  "S-0403": {
+    "source": "site",
+    "key": "Photos",
+    "en": "Photos"
+  },
+  "S-0404": {
+    "source": "site",
+    "key": "Vue 360°",
+    "en": "360° view"
+  },
+  "S-0405": {
+    "source": "site",
+    "key": "Photo {v0}",
+    "en": "Photo {v0}"
+  },
+  "S-0406": {
+    "source": "site",
+    "key": "Merci pour votre visite",
+    "en": "Thank you for visiting"
+  },
+  "S-0407": {
+    "source": "site",
+    "key": "Rien ne remplace une rencontre. Venez voir l'école en vrai et poser vos questions à l'équipe, ou commencez dès maintenant la préinscription de votre enfant.",
+    "en": "Nothing beats meeting in person. Come and see the school for real and ask the team your questions, or start your child's pre-registration now."
+  },
+  "S-0408": {
+    "source": "site",
+    "key": "Recommencer la visite",
+    "en": "Start the tour again"
+  },
+  "S-0409": {
+    "source": "site",
+    "key": "Chargement...",
+    "en": "Loading..."
+  },
+  "S-0410": {
+    "source": "site",
+    "key": "Votre navigateur ne permet pas d'afficher la vue 360°.",
+    "en": "Your browser cannot display the 360° view."
+  },
+  "S-0411": {
+    "source": "site",
+    "key": "Afficher la vue 360°",
+    "en": "Show the 360° view"
+  },
+  "S-0412": {
+    "source": "site",
+    "key": "La vue 360° ne peut pas s'afficher sur cet appareil. Les photos restent disponibles.",
+    "en": "The 360° view cannot be displayed on this device. The photos are still available."
+  },
+  "S-0413": {
+    "source": "site",
+    "key": "Vue 360° : {title}",
+    "en": "360° view: {title}"
+  },
+  "S-0414": {
+    "source": "site",
+    "key": "Venez découvrir le Complexe Scolaire Bilingue E.M.G.E., ses espaces et son environnement éducatif. Indiquez le créneau qui vous conviendrait et notre équipe pourra confirmer le rendez-vous.",
+    "en": "Come and discover the Complexe Scolaire Bilingue E.M.G.E., its facilities and its learning environment. Tell us which time suits you and our team will confirm the appointment."
+  },
+  "S-0415": {
+    "source": "site",
+    "key": "Envoyer la demande de visite",
+    "en": "Send the visit request"
+  },
+  "S-0416": {
+    "source": "site",
+    "key": "Réserver ce créneau",
+    "en": "Book this time slot"
+  },
+  "S-0417": {
+    "source": "site",
+    "key": "Votre visite est réservée",
+    "en": "Your visit is booked"
+  },
+  "S-0418": {
+    "source": "site",
+    "key": "Un e-mail de confirmation vient de vous être envoyé avec la date, l'heure et l'adresse.",
+    "en": "A confirmation email with the date, time and address has just been sent to you."
+  },
+  "S-0419": {
+    "source": "site",
+    "key": "Demande de visite envoyée avec succès",
+    "en": "Visit request sent"
+  },
+  "S-0420": {
+    "source": "site",
+    "key": "Votre demande de visite a bien été enregistrée. Notre équipe vous contactera afin de confirmer la date et l'heure définitives du rendez-vous.",
+    "en": "Your visit request has been received. Our team will contact you to confirm the final date and time of the appointment."
+  },
+  "S-0421": {
+    "source": "site",
+    "key": "Découvrez notre environnement scolaire",
+    "en": "Discover our school environment"
+  },
+  "S-0422": {
+    "source": "site",
+    "key": "Une visite vous permettra de mieux découvrir l'établissement avant de poursuivre vos démarches d'admission.",
+    "en": "A visit lets you get to know the school before continuing with the admission process."
+  },
+  "S-0423": {
+    "source": "site",
+    "key": "Découvrez l'école",
+    "en": "Discover the school"
+  },
+  "S-0424": {
+    "source": "site",
+    "key": "La visite vous permet de découvrir l'environnement dans lequel les élèves évoluent.",
+    "en": "The visit shows you the environment in which pupils learn and grow."
+  },
+  "S-0425": {
+    "source": "site",
+    "key": "Échangez avec nous",
+    "en": "Talk with us"
+  },
+  "S-0426": {
+    "source": "site",
+    "key": "Profitez de la visite pour poser vos questions sur les cycles et le parcours scolaire.",
+    "en": "Use the visit to ask your questions about the levels and the school journey."
+  },
+  "S-0427": {
+    "source": "site",
+    "key": "Sur rendez-vous",
+    "en": "By appointment"
+  },
+  "S-0428": {
+    "source": "site",
+    "key": "Choisissez un créneau libre : votre visite est confirmée immédiatement.",
+    "en": "Choose an available time slot: your visit is confirmed straight away."
+  },
+  "S-0429": {
+    "source": "site",
+    "key": "Choisissez une date qui vous convient. L'administration confirmera ensuite le rendez-vous.",
+    "en": "Choose a date that suits you. The school will then confirm the appointment."
+  },
+  "S-0430": {
+    "source": "site",
+    "key": "Après votre demande",
+    "en": "After your request"
+  },
+  "S-0431": {
+    "source": "site",
+    "key": "Après votre réservation",
+    "en": "After your booking"
+  },
+  "S-0432": {
+    "source": "site",
+    "key": "Après réception de votre demande, l'administration pourra vous contacter pour confirmer la date et l'heure définitives de la visite.",
+    "en": "Once your request is received, the school may contact you to confirm the final date and time of the visit."
+  },
+  "S-0433": {
+    "source": "site",
+    "key": "Vous recevez aussitôt un e-mail de confirmation. Un empêchement ? Appelez le secrétariat pour libérer la place.",
+    "en": "You receive a confirmation email straight away. Can't make it? Call the school office to free up the slot."
+  },
+  "S-0434": {
+    "source": "site",
+    "key": "Vos coordonnées",
+    "en": "Your contact details"
+  },
+  "S-0435": {
+    "source": "site",
+    "key": "Indiquez vos coordonnées afin que l'établissement puisse vous recontacter.",
+    "en": "Enter your contact details so the school can get back to you."
+  },
+  "S-0436": {
+    "source": "site",
+    "key": "Nom complet *",
+    "en": "Full name *"
+  },
+  "S-0437": {
+    "source": "site",
+    "key": "Nom et prénom",
+    "en": "First and last name"
+  },
+  "S-0438": {
+    "source": "site",
+    "key": "Adresse e-mail *",
+    "en": "Email address *"
+  },
+  "S-0439": {
+    "source": "site",
+    "key": "Scolarité envisagée",
+    "en": "Planned schooling"
+  },
+  "S-0440": {
+    "source": "site",
+    "key": "Précisez le cycle qui vous intéresse pour votre enfant.",
+    "en": "Tell us which level you are interested in for your child."
+  },
+  "S-0441": {
+    "source": "site",
+    "key": "Nom de l'enfant",
+    "en": "Child's name"
+  },
+  "S-0442": {
+    "source": "site",
+    "key": "Nom et prénom de l'enfant",
+    "en": "Child's first and last name"
+  },
+  "S-0443": {
+    "source": "site",
+    "key": "Cycle qui vous intéresse *",
+    "en": "Level you are interested in *"
+  },
+  "S-0444": {
+    "source": "site",
+    "key": "Choisissez votre créneau",
+    "en": "Choose your time slot"
+  },
+  "S-0445": {
+    "source": "site",
+    "key": "Les créneaux affichés sont ouverts par l'école. Votre visite est confirmée dès la réservation.",
+    "en": "These time slots are opened by the school. Your visit is confirmed as soon as you book."
+  },
+  "S-0446": {
+    "source": "site",
+    "key": "Aucun créneau ne vous convient ? Proposez une date",
+    "en": "None of the time slots suit you? Suggest a date"
+  },
+  "S-0447": {
+    "source": "site",
+    "key": "Date souhaitée",
+    "en": "Preferred date"
+  },
+  "S-0448": {
+    "source": "site",
+    "key": "Proposez le créneau qui vous conviendrait pour découvrir l'établissement.",
+    "en": "Suggest the time that would suit you to discover the school."
+  },
+  "S-0449": {
+    "source": "site",
+    "key": "Date souhaitée *",
+    "en": "Preferred date *"
+  },
+  "S-0450": {
+    "source": "site",
+    "key": "Heure souhaitée",
+    "en": "Preferred time"
+  },
+  "S-0451": {
+    "source": "site",
+    "key": "Le créneau choisi constitue une préférence. L'établissement pourra vous proposer ou confirmer un créneau après réception de la demande.",
+    "en": "The time you choose is a preference. The school may suggest or confirm a time slot once your request is received."
+  },
+  "S-0452": {
+    "source": "site",
+    "key": "Revenir aux créneaux disponibles",
+    "en": "Back to available time slots"
+  },
+  "S-0453": {
+    "source": "site",
+    "key": "Ajoutez toute précision qui pourrait nous aider à préparer votre visite.",
+    "en": "Add any details that could help us prepare your visit."
+  },
+  "S-0454": {
+    "source": "site",
+    "key": "Une question particulière ou une information que vous souhaitez nous communiquer...",
+    "en": "A specific question or information you would like to share with us..."
+  },
+  "S-0455": {
+    "source": "site",
+    "key": "Jour",
+    "en": "Day"
+  },
+  "S-0456": {
+    "source": "site",
+    "key": "Jours disponibles",
+    "en": "Available days"
+  },
+  "S-0457": {
+    "source": "site",
+    "key": "{v0} horaire(s)",
+    "en": "{v0} time slot(s)"
+  },
+  "S-0458": {
+    "source": "site",
+    "key": "Visite le",
+    "en": "Visit on"
+  },
+  "S-0459": {
+    "source": "site",
+    "key": "de {start} à {end}",
+    "en": "from {start} to {end}"
+  },
+  "S-0460": {
+    "source": "site",
+    "key": "L'élève",
+    "en": "The pupil"
+  },
+  "S-0461": {
+    "source": "site",
+    "key": "Le responsable",
+    "en": "The parent or guardian"
+  },
+  "S-0462": {
+    "source": "site",
+    "key": "Les pièces",
+    "en": "The documents"
+  },
+  "S-0463": {
+    "source": "site",
+    "key": "Vérification",
+    "en": "Review"
+  },
+  "S-0464": {
+    "source": "site",
+    "key": "Remplissez ce formulaire en quatre étapes afin de transmettre une demande de préinscription à l'établissement.",
+    "en": "Fill in this four-step form to send a pre-registration request to the school."
+  },
+  "S-0465": {
+    "source": "site",
+    "key": "Continuer",
+    "en": "Continue"
+  },
+  "S-0466": {
+    "source": "site",
+    "key": "Envoyer la demande",
+    "en": "Send the request"
+  },
+  "S-0467": {
+    "source": "site",
+    "key": "Choisissez le parcours adapté à votre enfant",
+    "en": "Choose the right path for your child"
+  },
+  "S-0468": {
+    "source": "site",
+    "key": "Pour les premières années du parcours scolaire.",
+    "en": "For the first years of school."
+  },
+  "S-0469": {
+    "source": "site",
+    "key": "Pour poursuivre l'apprentissage des fondamentaux.",
+    "en": "To continue learning the fundamentals."
+  },
+  "S-0470": {
+    "source": "site",
+    "key": "Pour le cycle secondaire du collège.",
+    "en": "For the secondary middle-school level."
+  },
+  "S-0471": {
+    "source": "site",
+    "key": "Après l'envoi",
+    "en": "After you submit"
+  },
+  "S-0472": {
+    "source": "site",
+    "key": "Vous recevez un numéro de dossier pour suivre votre demande en ligne. L'établissement prend ensuite contact avec vous pour poursuivre la procédure d'admission.",
+    "en": "You receive an application number to track your request online. The school then contacts you to continue the admission process."
+  },
+  "S-0473": {
+    "source": "site",
+    "key": "Merci de remplir les champs marqués d'un astérisque avant de continuer.",
+    "en": "Please fill in the fields marked with an asterisk before continuing."
+  },
+  "S-0474": {
+    "source": "site",
+    "key": "Informations sur l'élève",
+    "en": "Pupil information"
+  },
+  "S-0475": {
+    "source": "site",
+    "key": "Renseignez les informations concernant l'enfant.",
+    "en": "Enter the child's details."
+  },
+  "S-0476": {
+    "source": "site",
+    "key": "Prénom *",
+    "en": "First name *"
+  },
+  "S-0477": {
+    "source": "site",
+    "key": "Ex. Lina",
+    "en": "E.g. Lina"
+  },
+  "S-0478": {
+    "source": "site",
+    "key": "Nom *",
+    "en": "Last name *"
+  },
+  "S-0479": {
+    "source": "site",
+    "key": "Ex. Mensah",
+    "en": "E.g. Mensah"
+  },
+  "S-0480": {
+    "source": "site",
+    "key": "Date de naissance",
+    "en": "Date of birth"
+  },
+  "S-0481": {
+    "source": "site",
+    "key": "Cycle demandé *",
+    "en": "Requested level *"
+  },
+  "S-0482": {
+    "source": "site",
+    "key": "Classe souhaitée *",
+    "en": "Desired class *"
+  },
+  "S-0483": {
+    "source": "site",
+    "key": "Sélectionner une classe",
+    "en": "Select a class"
+  },
+  "S-0484": {
+    "source": "site",
+    "key": "Sélectionnez d'abord un cycle",
+    "en": "Select a level first"
+  },
+  "S-0485": {
+    "source": "site",
+    "key": "Parent ou responsable",
+    "en": "Parent or guardian"
+  },
+  "S-0486": {
+    "source": "site",
+    "key": "Ces coordonnées permettront à l'établissement de vous recontacter. Le téléphone sert aussi à suivre votre dossier.",
+    "en": "These details let the school get back to you. Your phone number is also used to track your application."
+  },
+  "S-0487": {
+    "source": "site",
+    "key": "Nom complet du responsable *",
+    "en": "Parent or guardian's full name *"
+  },
+  "S-0488": {
+    "source": "site",
+    "key": "Nom et prénom du responsable",
+    "en": "Parent or guardian's first and last name"
+  },
+  "S-0489": {
+    "source": "site",
+    "key": "E-mail",
+    "en": "Email"
+  },
+  "S-0490": {
+    "source": "site",
+    "key": "Avec une adresse e-mail, vous recevez la confirmation et chaque étape de votre dossier.",
+    "en": "With an email address, you receive the confirmation and every update on your application."
+  },
+  "S-0491": {
+    "source": "site",
+    "key": "Pièces du dossier",
+    "en": "Application documents"
+  },
+  "S-0492": {
+    "source": "site",
+    "key": "Facultatif à ce stade : vous pourrez aussi les envoyer plus tard depuis votre page de suivi, ou les déposer au secrétariat.",
+    "en": "Optional at this stage: you can also send them later from your tracking page, or drop them off at the school office."
+  },
+  "S-0493": {
+    "source": "site",
+    "key": "Formats acceptés : PDF, JPG, PNG ou WEBP, 5 Mo maximum par fichier.",
+    "en": "Accepted formats: PDF, JPG, PNG or WEBP, 5 MB maximum per file."
+  },
+  "S-0494": {
+    "source": "site",
+    "key": "Vérifiez votre demande",
+    "en": "Check your request"
+  },
+  "S-0495": {
+    "source": "site",
+    "key": "Cliquez sur une étape pour la corriger.",
+    "en": "Click a step to correct it."
+  },
+  "S-0496": {
+    "source": "site",
+    "key": "Non renseignée",
+    "en": "Not provided"
+  },
+  "S-0497": {
+    "source": "site",
+    "key": "Non renseigné",
+    "en": "Not provided"
+  },
+  "S-0498": {
+    "source": "site",
+    "key": "Ajoutez ici toute précision utile concernant la demande.",
+    "en": "Add any useful details about the request here."
+  },
+  "S-0499": {
+    "source": "site",
+    "key": "Vous pouvez ajouter toute information utile concernant la demande...",
+    "en": "You can add any useful information about the request..."
+  },
+  "S-0500": {
+    "source": "site",
+    "key": "Modifier",
+    "en": "Edit"
+  },
+  "S-0501": {
+    "source": "site",
+    "key": "Demande envoyée",
+    "en": "Request sent"
+  },
+  "S-0502": {
+    "source": "site",
+    "key": "Votre demande de préinscription a bien été transmise. Notez votre numéro de dossier : il vous permet de suivre son avancement et d'ajouter des pièces.",
+    "en": "Your pre-registration request has been sent. Note your application number: it lets you track its progress and add documents."
+  },
+  "S-0503": {
+    "source": "site",
+    "key": "Votre numéro de dossier",
+    "en": "Your application number"
+  },
+  "S-0504": {
+    "source": "site",
+    "key": "Consultez l'avancement de votre demande de préinscription et envoyez les pièces demandées par l'établissement.",
+    "en": "Check the progress of your pre-registration request and send the documents the school has asked for."
+  },
+  "S-0505": {
+    "source": "site",
+    "key": "Numéro de dossier *",
+    "en": "Application number *"
+  },
+  "S-0506": {
+    "source": "site",
+    "key": "Téléphone donné lors de la demande *",
+    "en": "Phone number given in the request *"
+  },
+  "S-0507": {
+    "source": "site",
+    "key": "Recherche...",
+    "en": "Searching..."
+  },
+  "S-0508": {
+    "source": "site",
+    "key": "Voir mon dossier",
+    "en": "View my application"
+  },
+  "S-0509": {
+    "source": "site",
+    "key": "Où trouver mon numéro de dossier ?",
+    "en": "Where can I find my application number?"
+  },
+  "S-0510": {
+    "source": "site",
+    "key": "Il s'affiche à la fin de la préinscription en ligne et figure dans l'e-mail de confirmation. Il ressemble à",
+    "en": "It is shown at the end of the online pre-registration and in the confirmation email. It looks like"
+  },
+  "S-0511": {
+    "source": "site",
+    "key": "Vous ne le retrouvez pas ? Contactez le secrétariat, qui vous le communiquera.",
+    "en": "Can't find it? Contact the school office and they will give it to you."
+  },
+  "S-0512": {
+    "source": "site",
+    "key": "Contacter l'école",
+    "en": "Contact the school"
+  },
+  "S-0513": {
+    "source": "site",
+    "key": "Faire une préinscription",
+    "en": "Pre-register"
+  },
+  "S-0514": {
+    "source": "site",
+    "key": "Dossier",
+    "en": "Application"
+  },
+  "S-0515": {
+    "source": "site",
+    "key": "Message de l'établissement",
+    "en": "Message from the school"
+  },
+  "S-0516": {
+    "source": "site",
+    "key": "Pièces reçues",
+    "en": "Documents received"
+  },
+  "S-0517": {
+    "source": "site",
+    "key": "Aucune pièce reçue pour le moment.",
+    "en": "No documents received yet."
+  },
+  "S-0518": {
+    "source": "site",
+    "key": "Historique",
+    "en": "History"
+  },
+  "S-0519": {
+    "source": "site",
+    "key": "Consulter un autre dossier",
+    "en": "View another application"
+  },
+  "S-0520": {
+    "source": "site",
+    "key": "Demande reçue",
+    "en": "Request received"
+  },
+  "S-0521": {
+    "source": "site",
+    "key": "Pièces ajoutées",
+    "en": "Documents added"
+  },
+  "S-0522": {
+    "source": "site",
+    "key": "Nouveau message de l'établissement",
+    "en": "New message from the school"
+  },
+  "S-0523": {
+    "source": "site",
+    "key": "Statut : {v0}",
+    "en": "Status: {v0}"
+  },
+  "S-0524": {
+    "source": "site",
+    "key": "Mise à jour du dossier",
+    "en": "Application updated"
+  },
+  "S-0525": {
+    "source": "site",
+    "key": "Envoyer des pièces",
+    "en": "Send documents"
+  },
+  "S-0526": {
+    "source": "site",
+    "key": "Une pièce déjà reçue peut être remplacée par une nouvelle version. PDF, JPG, PNG ou WEBP, 5 Mo maximum.",
+    "en": "A document already received can be replaced with a new version. PDF, JPG, PNG or WEBP, 5 MB maximum."
+  },
+  "S-0527": {
+    "source": "site",
+    "key": "{label} (déjà reçu)",
+    "en": "{label} (already received)"
+  },
+  "S-0528": {
+    "source": "site",
+    "key": "Envoi...",
+    "en": "Sending..."
+  },
+  "S-0529": {
+    "source": "site",
+    "key": "Envoyer les pièces",
+    "en": "Send the documents"
+  },
+  "S-0530": {
+    "source": "site",
+    "key": "Restons en contact",
+    "en": "Let's stay in touch"
+  },
+  "S-0531": {
+    "source": "site",
+    "key": "Notre équipe est disponible pour répondre à vos questions concernant les inscriptions, les programmes et la vie scolaire.",
+    "en": "Our team is available to answer your questions about registration, programmes and school life."
+  },
+  "S-0532": {
+    "source": "site",
+    "key": "Vous souhaitez nous rencontrer ?",
+    "en": "Would you like to meet us?"
+  },
+  "S-0533": {
+    "source": "site",
+    "key": "Visitez notre établissement",
+    "en": "Visit our school"
+  },
+  "S-0534": {
+    "source": "site",
+    "key": "Une visite vous permettra de découvrir notre cadre, d'échanger avec notre équipe et d'obtenir les informations nécessaires pour votre enfant.",
+    "en": "A visit lets you discover our setting, talk with our team and get the information you need for your child."
+  },
+  "S-0535": {
+    "source": "site",
+    "key": "Une question sur les admissions ?",
+    "en": "A question about admissions?"
+  },
+  "S-0536": {
+    "source": "site",
+    "key": "Consultez nos cycles ou commencez directement une demande de préinscription.",
+    "en": "Explore our levels or start a pre-registration request right away."
+  },
+  "S-0537": {
+    "source": "site",
+    "key": "Découvrir nos cycles",
+    "en": "Discover our levels"
+  },
+  "S-0538": {
+    "source": "site",
+    "key": "Coordonnées",
+    "en": "Contact details"
+  },
+  "S-0539": {
+    "source": "site",
+    "key": "Comment nous joindre ?",
+    "en": "How to reach us"
+  },
+  "S-0540": {
+    "source": "site",
+    "key": "Vous pouvez contacter directement l'établissement par téléphone, e-mail ou vous rendre sur place.",
+    "en": "You can contact the school directly by phone or email, or visit us in person."
+  },
+  "S-0541": {
+    "source": "site",
+    "key": "Adresse",
+    "en": "Address"
+  },
+  "S-0542": {
+    "source": "site",
+    "key": "Adresse e-mail",
+    "en": "Email address"
+  },
+  "S-0543": {
+    "source": "site",
+    "key": "Horaires d'ouverture",
+    "en": "Opening hours"
+  },
+  "S-0544": {
+    "source": "site",
+    "key": "Retrouvez-nous également",
+    "en": "You can also find us on"
+  },
+  "S-0545": {
+    "source": "site",
+    "key": "Envoyez-nous un message",
+    "en": "Send us a message"
+  },
+  "S-0546": {
+    "source": "site",
+    "key": "Une question ?",
+    "en": "Any questions?"
+  },
+  "S-0547": {
+    "source": "site",
+    "key": "Remplissez le formulaire ci-dessous. Notre équipe vous répondra dans les meilleurs délais.",
+    "en": "Fill in the form below. Our team will get back to you as soon as possible."
+  },
+  "S-0548": {
+    "source": "site",
+    "key": "Nom complet",
+    "en": "Full name"
+  },
+  "S-0549": {
+    "source": "site",
+    "key": "Votre nom complet",
+    "en": "Your full name"
+  },
+  "S-0550": {
+    "source": "site",
+    "key": "Sujet",
+    "en": "Subject"
+  },
+  "S-0551": {
+    "source": "site",
+    "key": "Objet de votre message",
+    "en": "Subject of your message"
+  },
+  "S-0552": {
+    "source": "site",
+    "key": "Écrivez votre message...",
+    "en": "Write your message..."
+  },
+  "S-0553": {
+    "source": "site",
+    "key": "Envoyer le message",
+    "en": "Send the message"
+  },
+  "S-0554": {
+    "source": "site",
+    "key": "Écrire avec Gmail",
+    "en": "Write with Gmail"
+  },
+  "S-0555": {
+    "source": "site",
+    "key": "Écrire avec Outlook",
+    "en": "Write with Outlook"
+  },
+  "S-0556": {
+    "source": "site",
+    "key": "Application de messagerie",
+    "en": "E-mail app"
+  },
+  "S-0557": {
+    "source": "site",
+    "key": "Appeler",
+    "en": "Call"
+  },
+  "S-0558": {
+    "source": "site",
+    "key": "Écrire sur WhatsApp",
+    "en": "Message on WhatsApp"
+  },
+  "S-0559": {
+    "source": "site",
+    "key": "Copier l'adresse e-mail",
+    "en": "Copy e-mail address"
+  },
+  "S-0560": {
+    "source": "site",
+    "key": "Faire une autre demande",
+    "en": "Make another request"
+  },
+  "S-0561": {
+    "source": "site",
+    "key": "Téléphone *",
+    "en": "Phone *"
+  },
+  "S-0562": {
+    "source": "site",
+    "key": "politique de confidentialité",
+    "en": "privacy policy"
+  },
+  "S-0563": {
+    "source": "site",
+    "key": "J'ai lu la",
+    "en": "I have read the"
+  },
+  "S-0564": {
+    "source": "site",
+    "key": "et j'accepte que les informations et les documents transmis soient utilisés par l'école uniquement pour étudier cette demande.",
+    "en": "and I agree that the information and documents sent will be used by the school only to study this request."
+  },
+  "S-0565": {
+    "source": "site",
+    "key": "Vos informations servent uniquement à répondre à votre demande. En savoir plus :",
+    "en": "Your information is only used to answer your request. Learn more:"
+  },
+  "S-0566": {
+    "source": "site",
+    "key": "{v0} ({v1} Ko)",
+    "en": "{v0} ({v1} KB)"
+  },
+  "S-0567": {
+    "source": "site",
+    "key": "Retirer {label}",
+    "en": "Remove {label}"
+  },
+  "S-0568": {
+    "source": "site",
+    "key": "Choisir",
+    "en": "Choose"
+  },
+  "S-0569": {
+    "source": "site",
+    "key": "Dernière mise à jour : {v0}",
+    "en": "Last updated: {v0}"
+  },
+  "S-0570": {
+    "source": "site",
+    "key": "Découvrez l'école : cycles, admissions, actualités et vie de l'établissement.",
+    "en": "Discover the school: levels, admissions, news and school life."
+  },
+  "S-0571": {
+    "source": "site",
+    "key": "Maternelle, primaire et collège : le parcours scolaire proposé par l'école.",
+    "en": "Nursery, primary and middle school: the school journey we offer."
+  },
+  "S-0572": {
+    "source": "site",
+    "key": "Admission en maternelle",
+    "en": "Nursery admission"
+  },
+  "S-0573": {
+    "source": "site",
+    "key": "Conditions d'admission, frais et documents pour la maternelle.",
+    "en": "Admission requirements, fees and documents for nursery school."
+  },
+  "S-0574": {
+    "source": "site",
+    "key": "Admission en primaire",
+    "en": "Primary admission"
+  },
+  "S-0575": {
+    "source": "site",
+    "key": "Conditions d'admission, frais et documents pour le primaire.",
+    "en": "Admission requirements, fees and documents for primary school."
+  },
+  "S-0576": {
+    "source": "site",
+    "key": "Admission au collège",
+    "en": "Middle school admission"
+  },
+  "S-0577": {
+    "source": "site",
+    "key": "Conditions d'admission, frais et documents pour le collège.",
+    "en": "Admission requirements, fees and documents for middle school."
+  },
+  "S-0578": {
+    "source": "site",
+    "key": "Les dernières nouvelles de l'établissement.",
+    "en": "The latest news from the school."
+  },
+  "S-0579": {
+    "source": "site",
+    "key": "Les prochains rendez-vous de l'école et les souvenirs des événements passés.",
+    "en": "The school's upcoming events and memories of past ones."
+  },
+  "S-0580": {
+    "source": "site",
+    "key": "Photos et souvenirs de la vie de l'établissement.",
+    "en": "Photos and memories of school life."
+  },
+  "S-0581": {
+    "source": "site",
+    "key": "Réservez une visite de l'établissement.",
+    "en": "Book a visit to the school."
+  },
+  "S-0582": {
+    "source": "site",
+    "key": "Découvrez les espaces de l'école en photos, étape par étape.",
+    "en": "Discover the school's spaces in photos, step by step."
+  },
+  "S-0583": {
+    "source": "site",
+    "key": "Préinscrivez votre enfant en ligne.",
+    "en": "Pre-register your child online."
+  },
+  "S-0584": {
+    "source": "site",
+    "key": "Consultez l'avancement de votre préinscription et envoyez les pièces demandées.",
+    "en": "Check the progress of your pre-registration and send the requested documents."
+  },
+  "S-0585": {
+    "source": "site",
+    "key": "Contactez le secrétariat de l'école : adresse, téléphone et formulaire.",
+    "en": "Contact the school office: address, phone and form."
+  },
+  "S-0586": {
+    "source": "site",
+    "key": "École",
+    "en": "School"
+  },
+  "S-0587": {
+    "source": "site",
+    "key": "Lomé",
+    "en": "Lomé"
+  },
+  "S-0588": {
+    "source": "site",
+    "key": "Fil d'Ariane",
+    "en": "Breadcrumb"
+  },
+  "S-0589": {
+    "source": "site",
+    "key": "Suivant",
+    "en": "Next"
+  },
+  "S-0590": {
+    "source": "site",
+    "key": "Pagination",
+    "en": "Pagination"
+  },
+  "S-0591": {
+    "source": "site",
+    "key": "Retour en haut de la page",
+    "en": "Back to top"
+  },
+  "S-0592": {
+    "source": "site",
+    "key": "Retour en haut",
+    "en": "Back to top"
+  },
+  "S-0593": {
+    "source": "site",
+    "key": "Fermer le message",
+    "en": "Close the message"
+  },
+  "S-0594": {
+    "source": "site",
+    "key": "Contactez-nous",
+    "en": "Contact us"
+  },
+  "S-0595": {
+    "source": "site",
+    "key": "CSB E.M.G.E.",
+    "en": "CSB E.M.G.E."
+  },
+  "S-0596": {
+    "source": "site",
+    "key": "Se préinscrire",
+    "en": "Pre-register"
+  },
+  "S-0597": {
+    "source": "site",
+    "key": "Planifier une visite",
+    "en": "Plan a visit"
+  },
+  "S-0598": {
+    "source": "site",
+    "key": "Vidéo",
+    "en": "Video"
+  },
+  "S-0599": {
+    "source": "site",
+    "key": "Voir l'événement",
+    "en": "View the event"
+  },
+  "S-0600": {
+    "source": "site",
+    "key": "Accueil",
+    "en": "Home"
+  },
+  "S-0601": {
+    "source": "site",
+    "key": "Nos cycles",
+    "en": "Our levels"
+  },
+  "S-0602": {
+    "source": "site",
+    "key": "Actualités",
+    "en": "News"
+  },
+  "S-0603": {
+    "source": "site",
+    "key": "Événements",
+    "en": "Events"
+  },
+  "S-0604": {
+    "source": "site",
+    "key": "Médias",
+    "en": "Media"
+  },
+  "S-0605": {
+    "source": "site",
+    "key": "Contact",
+    "en": "Contact"
+  },
+  "S-0606": {
+    "source": "site",
+    "key": "Maternelle",
+    "en": "Nursery"
+  },
+  "S-0607": {
+    "source": "site",
+    "key": "Primaire",
+    "en": "Primary"
+  },
+  "S-0608": {
+    "source": "site",
+    "key": "Collège",
+    "en": "Middle school"
+  },
+  "S-0609": {
+    "source": "site",
+    "key": "Visite virtuelle",
+    "en": "Virtual tour"
+  },
+  "S-0610": {
+    "source": "site",
+    "key": "Préinscription",
+    "en": "Pre-registration"
+  },
+  "S-0611": {
+    "source": "site",
+    "key": "Suivre mon dossier",
+    "en": "Track my application"
+  },
+  "S-0612": {
+    "source": "site",
+    "key": "Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "S-0613": {
+    "source": "site",
+    "key": "Facebook",
+    "en": "Facebook"
+  },
+  "S-0614": {
+    "source": "site",
+    "key": "Instagram",
+    "en": "Instagram"
+  },
+  "S-0615": {
+    "source": "site",
+    "key": "YouTube",
+    "en": "YouTube"
+  },
+  "S-0616": {
+    "source": "site",
+    "key": "WhatsApp",
+    "en": "WhatsApp"
+  },
+  "S-0617": {
+    "source": "site",
+    "key": "différence",
+    "en": "difference"
+  },
+  "S-0618": {
+    "source": "site",
+    "key": "Admissions",
+    "en": "Admissions"
+  },
+  "S-0619": {
+    "source": "site",
+    "key": "Le choix de la différence",
+    "en": "The choice that makes the difference"
+  },
+  "S-0620": {
+    "source": "site",
+    "key": "Actualité",
+    "en": "News"
+  },
+  "S-0621": {
+    "source": "site",
+    "key": "Préinscrire mon enfant",
+    "en": "Pre-register my child"
+  },
+  "S-0622": {
+    "source": "site",
+    "key": "Enseignement bilingue",
+    "en": "Bilingual teaching"
+  },
+  "S-0623": {
+    "source": "site",
+    "key": "Téléphone",
+    "en": "Phone"
+  },
+  "S-0624": {
+    "source": "site",
+    "key": "Précédent",
+    "en": "Previous"
+  },
+  "S-0625": {
+    "source": "site",
+    "key": "Ex. +228 90 00 00 00",
+    "en": "E.g. +228 90 00 00 00"
+  },
+  "S-0626": {
+    "source": "site",
+    "key": "exemple@email.com",
+    "en": "example@email.com"
+  },
+  "S-0627": {
+    "source": "site",
+    "key": "Envoi en cours...",
+    "en": "Sending..."
+  },
+  "S-0628": {
+    "source": "site",
+    "key": "Fermer",
+    "en": "Close"
+  },
+  "S-0629": {
+    "source": "site",
+    "key": "Suivi personnalisé",
+    "en": "Personal follow-up"
+  },
+  "S-0630": {
+    "source": "site",
+    "key": "Message",
+    "en": "Message"
+  },
+  "S-0631": {
+    "source": "site",
+    "key": "Développement de l'autonomie",
+    "en": "Developing independence"
+  },
+  "S-0632": {
+    "source": "site",
+    "key": "Cycle",
+    "en": "Level"
+  },
+  "S-0633": {
+    "source": "site",
+    "key": "Tous les événements",
+    "en": "All events"
+  },
+  "S-0634": {
+    "source": "site",
+    "key": "Événement",
+    "en": "Event"
+  },
+  "S-0635": {
+    "source": "site",
+    "key": "Visionneuse de photos",
+    "en": "Photo viewer"
+  },
+  "S-0636": {
+    "source": "site",
+    "key": "Excellence académique",
+    "en": "Academic excellence"
+  },
+  "S-0637": {
+    "source": "site",
+    "key": "Photo précédente",
+    "en": "Previous photo"
+  },
+  "S-0638": {
+    "source": "site",
+    "key": "Photo suivante",
+    "en": "Next photo"
+  },
+  "S-0639": {
+    "source": "site",
+    "key": "Sélectionner un cycle",
+    "en": "Select a level"
+  },
+  "S-0640": {
+    "source": "site",
+    "key": "Informations complémentaires",
+    "en": "Additional information"
+  },
+  "S-0641": {
+    "source": "site",
+    "key": "Copié",
+    "en": "Copied"
+  },
+  "S-0642": {
+    "source": "site",
+    "key": "Copier le numéro",
+    "en": "Copy the number"
+  },
+  "S-0643": {
+    "source": "site",
+    "key": "Retour à l'accueil",
+    "en": "Back to home"
+  },
+  "S-0644": {
+    "source": "site",
+    "key": "Étape {n} sur {total}",
+    "en": "Step {n} of {total}"
+  },
+  "S-0645": {
+    "source": "site",
+    "key": "Politique de confidentialité",
+    "en": "Privacy policy"
+  },
+  "S-0646": {
+    "source": "site",
+    "key": "Comment l'école recueille, utilise et protège vos données personnelles et les documents de votre enfant.",
+    "en": "How the school collects, uses and protects your personal data and your child's documents."
+  },
+  "S-0647": {
+    "source": "site",
+    "key": "Horaires",
+    "en": "Opening hours"
+  },
+  "S-0648": {
+    "source": "site",
+    "key": "Événement scolaire",
+    "en": "School event"
+  },
+  "S-0649": {
+    "source": "site",
+    "key": "Activité culturelle",
+    "en": "Cultural activity"
+  },
+  "S-0650": {
+    "source": "site",
+    "key": "Activité sportive",
+    "en": "Sports activity"
+  },
+  "S-0651": {
+    "source": "site",
+    "key": "Sortie pédagogique",
+    "en": "Educational outing"
+  },
+  "S-0652": {
+    "source": "site",
+    "key": "Cérémonie",
+    "en": "Ceremony"
+  },
+  "S-0653": {
+    "source": "site",
+    "key": "Réunion",
+    "en": "Meeting"
+  },
+  "S-0654": {
+    "source": "site",
+    "key": "Concours",
+    "en": "Competition"
+  },
+  "S-0655": {
+    "source": "site",
+    "key": "Autre",
+    "en": "Other"
+  },
+  "S-0656": {
+    "source": "site",
+    "key": "Activités",
+    "en": "Activities"
+  },
+  "S-0657": {
+    "source": "site",
+    "key": "Vie scolaire",
+    "en": "School life"
+  },
+  "S-0658": {
+    "source": "site",
+    "key": "Établissement",
+    "en": "School grounds"
+  },
+  "S-0659": {
+    "source": "site",
+    "key": "Salles de classe",
+    "en": "Classrooms"
+  },
+  "S-0660": {
+    "source": "site",
+    "key": "Installations",
+    "en": "Facilities"
+  },
+  "S-0661": {
+    "source": "site",
+    "key": "Fin novembre",
+    "en": "End of November"
+  },
+  "S-0662": {
+    "source": "site",
+    "key": "Lundi au jeudi : 7h30 à 14h00",
+    "en": "Monday to Thursday: 7:30 am to 2:00 pm"
+  },
+  "S-0663": {
+    "source": "site",
+    "key": "Annonce",
+    "en": "Announcement"
+  },
+  "S-0664": {
+    "source": "site",
+    "key": "Résultats",
+    "en": "Results"
+  },
+  "S-0665": {
+    "source": "site",
+    "key": "Scolarité annuelle",
+    "en": "Annual tuition"
+  },
+  "S-0666": {
+    "source": "site",
+    "key": "Possibilité de paiement en trois tranches.",
+    "en": "Can be paid in three instalments."
+  },
+  "S-0667": {
+    "source": "site",
+    "key": "Cantine",
+    "en": "Canteen"
+  },
+  "S-0668": {
+    "source": "site",
+    "key": "Service de restauration scolaire.",
+    "en": "School meal service."
+  },
+  "S-0669": {
+    "source": "site",
+    "key": "Garderie",
+    "en": "After-school care"
+  },
+  "S-0670": {
+    "source": "site",
+    "key": "Assurée de 14h00 à 18h00.",
+    "en": "Available from 2:00 pm to 6:00 pm."
+  },
+  "S-0671": {
+    "source": "site",
+    "key": "Frais de badge",
+    "en": "Badge fee"
+  },
+  "S-0672": {
+    "source": "site",
+    "key": "Payable au moment de l'inscription.",
+    "en": "Payable at registration."
+  },
+  "S-0673": {
+    "source": "site",
+    "key": "Frais de Lacoste",
+    "en": "Polo shirt fee"
+  },
+  "S-0674": {
+    "source": "site",
+    "key": "Complément de la tenue scolaire.",
+    "en": "Part of the school uniform."
+  },
+  "S-0675": {
+    "source": "site",
+    "key": "Cotisation Association des Parents d'Élèves (APE).",
+    "en": "Parents' Association (APE) contribution."
+  },
+  "S-0676": {
+    "source": "site",
+    "key": "Première tranche",
+    "en": "First instalment"
+  },
+  "S-0677": {
+    "source": "site",
+    "key": "À l'inscription",
+    "en": "At registration"
+  },
+  "S-0678": {
+    "source": "site",
+    "key": "Deuxième tranche",
+    "en": "Second instalment"
+  },
+  "S-0679": {
+    "source": "site",
+    "key": "Troisième tranche",
+    "en": "Third instalment"
+  },
+  "S-0680": {
+    "source": "site",
+    "key": "Fin mars",
+    "en": "End of March"
+  },
+  "S-0681": {
+    "source": "site",
+    "key": "Ouverture des portes : 6h30",
+    "en": "Gates open: 6:30 am"
+  },
+  "S-0682": {
+    "source": "site",
+    "key": "Lundi au jeudi : 8h00 à 14h00",
+    "en": "Monday to Thursday: 8:00 am to 2:00 pm"
+  },
+  "S-0683": {
+    "source": "site",
+    "key": "Vendredi : 8h00 à 11h30",
+    "en": "Friday: 8:00 am to 11:30 am"
+  },
+  "S-0684": {
+    "source": "site",
+    "key": "Cantine scolaire",
+    "en": "School canteen"
+  },
+  "S-0685": {
+    "source": "site",
+    "key": "Service de restauration proposé aux élèves durant les jours de classe.",
+    "en": "Meals offered to pupils on school days."
+  },
+  "S-0686": {
+    "source": "site",
+    "key": "Payables lors de la validation définitive de l'inscription.",
+    "en": "Payable when registration is finalised."
+  },
+  "S-0687": {
+    "source": "site",
+    "key": "Vendredi : 7h30 à 13h00",
+    "en": "Friday: 7:30 am to 1:00 pm"
+  },
+  "S-0688": {
+    "source": "site",
+    "key": "Lundi au vendredi : 7h00 à 14h30",
+    "en": "Monday to Friday: 7:00 am to 2:30 pm"
+  },
+  "S-0689": {
+    "source": "site",
+    "key": "Mardi et vendredi après-midi : sport",
+    "en": "Tuesday and Friday afternoons: sport"
+  },
+  "S-0690": {
+    "source": "site",
+    "key": "APE",
+    "en": "Parents' Association (APE)"
+  },
+  "S-0691": {
+    "source": "site",
+    "key": "L'école et ses actualités",
+    "en": "The school and its news"
+  },
+  "S-0692": {
+    "source": "site",
+    "key": "Visiter l'établissement",
+    "en": "Visit the school"
+  },
+  "S-0693": {
+    "source": "site",
+    "key": "Lomé, Togo",
+    "en": "Lomé, Togo"
+  },
+  "S-0694": {
+    "source": "site",
+    "key": "Itinéraire",
+    "en": "Directions"
+  },
+  "S-0695": {
+    "source": "site",
+    "key": "Contactez le secrétariat",
+    "en": "Contact the school office"
+  },
+  "S-0696": {
+    "source": "site",
+    "key": "Du lundi au vendredi",
+    "en": "Monday to Friday"
+  },
+  "S-0697": {
+    "source": "site",
+    "key": "Venez nous rencontrer",
+    "en": "Come and meet us"
+  },
+  "S-0698": {
+    "source": "site",
+    "key": "Notre équipe vous accueille pour répondre à vos questions et vous faire découvrir l'établissement.",
+    "en": "Our team will welcome you, answer your questions and show you around the school."
+  },
+  "S-0699": {
+    "source": "site",
+    "key": "Écrire à l'école",
+    "en": "Write to the school"
+  },
+  "S-0700": {
+    "source": "site",
+    "key": "Fête",
+    "en": "Celebration"
+  },
+  "S-0701": {
+    "source": "site",
+    "key": "Sport",
+    "en": "Sport"
+  },
+  "S-0702": {
+    "source": "site",
+    "key": "Sortie",
+    "en": "Outing"
+  },
+  "S-0703": {
+    "source": "site",
+    "key": "Frais APE",
+    "en": "Parents' Association fee"
+  },
+  "S-0704": {
+    "source": "site",
+    "key": "Tenue de sport",
+    "en": "Sports kit"
+  },
+  "S-0705": {
+    "source": "site",
+    "key": "Transport",
+    "en": "Transport"
+  },
+  "S-0706": {
+    "source": "site",
+    "key": "Uniforme",
+    "en": "Uniform"
+  },
+  "S-0707": {
+    "source": "site",
+    "key": "Pédagogie",
+    "en": "Teaching"
+  },
+  "S-0708": {
+    "source": "site",
+    "key": "Information",
+    "en": "Information"
+  },
+  "S-0709": {
+    "source": "site",
+    "key": "Communiqué",
+    "en": "Announcement"
+  },
+  "C-0001": {
+    "source": "confidentialite",
+    "key": "Who is responsible for your data",
+    "en": "Who is responsible for your data"
+  },
+  "C-0002": {
+    "source": "confidentialite",
+    "key": "{school} is responsible for the personal data collected on this website. For any question about your data, write to {contact}.",
+    "en": "{school} is responsible for the personal data collected on this website. For any question about your data, write to {contact}."
+  },
+  "C-0003": {
+    "source": "confidentialite",
+    "key": "This policy follows the Togolese law on the protection of personal data (Law No. 2019-014 of 29 October 2019).",
+    "en": "This policy follows the Togolese law on the protection of personal data (Law No. 2019-014 of 29 October 2019)."
+  },
+  "C-0004": {
+    "source": "confidentialite",
+    "key": "What data we collect",
+    "en": "What data we collect"
+  },
+  "C-0005": {
+    "source": "confidentialite",
+    "key": "Pre-registration: the child's first and last name, date of birth, cycle and class requested; the parent or guardian's name, phone number and e-mail address; your message.",
+    "en": "Pre-registration: the child's first and last name, date of birth, cycle and class requested; the parent or guardian's name, phone number and e-mail address; your message."
+  },
+  "C-0006": {
+    "source": "confidentialite",
+    "key": "Documents attached to a pre-registration: birth certificate, latest report cards, ID photo and any other document you choose to send.",
+    "en": "Documents attached to a pre-registration: birth certificate, latest report cards, ID photo and any other document you choose to send."
+  },
+  "C-0007": {
+    "source": "confidentialite",
+    "key": "Visit requests: your name, phone number, e-mail address, the child's name, the cycle concerned, the desired date and your message.",
+    "en": "Visit requests: your name, phone number, e-mail address, the child's name, the cycle concerned, the desired date and your message."
+  },
+  "C-0008": {
+    "source": "confidentialite",
+    "key": "Contact form: your name, e-mail address, phone number, subject and message.",
+    "en": "Contact form: your name, e-mail address, phone number, subject and message."
+  },
+  "C-0009": {
+    "source": "confidentialite",
+    "key": "We only ask for what is needed to study your request. Fields marked as optional can be left empty.",
+    "en": "We only ask for what is needed to study your request. Fields marked as optional can be left empty."
+  },
+  "C-0010": {
+    "source": "confidentialite",
+    "key": "Why we use it",
+    "en": "Why we use it"
+  },
+  "C-0011": {
+    "source": "confidentialite",
+    "key": "To study the pre-registration request and inform you of the decision.",
+    "en": "To study the pre-registration request and inform you of the decision."
+  },
+  "C-0012": {
+    "source": "confidentialite",
+    "key": "To organise and confirm your visit, and send you a reminder.",
+    "en": "To organise and confirm your visit, and send you a reminder."
+  },
+  "C-0013": {
+    "source": "confidentialite",
+    "key": "To answer your messages.",
+    "en": "To answer your messages."
+  },
+  "C-0014": {
+    "source": "confidentialite",
+    "key": "To let you track your file with its number and your phone number.",
+    "en": "To let you track your file with its number and your phone number."
+  },
+  "C-0015": {
+    "source": "confidentialite",
+    "key": "Your data is never sold, rented or used for advertising.",
+    "en": "Your data is never sold, rented or used for advertising."
+  },
+  "C-0016": {
+    "source": "confidentialite",
+    "key": "Sensitive documents",
+    "en": "Sensitive documents"
+  },
+  "C-0017": {
+    "source": "confidentialite",
+    "key": "The documents you send (birth certificate, report cards, photo) concern a minor and receive particular care:",
+    "en": "The documents you send (birth certificate, report cards, photo) concern a minor and receive particular care:"
+  },
+  "C-0018": {
+    "source": "confidentialite",
+    "key": "they are stored outside the public part of the website and can never be opened from a link found on the internet;",
+    "en": "they are stored outside the public part of the website and can never be opened from a link found on the internet;"
+  },
+  "C-0019": {
+    "source": "confidentialite",
+    "key": "only the school management and secretariat, with a personal password-protected account, can view them;",
+    "en": "only the school management and secretariat, with a personal password-protected account, can view them;"
+  },
+  "C-0020": {
+    "source": "confidentialite",
+    "key": "they are only used to study the request, and are never published or passed on to third parties;",
+    "en": "they are only used to study the request, and are never published or passed on to third parties;"
+  },
+  "C-0021": {
+    "source": "confidentialite",
+    "key": "they are deleted with the file, at the end of the retention period below.",
+    "en": "they are deleted with the file, at the end of the retention period below."
+  },
+  "C-0022": {
+    "source": "confidentialite",
+    "key": "Who can see your data",
+    "en": "Who can see your data"
+  },
+  "C-0023": {
+    "source": "confidentialite",
+    "key": "Only the authorised staff of the school (management and secretariat). Our hosting provider stores the data on our behalf, without the right to use it. E-mails are sent through an e-mail delivery service, which only receives the address and the content of the message.",
+    "en": "Only the authorised staff of the school (management and secretariat). Our hosting provider stores the data on our behalf, without the right to use it. E-mails are sent through an e-mail delivery service, which only receives the address and the content of the message."
+  },
+  "C-0024": {
+    "source": "confidentialite",
+    "key": "Data is only passed on to an authority when the law requires it.",
+    "en": "Data is only passed on to an authority when the law requires it."
+  },
+  "C-0025": {
+    "source": "confidentialite",
+    "key": "How long we keep it",
+    "en": "How long we keep it"
+  },
+  "C-0026": {
+    "source": "confidentialite",
+    "key": "Pre-registration not followed by enrolment: 12 months after the decision, documents included.",
+    "en": "Pre-registration not followed by enrolment: 12 months after the decision, documents included."
+  },
+  "C-0027": {
+    "source": "confidentialite",
+    "key": "Pre-registration followed by enrolment: the information is added to the pupil's school file, kept for the duration of schooling.",
+    "en": "Pre-registration followed by enrolment: the information is added to the pupil's school file, kept for the duration of schooling."
+  },
+  "C-0028": {
+    "source": "confidentialite",
+    "key": "Visit requests and contact messages: 12 months after the last exchange.",
+    "en": "Visit requests and contact messages: 12 months after the last exchange."
+  },
+  "C-0029": {
+    "source": "confidentialite",
+    "key": "Security",
+    "en": "Security"
+  },
+  "C-0030": {
+    "source": "confidentialite",
+    "key": "The website uses an encrypted connection (HTTPS). Staff accounts are protected by a password and repeated login attempts are blocked. Files are checked (type and size) when they are sent.",
+    "en": "The website uses an encrypted connection (HTTPS). Staff accounts are protected by a password and repeated login attempts are blocked. Files are checked (type and size) when they are sent."
+  },
+  "C-0031": {
+    "source": "confidentialite",
+    "key": "Cookies",
+    "en": "Cookies"
+  },
+  "C-0032": {
+    "source": "confidentialite",
+    "key": "The website only uses the cookies needed for it to work: the session, form protection and the choice of language. It uses no advertising or audience-measurement cookies.",
+    "en": "The website only uses the cookies needed for it to work: the session, form protection and the choice of language. It uses no advertising or audience-measurement cookies."
+  },
+  "C-0033": {
+    "source": "confidentialite",
+    "key": "Some content comes from other services and only loads when you use it: videos (YouTube, Vimeo, Facebook) when you start them, Google Maps when you open the address, Gmail or Outlook when you choose them to write to us. These services then apply their own policies.",
+    "en": "Some content comes from other services and only loads when you use it: videos (YouTube, Vimeo, Facebook) when you start them, Google Maps when you open the address, Gmail or Outlook when you choose them to write to us. These services then apply their own policies."
+  },
+  "C-0034": {
+    "source": "confidentialite",
+    "key": "Your rights",
+    "en": "Your rights"
+  },
+  "C-0035": {
+    "source": "confidentialite",
+    "key": "You can ask to see, correct or delete your data and your child's, or object to its use, by writing to {contact}. We reply within one month. If you are not satisfied with our answer, you can contact the Togolese data protection authority (IPDCP).",
+    "en": "You can ask to see, correct or delete your data and your child's, or object to its use, by writing to {contact}. We reply within one month. If you are not satisfied with our answer, you can contact the Togolese data protection authority (IPDCP)."
+  },
+  "C-0036": {
+    "source": "confidentialite",
+    "key": "Changes to this policy",
+    "en": "Changes to this policy"
+  },
+  "C-0037": {
+    "source": "confidentialite",
+    "key": "This policy may change, for example when a new service is added. The date of the last update is shown at the top of the page.",
+    "en": "This policy may change, for example when a new service is added. The date of the last update is shown at the top of the page."
+  },
+  "M-0001": {
+    "source": "serveur",
+    "key": "Confirmation de votre demande de préinscription",
+    "en": "Your pre-registration request has been received"
+  },
+  "M-0002": {
+    "source": "serveur",
+    "key": "Confirmation de préinscription",
+    "en": "Pre-registration confirmation"
+  },
+  "M-0003": {
+    "source": "serveur",
+    "key": "Demande de préinscription reçue",
+    "en": "Pre-registration request received"
+  },
+  "M-0004": {
+    "source": "serveur",
+    "key": "Nous vous confirmons la bonne réception de votre demande de préinscription auprès du Complexe Scolaire Bilingue EMGE.",
+    "en": "We confirm that we have received your pre-registration request at the Complexe Scolaire Bilingue EMGE."
+  },
+  "M-0005": {
+    "source": "serveur",
+    "key": "Cycle demandé :",
+    "en": "Requested level:"
+  },
+  "M-0006": {
+    "source": "serveur",
+    "key": "Classe souhaitée :",
+    "en": "Desired class:"
+  },
+  "M-0007": {
+    "source": "serveur",
+    "key": "Notre équipe examinera votre demande et vous contactera prochainement afin de vous indiquer les prochaines étapes de la procédure d'admission.",
+    "en": "Our team will review your request and contact you soon to explain the next steps of the admission process."
+  },
+  "M-0008": {
+    "source": "serveur",
+    "key": "Cet e-mail confirme uniquement la réception de votre demande. Il ne constitue pas encore une admission définitive.",
+    "en": "This email only confirms that we have received your request. It is not yet a final admission."
+  },
+  "M-0009": {
+    "source": "serveur",
+    "key": "Ce message a été envoyé automatiquement à la suite de votre demande de préinscription.",
+    "en": "This message was sent automatically following your pre-registration request."
+  },
+  "M-0010": {
+    "source": "serveur",
+    "key": "Pièces manquantes pour votre dossier :reference - EMGE",
+    "en": "Missing documents for your application :reference - EMGE"
+  },
+  "M-0011": {
+    "source": "serveur",
+    "key": "Votre dossier doit être complété",
+    "en": "Your application needs to be completed"
+  },
+  "M-0012": {
+    "source": "serveur",
+    "key": "Nous avons bien étudié la demande de préinscription de",
+    "en": "We have reviewed the pre-registration request for"
+  },
+  "M-0013": {
+    "source": "serveur",
+    "key": ". Pour poursuivre, il nous manque encore quelques éléments :",
+    "en": ". To continue, we still need a few items:"
+  },
+  "M-0014": {
+    "source": "serveur",
+    "key": "Vous pouvez envoyer ces pièces directement depuis votre page de suivi, ou les déposer au secrétariat de l'établissement.",
+    "en": "You can send these documents directly from your tracking page, or drop them off at the school office."
+  },
+  "M-0015": {
+    "source": "serveur",
+    "key": "Préinscription acceptée - EMGE",
+    "en": "Pre-registration accepted - EMGE"
+  },
+  "M-0016": {
+    "source": "serveur",
+    "key": "Décision concernant votre préinscription - EMGE",
+    "en": "Decision on your pre-registration - EMGE"
+  },
+  "M-0017": {
+    "source": "serveur",
+    "key": "Mise à jour de votre préinscription - EMGE",
+    "en": "Update on your pre-registration - EMGE"
+  },
+  "M-0018": {
+    "source": "serveur",
+    "key": "Décision concernant votre préinscription",
+    "en": "Decision on your pre-registration"
+  },
+  "M-0019": {
+    "source": "serveur",
+    "key": "Suivi de votre demande de préinscription",
+    "en": "Update on your pre-registration request"
+  },
+  "M-0020": {
+    "source": "serveur",
+    "key": "Préinscription acceptée",
+    "en": "Pre-registration accepted"
+  },
+  "M-0021": {
+    "source": "serveur",
+    "key": "Nous avons le plaisir de vous informer que la demande de préinscription de",
+    "en": "We are pleased to inform you that the pre-registration request for"
+  },
+  "M-0022": {
+    "source": "serveur",
+    "key": "a été acceptée.",
+    "en": "has been accepted."
+  },
+  "M-0023": {
+    "source": "serveur",
+    "key": "Notre équipe pourra vous contacter afin de vous communiquer les prochaines étapes nécessaires à la finalisation de l'inscription.",
+    "en": "Our team will contact you with the next steps needed to finalise the registration."
+  },
+  "M-0024": {
+    "source": "serveur",
+    "key": "Nous vous informons que la demande de préinscription de",
+    "en": "We regret to inform you that the pre-registration request for"
+  },
+  "M-0025": {
+    "source": "serveur",
+    "key": "n'a malheureusement pas pu être retenue.",
+    "en": "could not be accepted."
+  },
+  "M-0026": {
+    "source": "serveur",
+    "key": "Nous vous remercions pour l'intérêt porté à notre établissement.",
+    "en": "Thank you for your interest in our school."
+  },
+  "M-0027": {
+    "source": "serveur",
+    "key": "Classe :",
+    "en": "Class:"
+  },
+  "M-0028": {
+    "source": "serveur",
+    "key": "Message de l'administration :",
+    "en": "Message from the school:"
+  },
+  "M-0029": {
+    "source": "serveur",
+    "key": "Confirmation de votre demande de visite",
+    "en": "Your visit request has been received"
+  },
+  "M-0030": {
+    "source": "serveur",
+    "key": "Confirmation de demande de visite",
+    "en": "Visit request confirmation"
+  },
+  "M-0031": {
+    "source": "serveur",
+    "key": "Demande de visite reçue",
+    "en": "Visit request received"
+  },
+  "M-0032": {
+    "source": "serveur",
+    "key": "Nous avons bien reçu votre demande de visite du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "We have received your request to visit the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "M-0033": {
+    "source": "serveur",
+    "key": "Date souhaitée :",
+    "en": "Preferred date:"
+  },
+  "M-0034": {
+    "source": "serveur",
+    "key": "Heure souhaitée :",
+    "en": "Preferred time:"
+  },
+  "M-0035": {
+    "source": "serveur",
+    "key": "La date et l'heure renseignées correspondent à votre préférence. Notre équipe vous contactera pour confirmer le rendez-vous définitif ou vous proposer un autre créneau.",
+    "en": "The date and time you gave are your preference. Our team will contact you to confirm the final appointment or suggest another time slot."
+  },
+  "M-0036": {
+    "source": "serveur",
+    "key": "L'administration du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "The administration of the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "M-0037": {
+    "source": "serveur",
+    "key": "Ce message a été envoyé automatiquement à la suite de votre demande de visite.",
+    "en": "This message was sent automatically following your visit request."
+  },
+  "M-0038": {
+    "source": "serveur",
+    "key": "Confirmation de votre rendez-vous - EMGE",
+    "en": "Your appointment is confirmed - EMGE"
+  },
+  "M-0039": {
+    "source": "serveur",
+    "key": "Confirmation de votre visite",
+    "en": "Visit confirmation"
+  },
+  "M-0040": {
+    "source": "serveur",
+    "key": "Votre rendez-vous est confirmé",
+    "en": "Your appointment is confirmed"
+  },
+  "M-0041": {
+    "source": "serveur",
+    "key": "Nous avons le plaisir de vous confirmer votre rendez-vous pour une visite du Complexe Scolaire Bilingue EMGE.",
+    "en": "We are pleased to confirm your appointment to visit the Complexe Scolaire Bilingue EMGE."
+  },
+  "M-0042": {
+    "source": "serveur",
+    "key": "Date :",
+    "en": "Date:"
+  },
+  "M-0043": {
+    "source": "serveur",
+    "key": "Heure :",
+    "en": "Time:"
+  },
+  "M-0044": {
+    "source": "serveur",
+    "key": "Cycle concerné :",
+    "en": "Level:"
+  },
+  "M-0045": {
+    "source": "serveur",
+    "key": "Nous vous invitons à vous présenter à l'établissement quelques minutes avant l'heure prévue.",
+    "en": "Please arrive at the school a few minutes before your appointment."
+  },
+  "M-0046": {
+    "source": "serveur",
+    "key": "Si vous n'êtes finalement pas disponible pour ce créneau, merci de contacter l'administration afin qu'un nouveau rendez-vous puisse être fixé.",
+    "en": "If you are no longer available at this time, please contact the school so that a new appointment can be arranged."
+  },
+  "M-0047": {
+    "source": "serveur",
+    "key": "Ce message vous a été envoyé automatiquement à la suite de la confirmation de votre rendez-vous.",
+    "en": "This message was sent automatically following the confirmation of your appointment."
+  },
+  "M-0048": {
+    "source": "serveur",
+    "key": "Réponse à votre message - EMGE",
+    "en": "Reply to your message - EMGE"
+  },
+  "M-0049": {
+    "source": "serveur",
+    "key": "Réponse à votre message",
+    "en": "Reply to your message"
+  },
+  "M-0050": {
+    "source": "serveur",
+    "key": "Nous faisons suite au message que vous avez envoyé au Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "We are following up on the message you sent to the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "M-0051": {
+    "source": "serveur",
+    "key": "Sujet :",
+    "en": "Subject:"
+  },
+  "M-0052": {
+    "source": "serveur",
+    "key": "Si vous avez besoin d'informations supplémentaires, n'hésitez pas à nous contacter.",
+    "en": "If you need any further information, please do not hesitate to contact us."
+  },
+  "M-0053": {
+    "source": "serveur",
+    "key": "Votre numéro de dossier",
+    "en": "Your application number"
+  },
+  "M-0054": {
+    "source": "serveur",
+    "key": "Suivez l'avancement de votre dossier à tout moment avec ce numéro et le téléphone indiqué dans votre demande.",
+    "en": "Track the progress of your application at any time with this number and the phone number given in your request."
+  },
+  "M-0055": {
+    "source": "serveur",
+    "key": "Suivre mon dossier",
+    "en": "Track my application"
+  },
+  "M-0056": {
+    "source": "serveur",
+    "key": "Veuillez accepter la politique de confidentialité pour envoyer la demande.",
+    "en": "Please accept the privacy policy to send the request."
+  },
+  "M-0057": {
+    "source": "serveur",
+    "key": "Votre demande de préinscription a bien été envoyée. Notre équipe vous contactera prochainement pour la suite de la procédure.",
+    "en": "Your pre-registration request has been sent. Our team will contact you soon about the next steps."
+  },
+  "M-0058": {
+    "source": "serveur",
+    "key": "Choisissez un créneau ou indiquez la date qui vous conviendrait.",
+    "en": "Choose a time slot or tell us which date would suit you."
+  },
+  "M-0059": {
+    "source": "serveur",
+    "key": "Votre visite est réservée pour le :date. Une confirmation vous a été envoyée par e-mail.",
+    "en": "Your visit is booked for :date. A confirmation has been sent to you by email."
+  },
+  "M-0060": {
+    "source": "serveur",
+    "key": "Votre demande de visite a bien été envoyée.",
+    "en": "Your visit request has been sent."
+  },
+  "M-0061": {
+    "source": "serveur",
+    "key": "Ce créneau vient d'être réservé ou n'est plus disponible. Choisissez-en un autre.",
+    "en": "This time slot has just been booked or is no longer available. Please choose another one."
+  },
+  "M-0062": {
+    "source": "serveur",
+    "key": "Votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.",
+    "en": "Your message has been sent. We will reply as soon as possible."
+  },
+  "M-0063": {
+    "source": "serveur",
+    "key": "Indiquez votre numéro de dossier.",
+    "en": "Enter your application number."
+  },
+  "M-0064": {
+    "source": "serveur",
+    "key": "Indiquez le numéro de téléphone donné lors de la demande.",
+    "en": "Enter the phone number given in your request."
+  },
+  "M-0065": {
+    "source": "serveur",
+    "key": "Aucun dossier ne correspond à ce numéro et à ce téléphone. Vérifiez votre saisie.",
+    "en": "No application matches this number and phone number. Please check what you entered."
+  },
+  "M-0066": {
+    "source": "serveur",
+    "key": "Ce dossier est clôturé : il n'est plus possible d'ajouter des pièces.",
+    "en": "This application is closed: documents can no longer be added."
+  },
+  "M-0067": {
+    "source": "serveur",
+    "key": "Choisissez au moins un fichier à envoyer.",
+    "en": "Choose at least one file to send."
+  },
+  "M-0068": {
+    "source": "serveur",
+    "key": "Merci, vos pièces ont bien été ajoutées au dossier.",
+    "en": "Thank you, your documents have been added to your application."
+  },
+  "M-0069": {
+    "source": "serveur",
+    "key": "Votre demande a bien été envoyée.",
+    "en": "Your request has been sent."
+  },
+  "M-0070": {
+    "source": "serveur",
+    "key": "Formats acceptés : PDF, JPG, PNG ou WEBP.",
+    "en": "Accepted formats: PDF, JPG, PNG or WEBP."
+  },
+  "M-0071": {
+    "source": "serveur",
+    "key": "Chaque fichier doit faire 5 Mo au maximum.",
+    "en": "Each file must be 5 MB or less."
+  },
+  "M-0072": {
+    "source": "serveur",
+    "key": "Le fichier n'a pas pu être envoyé, merci de réessayer.",
+    "en": "The file could not be sent, please try again."
+  },
+  "M-0073": {
+    "source": "serveur",
+    "key": "Reçue",
+    "en": "Received"
+  },
+  "M-0074": {
+    "source": "serveur",
+    "key": "En cours d'étude",
+    "en": "Under review"
+  },
+  "M-0075": {
+    "source": "serveur",
+    "key": "Acceptée",
+    "en": "Accepted"
+  },
+  "M-0076": {
+    "source": "serveur",
+    "key": "Non retenue",
+    "en": "Not accepted"
+  },
+  "M-0077": {
+    "source": "serveur",
+    "key": "Acte de naissance",
+    "en": "Birth certificate"
+  },
+  "M-0078": {
+    "source": "serveur",
+    "key": "Derniers bulletins",
+    "en": "Latest report cards"
+  },
+  "M-0079": {
+    "source": "serveur",
+    "key": "Photo d'identité",
+    "en": "Passport photo"
+  },
+  "M-0080": {
+    "source": "serveur",
+    "key": "Autre document",
+    "en": "Other document"
+  },
+  "M-0081": {
+    "source": "serveur",
+    "key": ":date à :time",
+    "en": ":date at :time"
+  },
+  "M-0082": {
+    "source": "serveur",
+    "key": "Vous avez envoyé trop de demandes. Merci de réessayer plus tard ou de nous appeler.",
+    "en": "You have sent too many requests. Please try again later or give us a call."
+  },
+  "M-0083": {
+    "source": "serveur",
+    "key": "Complexe Scolaire Bilingue EMGE",
+    "en": "Complexe Scolaire Bilingue EMGE"
+  },
+  "M-0084": {
+    "source": "serveur",
+    "key": "Discipline - Travail - Réussite",
+    "en": "Discipline - Work - Success"
+  },
+  "M-0085": {
+    "source": "serveur",
+    "key": "Bonjour",
+    "en": "Hello"
+  },
+  "M-0086": {
+    "source": "serveur",
+    "key": "Élève :",
+    "en": "Pupil:"
+  },
+  "M-0087": {
+    "source": "serveur",
+    "key": "Cordialement,",
+    "en": "Kind regards,"
+  },
+  "M-0088": {
+    "source": "serveur",
+    "key": "L'administration du Complexe Scolaire Bilingue EMGE",
+    "en": "The administration of the Complexe Scolaire Bilingue EMGE"
+  },
+  "M-0089": {
+    "source": "serveur",
+    "key": "Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "M-0090": {
+    "source": "serveur",
+    "key": "L'équipe du Complexe Scolaire Bilingue E.M.G.E.",
+    "en": "The team at the Complexe Scolaire Bilingue E.M.G.E."
+  },
+  "M-0091": {
+    "source": "serveur",
+    "key": "Cycle :",
+    "en": "Level:"
+  },
+  "M-0092": {
+    "source": "serveur",
+    "key": "Pièces manquantes",
+    "en": "Documents missing"
+  },
+  "M-0093": {
+    "source": "serveur",
+    "key": "Maternelle",
+    "en": "Nursery"
+  },
+  "M-0094": {
+    "source": "serveur",
+    "key": "Primaire",
+    "en": "Primary"
+  },
+  "M-0095": {
+    "source": "serveur",
+    "key": "College",
+    "en": "Middle school"
+  },
+  "M-0096": {
+    "source": "serveur",
+    "key": "Collège",
+    "en": "Middle school"
+  }
+}
