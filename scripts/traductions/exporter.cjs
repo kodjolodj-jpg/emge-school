@@ -2,9 +2,9 @@
 |--------------------------------------------------------------------------
 | Export des textes anglais du site vers un document Word modifiable
 |--------------------------------------------------------------------------
-| node scripts/traductions/exporter.cjs [dossier-de-sortie]
+| node scripts/traductions/exporter.cjs
 |
-| Produit :
+| Produit, dans docs/traductions :
 |  - textes-anglais-du-site.docx : un tableau par partie du site, avec un
 |    identifiant, le texte français (référence) et le texte anglais (à modifier) ;
 |  - textes.json : la correspondance identifiant -> texte, utilisée par
@@ -27,7 +27,7 @@ try {
 }
 
 const ROOT = path.resolve(__dirname, "../..");
-const OUT = path.resolve(process.argv[2] || path.join(ROOT, "docs/traductions"));
+const OUT = path.join(ROOT, "docs/traductions");
 const read = (file) => fs.readFileSync(path.join(ROOT, file), "utf8");
 
 /* ------------------------------------------------------------------ */
@@ -150,10 +150,28 @@ function splitDynamic(rows) {
 /* Politique de confidentialité                                         */
 /* ------------------------------------------------------------------ */
 
+/*
+ * Lit un tableau de sections écrit en JavaScript (clés sans guillemets,
+ * textes entre guillemets doubles, virgules finales) sans exécuter de code :
+ * il est converti en JSON puis analysé.
+ */
+function readSections(content, name) {
+    const start = content.indexOf(`const ${name} = [`);
+    const end = content.indexOf("\n];", start);
+    if (start < 0 || end < 0) {
+        throw new Error(`Tableau ${name} introuvable dans confidentialite.js`);
+    }
+    const literal = content
+        .slice(content.indexOf("[", start), end + 2)
+        .replace(/^(\s*)(\w+):/gm, '$1"$2":')
+        .replace(/,(\s*[\]}])/g, "$1");
+    return JSON.parse(literal);
+}
+
 function privacyEntries() {
     const content = read("resources/js/data/confidentialite.js");
-    const code = content.slice(content.indexOf("const ENGLISH = ["));
-    const { ENGLISH, FRENCH } = new Function(`${code}\nreturn { ENGLISH, FRENCH };`)();
+    const ENGLISH = readSections(content, "ENGLISH");
+    const FRENCH = readSections(content, "FRENCH");
     const entries = [];
 
     ENGLISH.forEach((section, s) => {
