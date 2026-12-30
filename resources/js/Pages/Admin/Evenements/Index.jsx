@@ -7,6 +7,7 @@ import {
     Trash2,
     Eye,
     EyeOff,
+    CalendarClock,
     Star,
     Search,
 } from "lucide-react";
@@ -413,7 +414,25 @@ function EventCard({
 
                 <div className="mb-3 flex flex-wrap gap-2">
 
-                    {event.is_published ? (
+                    {event.is_published && event.published_at && new Date(event.published_at) > new Date() ? (
+
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+
+                            <CalendarClock size={13} />
+
+                            Programmé le{" "}
+                            {new Date(event.published_at).toLocaleString("fr-FR", {
+                                day: "2-digit",
+                                month: "2-digit",
+                                year: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                timeZone: "Africa/Lome",
+                            })}
+
+                        </span>
+
+                    ) : event.is_published ? (
 
                         <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
 

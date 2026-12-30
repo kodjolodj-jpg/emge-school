@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarDays, Clock, Eye, Image, Info, MapPin, Sparkles } from "lucide-react";
+import { CalendarClock, CalendarDays, Clock, Eye, Image, Info, MapPin, Sparkles } from "lucide-react";
 import { useForm } from "@inertiajs/react";
 
 import EventCard from "../EventCard";
@@ -23,6 +23,7 @@ import {
     SelectField,
     SideCard,
     TextField,
+    ToggleField,
     submitWithFiles,
 } from "./FormKit";
 
@@ -39,6 +40,13 @@ const CATEGORIES = [
 
 const toDateInput = (value) => (value ? String(value).slice(0, 10) : "");
 const toTimeInput = (value) => (value ? String(value).slice(0, 5) : "");
+
+/* Date et heure actuelles au format du champ datetime-local, pour bloquer les dates passées */
+const nowInput = () => {
+    const date = new Date();
+    date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+    return date.toISOString().slice(0, 16);
+};
 
 /**
  * Formulaire d'événement, commun à la création et à la modification.
@@ -61,6 +69,8 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
         image: null,
         is_published: Boolean(evenement?.is_published),
         is_featured: Boolean(evenement?.is_featured),
+        schedule: Boolean(evenement?.scheduled_at),
+        published_at: evenement?.scheduled_at ?? "",
     });
 
     const { data } = form;
@@ -144,7 +154,35 @@ export default function EvenementForm({ evenement = null, maxVideoMb = 0 }) {
                                 : "L'événement pourra être affiché sur le site public."
                         }
                         featuredText="L'événement pourra être mis en avant sur le site."
-                    />
+                    >
+                        {data.is_published && (
+                            <div className="space-y-3">
+                                <ToggleField
+                                    icon={CalendarClock}
+                                    title="Programmer la publication"
+                                    description="L'événement n'apparaîtra sur le site qu'à partir de la date et de l'heure choisies."
+                                    checked={data.schedule}
+                                    onChange={(value) =>
+                                        form.setData((current) => ({
+                                            ...current,
+                                            schedule: value,
+                                            published_at: value ? current.published_at : "",
+                                        }))
+                                    }
+                                />
+                                {data.schedule && (
+                                    <TextField
+                                        form={form}
+                                        name="published_at"
+                                        label="Date et heure de publication *"
+                                        type="datetime-local"
+                                        min={nowInput()}
+                                        required
+                                    />
+                                )}
+                            </div>
+                        )}
+                    </PublicationCard>
 
                     {editing && (
                         <SideCard title="Informations" icon={Info}>

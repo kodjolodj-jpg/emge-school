@@ -318,7 +318,7 @@ export function AdminFormLayout({ header, onSubmit, main, side, processing, edit
 }
 
 /* Carte « Publication » : visible sur le site et mise en avant */
-export function PublicationCard({ form, publishTitle, publishText, featuredText }) {
+export function PublicationCard({ form, publishTitle, publishText, featuredText, children }) {
     const { data, setData } = form;
 
     return (
@@ -331,6 +331,7 @@ export function PublicationCard({ form, publishTitle, publishText, featuredText 
                     checked={data.is_published}
                     onChange={(value) => setData("is_published", value)}
                 />
+                {children}
                 <ToggleField
                     icon={Star}
                     title="Mettre en avant"

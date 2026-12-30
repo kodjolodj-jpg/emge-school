@@ -95,7 +95,7 @@ Route::get('/', function () {
     $events = fn () => Evenement::query()
         ->with('coverVideo')
         ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-        ->where('is_published', true);
+        ->visible();
 
     $aVenir = $events()
         ->whereDate('event_date', '>=', today())
@@ -233,13 +233,7 @@ Route::get('/medias', function () {
 
             ->whereHas(
                 'evenement',
-                function ($query) {
-
-                    $query->where(
-                        'is_published',
-                        true
-                    );
-                }
+                fn ($query) => $query->visible()
             )
 
             ->with([
@@ -330,7 +324,7 @@ Route::get('/medias', function () {
         ->where('is_published', true)
         ->where(fn ($query) => $query
             ->whereNull('evenement_id')
-            ->orWhereHas('evenement', fn ($q) => $q->where('is_published', true)))
+            ->orWhereHas('evenement', fn ($q) => $q->visible()))
         ->with('evenement:id,title,slug,category')
         ->latest()
         ->get()
@@ -456,7 +450,7 @@ Route::get('/evenements', function () {
     $published = fn () => Evenement::query()
         ->with('coverVideo')
         ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-        ->where('is_published', true);
+        ->visible();
 
     return Inertia::render('Evenements', [
         'evenementsAVenir' => $published()
@@ -492,7 +486,7 @@ Route::get(
         */
 
         abort_unless(
-            $evenement->is_published,
+            $evenement->isVisible(),
             404
         );
 
