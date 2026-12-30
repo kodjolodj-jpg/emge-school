@@ -41,7 +41,7 @@ export const ADMISSIONS = {
                     title: t("Entretien ou visite"),
                     description:
                         t(
-                            "Une rencontre peut être proposée afin de présenter l'école et répondre à vos questions."
+                            "Une rencontre peut être organisée pour vous présenter notre école et répondre à toutes vos questions."
                         ),
                 },
                 {
@@ -88,7 +88,7 @@ export const ADMISSIONS = {
                 {
                     icon: Heart,
                     title: t("Cadre bienveillant"),
-                    text: t("Un environnement rassurant et pensé pour le bien-être des enfants."),
+                    text: t("Un environnement sûr et accueillant, pensé avec soin pour le bien-être des enfants."),
                 },
             ],
         },
@@ -100,7 +100,7 @@ export const ADMISSIONS = {
             items: [
                 t("Classes adaptées à la petite enfance"),
                 t("Encadrement attentif et personnalisé"),
-                t("Apprentissage progressif du français et de l'anglais"),
+                t("Initiation progressive au français et à l'anglais"),
                 t("Activités éducatives et ludiques"),
                 t("Développement de l'autonomie"),
                 t("Communication régulière avec les parents"),
@@ -228,7 +228,7 @@ export const ADMISSIONS = {
                 t("Enseignement bilingue français-anglais"),
                 t("Développement de l'autonomie et de la responsabilité"),
                 t("Activités sportives, culturelles et artistiques"),
-                t("Environnement scolaire structuré et sécurisé"),
+                t("Un environnement d'apprentissage structuré et sûr"),
                 t("Préparation progressive à l'entrée au collège"),
             ],
         },

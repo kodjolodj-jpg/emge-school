@@ -56,8 +56,9 @@ export default function Footer() {
             <div className="border-b border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
                     <p className="max-w-2xl font-display text-3xl leading-tight text-white sm:text-4xl">
-                        {t("Votre enfant mérite le choix de la")}{" "}
-                        <span className="italic text-sun-300">{t("différence")}</span>.
+                        {t("Votre enfant mérite")}{" "}
+                        {/* La devise de l'école reste en français dans les deux langues. */}
+                        <span lang="fr" className="italic text-sun-300">le choix de la différence</span>.
                     </p>
                     <div className="flex flex-col gap-3 sm:flex-row">
                         <Link
@@ -94,7 +95,7 @@ export default function Footer() {
                     <p className="mt-6 max-w-sm text-sm leading-7 text-blue-200">
                         {settings.footer_description ||
                             t(
-                                "Un environnement éducatif bilingue consacré à l'épanouissement et à la réussite de chaque élève."
+                                "Un environnement scolaire bilingue consacré à l'épanouissement et à la réussite de chaque enfant."
                             )}
                     </p>
 

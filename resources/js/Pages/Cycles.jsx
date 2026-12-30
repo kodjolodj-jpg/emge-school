@@ -98,7 +98,7 @@ export default function Cycles() {
                     icon: Globe,
                     title: t("Langues"),
                     description:
-                        t("Apprentissage progressif du français et de l'anglais."),
+                        t("Initiation progressive au français et à l'anglais."),
                 },
                 {
                     icon: Laptop,

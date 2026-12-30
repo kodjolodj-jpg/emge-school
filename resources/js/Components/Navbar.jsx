@@ -247,7 +247,7 @@ export default function Navbar() {
                         className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
                     >
                         <Calendar size={16} />
-                        {t("Prendre RDV")}
+                        {t("Prendre rendez-vous")}
                     </Link>
                     <div className="relative" ref={preinscriptionRef}>
                         <button
@@ -373,7 +373,7 @@ export default function Navbar() {
                             className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 font-semibold text-blue-800 ring-1 ring-inset ring-blue-200"
                         >
                             <Calendar size={18} />
-                            {t("Prendre RDV")}
+                            {t("Prendre rendez-vous")}
                         </Link>
                         <Link
                             href={lp("/preinscription")}

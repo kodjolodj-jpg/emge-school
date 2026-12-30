@@ -98,9 +98,10 @@ export default function Hero({ actualites = [], evenements = [] }) {
                 {/* TEXTE */}
                 <div className="animate-rise">
                     <h1 className="text-[2.6rem] leading-[1.05] text-blue-900 sm:text-6xl lg:text-[4.25rem]">
-                        {t("Le choix de la")}{" "}
-                        <span className="relative inline-block italic text-green-600">
-                            {t("différence")}
+                        {/* La devise de l'école reste en français dans les deux langues. */}
+                        <span lang="fr">Le choix de la</span>{" "}
+                        <span lang="fr" className="relative inline-block italic text-green-600">
+                            différence
                             <svg
                                 aria-hidden="true"
                                 viewBox="0 0 300 26"

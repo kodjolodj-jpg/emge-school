@@ -43,86 +43,86 @@ export function privacySections({ name, address, email }) {
  */
 const ENGLISH = [
     {
-        title: "Who is responsible for your data",
+        title: "Who Is Responsible for Your Data",
         paragraphs: [
-            "{school} is responsible for the personal data collected on this website. For any question about your data, write to {contact}.",
-            "This policy follows the Togolese law on the protection of personal data (Law No. 2019-014 of 29 October 2019).",
+            "{school} is responsible for the personal data collected through this website. If you have any questions about your personal data, please contact us at {contact}.",
+            "This Privacy Policy is based on Togolese Law No. 2019-014 of October 29, 2019, relating to the protection of personal data.",
         ],
     },
     {
-        title: "What data we collect",
+        title: "What Information Do We Collect?",
         items: [
-            "Pre-registration: the child's first and last name, date of birth, cycle and class requested; the parent or guardian's name, phone number and e-mail address; your message.",
-            "Documents attached to a pre-registration: birth certificate, latest report cards, ID photo and any other document you choose to send.",
-            "Visit requests: your name, phone number, e-mail address, the child's name, the cycle concerned, the desired date and your message.",
+            "Pre-registration: Child's first and last name, date of birth, requested school level and class; parent or guardian's name, phone number and e-mail address; your message.",
+            "Documents attached to a pre-registration: birth certificate, most recent school reports, passport-size photograph and any other document you choose to submit.",
+            "School Visit requests: your name, phone number, e-mail address, child's name, relevant school level, preferred visit date and your message.",
             "Contact form: your name, e-mail address, phone number, subject and message.",
         ],
         paragraphs: [
-            "We only ask for what is needed to study your request. Fields marked as optional can be left empty.",
+            "We only collect information necessary to process your request. Fields marked as optional may be left blank.",
         ],
     },
     {
-        title: "Why we use it",
+        title: "Why Do We Use Your Information?",
         items: [
-            "To study the pre-registration request and inform you of the decision.",
-            "To organise and confirm your visit, and send you a reminder.",
-            "To answer your messages.",
-            "To let you track your file with its number and your phone number.",
+            "Review your child's pre-registration application and inform you of our decision.",
+            "Arrange and confirm your school visit, and send you reminders.",
+            "Respond to your messages.",
+            "Allow you to track your application using your reference number and phone number.",
         ],
         paragraphs: [
-            "Your data is never sold, rented or used for advertising.",
+            "Your data is never sold, rented or used for advertising purposes.",
         ],
     },
     {
         title: "Sensitive documents",
         intro: [
-            "The documents you send (birth certificate, report cards, photo) concern a minor and receive particular care:",
+            "The documents you submit, such as birth certificates, school reports, and photographs, concern a minor and therefore receive special protection:",
         ],
         items: [
-            "they are stored outside the public part of the website and can never be opened from a link found on the internet;",
-            "only the school management and secretariat, with a personal password-protected account, can view them;",
-            "they are only used to study the request, and are never published or passed on to third parties;",
-            "they are deleted with the file, at the end of the retention period below.",
+            "They are stored outside the publicly accessible section of the website;",
+            "Only the school management and administrative staff can access them through individual password-protected accounts",
+            "They are used exclusively to review your application. They are never published or shared with unauthorized third parties",
+            "They are deleted along with the application file at the end of the applicable retention period described below.",
         ],
     },
     {
-        title: "Who can see your data",
+        title: "Who Can Access Your Data",
         paragraphs: [
-            "Only the authorised staff of the school (management and secretariat). Our hosting provider stores the data on our behalf, without the right to use it. E-mails are sent through an e-mail delivery service, which only receives the address and the content of the message.",
-            "Data is only passed on to an authority when the law requires it.",
+            "Authorized school personnel, including school management and administrative staff. Our website hosting provider, which stores the information on our behalf and is not authorized to use it for other purposes. Our email delivery service, which only receives the email address and message content required to deliver communications.",
+            "Your information may also be disclosed to public authorities when required by law.",
         ],
     },
     {
-        title: "How long we keep it",
+        title: "How Long Do We Keep Your Information",
         items: [
-            "Pre-registration not followed by enrolment: 12 months after the decision, documents included.",
-            "Pre-registration followed by enrolment: the information is added to the pupil's school file, kept for the duration of schooling.",
-            "Visit requests and contact messages: 12 months after the last exchange.",
+            "Pre-registration that do not result in enrolment: 12 months after the admission decision, including all attached documents.",
+            "Pre-registration that result in enrolment: the relevant information becomes part of the pupil's school record and is retained throughout the child's education at the school.",
+            "School visit requests and contact messages: 12 months after the last communication.",
         ],
     },
     {
         title: "Security",
         paragraphs: [
-            "The website uses an encrypted connection (HTTPS). Staff accounts are protected by a password and repeated login attempts are blocked. Files are checked (type and size) when they are sent.",
+            "The website uses an encrypted connection (HTTPS). Staff accounts are protected by a password and repeated login attempts are blocked. File validation (file type and size) during document uploads.",
         ],
     },
     {
         title: "Cookies",
         paragraphs: [
-            "The website only uses the cookies needed for it to work: the session, form protection and the choice of language. It uses no advertising or audience-measurement cookies.",
-            "Some content comes from other services and only loads when you use it: videos (YouTube, Vimeo, Facebook) when you start them, Google Maps when you open the address, Gmail or Outlook when you choose them to write to us. These services then apply their own policies.",
+            "This website only uses cookies that are necessary for its proper operation: session management, form security and language preferences. We do not use advertising cookies or audience measurement cookies.",
+            "Some content and features are provided by external services and are only loaded when you choose to use them: videos (YouTube, Vimeo, Facebook) when you play them, Google Maps when you open the school’s location, Gmail or Outlook when you choose one of these services to contact us. These services are subject to their own privacy policies.",
         ],
     },
     {
-        title: "Your rights",
+        title: "Your Copyrights",
         paragraphs: [
-            "You can ask to see, correct or delete your data and your child's, or object to its use, by writing to {contact}. We reply within one month. If you are not satisfied with our answer, you can contact the Togolese data protection authority (IPDCP).",
+            "You may request to access, correct or delete your personal data and your child's personal data, or object to the processing of your personal information, by writing to {contact}. We will respond within one month. If you are not satisfied with our response, you may refer the matter to Togo's Personal Data Protection Authority (Instance de Protection des Données à Caractère Personnel, IPDCP).",
         ],
     },
     {
-        title: "Changes to this policy",
+        title: "Changes to this Private Policy",
         paragraphs: [
-            "This policy may change, for example when a new service is added. The date of the last update is shown at the top of the page.",
+            "This Privacy Policy may be updated from time to time, for example, when new services or website features are introduced. The date of the latest update will be displayed at the top of the page.",
         ],
     },
 ];
@@ -183,7 +183,7 @@ const FRENCH = [
         title: "Combien de temps nous les gardons",
         items: [
             "Préinscription non suivie d'une inscription : 12 mois après la décision, pièces jointes comprises.",
-            "Préinscription suivie d'une inscription : les informations rejoignent le dossier scolaire de l'élève, conservé pendant sa scolarité.",
+            "Préinscription suivie d'une inscription : les informations concernées rejoignent le dossier scolaire de l'élève et sont conservées pendant toute sa scolarité à l'école.",
             "Demandes de visite et messages de contact : 12 mois après le dernier échange.",
         ],
     },

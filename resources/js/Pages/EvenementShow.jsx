@@ -512,9 +512,9 @@ export default function EvenementShow({
 
                                 {isPast
                                     ? t(
-                                    "Revivez quelques moments de cet événement à travers notre sélection de photos."
+                                    "Revivez quelques moments forts de cet événement à travers notre sélection de photos."
                                 )
-                                    : t("Découvrez les images associées à cet événement.")}
+                                    : t("Découvrez les photos de cet événement")}
 
                             </p>
 

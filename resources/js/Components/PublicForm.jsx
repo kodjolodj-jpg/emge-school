@@ -291,7 +291,7 @@ export function PrivacyConsent({ form, name = "privacy_consent" }) {
                 <span>
                     {t("J'ai lu la")} <PrivacyLink />{" "}
                     {t(
-                        "et j'accepte que les informations et les documents transmis soient utilisés par l'école uniquement pour étudier cette demande."
+                        "et j'accepte que les informations et les documents transmis puissent être utilisés par l'école uniquement pour étudier cette demande."
                     )}
                 </span>
             </label>
