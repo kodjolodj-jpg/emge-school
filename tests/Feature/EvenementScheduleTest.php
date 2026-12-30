@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Models\Evenement;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -23,12 +22,8 @@ class EvenementScheduleTest extends TestCase
 
     private function admin(): User
     {
-        return User::firstOrCreate(['email' => 'direction@example.com'], [
-            'name' => 'Direction',
-            'password' => Hash::make('Bon-MotDePasse-123'),
-            'role' => 'super_admin',
-            'is_active' => true,
-        ]);
+        return User::query()->where('role', 'super_admin')->first()
+            ?? User::factory()->create(['role' => 'super_admin', 'is_active' => true]);
     }
 
     private function create(array $data = []): Evenement

@@ -91,74 +91,7 @@ class EvenementController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            ...Translations::rules(self::TRANSLATABLE),
-            'title' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'category' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-
-            'excerpt' => [
-                'nullable',
-                'string',
-                'max:500',
-            ],
-
-            'description' => [
-                'required',
-                'string',
-            ],
-
-            'event_date' => [
-                'required',
-                'date',
-            ],
-
-            'start_time' => [
-                'nullable',
-                'date_format:H:i',
-            ],
-
-            'end_time' => [
-                'nullable',
-                'date_format:H:i',
-                'after:start_time',
-            ],
-
-            'location' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'image' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:5120',
-            ],
-
-            'is_published' => [
-                'boolean',
-            ],
-
-            // Date de publication programmée : vide = publier tout de suite
-            'published_at' => [
-                'nullable',
-                'date',
-            ],
-
-            'is_featured' => [
-                'boolean',
-            ],
-        ]);
+        $validated = $this->validateEvenement($request);
 
         $imagePath = null;
 
@@ -315,74 +248,7 @@ class EvenementController extends Controller
         Request $request,
         Evenement $evenement
     ) {
-        $validated = $request->validate([
-            ...Translations::rules(self::TRANSLATABLE),
-            'title' => [
-                'required',
-                'string',
-                'max:255',
-            ],
-
-            'category' => [
-                'required',
-                'string',
-                'max:100',
-            ],
-
-            'excerpt' => [
-                'nullable',
-                'string',
-                'max:500',
-            ],
-
-            'description' => [
-                'required',
-                'string',
-            ],
-
-            'event_date' => [
-                'required',
-                'date',
-            ],
-
-            'start_time' => [
-                'nullable',
-                'date_format:H:i',
-            ],
-
-            'end_time' => [
-                'nullable',
-                'date_format:H:i',
-                'after:start_time',
-            ],
-
-            'location' => [
-                'nullable',
-                'string',
-                'max:255',
-            ],
-
-            'image' => [
-                'nullable',
-                'image',
-                'mimes:jpg,jpeg,png,webp',
-                'max:5120',
-            ],
-
-            'is_published' => [
-                'boolean',
-            ],
-
-            // Date de publication programmée : vide = publier tout de suite
-            'published_at' => [
-                'nullable',
-                'date',
-            ],
-
-            'is_featured' => [
-                'boolean',
-            ],
-        ]);
+        $validated = $this->validateEvenement($request);
 
         $imagePath =
             $evenement->image;
@@ -670,6 +536,79 @@ class EvenementController extends Controller
             'success',
             'Photo supprimée de la galerie.'
         );
+    }
+
+    /** Règles communes à la création et à la modification. */
+    private function validateEvenement(Request $request): array
+    {
+        return $request->validate([
+            ...Translations::rules(self::TRANSLATABLE),
+            'title' => [
+                'required',
+                'string',
+                'max:255',
+            ],
+
+            'category' => [
+                'required',
+                'string',
+                'max:100',
+            ],
+
+            'excerpt' => [
+                'nullable',
+                'string',
+                'max:500',
+            ],
+
+            'description' => [
+                'required',
+                'string',
+            ],
+
+            'event_date' => [
+                'required',
+                'date',
+            ],
+
+            'start_time' => [
+                'nullable',
+                'date_format:H:i',
+            ],
+
+            'end_time' => [
+                'nullable',
+                'date_format:H:i',
+                'after:start_time',
+            ],
+
+            'location' => [
+                'nullable',
+                'string',
+                'max:255',
+            ],
+
+            'image' => [
+                'nullable',
+                'image',
+                'mimes:jpg,jpeg,png,webp',
+                'max:5120',
+            ],
+
+            'is_published' => [
+                'boolean',
+            ],
+
+            // Date de publication programmée : vide = publier tout de suite
+            'published_at' => [
+                'nullable',
+                'date',
+            ],
+
+            'is_featured' => [
+                'boolean',
+            ],
+        ]);
     }
 
     /*
