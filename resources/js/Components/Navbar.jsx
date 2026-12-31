@@ -167,7 +167,7 @@ export default function Navbar() {
             </div>
 
             <div
-                className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all duration-300 sm:px-6 lg:px-8 ${
+                className={`mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 transition-all 2xl:max-w-[88rem] duration-300 sm:px-6 lg:px-8 ${
                     scrolled ? "py-2" : "py-3"
                 }`}
             >
@@ -195,7 +195,7 @@ export default function Navbar() {
                                     aria-expanded={isAdmissionsOpen}
                                     aria-haspopup="true"
                                     onClick={() => toggleMenu("admissions")}
-                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                    className={`flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold 2xl:px-3 transition-all duration-200 active:scale-95 ${
                                         admissionsActive
                                             ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                             : isAdmissionsOpen
@@ -227,7 +227,7 @@ export default function Navbar() {
                                 key={item.href}
                                 href={item.href}
                                 aria-current={isActive(item.href) ? "page" : undefined}
-                                className={`whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-semibold transition-all duration-200 active:scale-95 ${
+                                className={`whitespace-nowrap rounded-full px-2 py-2 text-sm font-semibold 2xl:px-3 transition-all duration-200 active:scale-95 ${
                                     isActive(item.href)
                                         ? "bg-blue-700 text-white shadow-md shadow-blue-700/25"
                                         : "text-slate-600 hover:bg-blue-50 hover:text-blue-800"
@@ -241,12 +241,13 @@ export default function Navbar() {
 
                 {/* APPELS À L'ACTION */}
                 <div className="hidden shrink-0 items-center gap-2 xl:flex">
-                    <LanguageSwitch />
+                    {/* Icônes masquées entre 1280 et 1536 px pour laisser la place aux libellés */}
+                    <LanguageSwitch iconClassName="hidden 2xl:block" />
                     <Link
                         href={lp("/visite")}
-                        className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
+                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-semibold text-blue-800 ring-1 ring-inset ring-blue-200 transition-all hover:bg-blue-50 hover:ring-blue-300"
                     >
-                        <Calendar size={16} />
+                        <Calendar size={16} className="hidden 2xl:block" />
                         {t("Prendre rendez-vous")}
                     </Link>
                     <div className="relative" ref={preinscriptionRef}>
@@ -255,7 +256,7 @@ export default function Navbar() {
                             aria-expanded={isPreinscriptionOpen}
                             aria-haspopup="true"
                             onClick={() => toggleMenu("preinscription")}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all active:scale-95 ${
+                            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all active:scale-95 ${
                                 isPreinscriptionOpen || preinscriptionActive ? "bg-blue-800" : "bg-blue-700 hover:bg-blue-800"
                             }`}
                         >

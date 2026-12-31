@@ -11,7 +11,7 @@ import { alternateUrl, isEnglish } from "../lib/i18n";
 | prochaine visite de l'accueil.
 */
 
-export default function LanguageSwitch({ className = "" }) {
+export default function LanguageSwitch({ className = "", iconClassName = "" }) {
     const target = isEnglish ? "fr" : "en";
 
     const remember = () => {
@@ -28,7 +28,7 @@ export default function LanguageSwitch({ className = "" }) {
             aria-label={isEnglish ? "Version française" : "English version"}
             className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2.5 text-sm font-bold text-blue-800 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-blue-50 hover:ring-blue-300 ${className}`}
         >
-            <Languages size={16} />
+            <Languages size={16} className={iconClassName} />
             {target.toUpperCase()}
         </a>
     );
