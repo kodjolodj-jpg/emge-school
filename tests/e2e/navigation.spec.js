@@ -62,3 +62,31 @@ test.describe("navigation mobile", () => {
         });
     }
 });
+
+// Les éléments de la barre ne doivent jamais se chevaucher, dans les deux langues
+for (const [width, path] of [[1280, "/"], [1280, "/en"], [1536, "/"], [1536, "/en"]]) {
+    test.describe(`barre de navigation à ${width} px (${path})`, () => {
+        test.use({ viewport: { width, height: 800 } });
+
+        test("aucun élément ne se chevauche", async ({ page }) => {
+            await page.goto(path);
+            await expect(page.locator("header nav").first()).toBeVisible();
+            const gaps = await page.evaluate(() => {
+                const nav = document.querySelector("header nav");
+                const logo = document.querySelector("header a").getBoundingClientRect();
+                const actions = nav.nextElementSibling.getBoundingClientRect();
+                const items = [...nav.children].map((item) => item.getBoundingClientRect());
+                return {
+                    logo: items[0].left - logo.right,
+                    actions: actions.left - items[items.length - 1].right,
+                    items: Math.min(...items.slice(1).map((box, i) => box.left - items[i].right)),
+                    rows: new Set(items.map((box) => Math.round(box.top))).size,
+                };
+            });
+            expect(gaps.logo).toBeGreaterThanOrEqual(16);
+            expect(gaps.actions).toBeGreaterThanOrEqual(16);
+            expect(gaps.items).toBeGreaterThanOrEqual(0);
+            expect(gaps.rows).toBe(1);
+        });
+    });
+}
