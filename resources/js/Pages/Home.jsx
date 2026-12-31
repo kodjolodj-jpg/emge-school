@@ -106,7 +106,7 @@ export default function Home({
             answer: (
                 <div className="space-y-3">
                     <p>
-                        {t("E.M.G.E se veut tout simplement authentique.")}
+                        {t("E.M.G.E., une identité familiale, une vision éducative, un avenir à construire.")}
                     </p>
                 </div>
             ),
@@ -305,7 +305,7 @@ export default function Home({
                         </h2>
                         <p className="max-w-xl text-lg leading-relaxed text-slate-600 lg:justify-self-end">
                             {t(
-                                "Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est offrir à son enfant un environnement éducatif conçu pour favoriser l'apprentissage, l'épanouissement et la réussite."
+                                "Choisir le Complexe Scolaire Bilingue E.M.G.E., c'est donner à votre enfant accès à un environnement éducatif conçu pour favoriser l'apprentissage, l'épanouissement et la réussite scolaire."
                             )}
                         </p>
                     </Reveal>

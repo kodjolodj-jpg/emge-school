@@ -96,7 +96,7 @@
                     </p>
 
                     <p>
-                        {{ __('Notre équipe pourra vous contacter afin de vous communiquer les prochaines étapes nécessaires à la finalisation de l\'inscription.') }}
+                        {{ __('Notre équipe pourra vous contacter pour vous donner plus d\'informations sur les prochaines étapes nécessaires à la finalisation de l\'inscription.') }}
                     </p>
 
 

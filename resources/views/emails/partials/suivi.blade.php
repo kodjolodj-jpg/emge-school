@@ -6,7 +6,7 @@
             {{ $preinscription->reference }}
         </p>
         <p style="margin: 14px 0 0; line-height: 1.6; color: #334155;">
-            {{ __('Suivez l\'avancement de votre dossier à tout moment avec ce numéro et le téléphone indiqué dans votre demande.') }}
+            {{ __('Suivez à tout moment l\'avancement de votre dossier avec ce numéro de référence et le numéro de téléphone indiqué dans votre demande.') }}
         </p>
         <p style="margin: 16px 0 0;">
             <a href="{{ \App\Support\LocalizedRoute::url('/suivi?ref='.urlencode($preinscription->reference)) }}"

@@ -24,7 +24,7 @@ class ActualiteController extends Controller
         $evenementsAVenir = Evenement::query()
             ->with('coverVideo')
             ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-            ->where('is_published', true)
+            ->visible()
             ->whereDate('event_date', '>=', today())
             ->orderBy('event_date')
             ->orderBy('start_time')
@@ -33,7 +33,7 @@ class ActualiteController extends Controller
         $evenementsPasses = Evenement::query()
             ->with('coverVideo')
             ->withCount(['videos as published_videos_count' => fn ($q) => $q->where('is_published', true)])
-            ->where('is_published', true)
+            ->visible()
             ->whereDate('event_date', '<', today())
             ->orderByDesc('event_date')
             ->get();

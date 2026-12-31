@@ -163,7 +163,7 @@ function readSections(content, name) {
     }
     const literal = content
         .slice(content.indexOf("[", start), end + 2)
-        .replace(/^(\s*)(\w+):/gm, '$1"$2":')
+        .replace(/^([ \t]*)(\w+):/gm, '$1"$2":')
         .replace(/,(\s*[\]}])/g, "$1");
     return JSON.parse(literal);
 }

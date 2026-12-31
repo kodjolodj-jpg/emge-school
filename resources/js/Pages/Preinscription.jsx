@@ -225,7 +225,7 @@ export default function Preinscription({ documentTypes = DEFAULT_DOCUMENT_TYPES 
                 <FormSection
                     title={t("Parent ou responsable")}
                     description={t(
-                        "Ces coordonnées permettront à l'établissement de vous recontacter. Le téléphone sert aussi à suivre votre dossier."
+                        "Ces coordonnées permettront à l'établissement de vous recontacter. Votre numéro de téléphone servira aussi à suivre votre dossier."
                     )}
                     icon={Users}
                 >

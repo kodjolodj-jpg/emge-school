@@ -37,6 +37,25 @@ class Evenement extends Model
         'published_at' => 'datetime',
     ];
 
+    /** Événements visibles sur le site : publiés, et dont la date de publication programmée est passée. */
+    public function scopeVisible($query)
+    {
+        return $query
+            ->where('is_published', true)
+            ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
+    }
+
+    /** Vrai si l'événement est publié mais programmé pour plus tard. */
+    public function isScheduled(): bool
+    {
+        return $this->is_published && $this->published_at?->isFuture();
+    }
+
+    public function isVisible(): bool
+    {
+        return $this->is_published && ! $this->isScheduled();
+    }
+
     public function author()
     {
         return $this->belongsTo(

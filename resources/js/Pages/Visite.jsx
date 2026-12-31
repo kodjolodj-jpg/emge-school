@@ -93,7 +93,7 @@ export default function Visite({ slots = [] }) {
                         icon={GraduationCap}
                         title={t("Échangez avec nous")}
                         text={t(
-                            "Profitez de la visite pour poser vos questions sur les cycles et le parcours scolaire."
+                            "Profitez de cette occasion pour nous poser toutes vos questions sur nos cycles et nos programmes d'enseignement."
                         )}
                     />
                     <SideCard

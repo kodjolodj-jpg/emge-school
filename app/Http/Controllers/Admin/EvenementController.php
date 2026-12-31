@@ -154,6 +154,8 @@ class EvenementController extends Controller
             ],
         ]);
 
+        $validated += $this->validatePublicationDate($request);
+
         $imagePath = null;
 
         if ($request->hasFile('image')) {
@@ -200,7 +202,7 @@ class EvenementController extends Controller
             'published_at' => $request->boolean(
                 'is_published'
             )
-                ? now()
+                ? ($validated['published_at'] ?? now())
                 : null,
 
             'user_id' => $request->user()?->id,
@@ -264,6 +266,11 @@ class EvenementController extends Controller
                     'is_featured' => $evenement->is_featured,
 
                     'published_at' => $evenement->published_at,
+
+                    // Publication programmée, au format du champ date et heure
+                    'scheduled_at' => $evenement->isScheduled()
+                        ? $evenement->published_at->format('Y-m-d\\TH:i')
+                        : null,
 
                     'images' => $evenement
                         ->images
@@ -367,6 +374,8 @@ class EvenementController extends Controller
             ],
         ]);
 
+        $validated += $this->validatePublicationDate($request);
+
         $imagePath =
             $evenement->image;
 
@@ -425,14 +434,14 @@ class EvenementController extends Controller
                 'is_featured'
             ),
 
-            'published_at' => $willBePublished
-                ? (
-                    $wasPublished
-                    ? $evenement
-                        ->published_at
-                    : now()
-                )
-                : null,
+            'published_at' => match (true) {
+                ! $willBePublished => null,
+                // Date programmée choisie dans le formulaire
+                ! empty($validated['published_at']) => $validated['published_at'],
+                // Déjà en ligne : on garde sa date de publication d'origine
+                $wasPublished && ! $evenement->isScheduled() => $evenement->published_at,
+                default => now(),
+            },
         ]);
 
         return redirect()
@@ -653,6 +662,12 @@ class EvenementController extends Controller
             'success',
             'Photo supprimée de la galerie.'
         );
+    }
+
+    /** Date de publication programmée : vide = publier tout de suite. */
+    private function validatePublicationDate(Request $request): array
+    {
+        return $request->validate(['published_at' => ['nullable', 'date']]);
     }
 
     /*

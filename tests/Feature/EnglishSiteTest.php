@@ -60,7 +60,7 @@ class EnglishSiteTest extends TestCase
             'phone' => '+228 90 12 34 56',
             'cycle' => 'primaire',
             'preferred_date' => now()->addDays(3)->format('Y-m-d'),
-        ])->assertRedirect('/en/visite')->assertSessionHas('success', 'Your visit request has been sent.');
+        ])->assertRedirect('/en/visite')->assertSessionHas('success', 'Your visit request has been successfully submitted.');
 
         $this->assertSame('en', Visite::firstOrFail()->locale);
         Mail::assertSent(VisiteConfirmationMail::class, fn ($mail) => $mail->locale === 'en');
@@ -84,7 +84,7 @@ class EnglishSiteTest extends TestCase
     public function test_english_tracking_stays_on_the_english_page(): void
     {
         $this->from('/en/suivi')->post('/en/suivi', ['website' => '', 'reference' => 'EMGE-2026-99999', 'phone' => '90000000'])
-            ->assertSessionHasErrors(['reference' => 'No application matches this number and phone number. Please check what you entered.']);
+            ->assertSessionHasErrors(['reference' => 'No application was found matching this reference number and phone number. Please check your details and try again.']);
 
         $dossier = Preinscription::create([
             'student_first_name' => 'Lina', 'student_last_name' => 'Mensah', 'cycle' => 'primaire',
@@ -117,7 +117,7 @@ class EnglishSiteTest extends TestCase
 
         $mail->assertSeeInHtml('Welcome to the school!');
         $mail->assertDontSeeInHtml('Note interne confidentielle');
-        $mail->assertSeeInHtml('Pre-registration accepted');
+        $mail->assertSeeInHtml('Pre-registration Accepted');
         $mail->assertSeeInHtml('/en/suivi?ref=');
     }
 }

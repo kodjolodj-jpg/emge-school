@@ -38,7 +38,7 @@ test.describe("navigation grand écran", () => {
     test("le menu Préinscription est traduit en anglais", async ({ page }) => {
         await page.goto("/en");
         await page.locator("header").getByRole("button", { name: "Pre-registration" }).click();
-        await expect(page.locator("header").getByRole("link", { name: /^Track my application/ })).toBeVisible();
+        await expect(page.locator("header").getByRole("link", { name: /^Track My Application/ })).toBeVisible();
     });
 });
 

@@ -52,7 +52,7 @@ class SuiviController extends Controller
 
         if (! $dossier) {
             return back()->withErrors([
-                'reference' => __('Aucun dossier ne correspond à ce numéro et à ce téléphone. Vérifiez votre saisie.'),
+                'reference' => __('Aucun dossier ne correspond à ce numéro de référence et à ce numéro de téléphone. Vérifiez vos informations et réessayez.'),
             ]);
         }
 
